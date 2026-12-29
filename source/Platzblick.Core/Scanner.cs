@@ -8,7 +8,8 @@ public static class Scanner
     private const FileAttributes Skip = FileAttributes.ReparsePoint | FileAttributes.Offline
         | (FileAttributes)0x40000 | (FileAttributes)0x400000;
 
-    public static async Task RunAsync(string path, Action<Snapshot> publish, CancellationToken token)
+    public static async Task RunAsync(string path, Action<Snapshot> publish, CancellationToken token,
+        Func<RefreshRequest?>? nextRefresh = null)
     {
         token.ThrowIfCancellationRequested();
         try
@@ -28,15 +29,29 @@ public static class Scanner
         var dirty = new HashSet<Node>();
         var nextUpdate = 0L;
         string? rootError = null;
+        RefreshResult? refresh = null;
 
-        void Report(bool scanning)
+        void Report(bool scanning, RefreshRequest? request = null, RefreshStatus? issue = null)
         {
             token.ThrowIfCancellationRequested();
             foreach (var node in dirty.OrderByDescending(n => n.Depth))
                 node.Sum();
             dirty.Clear();
             var error = rootError ?? changes.Error;
-            publish(new(root.View, scanning, error == null, error));
+            if (request != null)
+            {
+                var status = error != null || changes.Overflow ? RefreshStatus.Failed
+                    : issue ?? root.Find(request.Scope, token) switch
+                    {
+                        null => RefreshStatus.Missing,
+                        { ReadError: true } => RefreshStatus.Unavailable,
+                        { View.Skipped: > 0 } => RefreshStatus.Partial,
+                        _ => RefreshStatus.Complete
+                    };
+                refresh = new(request.Id, status);
+            }
+            token.ThrowIfCancellationRequested();
+            publish(new(root.View, scanning, error == null, error, refresh));
             nextUpdate = Environment.TickCount64 + 250;
         }
 
@@ -54,7 +69,7 @@ public static class Scanner
                 var next = new List<Job>();
                 await Parallel.ForEachAsync(jobs, options, (job, ct) =>
                 {
-                    var listing = Read(job.Path, ct);
+                    var listing = Read(job.Path, partials ? job.Path.Length : path.Length, ct);
                     lock (dirty)
                     {
                         ct.ThrowIfCancellationRequested();
@@ -90,8 +105,31 @@ public static class Scanner
         while (true)
         {
             token.ThrowIfCancellationRequested();
+            // Vor dem Abholen der Ereignisse lesen. So gehen auch Änderungen während
+            // des erneuten Einlesens in den Abschlussstand ein.
+            var request = initial ? null : nextRefresh?.Invoke();
+            RefreshStatus? issue = null;
+            if (request != null && changes.Error == null && !changes.Overflow)
+            {
+                if (root.Find(request.Scope, token) is not { } target)
+                    issue = RefreshStatus.Missing;
+                else
+                {
+                    await Scan([new(request.Scope, target)], new() { Full = true });
+                    // Bei Austausch oder Verschwinden auch den Eintrag im Elternordner korrigieren.
+                    var current = path;
+                    try { CheckPath(request.Scope, path.Length, token, out current); }
+                    catch (Exception ex) when (FileError(ex))
+                    {
+                        issue = ex is FileNotFoundException or DirectoryNotFoundException
+                            ? RefreshStatus.Missing : RefreshStatus.Unavailable;
+                        if (current != path) changes.Add(current, true);
+                    }
+                }
+            }
+
             var batch = changes.Take(out var watching);
-            if (rootError == null && (batch != null || Environment.TickCount64 >= nextCheck))
+            if (rootError == null && (request != null || batch != null || Environment.TickCount64 >= nextCheck))
             {
                 try { CheckDirectory(path); }
                 catch (Exception ex) when (FileError(ex))
@@ -109,10 +147,11 @@ public static class Scanner
                 // Bei einem Überlauf die bisherige Ansicht bis zum vollständigen Abgleich behalten.
                 if (batch.Full)
                 {
+                    issue = RefreshStatus.Failed;
                     if (fullRescan)
                     {
                         changes.Error = "ScanOverflow";
-                        Report(false);
+                        Report(false, request, issue);
                         return;
                     }
                     if (initial)
@@ -121,13 +160,28 @@ public static class Scanner
                 }
                 await Scan(batch.Jobs(path, root), batch);
             }
-            if (initial || batch != null || rootError != null)
-                Report(false);
+            if (initial || request != null || batch != null || rootError != null)
+                Report(false, request, issue);
             if (rootError != null || !watching)
                 return;
             fullRescan = batch?.Full == true;
             initial = false;
             await Task.Delay(200, token);
+        }
+    }
+
+    // Bei einem späteren Einstieg in den Baum kann inzwischen auch ein Vorfahr eine Junction sein.
+    private static void CheckPath(string path, int rootLength, CancellationToken token, out string current)
+    {
+        int end = rootLength;
+        while (true)
+        {
+            token.ThrowIfCancellationRequested();
+            current = path[..end];
+            CheckDirectory(current);
+            if (end == path.Length) return;
+            end = path.IndexOf(Path.DirectorySeparatorChar, end + 1);
+            if (end < 0) end = path.Length;
         }
     }
 
@@ -171,12 +225,12 @@ public static class Scanner
         BufferSize = 64 * 1024
     };
 
-    private static Listing Read(string path, CancellationToken token)
+    private static Listing Read(string path, int rootLength, CancellationToken token)
     {
         var result = new Listing();
         try
         {
-            CheckDirectory(path);
+            CheckPath(path, rootLength, token, out _);
             var entries = new FileSystemEnumerable<(string? Name, long Bytes, bool IsDirectory)>(path,
                 static (ref FileSystemEntry e) => (e.Attributes & Skip) != 0
                     ? default : (e.FileName.ToString(), e.Length, e.IsDirectory), Enumeration);
@@ -212,6 +266,7 @@ public static class Scanner
         private int _skipped;
         public readonly int Depth = (parent?.Depth ?? -1) + 1;
         private bool _removed;
+        public bool ReadError { get; private set; }
         public bool Loaded { get; private set; }
         public bool Detached
         {
@@ -224,6 +279,22 @@ public static class Scanner
         }
         public Node[] Children = [];
         public Folder View = new(name, [], [], 0, 0, 0);
+
+        public Node? Find(string scope, CancellationToken token)
+        {
+            var prefix = Path.EndsInDirectorySeparator(View.Name) ? View.Name : View.Name + Path.DirectorySeparatorChar;
+            if (!scope.StartsWith(prefix, StringComparison.Ordinal)) return null;
+
+            var node = this;
+            foreach (var part in scope[prefix.Length..].Split(Path.DirectorySeparatorChar))
+            {
+                token.ThrowIfCancellationRequested();
+                var child = Array.Find(node.Children, c => c.View.Name == part);
+                if (child == null) return null;
+                node = child;
+            }
+            return node;
+        }
 
         public void Apply(string path, Listing listing, Batch batch, List<Job> next, HashSet<Node> dirty)
         {
@@ -245,6 +316,7 @@ public static class Scanner
             if (previous != null)
                 foreach (var removed in previous.Values)
                     removed._removed = true;
+            ReadError = listing.Error != null;
             Loaded = true;
             _bytes = listing.Bytes;
             _skipped = listing.Skipped;
@@ -370,7 +442,12 @@ public static class Scanner
         private void Changed(object sender, FileSystemEventArgs e) =>
             Add(e.FullPath, e.ChangeType != WatcherChangeTypes.Changed);
 
-        private void Add(string path, bool replaced)
+        public bool Overflow
+        {
+            get { lock (this) return _pending?.Full == true; }
+        }
+
+        public void Add(string path, bool replaced)
         {
             lock (this)
                 (_pending ??= new()).Add(path, replaced);

@@ -13,8 +13,6 @@ public partial class MainWindow
     CompareRequest? comparison;
     ComparePage? comparePage;
 
-    bool CanCompare => scan != null && !stopped && Current is { Scanning: false, Watching: true, Error: null };
-
     void CompareClick(object sender, RoutedEventArgs e)
     {
         if (Current != null) ShowComparison(Current.Root.Name);
@@ -22,7 +20,7 @@ public partial class MainWindow
 
     internal void ShowComparison(string scope)
     {
-        if (!CanCompare || !Browser.IsVisible || fileFilter != null || installing || moving ||
+        if (!LiveReady || !Browser.IsVisible || fileFilter != null || installing || moving ||
             draft != null || resizing != null || RecyclePanel.IsVisible) return;
         previousList ??= new(Search.Text, Rows.SelectedItem as Row, scroll?.VerticalOffset ?? 0);
         comparison = new(++nextComparison, scope);

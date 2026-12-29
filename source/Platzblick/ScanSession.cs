@@ -11,7 +11,7 @@ namespace Platzblick;
 
 internal record Request(long Revision, string Path, string[] Expanded, string Search, Order Sort, bool Descending, bool Stop,
     Dictionary<string, int>? Pages = null, FileFilter? Filter = null, SearchKind Kind = SearchKind.All,
-    CompareRequest? Compare = null);
+    CompareRequest? Compare = null, RefreshRequest? Refresh = null);
 internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes, ComparePage? Comparison = null);
 
 // Der vollständige Baum bleibt im Scanprozess. Über die
@@ -150,6 +150,19 @@ internal sealed class ScanSession : IDisposable
             changed.Set();
         }
 
+        // Jede Ansicht enthält den noch offenen Auftrag. Sortieren oder Suchen darf
+        // ihn weder aus der begrenzten Warteschlange verdrängen noch doppelt ausführen.
+        long handledRefresh = 0;
+        RefreshRequest? TakeRefresh()
+        {
+            lock (gate)
+            {
+                if (request?.Refresh is not { } next || next.Id <= handledRefresh) return null;
+                handledRefresh = next.Id;
+                return next;
+            }
+        }
+
         void Render()
         {
             FolderComparison? comparison = null;
@@ -211,7 +224,7 @@ internal sealed class ScanSession : IDisposable
                 path = next.Path;
                 _ = Task.Run(async () =>
                 {
-                    try { await Scanner.RunAsync(path, Publish, scan.Token); }
+                    try { await Scanner.RunAsync(path, Publish, scan.Token, TakeRefresh); }
                     catch (OperationCanceledException) when (scan.IsCancellationRequested) { }
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException or System.ComponentModel.Win32Exception)
                     {

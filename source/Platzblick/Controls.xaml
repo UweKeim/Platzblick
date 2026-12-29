@@ -109,7 +109,7 @@
                         <DockPanel>
                             <ContentPresenter DockPanel.Dock="Left" ContentSource="Icon" VerticalAlignment="Center"/>
                             <TextBlock DockPanel.Dock="Right" Text="{TemplateBinding InputGestureText}" Margin="20,0,0,0"
-                                       HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" FontSize="13"/>
+                                       HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
                             <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
                         </DockPanel>
                     </Border>

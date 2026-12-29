@@ -4,4 +4,10 @@
 public readonly record struct DiskFile(string Name, long Bytes);
 public sealed record Folder(string Name, Folder[] Folders, DiskFile[] Files,
     long Bytes, long FileCount, int Skipped);
-public sealed record Snapshot(Folder Root, bool Scanning, bool Watching, string? Error = null);
+
+public sealed record RefreshRequest(long Id, string Scope);
+public enum RefreshStatus { Complete, Partial, Missing, Unavailable, Failed }
+public sealed record RefreshResult(long Id, RefreshStatus Status);
+
+public sealed record Snapshot(Folder Root, bool Scanning, bool Watching, string? Error = null,
+    RefreshResult? Refresh = null);

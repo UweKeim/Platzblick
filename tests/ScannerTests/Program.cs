@@ -14,6 +14,7 @@ static class Program
             await InvalidTargets(temp);
             await Contents(Directory.CreateDirectory(Path.Join(temp, "Inhalt")).FullName);
             await Changes(Directory.CreateDirectory(Path.Join(temp, "Live")).FullName);
+            await RefreshBranch(Directory.CreateDirectory(Path.Join(temp, "Aktualisieren")).FullName);
             await ConcurrentChanges(Directory.CreateDirectory(Path.Join(temp, "Parallel")).FullName, args.Contains("--stress"), args.Contains("--burst"));
             await BetweenLevels(Directory.CreateDirectory(Path.Join(temp, "Ebenen")).FullName);
             await Cancellation(Directory.CreateDirectory(Path.Join(temp, "Stopp")).FullName);
@@ -48,6 +49,23 @@ static class Program
     static extern bool DeviceIoControl(SafeFileHandle file, uint control, IntPtr input, uint inputSize,
         IntPtr output, uint outputSize, out uint returned, IntPtr overlapped);
 
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+    static extern SafeFileHandle CreateFileW(string path, uint access, FileShare share,
+        nint security, FileMode mode, uint flags, nint template);
+
+    static void Junction(string root, string name, string target)
+    {
+        using var process = Process.Start(new ProcessStartInfo("cmd.exe", $"/d /c mklink /J {name} {target}")
+        {
+            WorkingDirectory = root,
+            CreateNoWindow = true,
+            UseShellExecute = false,
+            RedirectStandardOutput = true
+        })!;
+        process.WaitForExit();
+        Check(process.ExitCode == 0, "Test-Junction fehlgeschlagen.");
+    }
+
     static async Task Contents(string root)
     {
         var deep = root;
@@ -67,15 +85,7 @@ static class Program
         File.WriteAllText(offline, "abcd");
         File.SetAttributes(offline, FileAttributes.Offline);
         var loop = Path.Join(root, "Schleife");
-        using var process = Process.Start(new ProcessStartInfo("cmd.exe", "/d /c mklink /J Schleife .")
-        {
-            WorkingDirectory = root,
-            CreateNoWindow = true,
-            UseShellExecute = false,
-            RedirectStandardOutput = true
-        })!;
-        await process.WaitForExitAsync();
-        Check(process.ExitCode == 0, "Test-Junction fehlgeschlagen.");
+        Junction(root, "Schleife", ".");
         try
         {
             await using var scan = new Scan(root + @"\.\");
@@ -146,6 +156,111 @@ static class Program
         Console.WriteLine("Erstellen, Vergrößern, Verschieben, Löschen, Ersetzen und Entfernen der Wurzel geprüft.");
     }
 
+    static async Task RefreshBranch(string root)
+    {
+        var parent = Directory.CreateDirectory(Path.Join(root, "A")).FullName;
+        var scope = Directory.CreateDirectory(Path.Join(parent, "Zweig")).FullName;
+        var empty = Directory.CreateDirectory(Path.Join(parent, "Zweig2")).FullName;
+        var outside = Directory.CreateDirectory(Path.Join(root, "B", "Zweig")).FullName;
+        var deep = scope;
+        for (int i = 0; i < 32; i++) deep = Directory.CreateDirectory(Path.Join(deep, "Größe")).FullName;
+        var file = Path.Join(deep, "Wert");
+        File.WriteAllText(file, "alt");
+        File.WriteAllText(Path.Join(outside, "unabhängig"), "12");
+        File.WriteAllText(Path.Join(parent, "direkt"), "1");
+        await using var scan = new Scan(root);
+        var original = await scan.Match(root);
+
+        static Folder Child(Folder folder, string name) => folder.Folders.Single(f => f.Name == name);
+        var first = await scan.Refresh(scope, RefreshStatus.Complete);
+        var a = Child(first.Root, "A");
+        var old = Child(original.Root, "A");
+        Check(ReferenceEquals(Child(original.Root, "B"), Child(first.Root, "B"))
+            && ReferenceEquals(Child(old, "Zweig2"), Child(a, "Zweig2"))
+            && ReferenceEquals(old.Files, a.Files), "Benachbarten Ordner oder Elternverzeichnis erneut gelesen.");
+        var before = Child(old, "Zweig");
+        var after = Child(a, "Zweig");
+        for (int i = 0; i < 32; i++)
+        {
+            before = before.Folders.Single();
+            after = after.Folders.Single();
+            Check(!ReferenceEquals(before, after), "Unterordner blieb ungeprüft.");
+        }
+
+        await scan.Refresh(empty, RefreshStatus.Complete);
+        await scan.Refresh(Path.Join(scope, "..", "Zweig2"), RefreshStatus.Missing);
+        await scan.Refresh(root + "2", RefreshStatus.Missing);
+        await scan.Refresh(file, RefreshStatus.Missing);
+        var partial = await scan.Refresh(scope, RefreshStatus.Partial, () => File.SetAttributes(file, FileAttributes.Offline));
+        Check(partial.Root is { Bytes: 3, FileCount: 2, Skipped: 1 }
+            && Child(partial.Root, "A") is { Bytes: 1, FileCount: 1, Skipped: 1 }
+            && Child(Child(partial.Root, "A"), "Zweig") is { Bytes: 0, FileCount: 0, Skipped: 1 },
+            "Ausgelassene Einträge oder Summen im Elternordner falsch.");
+        File.SetAttributes(file, FileAttributes.Normal);
+        var live = await scan.Match(root);
+        Check(live.Refresh == partial.Refresh && original.Root.Bytes == 6 && before.Files.Single().Bytes == 3,
+            "Abschlussmeldung verloren oder alte Ansicht verändert.");
+
+        // FILE_LIST_DIRECTORY, FILE_FLAG_BACKUP_SEMANTICS. Nur den eigenen Testordner sperren.
+        using (var locked = CreateFileW(scope, 1, FileShare.None, 0, FileMode.Open, 0x02000000, 0))
+        {
+            Check(!locked.IsInvalid, "Testordner ließ sich nicht sperren.");
+            var denied = await scan.Refresh(scope, RefreshStatus.Unavailable);
+            Check(denied.Root is { Bytes: 3, FileCount: 2, Skipped: 1 }, "Gesperrten Ordner vollständig gemeldet.");
+        }
+        var unlocked = await scan.Refresh(scope, RefreshStatus.Complete);
+        Check(Matches(unlocked.Root, new(root)), "Freigegebener Ordner fehlt.");
+
+        var moved = Path.Join(parent, "Verschoben");
+        var renamed = await scan.Refresh(scope, RefreshStatus.Missing, () => Directory.Move(scope, moved));
+        if (!Matches(renamed.Root, new(root))) renamed = await scan.Match(root);
+        Check(Child(Child(renamed.Root, "A"), "Verschoben").Bytes == 3, "Umbenennung verloren.");
+        var replacement = await scan.Refresh(moved, RefreshStatus.Complete, () =>
+        {
+            Directory.Delete(moved, true);
+            Directory.CreateDirectory(moved);
+            File.WriteAllText(Path.Join(moved, "ersetzt"), "jetzt");
+        });
+        Check(Matches(replacement.Root, new(root)) && replacement.Root.Bytes == 8, "Ersatzordner fehlt.");
+        var removed = await scan.Refresh(moved, RefreshStatus.Missing, () => Directory.Delete(moved, true));
+        Check(Matches(removed.Root, new(root)), "Entfernter Zweig wird weiter angezeigt.");
+        var replaced = await scan.Refresh(empty, RefreshStatus.Unavailable, () =>
+        {
+            Directory.Delete(empty);
+            File.WriteAllText(empty, "Datei");
+        });
+        Check(Matches(replaced.Root, new(root)), "Datei statt Ordner nicht erkannt.");
+
+        var branch = Directory.CreateDirectory(Path.Join(root, "Link", "Unterordner")).FullName;
+        var external = Directory.CreateDirectory(Path.Join(Path.GetDirectoryName(root), "Extern", "Unterordner")).FullName;
+        File.WriteAllText(Path.Join(external, "außerhalb"), "Geheim");
+        await scan.Match(root);
+        var link = Path.Join(root, "Link");
+        try
+        {
+            var skipped = await scan.Refresh(branch, RefreshStatus.Unavailable, () =>
+            {
+                Directory.Delete(link, true);
+                Junction(root, "Link", @"..\Extern");
+            });
+            Check(skipped.Root is { Bytes: 8, Skipped: 1 } && !skipped.Root.Folders.Any(f => f.Name == "Link"),
+                "Verknüpfung im Elternpfad verfolgt.");
+        }
+        finally
+        {
+            if (Directory.Exists(link)) Directory.Delete(link);
+        }
+        await scan.Match(root);
+        var unavailable = await scan.Refresh(outside, RefreshStatus.Unavailable,
+            () => File.SetAttributes(outside, FileAttributes.Offline));
+        Check(unavailable.Root is { Bytes: 6, Skipped: 1 }, "Offline-Ordner weiter berücksichtigt.");
+        File.SetAttributes(outside, FileAttributes.Normal);
+        await scan.Match(root);
+        var lost = await scan.Refresh(outside, RefreshStatus.Failed, () => Directory.Delete(root, true));
+        Check(!lost.Watching && lost.Error != null && lost.Root.FileCount == 0, "Verlust der Wurzel nicht erkannt.");
+        Console.WriteLine("Teilbaum, Nachbarordner, Summen, Sperre, Platzhalter, Ersatz, Umbenennung und Junction geprüft.");
+    }
+
     static async Task ConcurrentChanges(string root, bool stress, bool burst)
     {
         var original = Directory.CreateDirectory(Path.Join(root, "Alt")).FullName;
@@ -208,6 +323,49 @@ static class Program
             if (i % 3 == 0) File.Delete(path);
         });
         await scan.Match(root);
+        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        async Task<TimeSpan> Edit()
+        {
+            await started.Task;
+            File.AppendAllText(Path.Join(stable, "000000"), "dazu");
+            File.WriteAllText(Path.Join(destination, "außen"), "neu");
+            return timer.Elapsed;
+        }
+        var edits = Edit();
+        var refreshed = await scan.Refresh(stable, RefreshStatus.Complete, () =>
+        {
+            timer.Restart();
+            started.SetResult();
+        });
+        var duration = timer.Elapsed;
+        var written = await edits;
+        if (!Matches(refreshed.Root, new(root))) refreshed = await scan.Match(root);
+        await using (var fresh = new Scan(root))
+        {
+            var control = await fresh.Match(root);
+            Check(refreshed.Root.Bytes == control.Root.Bytes && refreshed.Root.FileCount == control.Root.FileCount
+                && refreshed.Root.Skipped == control.Root.Skipped, "Teilbaum weicht vom neuen Gesamtscan ab.");
+        }
+        Console.WriteLine($"Aktualisierung von {count} Dateien in {duration.TotalMilliseconds:F1} ms, Änderungen innen und außen nach {written.TotalMilliseconds:F1} ms geschrieben.");
+        if (stress)
+        {
+            // Über 32.768 unterschiedliche Elternpfade ohne 32.768 Verzeichnisse anzulegen.
+            var overflow = await scan.Refresh(stable, RefreshStatus.Failed, () =>
+            {
+                var old = Directory.CreateDirectory(Path.Join(destination, "Start")).FullName;
+                File.WriteAllText(Path.Join(old, "0"), "x");
+                for (int i = 0; i < 33000; i++)
+                {
+                    var current = Path.Join(destination, $"R{i}");
+                    Directory.Move(old, current);
+                    File.Move(Path.Join(current, (i % 2).ToString()), Path.Join(current, ((i + 1) % 2).ToString()));
+                    old = current;
+                }
+            });
+            Check(overflow.Watching && Matches(overflow.Root, new(root)), "Überlauf nicht vollständig abgeglichen.");
+            await scan.Refresh(stable, RefreshStatus.Complete);
+            Console.WriteLine("Überlauf während der Anforderung und anschließende Wiederholung geprüft.");
+        }
         Console.WriteLine($"Scan mit Änderungen, {count} Dateien, erster Teilstand {first} ms, erster Abschluss {firstComplete} ms, Abgleich inkl. Gegenprobe {elapsed} ms, verwalteter Speicher Δ {memory:N0} B, {partials} Teilstände.");
     }
 
@@ -253,6 +411,30 @@ static class Program
             catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
         }
         Check(count == 1, "Weiterer Stand nach Abbruch.");
+        using var branchStop = new CancellationTokenSource();
+        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        async Task CancelBranch()
+        {
+            await started.Task;
+            branchStop.Cancel();
+        }
+
+        // Der mehrstufige Zweig hält den Scan bis zum nebenläufigen Abbruch beschäftigt.
+        var deep = Path.Join(root, "0");
+        for (int i = 0; i < 48; i++) deep = Directory.CreateDirectory(Path.Join(deep, "tief")).FullName;
+        var cancelling = CancelBranch();
+        try
+        {
+            await Scanner.RunAsync(root, s => Check(s.Refresh == null, "Abgebrochenen Zweig fertig gemeldet."),
+                branchStop.Token, () =>
+                {
+                    started.SetResult();
+                    return new(1, Path.Join(root, "0"));
+                }).WaitAsync(TimeSpan.FromSeconds(5));
+            throw new InvalidOperationException("Abbruch beim Aktualisieren nicht erkannt.");
+        }
+        catch (OperationCanceledException) when (branchStop.IsCancellationRequested) { }
+        await cancelling;
         await using var retry = new Scan(root);
         await retry.Match(root);
         Console.WriteLine("Abbruch vor und während des Scans und Neustart geprüft.");
@@ -275,6 +457,8 @@ static class Program
         readonly Channel<Snapshot> _snapshots = Channel.CreateUnbounded<Snapshot>();
         readonly Task _task;
         int _publishing;
+        long _id;
+        Func<RefreshRequest>? _next;
 
         public Scan(string path, Action<Snapshot>? onSnapshot = null)
         {
@@ -284,7 +468,22 @@ static class Program
                 onSnapshot?.Invoke(s);
                 _snapshots.Writer.TryWrite(s);
                 Interlocked.Exchange(ref _publishing, 0);
-            }, _stop.Token));
+            }, _stop.Token, () => Interlocked.Exchange(ref _next, null)?.Invoke()));
+        }
+
+        public async Task<Snapshot> Refresh(string scope, RefreshStatus status, Action? start = null)
+        {
+            var request = new RefreshRequest(++_id, scope);
+            Interlocked.Exchange(ref _next, () =>
+            {
+                start?.Invoke();
+                return request;
+            });
+            var result = await Until(s => s.Refresh?.Id == request.Id);
+            Check(!result.Scanning && (status == RefreshStatus.Failed || result.Watching && result.Error == null)
+                && result.Refresh!.Status == status,
+                $"Aktualisierung {request.Id}: {status} erwartet, erhalten {result}.");
+            return result;
         }
 
         public Task<Snapshot> Match(string root) =>

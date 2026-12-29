@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.13.0",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Einzelne Ordner aktualisieren",
+      "en": "Refresh individual folders"
+    },
+    "summary": {
+      "de": "Nach dem Scan können Sie einen Ordner mit allen Unterordnern neu einlesen. Geöffnete Zweige und der Suchbegriff bleiben erhalten.",
+      "en": "After a scan, you can refresh a folder and its subfolders while keeping your expanded branches and search term."
+    },
+    "changes": [
+      {
+        "id": "refresh-selected-folder",
+        "category": "view",
+        "de": "Wählen Sie bei aktiver Überwachung im Kontextmenü „Ordner aktualisieren“ oder drücken Sie Umschalt+F5. Das funktioniert auch in den Suchergebnissen. F5 startet weiterhin den gesamten Scan neu.",
+        "en": "While live updates are active, right-click a folder and choose Refresh folder or press Shift+F5. This also works in search results. F5 still restarts the entire scan."
+      },
+      {
+        "id": "refresh-folder-notice",
+        "category": "view",
+        "de": "Die Statusleiste zeigt, welcher Ordner gerade aktualisiert wird und ob Einträge übersprungen wurden. Tastenkürzel in den Menüs folgen jetzt der gewählten Schriftgröße.",
+        "en": "The status bar shows which folder is being refreshed and whether any entries were skipped. Keyboard shortcuts in menus now follow your chosen text size."
+      }
+    ],
+    "reviewed": "4719ed88509f1f7da31a878243c388ad8dcfc872615c97ee6d8dd85269468e17"
+  },
+  {
     "version": "0.12.0",
     "date": "2026-12-29",
     "status": "release",

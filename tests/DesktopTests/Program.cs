@@ -45,6 +45,7 @@ static partial class Program
                     await LargestFiles(temp);
                     await SearchKinds(temp);
                     await ComparisonTests(temp);
+                    await FolderRefreshTests(temp);
                 }
                 else if (args is ["--measure", var exe, var runs]) Environment.ExitCode = await LaunchMetrics(temp, exe, int.Parse(runs));
                 else if (args is ["--processes", var appPath]) await ProcessStarts(temp, appPath);
@@ -52,6 +53,7 @@ static partial class Program
                 else if (args is ["--columns"]) await ColumnTests(temp);
                 else if (args is ["--largest-during", var reference]) await LargestDuringScan(temp, reference);
                 else if (args is ["--largest"]) await LargestFiles(temp);
+                else if (args is ["--refresh"]) await FolderRefreshTests(temp);
                 else if (args is ["--changes"]) await ComparisonTests(temp);
                 else if (args is ["--kinds"]) await SearchKinds(temp);
                 else if (args is ["--windows"]) await InstanceTests(temp);
@@ -214,8 +216,10 @@ static partial class Program
             (int)Math.Ceiling(control.ActualHeight * factor), 96 * factor, 96 * factor, PixelFormats.Pbgra32);
         var visual = new DrawingVisual();
         var bounds = new Rect(control.RenderSize);
+        var viewport = control.LayoutTransform.TransformBounds(bounds);
+        viewport.Offset(VisualTreeHelper.GetOffset(control));
         using (var context = visual.RenderOpen())
-            context.DrawRectangle(new VisualBrush(control) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = control.LayoutTransform.TransformBounds(bounds) }, null, bounds);
+            context.DrawRectangle(new VisualBrush(control) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = viewport }, null, bounds);
         image.Render(visual);
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(image));

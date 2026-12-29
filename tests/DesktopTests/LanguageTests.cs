@@ -61,7 +61,7 @@ static partial class Program
             window.BySize.Content.ToString()!.Contains("Size"), "Englische Ansicht " + SizeText());
         Check(MenuCommand(window, "Settings").InputGestureText == "Ctrl+," && MenuCommand(window, "Exit").Header.ToString() == "Exit", "Menü");
         Check(window.PrepareRowMenu(), "Kontextmenü");
-        var actions = window.Rows.ContextMenu!.Items.Cast<MenuItem>().ToArray();
+        var actions = window.Rows.ContextMenu!.Items.OfType<MenuItem>().ToArray();
         Check(actions[^2].InputGestureText == "Del" && actions[^1].InputGestureText == "Shift+Del", "Löschkürzel");
         Choose(actions[^1]);
         await Until(() => window.ConfirmRecycle.IsEnabled, "Englische Löschvorschau");

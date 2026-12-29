@@ -22,6 +22,10 @@ public partial class MainWindow : Window
     readonly DispatcherTimer pulse = new() { Interval = TimeSpan.FromMilliseconds(100) };
     readonly string settingsFile;
     ScanSession? scan;
+    RefreshRequest? folderRefresh;
+    bool noticeWarning;
+    bool LiveReady => scan != null && !stopped && folderRefresh == null &&
+        Current is { Scanning: false, Watching: true, Error: null };
     long revision;
     internal long PeakBytes { get; private set; }
     Preferences preferences = new();
@@ -68,6 +72,12 @@ public partial class MainWindow : Window
             if (pending && Environment.TickCount64 >= after) SendRequest();
             UpdateStatus();
         };
+        var refresh = new RoutedCommand();
+        Rows.InputBindings.Add(new KeyBinding(refresh, Key.F5, ModifierKeys.Shift));
+        Rows.CommandBindings.Add(new CommandBinding(refresh, (_, _) =>
+        {
+            if (Rows.SelectedItem is Row row) RefreshFolder(row);
+        }, (_, e) => e.CanExecute = CanRefreshFolder && Rows.SelectedItem is Row { IsFolder: true, Page: null }));
         Rows.SelectionChanged += (_, _) => { if (!refreshing) CheckSelection(); };
         Closing += (_, e) =>
         {
@@ -209,6 +219,7 @@ public partial class MainWindow : Window
     {
         scan?.Dispose();
         scan = null;
+        folderRefresh = null;
         updating = null;
         pending = false;
     }
@@ -226,6 +237,8 @@ public partial class MainWindow : Window
         elapsed.Stop();
         DismissRecycle();
         stopped = true;
+        folderRefresh = null;
+        noticeUntil = 0;
         Compare.IsEnabled = false;
         SetRunning(false);
         UpdateStatus();
@@ -242,11 +255,14 @@ public partial class MainWindow : Window
         bool loading = !stopped && Current?.Scanning != false;
         string message = stopped ? "Incomplete" : loading ? "Loading" :
             Current?.Error ?? (Current?.Watching == true ? "Live" : "Offline");
-        string text = updating != null ? T(updating) : noticeUntil > Environment.TickCount64 ? notice : T(message);
+        bool showNotice = noticeUntil > Environment.TickCount64;
+        string text = updating != null ? T(updating) : showNotice ? notice :
+            folderRefresh != null ? T("RefreshingFolder", Path.GetFileName(folderRefresh.Scope)) : T(message);
         if (Status.Text != text)
         {
             Status.Text = text;
-            Indicator.SetResourceReference(ShapeFill, loading ? "Fill" : stopped || Current?.Watching != true ? "Caution" : "Live");
+            Indicator.SetResourceReference(ShapeFill, loading || folderRefresh != null ? "Fill" :
+                stopped || Current?.Watching != true || showNotice && noticeWarning ? "Caution" : "Live");
         }
         var time = elapsed.Elapsed;
         Duration.Text = time.TotalMinutes >= 1 ? time.ToString(@"m\:ss") + " min" :
@@ -255,9 +271,10 @@ public partial class MainWindow : Window
 
     static readonly DependencyProperty ShapeFill = System.Windows.Shapes.Shape.FillProperty;
 
-    void Notify(string message)
+    void Notify(string message, bool warning = false)
     {
-        noticeUntil = Environment.TickCount64 + 2800;
+        noticeWarning = warning;
+        noticeUntil = Environment.TickCount64 + (warning ? 5500 : 2800);
         notice = message;
         UpdateStatus();
     }
@@ -274,12 +291,12 @@ public partial class MainWindow : Window
     {
         pending = false;
         if (comparison != null)
-            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Compare: comparison));
+            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Compare: comparison, Refresh: folderRefresh));
         else if (fileFilter != null)
-            scan?.Send(new(revision, target, [], Search.Text.Trim(), Order.Size, true, stopped, Filter: fileFilter));
+            scan?.Send(new(revision, target, [], Search.Text.Trim(), Order.Size, true, stopped, Filter: fileFilter, Refresh: folderRefresh));
         else
             scan?.Send(new(revision, target, [.. expanded], Search.Text.Trim(), sort, descending, stopped,
-                pages.Count > 0 ? new(pages) : null, Kind: searchKind));
+                pages.Count > 0 ? new(pages) : null, Kind: searchKind, Refresh: folderRefresh));
     }
 
     internal void ShowFrame(Frame frame)
@@ -293,7 +310,17 @@ public partial class MainWindow : Window
         if ((loading ? "\uE71A" : "\uE72C") != RestartIcon.Text) SetRunning(loading);
         Location.Text = snapshot.Root.Name;
         Largest.IsEnabled = scan != null && snapshot.Error == null;
-        Compare.IsEnabled = CanCompare;
+        if (folderRefresh is { } active)
+        {
+            if (!snapshot.Watching || snapshot.Error != null)
+                folderRefresh = null;
+            else if (snapshot.Refresh is { } result && result.Id == active.Id)
+            {
+                folderRefresh = null;
+                Notify(T("Folder" + result.Status, Path.GetFileName(active.Scope)), result.Status != RefreshStatus.Complete);
+            }
+        }
+        Compare.IsEnabled = LiveReady;
         UpdateStatus();
         if (comparison != null)
         {
@@ -579,6 +606,19 @@ public partial class MainWindow : Window
         else Rows.SelectedIndex = -1;
     }
 
+    bool CanRefreshFolder => LiveReady && Browser.IsVisible && Browser.IsEnabled && !installing && !moving &&
+        fileFilter == null && !RecyclePanel.IsVisible && draft == null && resizing == null;
+
+    void RefreshFolder(Row row)
+    {
+        if (!CanRefreshFolder || !row.IsFolder || row.Page != null || !Selected(row)) return;
+        folderRefresh = new(revision + 1, row.FullPath);
+        Compare.IsEnabled = false;
+        noticeUntil = 0;
+        UpdateStatus();
+        RequestView();
+    }
+
     void RowMenu(object sender, ContextMenuEventArgs e)
     {
         e.Handled = !PrepareRowMenu();
@@ -589,16 +629,23 @@ public partial class MainWindow : Window
         if (Rows.SelectedItem is not Row { Page: null } row) return false;
         var menu = Rows.ContextMenu!;
         menu.Tag = row;
+        menu.Resources[MenuItem.SeparatorStyleKey] = FindResource("MenuSeparator");
         menu.Items.Clear();
         menu.FontSize = 15 * Scale.ScaleX;
         if (row.IsFolder)
         {
             AddItem(menu, T("Largest"), () => ShowLargest(row.FullPath)).IsEnabled = !installing;
-            AddItem(menu, T("Compare"), () => ShowComparison(row.FullPath)).IsEnabled = CanCompare && !installing;
+            AddItem(menu, T("Compare"), () => ShowComparison(row.FullPath)).IsEnabled = LiveReady && !installing;
+            menu.Items.Add(new Separator());
+            var refresh = AddItem(menu, T("RefreshFolder"), () => RefreshFolder(row), shortcut: T("RefreshFolderKey"));
+            refresh.IsEnabled = CanRefreshFolder;
+            refresh.ToolTip = T("RefreshFolderHint");
+            ToolTipService.SetShowOnDisabled(refresh, true);
             AddItem(menu, T("ScanHere"), () => Start(row.FullPath)).IsEnabled = !installing;
         }
         AddItem(menu, T("Go"), () => OpenInExplorer(row));
         AddItem(menu, T("Copy"), () => CopyPath(row));
+        menu.Items.Add(new Separator());
         AddItem(menu, T("RecycleMenu"), () => BeginRecycle(row), shortcut: T("DeleteKey")).IsEnabled = !moving && !installing;
         AddItem(menu, T("PermanentMenu"), () => BeginRecycle(row, true), shortcut: T("PermanentKey")).IsEnabled = !moving && !installing;
         return true;
@@ -704,6 +751,11 @@ public partial class MainWindow : Window
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.OemMinus or Key.Subtract) SetZoom(preferences.Zoom - 10);
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.D0 or Key.NumPad0) SetZoom(100);
         else if (Details.IsVisible) return;
+        else if (e.Key == Key.F5 && Keyboard.Modifiers == ModifierKeys.Shift)
+        {
+            e.Handled = e.IsRepeat;
+            return;
+        }
         else if (e.Key == Key.F5) Start(target);
         else if (e.Key == Key.O && Keyboard.Modifiers == ModifierKeys.Control) Browse(this, e);
         else if (comparison != null && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
