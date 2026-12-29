@@ -78,6 +78,8 @@ static partial class Program
         string Share() => (string)new Display().Convert(tiny, typeof(string), "share", Display.Culture);
         Check(Share() == "< 0.1%", "Kleiner Anteil");
         Check(Display.Error(new IOException("Der Eintrag wurde inzwischen ersetzt. Bitte neu auswählen.")).Contains("replaced") &&
+            Display.Error(new IOException("Mehrere Einträge verweisen auf dieselbe Datei. Bitte diese einzeln löschen."))
+                .Contains("delete them individually") &&
             Display.Error(new UnauthorizedAccessException()) == "Access denied.", "Übersetzte Dateifehler");
         window.Width = 580;
         window.Height = 510;

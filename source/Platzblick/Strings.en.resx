@@ -134,4 +134,6 @@
   <data name="ErrorPartial" xml:space="preserve"><value>The folder was only partially deleted. Check its remaining contents.</value></data>
   <data name="ErrorAccess" xml:space="preserve"><value>Access denied.</value></data>
   <data name="ErrorFallback" xml:space="preserve"><value>The operation failed. Refresh the view.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>What’s new in this version</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Several entries refer to the same file. Please delete them individually.</value></data>
 </root>

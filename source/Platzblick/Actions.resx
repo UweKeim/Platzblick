@@ -11,7 +11,6 @@
   <data name="RecycleHint" xml:space="preserve"><value>Der Eintrag lässt sich aus dem Windows-Papierkorb wiederherstellen.</value></data>
   <data name="Deleted" xml:space="preserve"><value>Endgültig gelöscht</value></data>
   <data name="Deleting" xml:space="preserve"><value>Wird endgültig gelöscht …</value></data>
-  <data name="WaitUntilScanned" xml:space="preserve"><value>Bitte den Abschluss des Scans abwarten.</value></data>
   <data name="IncompleteFolder" xml:space="preserve"><value>Dieser Ordner enthält übersprungene Einträge. Bitte den Inhalt vor dem Löschen im Explorer prüfen.</value></data>
   <data name="SourceCode" xml:space="preserve"><value>Quelltext auf GitHub</value></data>
   <data name="ReleaseNotes" xml:space="preserve"><value>Versionshinweise</value></data>
@@ -85,4 +84,8 @@
   <data name="FeedbackLimit" xml:space="preserve"><value>Zu viele Anfragen. Bitte versuchen Sie es später erneut.</value></data>
   <data name="FeedbackWait" xml:space="preserve"><value>Zu viele Anfragen. Bitte warten Sie {0} Sekunden.</value></data>
   <data name="FeedbackCancelled" xml:space="preserve"><value>Abgebrochen. Die Nachricht kann bereits eingegangen sein. Bei einem neuen Versuch den Inhalt unverändert lassen.</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>Ordner und Inhalt werden geprüft …</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} Byte)</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>Schließen Sie diesen Hinweis und wählen Sie den Eintrag für einen neuen Versuch erneut aus.</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>Schließen</value></data>
 </root>

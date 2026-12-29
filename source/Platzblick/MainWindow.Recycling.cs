@@ -8,14 +8,19 @@ public partial class MainWindow
 {
     Row? recycleRow;
     RecycleTarget? prepared;
-    bool moving, closeAfterMove, permanent, showError;
+    CancellationTokenSource? checkingTarget;
+    bool moving, closeAfterMove, permanent;
 
     bool Selected(Row row) => Rows.SelectedItem is Row { Page: null } current &&
         current.FullPath == row.FullPath && current.IsFolder == row.IsFolder;
 
     void CheckSelection()
     {
-        if (recycleRow != null && !Selected(recycleRow) && !showError) DismissRecycle();
+        if (recycleRow != null && !moving)
+        {
+            if (!Selected(recycleRow)) DismissRecycle();
+            else CheckRemoval();
+        }
         if (Rows.ContextMenu is { Tag: Row target } menu && !Selected(target))
         {
             menu.IsOpen = false;
@@ -33,7 +38,7 @@ public partial class MainWindow
     void DismissRecycle()
     {
         if (moving) return;
-        showError = false;
+        checkingTarget?.Cancel();
         recycleRow = null;
         prepared = null;
         ConfirmRecycle.IsEnabled = false;
@@ -45,24 +50,23 @@ public partial class MainWindow
         }
     }
 
-    bool CanRemove(Row row, bool permanently)
+    bool CheckRemoval()
     {
-        if (stopped || Current?.Watching != true) { Notify(T("RefreshFirst")); return false; }
-        if (!permanently) return true;
-        if (Current.Scanning) { Notify(T("WaitUntilScanned")); return false; }
-        if (row.Skipped > 0) { Notify(T("IncompleteFolder")); return false; }
-        return true;
+        if (stopped || Current?.Watching != true) ShowRecycleError(T("RefreshFirst"));
+        else if (permanent && Rows.SelectedItem is Row { Skipped: > 0 }) ShowRecycleError(T("IncompleteFolder"));
+        return recycleRow != null;
     }
 
     internal async void BeginRecycle(Row row, bool permanently = false)
     {
         if (row.Page != null || moving || row.FullPath == "" || !Browser.IsVisible || !Selected(row)) return;
-        if (launching || installing || !CanRemove(row, permanently) || Current == null) return;
+        if (launching || installing) return;
+        row = (Row)Rows.SelectedItem;
         permanent = permanently;
         DismissRecycle();
-        // Jede Vorschau braucht eine eigene Identität, auch beim erneuten Auswählen derselben Zeile.
-        var request = recycleRow = row with { };
-        RecycleCaption.Text = T("Checking");
+        recycleRow = row;
+        RecycleCaption.Text = T(permanent && row.IsFolder ? "CheckingFolder" : "Checking");
+        CancelRecycle.Content = T("Cancel");
         ActionHint.Text = T(permanent ? "NoUndo" : "RecycleHint");
         ActionHint.Visibility = Visibility.Visible;
         ActionIcon.Text = permanent ? "\uE7BA" : "\uE74D";
@@ -76,30 +80,50 @@ public partial class MainWindow
         RecycleInfo.ScrollToHome();
         Fit();
         CancelRecycle.Focus();
+        if (!CheckRemoval()) return;
+        using var check = checkingTarget = new CancellationTokenSource();
         try
         {
-            var result = await RecycleTarget.PrepareAsync(Current.Root.Name, row.FullPath, row.IsFolder);
-            if (closed || !ReferenceEquals(recycleRow, request)) return;
+            var result = permanent
+                ? await RecycleTarget.PreparePermanentAsync(Current!.Root.Name, row.FullPath, row.IsFolder, check.Token)
+                : await RecycleTarget.PrepareAsync(Current!.Root.Name, row.FullPath, row.IsFolder);
+            if (closed || check.IsCancellationRequested) return;
             if (!Selected(row)) { DismissRecycle(); return; }
+            if (!CheckRemoval()) return;
             prepared = result;
+            if (permanent && row.IsFolder)
+            {
+                string count = result.FileCount == 1 ? T("OneFile") : T("FileCount", result.FileCount);
+                var size = result.Bytes < 1024 ? Display.Size(result.Bytes) : T("CheckedSize", Display.Size(result.Bytes), result.Bytes);
+                ActionHint.Text = $"{count} · {size}\n{T("NoUndo")}";
+            }
             var prompt = permanent ? (row.IsFolder ? "PermanentFolder" : "PermanentFile") :
                 (row.IsFolder ? "RecycleFolder" : "RecycleFile");
             RecycleCaption.Text = T(prompt, row.Name);
             ConfirmRecycle.IsEnabled = true;
         }
+        catch (OperationCanceledException) when (check.IsCancellationRequested) { }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            if (ReferenceEquals(recycleRow, request)) ShowRecycleError(ex);
+            if (!closed && !check.IsCancellationRequested) ShowRecycleError(Display.Error(ex));
+        }
+        finally
+        {
+            if (checkingTarget == check) checkingTarget = null;
         }
     }
 
-    void ShowRecycleError(Exception ex)
+    void ShowRecycleError(string message)
     {
-        showError = true;
+        checkingTarget?.Cancel();
+        recycleRow = null;
         prepared = null;
         ConfirmRecycle.IsEnabled = false;
-        RecycleCaption.Text = Display.Error(ex);
-        ActionHint.Visibility = ConfirmRecycle.Visibility = Visibility.Collapsed;
+        RecycleCaption.Text = message;
+        ActionHint.Text = T("RetryRemoval");
+        ActionHint.Visibility = Visibility.Visible;
+        ConfirmRecycle.Visibility = Visibility.Collapsed;
+        CancelRecycle.Content = T("CloseRemoval");
         RecycleInfo.ScrollToHome();
         CancelRecycle.Focus();
     }
@@ -107,11 +131,12 @@ public partial class MainWindow
     async void ConfirmRecycleClick(object sender, RoutedEventArgs e)
     {
         if (moving || prepared == null || recycleRow == null || closed) return;
-        if (!Selected(recycleRow) || !CanRemove((Row)Rows.SelectedItem, permanent))
+        if (!Selected(recycleRow))
         {
             DismissRecycle();
             return;
         }
+        if (!CheckRemoval()) return;
         var session = scan;
         moving = true;
         ConfirmRecycle.IsEnabled = CancelRecycle.IsEnabled = false;
@@ -132,7 +157,7 @@ public partial class MainWindow
             Notify(T(error == null ? (permanent ? "Deleted" : "Moved") : (permanent ? "PermanentFailure" : "RecycleFail")));
             if (session == scan && Browser.IsVisible) Rows.Focus();
         }
-        else ShowRecycleError(error);
+        else ShowRecycleError(Display.Error(error));
         if (closeAfterMove && error == null) Close();
         closeAfterMove = false;
     }

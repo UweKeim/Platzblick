@@ -11,7 +11,6 @@
   <data name="RecycleHint" xml:space="preserve"><value>You can restore this item from the Windows Recycle Bin.</value></data>
   <data name="Deleted" xml:space="preserve"><value>Permanently deleted</value></data>
   <data name="Deleting" xml:space="preserve"><value>Deleting permanently…</value></data>
-  <data name="WaitUntilScanned" xml:space="preserve"><value>Wait for the scan to finish.</value></data>
   <data name="IncompleteFolder" xml:space="preserve"><value>Some items in this folder were skipped. Check its contents in File Explorer before deleting.</value></data>
   <data name="SourceCode" xml:space="preserve"><value>Source code on GitHub</value></data>
   <data name="ReleaseNotes" xml:space="preserve"><value>Release notes</value></data>
@@ -85,4 +84,8 @@
   <data name="FeedbackLimit" xml:space="preserve"><value>Too many requests. Please try again later.</value></data>
   <data name="FeedbackWait" xml:space="preserve"><value>Too many requests. Please wait {0} seconds.</value></data>
   <data name="FeedbackCancelled" xml:space="preserve"><value>Cancelled. Your message may already have arrived. Keep it unchanged if you retry.</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>Checking the folder and its contents…</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} bytes)</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>Close this message and select the item again to retry.</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>Close</value></data>
 </root>

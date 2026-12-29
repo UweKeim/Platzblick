@@ -18,7 +18,10 @@ public sealed partial class RecycleTarget
         original = Identify();
     }
 
-    public static Task<RecycleTarget> PrepareAsync(string root, string path, bool isFolder) => Task.Run(() =>
+    public static Task<RecycleTarget> PrepareAsync(string root, string path, bool isFolder) =>
+        Task.Run(() => Prepare(root, path, isFolder));
+
+    private static RecycleTarget Prepare(string root, string path, bool isFolder)
     {
         if (string.IsNullOrEmpty(path) || path.Length < 4 || !char.IsAsciiLetter(path[0]) || path[1..3] != @":\")
             throw new IOException("Bitte einen Eintrag auf einem lokalen Laufwerk auswählen.");
@@ -33,7 +36,7 @@ public sealed partial class RecycleTarget
         if (parts[0].Equals("$Recycle.Bin", StringComparison.OrdinalIgnoreCase))
             throw new IOException("Der Papierkorb und sein Inhalt sind geschützt.");
         return new RecycleTarget(path, isFolder);
-    });
+    }
 
     public Task MoveAsync() => ExecuteOnce(() =>
     {
@@ -51,7 +54,7 @@ public sealed partial class RecycleTarget
     private void Verify()
     {
         if (Identify() != original)
-            throw new IOException("Der Eintrag wurde inzwischen ersetzt. Bitte neu auswählen.");
+            throw new IOException(Changed);
     }
 
     private const FileAttributes Skip = FileAttributes.ReparsePoint | FileAttributes.Offline |
@@ -99,7 +102,7 @@ public sealed partial class RecycleTarget
             throw new IOException("Windows konnte den ausgewählten Pfad nicht eindeutig bestätigen.");
 
         const int fileIdInfo = 18;
-        if (!GetFileInformationByHandleEx(handle, fileIdInfo, out var id, Marshal.SizeOf<FileId>()) ||
+        if (!GetFileInformationByHandleEx(handle, fileIdInfo, out FileId id, Marshal.SizeOf<FileId>()) ||
             id.Id == Guid.Empty)
             throw new IOException("Windows konnte die Identität des Eintrags nicht bestätigen.");
         return id;

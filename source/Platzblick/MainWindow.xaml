@@ -307,8 +307,10 @@
                         </DockPanel>
                     </StackPanel>
                     <StackPanel x:Name="WhatsNew">
-                        <TextBlock x:Name="NewsTitle" TextWrapping="Wrap" FontSize="24" FontWeight="SemiBold"/>
-                        <TextBlock x:Name="NewsChanges" Margin="0,15,0,10" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="NewsHeading" Text="{DynamicResource Text.NewInThisVersion}"
+                                   TextWrapping="Wrap" FontSize="24" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="NewsTitle" TextWrapping="Wrap" Margin="0,16,0,0" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="NewsChanges" Margin="0,8,0,10" TextWrapping="Wrap"/>
                         <Button x:Name="NewsLink" Click="HistoryClick" HorizontalAlignment="Left" Padding="0,7"
                                 Foreground="{DynamicResource Focus}" Content="{DynamicResource Text.ReleaseDetails}"/>
                     </StackPanel>

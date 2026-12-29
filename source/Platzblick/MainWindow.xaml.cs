@@ -89,6 +89,7 @@ public partial class MainWindow : Window
         Closed += (_, _) =>
         {
             closed = true;
+            checkingTarget?.Cancel();
             pulse.Stop();
             daily.Stop();
             feedbackSend?.Cancel();
@@ -151,6 +152,7 @@ public partial class MainWindow : Window
             SetRunning(false);
             if (Current == null) EmptyMessage.Text = T("Failed");
             Current = new(Current?.Root ?? new(path, [], [], 0, 0, 1), false, false, "Interrupted");
+            CheckSelection();
             UpdateStatus();
         })));
     }
@@ -248,7 +250,7 @@ public partial class MainWindow : Window
         scan?.Send(new(revision, target, [.. expanded], Search.Text.Trim(), sort, descending, stopped, pages.Count > 0 ? new(pages) : null));
     }
 
-    void ShowFrame(Frame frame)
+    internal void ShowFrame(Frame frame)
     {
         updating = null;
         var snapshot = Current = frame.State;

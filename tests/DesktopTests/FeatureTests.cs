@@ -339,7 +339,7 @@ static partial class Program
         window.Stop();
         window.Rows.SelectedIndex = 0;
         window.BeginRecycle((Row)window.Rows.Items[0]);
-        Check(!window.RecyclePanel.IsVisible && window.Status.Text.Contains("F5"), "Veraltete Daten");
+        Check(window.RecyclePanel.IsVisible && window.RecycleCaption.Text.Contains("F5") && !window.ConfirmRecycle.IsVisible, "Veraltete Daten");
         window.Start(root);
         await Until(() => window.Current?.Scanning == false && window.Rows.Items.Count == 2, "Neustart für Schließtest");
         window.Rows.SelectedIndex = 1;

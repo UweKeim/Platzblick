@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -42,8 +43,137 @@ static partial class Program
         Console.WriteLine("Simulierter Rechtewechsel mit echter Fensterübernahme, Bereitschaft und Titel geprüft.");
     }
 
+
+    [DllImport("user32.dll")] static extern bool GetKeyboardState(byte[] state);
+    [DllImport("user32.dll")] static extern bool SetKeyboardState(byte[] state);
+
+    static void ShiftDelete(MainWindow window)
+    {
+        // Nur den Tastaturzustand des eigenen Testthreads setzen. Keine Eingaben an den Desktop senden.
+        var original = new byte[256];
+        Check(GetKeyboardState(original), "Tastaturzustand");
+        var shifted = (byte[])original.Clone();
+        shifted[0x10] = shifted[0xA0] = 128;
+        try
+        {
+            Check(SetKeyboardState(shifted) && Keyboard.Modifiers == ModifierKeys.Shift, "Umschalt");
+            Check(KeyDown(window.Rows, Key.Delete), "Umschalt+Entf");
+        }
+        finally { Check(SetKeyboardState(original), "Tastaturzustand wiederherstellen"); }
+    }
+
+    static async Task RemovalDuringScan(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Scan")).FullName;
+        var folder = Directory.CreateDirectory(Path.Join(root, "dist")).FullName;
+        var file = Path.Join(folder, "build.js");
+        var extra = Path.Join(folder, "app.css");
+        File.WriteAllBytes(file, new byte[2048]);
+        File.WriteAllBytes(extra, [1, 2]);
+        var window = Open(root, Path.Join(temp, "Scan.txt"));
+        await Until(() => window.Current?.Scanning == false && window.Rows.Items.Count == 1, "Testordner");
+        window.Rows.SelectedIndex = 0;
+        window.Toggle((Row)window.Rows.SelectedItem);
+        await Until(() => window.Rows.Items.Count == 3, "Aufgeklappter Ordner");
+        var state = window.Current!;
+        var rows = window.Rows.Items.Cast<Row>().ToArray();
+        // Zwischenstände am realen Scanbestand reproduzierbar nachstellen, auch auf schnellen Laufwerken.
+        void Show(bool scanning = true, int skipped = 0, bool watching = true)
+        {
+            var partial = rows[0] with { Skipped = skipped, FileCount = scanning ? 1 : 2, Bytes = scanning ? 2 : 2050 };
+            window.ShowFrame(new(0, state with { Scanning = scanning, Watching = watching, Root = state.Root with { Skipped = 1 } },
+                new View([partial, rows[1], rows[2]], 0), 0));
+        }
+
+        MenuItem Command()
+        {
+            var right = (ListBoxItem)window.Rows.ItemContainerGenerator.ContainerFromIndex(0);
+            right.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Right)
+                { RoutedEvent = Mouse.PreviewMouseDownEvent });
+            Check(window.Rows.SelectedItem is Row { Expanded: true } && window.PrepareRowMenu(), "Rechtsklick auf dist");
+            return (MenuItem)window.Rows.ContextMenu!.Items[^1];
+        }
+
+        void Blocked(string key)
+        {
+            Check(window.RecyclePanel.IsVisible && !window.ConfirmRecycle.IsVisible && !window.ConfirmRecycle.IsEnabled &&
+                window.RecycleCaption.Text == TextExtension.T(key) && window.ActionHint.Text == TextExtension.T("RetryRemoval") &&
+                (string)window.CancelRecycle.Content == TextExtension.T("CloseRemoval") && window.RecyclePath.Text == folder,
+                "Sichtbarer Hinweis " + key);
+            Press(window.ConfirmRecycle);
+            Check(File.Exists(file) && File.Exists(extra), "Gesperrtes Ziel");
+        }
+
+        Show();
+        Choose(Command());
+        Check(window.RecyclePanel.IsVisible && window.RecyclePath.Text == folder, "Sofortige Prüfung");
+        await Until(() => window.ConfirmRecycle.IsEnabled, "Ordner im laufenden Scan");
+        Check(window.ActionHint.Text.Contains("2 Dateien") && window.ActionHint.Text.Contains("2.050 Byte") &&
+            window.Current!.Scanning, "Unabhängig ermittelter Umfang");
+        Snapshot(window, "DeleteDuringScan");
+        Show(false);
+        Check(window.ConfirmRecycle.IsEnabled && KeyDown(window, Key.Enter) && File.Exists(file), "Scanende ohne Freigabe");
+        Show();
+        window.Rows.SelectedIndex = 1;
+        ShiftDelete(window);
+        await Until(() => window.ConfirmRecycle.IsEnabled, "Umschalt+Entf beim Scan");
+        Check(window.RecyclePath.Text == file && KeyDown(window, Key.Escape) && File.Exists(file), "Datei abgebrochen");
+
+        var menu = Command();
+        Show(skipped: 1);
+        Choose(menu);
+        Blocked("IncompleteFolder");
+        Show(false);
+        await Task.Delay(3100);
+        Blocked("IncompleteFolder");
+        Check(KeyDown(window, Key.Enter) && !window.RecyclePanel.IsVisible, "Hinweis schließen");
+        Show();
+        menu = Command();
+        Show(watching: false);
+        Choose(menu);
+        Blocked("RefreshFirst");
+        Press(window.CancelRecycle);
+        Show();
+        Choose(Command());
+        Show(skipped: 1);
+        Show(false);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Blocked("IncompleteFolder");
+        KeyDown(window, Key.Escape);
+
+        window.Width = 580;
+        window.Height = 510;
+        window.Apply(new(Scheme.Dark, 160, UiLanguage.English));
+        Show();
+        Choose(Command());
+        KeyDown(window, Key.Escape);
+        ShiftDelete(window);
+        await Until(() => window.ConfirmRecycle.IsEnabled, "Erneute Prüfung nach Abbruch");
+        Check(window.ActionHint.Text.Contains("2 files") && window.ActionHint.Text.Contains("2,050 bytes"), "Englischer Umfang");
+        Snapshot(window, "DeleteDuringScanEn", 1.5);
+        var added = Path.Join(folder, "Neu");
+        File.WriteAllBytes(added, [9]);
+        Press(window.ConfirmRecycle);
+        await Until(() => !window.ConfirmRecycle.IsVisible && window.CancelRecycle.IsEnabled, "Inhalt geändert");
+        Check(File.Exists(added) && File.Exists(file) && File.Exists(extra) && window.RecyclePanel.IsVisible, "Geänderte Inhalte erhalten");
+        Press(window.CancelRecycle);
+        await Until(() => window.Current?.Root.Bytes == 2051, "Aktualisierter Bestand");
+        var live = window.Current!;
+        window.ShowFrame(new(0, live with { Scanning = true }, new View(window.Rows.Items.Cast<Row>().ToArray(), 0), 0));
+        Choose(Command());
+        await Until(() => window.ConfirmRecycle.IsEnabled, "Neu geprüft");
+        Check(window.ActionHint.Text.Contains("3 files") && window.Current!.Scanning, "Aktueller Umfang vor Bestätigung");
+        Press(window.ConfirmRecycle);
+        Press(window.ConfirmRecycle);
+        await Until(() => !Directory.Exists(folder) && window.Rows.Items.Count == 0 && window.Current?.Root.Bytes == 0 &&
+            !window.RecyclePanel.IsVisible && window.Status.Text == TextExtension.T("Deleted"), "Bestätigte Löschung im Scan");
+        window.Close();
+        Console.WriteLine("Laufender Scan, Kontextmenü, Umschalt+Entf, Umfang, Abbruch, Statuswechsel und Bestätigung geprüft.");
+    }
+
     static async Task PermanentActions(string temp)
     {
+        await RemovalDuringScan(temp);
         var root = Directory.CreateDirectory(Path.Join(temp, Guid.NewGuid().ToString("N"))).FullName;
         var folder = Directory.CreateDirectory(Path.Join(root, "Briefentwürfe")).FullName;
         var file = Path.Join(root, "Notiz.txt");
@@ -61,16 +191,11 @@ static partial class Program
             Check(item.Header.ToString() == TextExtension.T("PermanentMenu"), "Aktion");
             Choose(item);
             await Until(() => window.ConfirmRecycle.IsEnabled, "Bestätigung aktiv");
-            Check(window.RecyclePath.Text == target && window.ActionHint.Text == TextExtension.T("NoUndo") &&
+            Check(window.RecyclePath.Text == target && window.ActionHint.Text.Contains(TextExtension.T("NoUndo")) &&
                 window.ConfirmRecycle.Content.ToString() == TextExtension.T("Permanent"), "Hinweis und Ziel");
         }
-        var folderRow = window.Rows.Items.Cast<Row>().Single(r => r.FullPath == folder);
-        window.Rows.SelectedItem = folderRow;
-        window.BeginRecycle(folderRow with { Skipped = 1 }, true);
-        Check(!window.RecyclePanel.IsVisible && window.Status.Text == TextExtension.T("IncompleteFolder") &&
-            File.Exists(Path.Join(folder, "Text")), "Unvollständiger Ordner");
-
         await Preview(folder);
+        Check(window.ActionHint.Text.StartsWith("1 Datei · 3 Byte"), "Umfang nach Scanende");
         Snapshot(window, "Endgueltig");
         foreach (var key in new[] { Key.Enter, Key.Space })
         {
@@ -118,7 +243,7 @@ static partial class Program
         window.Stop();
         window.Rows.SelectedIndex = 0;
         window.BeginRecycle((Row)window.Rows.SelectedItem, true);
-        Check(!window.RecyclePanel.IsVisible && window.Status.Text == TextExtension.T("RefreshFirst") &&
+        Check(window.RecyclePanel.IsVisible && !window.ConfirmRecycle.IsVisible && window.RecycleCaption.Text == TextExtension.T("RefreshFirst") &&
             File.Exists(other), "Abgebrochener Scan");
         window.Close();
         Console.WriteLine("Endgültiges Löschen von Datei und Ordner mit Bestätigung und Live-Summen geprüft.");

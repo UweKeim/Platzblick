@@ -134,4 +134,6 @@
   <data name="ErrorPartial" xml:space="preserve"><value>Der Ordner wurde nur teilweise gelöscht. Bitte den verbleibenden Inhalt prüfen.</value></data>
   <data name="ErrorAccess" xml:space="preserve"><value>Zugriff verweigert.</value></data>
   <data name="ErrorFallback" xml:space="preserve"><value>Aktion fehlgeschlagen. Bitte die Ansicht aktualisieren.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>Neu in dieser Version</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Mehrere Einträge verweisen auf dieselbe Datei. Bitte diese einzeln löschen.</value></data>
 </root>

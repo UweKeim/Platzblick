@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.6.1",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Löschen während des Scans",
+      "en": "Delete items while scanning"
+    },
+    "summary": {
+      "de": "Sie können eine Datei oder einen Ordner endgültig löschen, während Platzblick das restliche Laufwerk noch scannt.",
+      "en": "You can permanently delete a file or folder while Platzblick is still scanning the rest of the drive."
+    },
+    "changes": [
+      {
+        "id": "check-delete-target",
+        "category": "files",
+        "de": "Platzblick prüft die Auswahl separat und zeigt Ihnen vor dem endgültigen Löschen die Dateizahl und Größe des Ordners.",
+        "en": "Platzblick checks your selection separately and shows the folder’s file count and size before you confirm permanent deletion."
+      },
+      {
+        "id": "update-heading",
+        "category": "view",
+        "de": "Nach einem Update steht „Neu in dieser Version“ direkt über dem Titel und den Änderungen.",
+        "en": "After an update, “What’s new in this version” appears above the release title and changes."
+      }
+    ],
+    "reviewed": "a1bbab65322fe6c910c7ac1d369d1cc49728314111afbfa8cb2258a68a3209fd"
+  },
+  {
     "version": "0.6.0",
     "date": "2026-12-29",
     "status": "release",

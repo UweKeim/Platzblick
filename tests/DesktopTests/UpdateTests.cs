@@ -51,8 +51,19 @@ static partial class Program
         var next = new Version(MainWindow.CurrentVersion.Major + 1, 0, 0);
         using var stream = typeof(MainWindow).Assembly.GetManifestResourceStream("Platzblick.releases.json")!;
         using var catalog = JsonDocument.Parse(stream);
-        var firstChange = catalog.RootElement.EnumerateArray()
-            .Single(r => r.GetProperty("version").GetString() == MainWindow.CurrentVersion.ToString()).GetProperty("changes")[0];
+        var release = catalog.RootElement.EnumerateArray()
+            .Single(r => r.GetProperty("version").GetString() == MainWindow.CurrentVersion.ToString());
+        var firstChange = release.GetProperty("changes")[0];
+        void CheckHeadings(MainWindow window, string lang, string heading)
+        {
+            double Top(FrameworkElement element) => element.TranslatePoint(new Point(), window.WhatsNew).Y;
+            Check(window.NewsHeading.IsVisible && window.NewsHeading.Text == heading &&
+                window.NewsTitle.Text == release.GetProperty("title").GetProperty(lang).GetString() &&
+                window.NewsHeading.FontSize > window.NewsTitle.FontSize &&
+                Top(window.NewsHeading) + window.NewsHeading.ActualHeight <= Top(window.NewsTitle) &&
+                Top(window.NewsTitle) + window.NewsTitle.ActualHeight <= Top(window.NewsChanges),
+                "Hauptüberschrift, Versionstitel und Inhalt");
+        }
         ProcessStartInfo? launched = null;
         MainWindow Start(bool elevated = false)
         {
@@ -115,6 +126,7 @@ static partial class Program
         await Ready(w);
         Check(w.WhatsNew.IsVisible && !w.Welcome.IsVisible && w.NewsChanges.Text.Contains(firstChange.GetProperty("en").GetString()!) &&
             w.PageTitle.Text.Contains(MainWindow.CurrentVersion.ToString()) && client.Checks == 1, "Bestand und Administratorstart");
+        CheckHeadings(w, "en", "What’s new in this version");
         Snapshot(w, "WhatsNewNarrow", 1.5);
         Press(w.NewsLink);
         await Until(() => launched != null, "Versionslink");
@@ -134,6 +146,7 @@ static partial class Program
         await Ready(w);
         Check(w.WhatsNew.IsVisible && w.NewsChanges.Text.Contains(firstChange.GetProperty("de").GetString()!) &&
             MainWindow.NotesUrl == "https://platzblick.uwe.co/de/versionen/#v" + MainWindow.CurrentVersion, "Neue Version");
+        CheckHeadings(w, "de", "Neu in dieser Version");
         Snapshot(w, "Neu");
         Press(w.Continue);
         Check(w.InstallUpdate.IsVisible && client.Checks == 2, "Gespeichertes Angebot");
