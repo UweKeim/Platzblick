@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <data name="Drive" xml:space="preserve"><value>Laufwerk</value></data>
   <data name="DriveHint" xml:space="preserve"><value>Laufwerk auswählen</value></data>
@@ -6,6 +6,19 @@
   <data name="Choose" xml:space="preserve"><value>Ordner auswählen</value></data>
   <data name="Stop" xml:space="preserve"><value>Anhalten</value></data>
   <data name="Refresh" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="Largest" xml:space="preserve"><value>Größte Dateien</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>Größte Dateien in diesem Ordner und allen Unterordnern anzeigen</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Zurück zur vorherigen Ansicht (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>Nach Dateinamen suchen</value></data>
+  <data name="FileHint" xml:space="preserve"><value>Dateiname (Strg+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>Endung</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>Dateiendung, z. B. .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Ab</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>Mindestgröße in MB (1 MB = 1.024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>Bitte eine gültige Größe ab 0 MB eingeben.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>Bitte eine Dateiendung eingeben, z. B. .zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Keine Dateien gefunden</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>Größe ↓</value></data>
   <data name="Search" xml:space="preserve"><value>Dateien und Ordner suchen</value></data>
   <data name="SearchHint" xml:space="preserve"><value>Suchen (Strg+F)</value></data>
   <data name="Clear" xml:space="preserve"><value>Suche löschen</value></data>

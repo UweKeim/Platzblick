@@ -1,5 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -37,6 +38,10 @@ public partial class MainWindow : Window
     string? selection;
     ScrollViewer? scroll;
     bool resetScroll, refreshing;
+    sealed record PreviousList(string Search, Row? Selected, double Offset);
+    PreviousList? previousList;
+    FileFilter? fileFilter;
+    string? filterError;
 
     internal MainWindow(string start, IUpdateClient? client, string? settings = null)
     {
@@ -165,6 +170,9 @@ public partial class MainWindow : Window
 
     void ClearRows()
     {
+        Largest.IsEnabled = false;
+        previousList = null;
+        if (fileFilter != null) SetFileMode(null);
         Search.Clear();
         selection = null;
         Rows.ItemsSource = null;
@@ -206,7 +214,7 @@ public partial class MainWindow : Window
     {
         string label = T(running ? "Stop" : "Refresh");
         RestartIcon.Text = running ? "\uE71A" : "\uE72C";
-        Restart.ToolTip = label + (running ? " (Esc)" : " (F5)");
+        Restart.ToolTip = label + (!running ? " (F5)" : fileFilter == null ? " (Esc)" : "");
         AutomationProperties.SetName(Restart, label);
     }
 
@@ -261,7 +269,10 @@ public partial class MainWindow : Window
     void SendRequest()
     {
         pending = false;
-        scan?.Send(new(revision, target, [.. expanded], Search.Text.Trim(), sort, descending, stopped, pages.Count > 0 ? new(pages) : null));
+        if (fileFilter != null)
+            scan?.Send(new(revision, target, [], Search.Text.Trim(), Order.Size, true, stopped, Filter: fileFilter));
+        else
+            scan?.Send(new(revision, target, [.. expanded], Search.Text.Trim(), sort, descending, stopped, pages.Count > 0 ? new(pages) : null));
     }
 
     internal void ShowFrame(Frame frame)
@@ -274,14 +285,14 @@ public partial class MainWindow : Window
         bool loading = snapshot.Scanning && !stopped;
         if ((loading ? "\uE71A" : "\uE72C") != RestartIcon.Text) SetRunning(loading);
         Location.Text = snapshot.Root.Name;
+        Largest.IsEnabled = scan != null && snapshot.Error == null;
         matches = frame.Table.Matches;
         UpdateSummary(snapshot, frame.Table.Rows.Length);
         UpdateStatus();
-        var term = Search.Text.Trim();
-        var view = frame.Table;
-        Rows.Tag = term == "" ? "" : "Search";
-        var rows = view.Rows;
-        if (term == "" && pages.Count != 0)
+        bool tree = fileFilter == null && Search.Text.Trim() == "";
+        Rows.Tag = fileFilter != null ? "Largest" : tree ? "" : "Search";
+        var rows = frame.Table.Rows;
+        if (tree && pages.Count != 0)
         {
             // Nach dem Wegfall der letzten Seite auch den Scanprozess auf der neuen Seite halten.
             var shown = rows.Where(r => r.Page is { Offset: > 0 }).ToDictionary(r => r.Page!.Parent, r => r.Page!.Offset);
@@ -293,11 +304,13 @@ public partial class MainWindow : Window
             }
         }
         scroll ??= FindScroll(Rows);
-        bool resetPosition = resetScroll;
-        var offset = resetScroll ? 0 : scroll?.VerticalOffset ?? 0;
-        var current = Rows.SelectedItem as Row;
+        var restore = fileFilter == null ? previousList : null;
+        if (fileFilter == null) previousList = null;
+        bool resetPosition = resetScroll || restore != null;
+        var offset = restore?.Offset ?? (resetScroll ? 0 : scroll?.VerticalOffset ?? 0);
+        var current = restore?.Selected ?? (resetScroll ? null : Rows.SelectedItem as Row);
         bool selectPage = selection == null ? current?.Page != null : selectingPage;
-        var selected = resetScroll ? null : selection ?? current?.Page?.Parent ?? current?.FullPath;
+        var selected = resetScroll && restore == null ? null : selection ?? current?.Page?.Parent ?? current?.FullPath;
         bool opening = selection != null && !selectPage && expanded.Contains(selection);
         selection = null;
         selectingPage = false;
@@ -312,6 +325,7 @@ public partial class MainWindow : Window
         refreshing = false;
         MeasureFirstRow();
         CheckSelection();
+        if (restore?.Selected != null && Largest.IsKeyboardFocused) Rows.Focus();
         if (scroll != null && (replace || Math.Abs(scroll.VerticalOffset - offset) > .01)) scroll.ScrollToVerticalOffset(offset);
         if (opening && Rows.SelectedIndex >= 0 && Rows.Items[Rows.SelectedIndex] is Row { Expanded: true })
         {
@@ -382,6 +396,76 @@ public partial class MainWindow : Window
         RequestView();
     }
 
+    void LargestClick(object sender, RoutedEventArgs e)
+    {
+        if (Current != null) ShowLargest(Current.Root.Name);
+    }
+
+    void ShowLargest(string scope)
+    {
+        if (scan == null || fileFilter != null || installing || moving || draft != null || resizing != null) return;
+        previousList ??= new(Search.Text, Rows.SelectedItem as Row, scroll?.VerticalOffset ?? 0);
+        SetFileMode(new(scope));
+        FileExtension.Focus();
+    }
+
+    void FileBackClick(object sender, RoutedEventArgs e)
+    {
+        if (fileFilter == null) return;
+        SetFileMode(null);
+        Largest.Focus();
+    }
+
+    void SetFileMode(FileFilter? filter)
+    {
+        DismissRecycle();
+        fileFilter = filter;
+        filterError = null;
+        bool files = filter != null;
+        FileScope.Text = filter?.Scope ?? "";
+        Summary.Visibility = ColumnHeader.Visibility = files ? Visibility.Collapsed : Visibility.Visible;
+        FileSummary.Visibility = FileHeader.Visibility = files ? Visibility.Visible : Visibility.Collapsed;
+        Search.SetResourceReference(AutomationProperties.NameProperty, files ? "Text.FileSearch" : "Text.Search");
+        Rows.SetResourceReference(AutomationProperties.NameProperty, files ? "Text.Largest" : "Text.List");
+        if (!files)
+        {
+            FileExtension.Clear();
+            FileMinimum.Clear();
+        }
+        Search.Text = files ? "" : previousList?.Search ?? "";
+        selection = null;
+        resetScroll = true;
+        SetRunning(!stopped && Current?.Scanning != false);
+        Fit();
+        ClearResults();
+        RequestView();
+    }
+
+    void ClearResults()
+    {
+        Rows.ItemsSource = null;
+        visible.Clear();
+        Count.Text = "";
+        EmptyMessage.Text = T(filterError ?? "Searching");
+        EmptyMessage.ToolTip = null;
+    }
+
+    void FilterChanged(object sender, TextChangedEventArgs e)
+    {
+        if (fileFilter == null) return;
+        string extension = FileExtension.Text.Trim();
+        if (extension.StartsWith("*.", StringComparison.Ordinal)) extension = extension[1..];
+        string size = FileMinimum.Text.Trim().Replace(',', '.');
+        const decimal mb = 1024 * 1024;
+        decimal value = 0;
+        filterError = extension.EndsWith('.') || extension.StartsWith("..", StringComparison.Ordinal) ||
+            extension.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ? "InvalidExtension" :
+            size.Length > 0 && (!decimal.TryParse(size, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out value)
+                || value > long.MaxValue / mb) ? "InvalidSize" : null;
+        fileFilter = new(fileFilter.Scope, extension, filterError == null ? (long)decimal.Ceiling(value * mb) : -1);
+        SearchChanged(sender, e);
+    }
+
     void SearchChanged(object sender, TextChangedEventArgs e)
     {
         if (Clear == null) return;
@@ -390,7 +474,9 @@ public partial class MainWindow : Window
         Clear.Visibility = search ? Visibility.Visible : Visibility.Hidden;
         Hint.Visibility = search ? Visibility.Hidden : Visibility.Visible;
         resetScroll = true;
-        RequestView(search);
+        if (fileFilter != null) ClearResults();
+        else if (Search.Text != previousList?.Search) previousList = null;
+        RequestView(search || fileFilter != null);
     }
 
     void ClearClick(object sender, RoutedEventArgs e) { Search.Clear(); Search.Focus(); }
@@ -452,7 +538,11 @@ public partial class MainWindow : Window
         menu.Tag = row;
         menu.Items.Clear();
         menu.FontSize = 15 * Scale.ScaleX;
-        if (row.IsFolder) AddItem(menu, T("ScanHere"), () => Start(row.FullPath)).IsEnabled = !installing;
+        if (row.IsFolder)
+        {
+            AddItem(menu, T("Largest"), () => ShowLargest(row.FullPath)).IsEnabled = !installing;
+            AddItem(menu, T("ScanHere"), () => Start(row.FullPath)).IsEnabled = !installing;
+        }
         AddItem(menu, T("Go"), () => OpenInExplorer(row));
         AddItem(menu, T("Copy"), () => CopyPath(row));
         AddItem(menu, T("RecycleMenu"), () => BeginRecycle(row), shortcut: T("DeleteKey")).IsEnabled = !moving && !installing;
@@ -466,6 +556,13 @@ public partial class MainWindow : Window
         catch (System.Runtime.InteropServices.ExternalException) { Notify(T("CopyError")); }
     }
 
+    void ShowFileClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { DataContext: Row row }) return;
+        Rows.SelectedItem = row;
+        OpenInExplorer(row);
+    }
+
     async void OpenInExplorer(Row row)
     {
         try
@@ -473,7 +570,7 @@ public partial class MainWindow : Window
             await Task.Run(() =>
             {
                 var explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
-                Process.Start(new ProcessStartInfo(explorer, $"/select,\"{row.FullPath}\"") { UseShellExecute = false })?.Dispose();
+                Launch(new ProcessStartInfo(explorer, $"/select,\"{row.FullPath}\"") { UseShellExecute = false });
             });
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception) { Notify(T("ShellError")); }
@@ -553,6 +650,8 @@ public partial class MainWindow : Window
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.OemMinus or Key.Subtract) SetZoom(preferences.Zoom - 10);
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.D0 or Key.NumPad0) SetZoom(100);
         else if (Details.IsVisible) return;
+        else if (fileFilter != null && (e.Key == Key.Escape || e.SystemKey is Key.Left or Key.Up && Keyboard.Modifiers == ModifierKeys.Alt))
+            FileBackClick(this, e);
         else if (e.SystemKey == Key.Up && Keyboard.Modifiers == ModifierKeys.Alt) ParentClick(this, e);
         else if (e.Key == Key.Escape && Search.Text != "") Search.Clear();
         else if (e.Key == Key.Escape && !stopped && Current?.Scanning != false) Stop();
@@ -653,7 +752,12 @@ public partial class MainWindow : Window
         double width = ActualWidth / Scale.ScaleX;
         bool compact = ActualHeight / Scale.ScaleY < 430;
         bool icons = compact && width < 670;
-        Hint.Text = T(width < 445 && compact ? "SearchShort" : "SearchHint");
+        Hint.Text = T(width < 445 && compact ? "SearchShort" : fileFilter == null ? "SearchHint" : "FileHint");
+        LargestLabel.Visibility = width < 565 ? Visibility.Collapsed : Visibility.Visible;
+        bool stackFilters = width < 660;
+        Grid.SetRow(FileFilters, stackFilters ? 1 : 0);
+        Grid.SetColumn(FileFilters, stackFilters ? 0 : 1);
+        FileFilters.Margin = stackFilters ? new Thickness(0, 5, 0, 2) : new Thickness(14, 0, 0, 0);
         bool split = !compact && width < 670;
         DriveLabel.Visibility = FolderLabel.Visibility = icons ? Visibility.Collapsed : Visibility.Visible;
         Toolbar.Padding = compact ? new Thickness(8, 4, 8, 4) : new Thickness(14, 11, 14, 11);

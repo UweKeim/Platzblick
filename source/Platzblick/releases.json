@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.10.0",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Die größten Dateien eines Ordners",
+      "en": "The largest files in a folder"
+    },
+    "summary": {
+      "de": "„Größte Dateien“ zeigt die größten Dateien eines Ordners und aller Unterordner in einer Liste.",
+      "en": "Largest files shows the biggest files in a folder and all its subfolders in one list."
+    },
+    "changes": [
+      {
+        "id": "largest-files",
+        "category": "files",
+        "de": "Öffnen Sie „Größte Dateien“ über der Liste oder per Rechtsklick auf einen Ordner. Platzblick zeigt die Trefferzahl und bis zu 1.000 Dateien, nach Größe sortiert.",
+        "en": "Choose Largest files above the list or right-click a folder. Platzblick shows the match count and up to 1,000 files, largest first."
+      },
+      {
+        "id": "file-filter",
+        "category": "files",
+        "de": "Filtern Sie nach Dateiname, Endung und Mindestgröße in MB. Über das Ordnersymbol neben einem Treffer markieren Sie die Datei im Explorer. Mit Esc kehren Sie zur vorherigen Ansicht zurück.",
+        "en": "Filter by file name, extension and minimum size in MB. Select the folder icon next to a result to highlight it in File Explorer. Press Esc to return to the previous view."
+      },
+      {
+        "id": "web-error-pages",
+        "category": "view",
+        "de": "Bei einem veralteten Downloadlink führt die Fehlerseite der Website zur Startseite mit der aktuellen Version.",
+        "en": "If a download link is out of date, the error page links to the home page with the current version."
+      }
+    ],
+    "reviewed": "1d2c393603cdf46412b672df7bc2dd40eff69c6e1871bc6cb5a1d34b87ce2d24"
+  },
+  {
     "version": "0.9.1",
     "date": "2026-12-29",
     "status": "release",

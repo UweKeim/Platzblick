@@ -9,6 +9,7 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Sortierrichtungen und unabhängige Sortierung je Ordnerebene", VerifySorting),
     ("Übersprungene Einträge und Gleichstände im Baum und in der Suche", VerifySkipped),
     ("Globale Suche nach Namen, Ordnern und Anteilen", VerifySearch),
+    ("Größte Dateien je Zweig, Mindestgröße, Dateiendung und Name", VerifyFileFilter),
     ("Viele Geschwister, alle Treffer und die besten 1000 in jeder Sortierung", VerifyWide),
     ("Seitenwechsel, Grenzwerte und Summen", VerifyPages),
     ("Tiefer Baum und Windows-Pfade oberhalb von MAX_PATH", VerifyDeep),
@@ -22,8 +23,9 @@ foreach (var (caption, verify) in tests)
 }
 
 static View Read(Folder root, Order order = Order.Name, bool descending = false,
-    string search = "", HashSet<string>? expanded = null, CancellationToken token = default) =>
-    Views.Build(root, expanded ?? [], search, order, descending, token);
+    string search = "", HashSet<string>? expanded = null, CancellationToken token = default,
+    FileFilter? filter = null) =>
+    Views.Build(root, expanded ?? [], search, order, descending, token, filter: filter);
 
 static Folder MakeFolder(string name, Folder[] folders, DiskFile[] files, int skipped = 0) =>
     new(name, folders, files, folders.Sum(folder => folder.Bytes) + files.Sum(file => file.Bytes),
@@ -158,6 +160,42 @@ static void VerifySearch()
         "Die Reihenfolge gleichnamiger Suchtreffer bleibt bei jeder Abfrage gleich.");
 }
 
+static void VerifyFileFilter()
+{
+    const long large = 6L * 1024 * 1024 * 1024;
+    var nested = MakeFolder("Bild.jpg", [], [new("Bild.JPG", large), new("Bild2.jpg", large - 1)]);
+    var branch = MakeFolder("Fotos", [nested], [new("Bild.JPG", large), new("ohne", 0), new("Paket.tar.gz", 9),
+        new("Bildjpg", 11), new("Bild.jpg.bak", 8), new("Test.jpg", 12)]);
+    var neighbor = MakeFolder("Fotos-alt", [], [new("Bild.JPG", large + 1)]);
+    var root = MakeFolder(RootPath, [neighbor, branch, MakeFolder("leer", [], [], 1)], [new("Bild.JPG", large + 2)]);
+    var scope = Path.Join(RootPath, branch.Name);
+    var filter = new FileFilter(scope);
+    var list = Read(root, Order.Size, true, filter: filter);
+    Names(list, "Bild.JPG", "Bild.JPG", "Bild2.jpg", "Test.jpg", "Bildjpg", "Paket.tar.gz", "Bild.jpg.bak", "ohne");
+    Check(list.Matches == 8 && list.Rows.All(r => !r.IsFolder && r.Depth == 0 && !r.HasChildren && r.Page == null),
+        "Der geschlossene Zweig liefert nur Dateien, einschließlich Nullbytes und Unterordnern.");
+    Check(list.Rows[0].FullPath == Path.Join(scope, "Bild.JPG") &&
+        list.Rows[1].FullPath == Path.Join(scope, nested.Name, "Bild.JPG"), "Gleichstände behalten ihren Fundort.");
+    Names(Read(root, Order.Size, search: "bIlD", filter: new(scope, " jpg ")), "Bild2.jpg", "Bild.JPG", "Bild.JPG");
+    Names(Read(root, search: "BILD", filter: new(scope, ".Jpg", large)), "Bild.JPG", "Bild.JPG");
+    Names(Read(root, filter: new(scope, "tar.gz")), "Paket.tar.gz");
+    Names(Read(root, filter: new(RootPath, MinimumBytes: large + 1)), "Bild.JPG", "Bild.JPG");
+    Names(Read(root, filter: new(scope, MinimumBytes: long.MaxValue)));
+    Names(Read(root, filter: new(scope, MinimumBytes: -1)));
+    Names(Read(root, filter: new(Path.Join(RootPath, "leer"))));
+    Names(Read(root, filter: new(Path.Join(RootPath + "-alt", "Fotos"))));
+    Names(Read(root, filter: new(Path.Join(RootPath, "..", "Fotos"))));
+    Names(Read(MakeFolder(RootPath, [neighbor, branch with { Name = "FOTOS" }], []), filter: filter));
+    Check(Read(root, search: "Bild").Rows.Any(r => r.IsFolder), "Normale Suche findet weiter Ordner.");
+    foreach (var path in new[] { @"C:\", @"\\Server\Freigabe" })
+    {
+        var drive = MakeFolder(path, [branch], []);
+        var result = Read(drive, filter: new(Path.Join(path, branch.Name), "gz"));
+        Check(result.Rows.Single().FullPath == Path.Join(path, branch.Name, "Paket.tar.gz"),
+            "Laufwerks- und Freigabewurzeln behalten ihre Pfadtrenner.");
+    }
+}
+
 static void VerifyWide()
 {
     const int width = 30000;
@@ -208,6 +246,12 @@ static void VerifyWide()
             }
         }
     }
+
+    var largest = Read(root, Order.Size, true, filter: new(RootPath, ".bin", 500));
+    var expected = files.Where(f => f.Bytes >= 500).OrderByDescending(f => f.Bytes).ThenBy(f => f.Name).ToArray();
+    Check(largest.Matches == expected.Length &&
+        largest.Rows.Select(r => r.Name).SequenceEqual(expected.Take(1000).Select(f => f.Name)),
+        "Das Limit gilt erst nach dem Filtern und alle passenden Dateien zählen.");
 
     var descendants = Read(root, search: "SCHATTEN");
     Check(descendants.Matches == folders.Length && descendants.Rows.Length == 1000,
@@ -271,6 +315,9 @@ static void VerifyDeep()
     var search = Read(root, search: "Katze");
     Check(search.Rows is [{ Depth: 0, Bytes: 27, Fraction: 1 }] && search.Rows[0].FullPath == expected,
         "Globale Suche findet die Datei auch im geschlossenen tiefen Baum.");
+    foreach (var scope in new[] { RootPath, path })
+        Check(Read(root, filter: new(scope)).Rows.Single().FullPath == expected,
+            "Auch bei tiefem Startordner bleibt der vollständige Pfad erhalten.");
 }
 
 static void VerifyCancellation()
@@ -284,14 +331,14 @@ static void VerifyCancellation()
     var files = new DiskFile[1_000_000];
     Array.Fill(files, new DiskFile("finde", 1));
     var busy = MakeFolder(RootPath, [], files);
-    foreach (var search in new[] { "", "finde" })
+    foreach (var (search, filter) in new (string, FileFilter?)[] { ("", null), ("finde", null), ("", new(RootPath)) })
     {
         using var source = new CancellationTokenSource();
         using var started = new ManualResetEventSlim();
         var work = Task.Factory.StartNew(() =>
         {
             started.Set();
-            return Read(busy, Order.Skipped, search: search, token: source.Token);
+            return Read(busy, Order.Skipped, search: search, token: source.Token, filter: filter);
         }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
 
         Check(started.Wait(TimeSpan.FromSeconds(5)), "Hintergrundabfrage startet.");

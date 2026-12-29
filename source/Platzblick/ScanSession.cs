@@ -10,7 +10,7 @@ using Platzblick.Core;
 namespace Platzblick;
 
 internal record Request(long Revision, string Path, string[] Expanded, string Search, Order Sort, bool Descending, bool Stop,
-    Dictionary<string, int>? Pages = null);
+    Dictionary<string, int>? Pages = null, FileFilter? Filter = null);
 internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes);
 
 // Der vollständige Baum bleibt im Scanprozess. Über die
@@ -169,13 +169,13 @@ internal sealed class ScanSession : IDisposable
                 try
                 {
                     var table = Views.Build(snapshot.Root, new(command.Expanded, StringComparer.OrdinalIgnoreCase),
-                        command.Search, command.Sort, command.Descending, token, command.Pages);
+                        command.Search, command.Sort, command.Descending, token, command.Pages, command.Filter);
                     var state = snapshot with { Root = snapshot.Root with { Files = [], Folders = [] } };
                     process.Refresh();
                     var line = JsonSerializer.Serialize(new Frame(command.Revision, state, table, process.PeakWorkingSet64));
                     if (!token.IsCancellationRequested) output.WriteLine(line);
                     // Häufige Änderungen dürfen keine ununterbrochene Volltextsuche auslösen.
-                    if (command.Search.Length > 0) token.WaitHandle.WaitOne(450);
+                    if (command.Search.Length > 0 || command.Filter != null) token.WaitHandle.WaitOne(450);
                 }
                 catch (OperationCanceledException) when (token.IsCancellationRequested) { }
                 catch (IOException) { return; }

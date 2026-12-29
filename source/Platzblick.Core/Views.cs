@@ -15,17 +15,20 @@ public sealed record PageInfo(string Parent, int Offset, int Total, long OtherBy
 
 public sealed record View(Row[] Rows, long Matches);
 
+public sealed record FileFilter(string Scope, string Extension = "", long MinimumBytes = 0);
+
 public static class Views
 {
     private const int SearchLimit = 1000;
 
     public static View Build(Folder root, HashSet<string> expanded, string search, Order order,
-        bool descending, CancellationToken token, IReadOnlyDictionary<string, int>? pages = null)
+        bool descending, CancellationToken token, IReadOnlyDictionary<string, int>? pages = null,
+        FileFilter? filter = null)
     {
         token.ThrowIfCancellationRequested();
-        return search.Length == 0
+        return search.Length == 0 && filter == null
             ? BuildTree(root, expanded, order, descending, token, pages)
-            : BuildSearch(root, search, order, descending, token);
+            : BuildSearch(root, search, order, descending, token, filter);
     }
 
     private static View BuildTree(Folder root, HashSet<string> expanded, Order order,
@@ -120,9 +123,43 @@ public static class Views
         return entries;
     }
 
-    private static View BuildSearch(Folder root, string search, Order order, bool descending,
-        CancellationToken token)
+    private static Folder? FindScope(Folder root, string scope, CancellationToken token)
     {
+        if (scope == root.Name) return root;
+        var prefix = Path.EndsInDirectorySeparator(root.Name) ? root.Name : root.Name + Path.DirectorySeparatorChar;
+        if (!scope.StartsWith(prefix, StringComparison.Ordinal)) return null;
+
+        var relative = scope.AsSpan(prefix.Length);
+        foreach (var part in relative.Split(Path.DirectorySeparatorChar))
+        {
+            Folder? next = null;
+            foreach (var child in root.Folders)
+            {
+                token.ThrowIfCancellationRequested();
+                if (!relative[part].SequenceEqual(child.Name)) continue;
+                next = child;
+                break;
+            }
+            if (next == null) return null;
+            root = next;
+        }
+        // Wie beim Scan beginnt die Pfadauflösung mit einem absoluten Namen.
+        return root with { Name = scope };
+    }
+
+    private static View BuildSearch(Folder root, string search, Order order, bool descending,
+        CancellationToken token, FileFilter? filter)
+    {
+        var extension = "";
+        if (filter != null)
+        {
+            if (filter.MinimumBytes < 0 || FindScope(root, filter.Scope, token) is not { } branch)
+                return new([], 0);
+            root = branch;
+            extension = filter.Extension.Trim();
+            if (extension.Length != 0 && !extension.StartsWith('.')) extension = "." + extension;
+        }
+
         // Der schlechteste Treffer steht vorn und kann bei einem besseren sofort entfallen.
         var comparer = Comparer<SearchMatch>.Create((left, right) =>
         {
@@ -151,7 +188,10 @@ public static class Views
                 foreach (var file in folder.Files)
                 {
                     token.ThrowIfCancellationRequested();
-                    if (file.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
+                    if (filter != null && (file.Bytes < filter.MinimumBytes ||
+                        (extension.Length != 0 && !file.Name.EndsWith(extension, StringComparison.OrdinalIgnoreCase))))
+                        continue;
+                    if (search.Length == 0 || file.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
                         Keep(new(file, folder.Bytes), level);
                 }
             }
@@ -163,7 +203,7 @@ public static class Views
             }
 
             var child = folder.Folders[level.NextFolder++];
-            if (child.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
+            if (filter == null && child.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
                 Keep(new(child, folder.Bytes), level);
             level = new(child, level);
         }

@@ -57,13 +57,20 @@ public partial class MainWindow
         var root = snapshot.Root;
         Bytes.Text = Display.Size(root.Bytes);
         Skipped.Text = root.Skipped > 0 ? T("Ignored", root.Skipped) : "";
-        bool searching = Search.Text.Trim() != "";
+        if (filterError != null)
+        {
+            Count.Text = "";
+            EmptyMessage.Text = T(filterError);
+            return;
+        }
+        bool searching = fileFilter != null || Search.Text.Trim() != "";
         if (searching)
             Count.Text = count < matches ? T("Limited", count, matches) :
                 matches == 1 ? T("OneMatch") : T("Matches", matches);
         else Count.Text = root.FileCount == 1 ? T("OneFile") : T("FileCount", root.FileCount);
         EmptyMessage.Text = count > 0 ? "" : stopped ? T("Incomplete") :
             snapshot.Scanning ? T("Loading") : snapshot.Error != null ? T("Failed") :
+            fileFilter is { Extension: "", MinimumBytes: 0 } && Search.Text.Trim() == "" ? T("NoFiles") :
             searching ? T("NoMatches") : root.Skipped > 0 ? T("NoItems") : T("Empty");
         EmptyMessage.ToolTip = snapshot.Error == null ? null : T(snapshot.Error);
     }

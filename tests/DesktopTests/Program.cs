@@ -2,6 +2,8 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Automation;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -40,11 +42,14 @@ static partial class Program
                     await Updates(temp);
                     await InstanceTests(temp);
                     await ColumnTests(temp);
+                    await LargestFiles(temp);
                 }
                 else if (args is ["--measure", var exe, var runs]) Environment.ExitCode = await LaunchMetrics(temp, exe, int.Parse(runs));
                 else if (args is ["--processes", var appPath]) await ProcessStarts(temp, appPath);
                 else if (args is ["--menu"]) await MenuGroups(temp);
                 else if (args is ["--columns"]) await ColumnTests(temp);
+                else if (args is ["--largest-during", var reference]) await LargestDuringScan(temp, reference);
+                else if (args is ["--largest"]) await LargestFiles(temp);
                 else if (args is ["--windows"]) await InstanceTests(temp);
                 else if (args is ["--queue"]) await FrameQueue(temp);
                 else if (args is ["--live-tree"]) { await LiveTree(temp); await FrameQueue(temp); }
@@ -198,9 +203,8 @@ static partial class Program
 
     static void Snapshot(MainWindow window, string name, double factor = 1) => Snapshot(window.Body, name, factor);
 
-    static void Snapshot(FrameworkElement control, string name, double factor)
+    static void Snapshot(FrameworkElement control, string name, double factor, string output = "artifacts/test")
     {
-        var output = Path.GetFullPath("artifacts/test");
         Directory.CreateDirectory(output);
         var image = new RenderTargetBitmap((int)Math.Ceiling(control.ActualWidth * factor),
             (int)Math.Ceiling(control.ActualHeight * factor), 96 * factor, 96 * factor, PixelFormats.Pbgra32);
@@ -213,6 +217,231 @@ static partial class Program
         using var file = File.Create(Path.Combine(output, name + ".png"));
         encoder.Save(file);
     }
+    static async Task LargestDuringScan(string temp, string path)
+    {
+        var w = Open(path, Path.Join(temp, "large-run.txt"));
+        // Die Anzeige darf Zwischenstände überspringen, wenn der Zielordner schnell eingelesen ist.
+        await Until(() => w.Largest.IsEnabled, "Erster Stand");
+        bool partial = w.Current!.Scanning;
+        Console.WriteLine($"Vor Abbruch: {w.Current.Root.FileCount} Dateien, Scan läuft: {partial}");
+        int? worker = w.WorkerId;
+        Press(w.Largest);
+        Check(w.FileSummary.IsVisible && w.WorkerId == worker, "Dateien bei laufendem Scan");
+        w.FileExtension.Text = "dll";
+        w.Stop();
+        await Until(() => w.Status.Text == TextExtension.T("Incomplete") && w.Rows.ItemsSource != null, "Dateisuche anhalten");
+        Check(w.Rows.Items.Cast<Row>().All(x => x.FullPath.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)), "Teilergebnisse");
+        Press(w.FileBack);
+        await Until(() => w.Summary.IsVisible && w.Rows.ItemsSource != null, "Zurück nach Stopp");
+        w.Start(path);
+        // Nach dem Abbruch darf der erneute, warme Scan auch schon fertig sein.
+        await Until(() => w.Largest.IsEnabled, "Wiederanlauf");
+        Console.WriteLine($"Erster sichtbarer Stand nach Neustart: {w.Current!.Root.FileCount} Dateien, Scan läuft: {w.Current.Scanning}");
+        Press(w.Largest);
+        w.FileExtension.Text = "dll";
+        await Until(() => w.Current is { Scanning: false, Watching: true } && w.Rows.Items.Count > 0, "Endstand", TimeSpan.FromMinutes(2));
+        var actual = w.Rows.Items.Cast<Row>().ToArray();
+        var expected = await Task.Run(() => new DirectoryInfo(path).EnumerateFiles("*", new EnumerationOptions
+            {
+                RecurseSubdirectories = true, IgnoreInaccessible = false,
+                AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.Offline | (FileAttributes)0x440000
+            }).Where(x => x.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
+              .Select(x => x.Length).OrderDescending().Take(1000).ToArray());
+        Check(actual.All(x => x.FullPath.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)) &&
+              actual.Select(x => x.Bytes).SequenceEqual(expected), "Dateiliste gegen unabhängige Größen");
+        Press(w.FileBack);
+        await Until(() => w.Summary.IsVisible && w.Rows.Items.Count > 0 && ((Row)w.Rows.Items[0]).IsFolder, "Zurück nach Abschluss");
+        w.Close();
+        Console.WriteLine($"Größte Dateien, Anhalten, Rückkehr und Neustart. {actual.Length} Größen unabhängig geprüft.");
+    }
+
+    static async Task LargestFiles(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Archiv")).FullName;
+        var scope = Directory.CreateDirectory(Path.Join(root, "Fotos")).FullName;
+        var nested = Directory.CreateDirectory(Path.Join(scope, "Reise")).FullName;
+        var sibling = Directory.CreateDirectory(Path.Join(root, "Fotos alt")).FullName;
+        var empty = Directory.CreateDirectory(Path.Join(root, "Leer")).FullName;
+        var large = Path.Join(nested, "Bild 01.JPG");
+        const int mb = 1024 * 1024;
+        void Create(string file, long size)
+        {
+            using var stream = File.Create(file);
+            stream.SetLength(size);
+        }
+        await Task.Run(() =>
+        {
+            for (int i = 0; i < 1000; i++) Create(Path.Join(scope, $"Probe {i:D4}.txt"), i);
+            Create(large, 2 * mb);
+            Create(Path.Join(scope, "Bild 02.jpg"), mb);
+            Create(Path.Join(scope, "Probe.jpg"), mb / 2);
+            Create(Path.Join(sibling, "Bild 01.JPG"), 4 * mb);
+        });
+        var settings = Path.Join(temp, "Largest.txt");
+        var launches = new System.Collections.Concurrent.ConcurrentQueue<ProcessStartInfo>();
+        bool low = false;
+        var w = new MainWindow(root, Prepared(settings), settings)
+        {
+            ShowActivated = false, Launch = launches.Enqueue, MemoryLimit = _ => Volatile.Read(ref low)
+        };
+        w.Show();
+        var rows = w.Rows;
+        Row At(int i) => (Row)rows.Items[i];
+        void Branch(string path)
+        {
+            rows.SelectedItem = rows.Items.Cast<Row>().Single(row => row.FullPath == path);
+            Check(w.PrepareRowMenu(), "Ordnermenü");
+            Choose(rows.ContextMenu!.Items.OfType<MenuItem>().Single(m => Equals(m.Header, TextExtension.T("Largest"))));
+        }
+
+        // Der Änderungsbeobachter läuft schon, wenn nur die drei Ordnernamen vorliegen.
+        await Until(() => w.Current is { Scanning: false, Watching: true } && w.Largest.IsEnabled &&
+            rows.Items.Count == 3 && w.Current.Root.FileCount == 1004, "Vollständiger Dateibaum");
+        var worker = w.WorkerId;
+        Press(w.ByName);
+        await Until(() => At(0).FullPath == scope && At(0).HasChildren, "Baum nach Namen");
+        w.Toggle(At(0));
+        await Until(() => rows.Items.Count == 104 && At(1).Page != null, "Blättern");
+        rows.SelectedIndex = 1;
+        Check(KeyDown(rows, Key.Right), "Seite per Tastatur wechseln");
+        await Until(() => At(1).Page?.Offset == 100, "Zweite Seite");
+        rows.SelectedIndex = 50;
+        var selected = At(50).FullPath;
+        rows.ScrollIntoView(rows.SelectedItem);
+        var scroll = Child<ScrollViewer>(rows, "")!;
+        await Until(() => scroll.VerticalOffset > 0, "Scrollposition");
+        double offset = scroll.VerticalOffset;
+        Press(w.Largest);
+        await Until(() => rows.Items.Count == 1000 && w.Count.Text == "1.000 von 1.004 Treffern", "Gesamtes Ziel");
+        Check(At(0).Bytes == 4 * mb && w.FileScope.Text == root && w.FileExtension.IsFocused, "Ziel, Größe, Fokus");
+        Check(w.FileExtension.MoveFocus(new(FocusNavigationDirection.Next)) && w.FileMinimum.IsFocused, "Filter per Tab");
+        Check(KeyDown(w.FileMinimum, Key.Escape), "Zurück per Esc");
+        await Until(() => rows.Items.Count == 104 && At(1).Page?.Offset == 100, "Zurück auf die zweite Seite");
+        Check(At(0).Expanded && At(0).FullPath == scope && (rows.SelectedItem as Row)?.FullPath == selected &&
+            Math.Abs(scroll.VerticalOffset - offset) < 2, $"Auswahl und Position {offset} / {scroll.VerticalOffset}");
+
+        w.Search.Text = "Fotos";
+        await Until(() => rows.Items.Count == 2, "Ordnersuche");
+        Branch(scope);
+        await Until(() => rows.Items.Count == 1000 && w.Count.Text == "1.000 von 1.003 Treffern", "Zweig");
+        Check(w.Search.Text == "" && w.FileScope.Text == scope && At(0).FullPath == large &&
+            rows.Items.Cast<Row>().All(r => !r.IsFolder && r.FullPath.StartsWith(scope + Path.DirectorySeparatorChar)), "Nur Dateien im Zweig");
+        var first = rows.ItemContainerGenerator.ContainerFromIndex(0);
+        Check(Child<TextBlock>(first, "ParentName")!.Text == nested, "Fundort");
+        Press(Child<Button>(first, "ShowFile")!);
+        Check(rows.SelectedIndex == 0 && KeyDown(rows, Key.Enter), "Explorer per Tastatur");
+        await Until(() => launches.Count == 2, "Explorer-Aufrufe");
+        Check(launches.All(p => p.FileName.EndsWith("explorer.exe") && !p.UseShellExecute &&
+            p.Arguments == $"/select,\"{large}\""), "Explorer-Ziel");
+        w.FileExtension.Text = "jPg";
+        await Until(() => rows.Items.Count == 3, "Endung ohne Punkt");
+        w.FileMinimum.Text = "0,5";
+        await Until(() => rows.Items.Count == 3 && At(2).Bytes == mb / 2, "Dezimalgrenze");
+        w.FileExtension.Text = "*.jpg";
+        w.Search.Text = "Bild";
+        w.FileMinimum.Text = "1";
+        await Until(() => rows.Items.Count == 2 && At(1).Bytes == mb, "Kombinierte Filter");
+        foreach (var size in new[] { "-1", "abc", "8796093022208" })
+        {
+            w.FileMinimum.Text = size;
+            Check(w.EmptyMessage.Text == TextExtension.T("InvalidSize") && rows.Items.Count == 0, "Ungültige Mindestgröße");
+        }
+        w.FileMinimum.Text = "1.5";
+        w.FileExtension.Text = "a/b";
+        Check(w.EmptyMessage.Text == TextExtension.T("InvalidExtension"), "Ungültige Endung");
+        w.FileExtension.Text = ".JPG";
+        await Until(() => w.Count.Text == "1 Treffer" && At(0).FullPath == large, "Dezimalpunkt");
+        w.Apply(new(Scheme.Dark, 110, UiLanguage.English));
+        Check(w.Count.Text == "1 match" && AutomationProperties.GetName(w.Search) == "Search by file name", "Sprachwechsel");
+        rows.SelectedIndex = 0;
+        w.BeginRecycle(At(0), true);
+        await Until(() => w.ConfirmRecycle.IsEnabled, "Löschvorschau");
+        Press(w.CancelRecycle);
+        Check(File.Exists(large), "Abbruch");
+        var added = Path.Join(scope, "Bild 03.jpg");
+        Create(added, 3 * mb);
+        await Until(() => rows.Items.Count == 2 && At(0).FullPath == added && (rows.SelectedItem as Row)?.FullPath == large, "Neue größte Datei");
+        w.BeginRecycle(At(1), true);
+        await Until(() => w.ConfirmRecycle.IsEnabled, "Löschen");
+        Press(w.ConfirmRecycle);
+        await Until(() => !w.RecyclePanel.IsVisible && !File.Exists(large) && rows.Items.Count == 1 && At(0).FullPath == added, "Live nach Löschung");
+        File.Move(added, Path.Join(sibling, "Bild 03.jpg"));
+        await Until(() => w.EmptyMessage.Text == "No matches" && rows.Items.Count == 0, "Verschoben");
+        Press(w.FileBack);
+        await Until(() => rows.Items.Count == 2 && (rows.SelectedItem as Row)?.FullPath == scope, "Zurück zur Suche");
+        Check(w.Search.Text == "Fotos" && w.WorkerId == worker, "Gleicher Scan");
+        w.Search.Clear();
+        await Until(() => rows.Items.Count == 104 && At(1).Page?.Offset == 100, "Ordnerbaum erhalten");
+        Branch(empty);
+        await Until(() => w.EmptyMessage.Text == "No files found", "Leerer Zweig");
+        w.FileExtension.Text = "jpg";
+        w.Start(sibling);
+        await Until(() => w.Current is { Scanning: false, Watching: true } && rows.Items.Count == 2 && w.Summary.IsVisible, "Zielwechsel");
+        Press(w.Largest);
+        await Until(() => w.FileScope.Text == sibling && rows.Items.Count == 2, "Neues Ziel");
+        Check(w.FileMinimum.Text == "" && w.FileExtension.Text == "" && w.Search.Text == "", "Filter zurückgesetzt");
+        w.Stop();
+        await Until(() => w.Status.Text == TextExtension.T("Incomplete") && rows.Items.Count == 2, "Anhalten");
+        Volatile.Write(ref low, true);
+        await Until(() => w.Current?.Error == "ScanMemory" && w.WorkerId == null, "Speichergrenze");
+        Check(rows.Items.Count == 0 && !w.FileSummary.IsVisible && !w.Largest.IsEnabled && !w.Search.IsEnabled, "Kein veralteter Dateimodus");
+        Volatile.Write(ref low, false);
+        w.Start(empty);
+        await Until(() => w.Current is { Scanning: false, Watching: true } && w.Largest.IsEnabled, "Wiederanlauf");
+        await LargestScreenshots(w);
+        w.Close();
+        Console.WriteLine("Größte Dateien, Explorer-Aufruf, Filter, Löschung, Rückkehr, Zielwechsel und Speichergrenze geprüft.");
+    }
+
+    static async Task LargestScreenshots(MainWindow w)
+    {
+        const long mb = 1024 * 1024;
+        var media = new Folder("Medien", [], [new("Stadtrundgang.mp4", 2760 * mb), new("Ausstellung.mp4", 480 * mb)], 3240 * mb, 2, 0);
+        var root = new Folder(@"D:\Archiv", [media], [new("Sommerfest.zip", 1190 * mb), new("Aufnahmen.zip", 704 * mb),
+            new("Katalog.pdf", 196 * mb), new("Planung.xlsx", 5 * mb)], 5335 * mb, 6, 0);
+        void Sample(FileFilter? filter = null) => w.ShowFrame(new(1, new(root, false, true),
+            Views.Build(root, [], "", filter == null ? Order.Name : Order.Size, filter != null, default, filter: filter), 0));
+        async Task Resize(double width, double height, Preferences preferences)
+        {
+            w.Width = width;
+            w.Height = height;
+            w.Apply(preferences);
+            await Until(() => Math.Abs(w.ActualWidth - width) < 2 && Math.Abs(w.ActualHeight - height) < 2, "Fenstergröße");
+        }
+        void Capture(string name) => Snapshot(w.Body, name, w.Scale.ScaleX, "artifacts/screenshots/largest");
+        Sample();
+        await Resize(w.MinWidth, w.MinHeight, new(Scheme.Dark, 160, UiLanguage.English));
+        Capture("Tree");
+        await Resize(1080, 650, new(Scheme.Light, 100, UiLanguage.German));
+        Capture("Baum");
+        Press(w.Largest);
+        await Until(() => w.EmptyMessage.Text == "Keine Dateien gefunden", "Leere Vorschau");
+        Sample(new(root.Name));
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Capture("Dateien");
+        foreach (var language in new[] { UiLanguage.German, UiLanguage.English })
+        {
+            await Resize(w.MinWidth, w.MinHeight, new(Scheme.Dark, 160, language));
+            Check(w.FileMinimum.TranslatePoint(new Point(w.FileMinimum.ActualWidth, 0), w.Body).X + 26 < w.Body.ActualWidth &&
+                w.Rows.ActualHeight >= 54 && w.FileBack.IsVisible && w.Search.IsVisible, "Filter und Treffer bei 160 %");
+            Capture("Schmal-" + language);
+        }
+        await Resize(1080, 650, new(Scheme.Dark, 100, UiLanguage.English));
+        w.FileExtension.Text = ".tif";
+        w.FileMinimum.Text = "500";
+        w.FileBack.Focus();
+        await Until(() => w.EmptyMessage.Text == "No matches", "Leere Vorschau");
+        Capture("Empty");
+        w.FileExtension.Text = ".zip";
+        await Until(() => w.EmptyMessage.Text == "No matches", "Filtervorschau");
+        Sample(new(root.Name, ".zip", 500 * mb));
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Capture("Filter");
+        w.FileMinimum.Text = "-1";
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Capture("Invalid");
+    }
+
     static async Task Components(string temp)
     {
         var root = Path.Join(temp, "Bestand");
