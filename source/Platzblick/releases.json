@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.4.3",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Direkt zur passenden Sprachversion",
+      "en": "Links open in the right language"
+    },
+    "summary": {
+      "de": "Die Links in Platzblick öffnen die Website und die Versionshinweise in der Sprache der App.",
+      "en": "Links in Platzblick open the website and release notes in the language of the app."
+    },
+    "changes": [
+      {
+        "id": "language-paths",
+        "category": "view",
+        "de": "Deutsche und englische Seiten haben eigene Adressen. Wenn Sie einen Link teilen, öffnet er sich in derselben Sprache.",
+        "en": "German and English pages have separate addresses. When you share a link, it opens in the same language."
+      },
+      {
+        "id": "language-choice",
+        "category": "view",
+        "de": "Bei Links ohne Sprachangabe gilt Ihre Auswahl auf der Website. Mit „Automatisch“ richtet sich die Seite nach Ihrer Browsersprache.",
+        "en": "For links without a language, the website uses your saved choice. Choose Automatic to use your browser’s language."
+      }
+    ],
+    "reviewed": "c38179c83348bbc9722c1f20e4353414912c1fe26e14442e860be7374ba88e12"
+  },
+  {
     "version": "0.4.2",
     "date": "2026-12-29",
     "status": "release",

@@ -14,7 +14,7 @@ namespace Platzblick;
 public partial class MainWindow
 {
     internal static string ProjectUrl => Display.Culture.TwoLetterISOLanguageName == "en"
-        ? "https://platzblick.uwe.co/en/" : "https://platzblick.uwe.co/";
+        ? "https://platzblick.uwe.co/en/" : "https://platzblick.uwe.co/de/";
     internal static readonly Version CurrentVersion = new(typeof(MainWindow).Assembly.GetName().Version!.ToString(3));
     internal static string SourceUrl => "https://github.com/UweKeim/Platzblick/tree/v" + CurrentVersion;
     internal static string NotesUrl => ProjectUrl +

@@ -132,7 +132,7 @@ static partial class Program
         w = Start();
         await Ready(w);
         Check(w.WhatsNew.IsVisible && w.NewsChanges.Text.Contains(firstChange.GetProperty("de").GetString()!) &&
-            MainWindow.NotesUrl.EndsWith("/versionen/#v" + MainWindow.CurrentVersion), "Neue Version");
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/de/versionen/#v" + MainWindow.CurrentVersion, "Neue Version");
         Snapshot(w, "Neu");
         Press(w.Continue);
         Check(w.InstallUpdate.IsVisible && client.Checks == 2, "Gespeichertes Angebot");

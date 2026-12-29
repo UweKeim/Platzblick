@@ -213,7 +213,7 @@ static partial class Program
         Snapshot(window, "Info");
         Press(window.Project);
         await Until(() => window.Status.Text.Contains("Projektseite"), "Zuordnungsfehler");
-        Check(launched!.FileName == MainWindow.ProjectUrl, "Projektlink");
+        Check(launched!.FileName == "https://platzblick.uwe.co/de/", "Deutscher Projektlink");
         Press(window.SourceLink);
         await Until(() => launched?.FileName == "https://github.com/UweKeim/Platzblick/tree/v" + MainWindow.CurrentVersion, "Quelltext der Version");
         Press(window.Back);

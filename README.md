@@ -1,6 +1,6 @@
 ﻿# Platzblick
 
-[Download for Windows x64](https://platzblick.uwe.co/en/) · [Release history](https://platzblick.uwe.co/en/releases/) · [Deutsch](https://platzblick.uwe.co/) · [MIT license](LICENSE)
+[Download for Windows x64](https://platzblick.uwe.co/en/) · [Release history](https://platzblick.uwe.co/en/releases/) · [Deutsch](https://platzblick.uwe.co/de/) · [MIT license](LICENSE)
 
 Platzblick shows which files and folders take up space on a Windows PC. Start with a drive or folder, expand the largest entries and search while the scan runs. The view tracks changes on disk. A separate process scans directories so the window stays usable.
 
