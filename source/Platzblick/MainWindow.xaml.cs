@@ -41,6 +41,7 @@ public partial class MainWindow : Window
     sealed record PreviousList(string Search, Row? Selected, double Offset);
     PreviousList? previousList;
     FileFilter? fileFilter;
+    SearchKind searchKind;
     string? filterError;
 
     internal MainWindow(string start, IUpdateClient? client, string? settings = null)
@@ -171,6 +172,7 @@ public partial class MainWindow : Window
     void ClearRows()
     {
         Largest.IsEnabled = false;
+        searchKind = SearchKind.All;
         previousList = null;
         if (fileFilter != null) SetFileMode(null);
         Search.Clear();
@@ -272,7 +274,8 @@ public partial class MainWindow : Window
         if (fileFilter != null)
             scan?.Send(new(revision, target, [], Search.Text.Trim(), Order.Size, true, stopped, Filter: fileFilter));
         else
-            scan?.Send(new(revision, target, [.. expanded], Search.Text.Trim(), sort, descending, stopped, pages.Count > 0 ? new(pages) : null));
+            scan?.Send(new(revision, target, [.. expanded], Search.Text.Trim(), sort, descending, stopped,
+                pages.Count > 0 ? new(pages) : null, Kind: searchKind));
     }
 
     internal void ShowFrame(Frame frame)
@@ -466,6 +469,35 @@ public partial class MainWindow : Window
         SearchChanged(sender, e);
     }
 
+    bool ShowKinds => fileFilter == null && !string.IsNullOrWhiteSpace(Search.Text);
+
+    void OpenKinds(object sender, RoutedEventArgs e)
+    {
+        if (!ShowKinds) return;
+        var menu = Menu(Kinds);
+        foreach (var kind in Enum.GetValues<SearchKind>())
+            AddItem(menu, T(kind.ToString()), () => SelectKind(kind), kind == searchKind);
+        menu.Closed += (_, _) =>
+        {
+            if (Kinds.ContextMenu == menu) Kinds.ContextMenu = null;
+        };
+        menu.IsOpen = true;
+    }
+
+    void SelectKind(SearchKind kind)
+    {
+        if (!ShowKinds) return;
+        Search.Focus();
+        if (kind == searchKind) return;
+        DismissRecycle();
+        searchKind = kind;
+        previousList = null;
+        resetScroll = true;
+        ClearResults();
+        Fit();
+        RequestView();
+    }
+
     void SearchChanged(object sender, TextChangedEventArgs e)
     {
         if (Clear == null) return;
@@ -475,7 +507,12 @@ public partial class MainWindow : Window
         Hint.Visibility = search ? Visibility.Hidden : Visibility.Visible;
         resetScroll = true;
         if (fileFilter != null) ClearResults();
-        else if (Search.Text != previousList?.Search) previousList = null;
+        else
+        {
+            if (Search.Text != previousList?.Search) previousList = null;
+            if (!ShowKinds) searchKind = SearchKind.All;
+            if (ShowKinds != (Kinds.Visibility == Visibility.Visible)) Fit();
+        }
         RequestView(search || fileFilter != null);
     }
 
@@ -758,7 +795,10 @@ public partial class MainWindow : Window
         Grid.SetRow(FileFilters, stackFilters ? 1 : 0);
         Grid.SetColumn(FileFilters, stackFilters ? 0 : 1);
         FileFilters.Margin = stackFilters ? new Thickness(0, 5, 0, 2) : new Thickness(14, 0, 0, 0);
-        bool split = !compact && width < 670;
+        Kinds.Visibility = ShowKinds ? Visibility.Visible : Visibility.Collapsed;
+        KindLabel.Text = T(searchKind.ToString());
+        AutomationProperties.SetName(Kinds, KindLabel.Text + " · " + T("KindHint"));
+        bool split = !compact && width < 670 || ShowKinds && width < 500;
         DriveLabel.Visibility = FolderLabel.Visibility = icons ? Visibility.Collapsed : Visibility.Visible;
         Toolbar.Padding = compact ? new Thickness(8, 4, 8, 4) : new Thickness(14, 11, 14, 11);
         Summary.Margin = compact ? new Thickness(15, 3, 14, 3) : new Thickness(22, 16, 24, 16);

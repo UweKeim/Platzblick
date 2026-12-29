@@ -19,6 +19,9 @@
   <data name="InvalidExtension" xml:space="preserve"><value>Bitte eine Dateiendung eingeben, z. B. .zip.</value></data>
   <data name="NoFiles" xml:space="preserve"><value>Keine Dateien gefunden</value></data>
   <data name="SizeDescending" xml:space="preserve"><value>Größe ↓</value></data>
+  <data name="All" xml:space="preserve"><value>Alle</value></data>
+  <data name="Folders" xml:space="preserve"><value>Ordner</value></data>
+  <data name="KindHint" xml:space="preserve"><value>Trefferart auswählen</value></data>
   <data name="Search" xml:space="preserve"><value>Dateien und Ordner suchen</value></data>
   <data name="SearchHint" xml:space="preserve"><value>Suchen (Strg+F)</value></data>
   <data name="Clear" xml:space="preserve"><value>Suche löschen</value></data>

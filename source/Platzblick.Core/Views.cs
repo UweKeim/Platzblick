@@ -1,6 +1,7 @@
 ﻿namespace Platzblick.Core;
 
 public enum Order { Size, Name, Files, Share, Skipped }
+public enum SearchKind { All, Files, Folders }
 
 public sealed record Row(string Name, string FullPath, bool IsFolder, long Bytes, long FileCount,
     int Skipped, int Depth, double Fraction, bool Expanded, bool HasChildren, PageInfo? Page = null);
@@ -23,12 +24,12 @@ public static class Views
 
     public static View Build(Folder root, HashSet<string> expanded, string search, Order order,
         bool descending, CancellationToken token, IReadOnlyDictionary<string, int>? pages = null,
-        FileFilter? filter = null)
+        FileFilter? filter = null, SearchKind kind = SearchKind.All)
     {
         token.ThrowIfCancellationRequested();
         return search.Length == 0 && filter == null
             ? BuildTree(root, expanded, order, descending, token, pages)
-            : BuildSearch(root, search, order, descending, token, filter);
+            : BuildSearch(root, search, order, descending, token, filter, kind);
     }
 
     private static View BuildTree(Folder root, HashSet<string> expanded, Order order,
@@ -148,7 +149,7 @@ public static class Views
     }
 
     private static View BuildSearch(Folder root, string search, Order order, bool descending,
-        CancellationToken token, FileFilter? filter)
+        CancellationToken token, FileFilter? filter, SearchKind kind)
     {
         var extension = "";
         if (filter != null)
@@ -156,6 +157,7 @@ public static class Views
             if (filter.MinimumBytes < 0 || FindScope(root, filter.Scope, token) is not { } branch)
                 return new([], 0);
             root = branch;
+            kind = SearchKind.Files;
             extension = filter.Extension.Trim();
             if (extension.Length != 0 && !extension.StartsWith('.')) extension = "." + extension;
         }
@@ -183,7 +185,7 @@ public static class Views
         {
             token.ThrowIfCancellationRequested();
             var folder = level.Folder;
-            if (level.NextFolder == 0)
+            if (level.NextFolder == 0 && kind != SearchKind.Folders)
             {
                 foreach (var file in folder.Files)
                 {
@@ -203,7 +205,7 @@ public static class Views
             }
 
             var child = folder.Folders[level.NextFolder++];
-            if (filter == null && child.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
+            if (kind != SearchKind.Files && child.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
                 Keep(new(child, folder.Bytes), level);
             level = new(child, level);
         }

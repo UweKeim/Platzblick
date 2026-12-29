@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.11.0",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Dateien oder Ordner suchen",
+      "en": "Search for files or folders"
+    },
+    "summary": {
+      "de": "Bei der Namenssuche können Sie die Treffer auf Dateien oder Ordner eingrenzen.",
+      "en": "Narrow your search results to files or folders."
+    },
+    "changes": [
+      {
+        "id": "search-result-kind",
+        "category": "view",
+        "de": "Geben Sie einen Suchbegriff ein und wählen Sie rechts im Suchfeld „Alle“, „Dateien“ oder „Ordner“. Die Trefferzahl bezieht sich auf Ihre Auswahl, auch bei mehr als 1.000 Treffern.",
+        "en": "Type a name and choose All, Files or Folders at the right of the search box. The count reflects your selection even when there are more than 1,000 matches."
+      },
+      {
+        "id": "search-result-return",
+        "category": "view",
+        "de": "Wenn Sie den Suchbegriff ändern oder aus „Größte Dateien“ zurückkehren, bleibt die Auswahl erhalten. Leeren Sie das Suchfeld oder wechseln Sie das Scanziel, beginnt die nächste Suche wieder mit „Alle“.",
+        "en": "Your selection stays in place when you edit the search term or return from Largest files. Clear the search box or scan a different location to search for both files and folders again."
+      }
+    ],
+    "reviewed": "8f52ef63a6ade93118efc07667bd91c438d78631d90a757358b2a7be19a2ced7"
+  },
+  {
     "version": "0.10.0",
     "date": "2026-12-29",
     "status": "release",

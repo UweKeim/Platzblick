@@ -9,6 +9,7 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Sortierrichtungen und unabhängige Sortierung je Ordnerebene", VerifySorting),
     ("Übersprungene Einträge und Gleichstände im Baum und in der Suche", VerifySkipped),
     ("Globale Suche nach Namen, Ordnern und Anteilen", VerifySearch),
+    ("Datei- und Ordnertreffer vor der Ergebnisbegrenzung filtern", VerifySearchKind),
     ("Größte Dateien je Zweig, Mindestgröße, Dateiendung und Name", VerifyFileFilter),
     ("Viele Geschwister, alle Treffer und die besten 1000 in jeder Sortierung", VerifyWide),
     ("Seitenwechsel, Grenzwerte und Summen", VerifyPages),
@@ -24,8 +25,8 @@ foreach (var (caption, verify) in tests)
 
 static View Read(Folder root, Order order = Order.Name, bool descending = false,
     string search = "", HashSet<string>? expanded = null, CancellationToken token = default,
-    FileFilter? filter = null) =>
-    Views.Build(root, expanded ?? [], search, order, descending, token, filter: filter);
+    FileFilter? filter = null, SearchKind kind = SearchKind.All) =>
+    Views.Build(root, expanded ?? [], search, order, descending, token, filter: filter, kind: kind);
 
 static Folder MakeFolder(string name, Folder[] folders, DiskFile[] files, int skipped = 0) =>
     new(name, folders, files, folders.Sum(folder => folder.Bytes) + files.Sum(file => file.Bytes),
@@ -158,6 +159,40 @@ static void VerifySearch()
     Check(sameNames.Rows.Select(row => row.FullPath).SequenceEqual(
         Read(root, search: "änderung", expanded: opened).Rows.Select(row => row.FullPath)),
         "Die Reihenfolge gleichnamiger Suchtreffer bleibt bei jeder Abfrage gleich.");
+}
+
+static void VerifySearchKind()
+{
+    var child = MakeFolder("Unterordner", [MakeFolder("Äpfel", [], [new("leer", 0)], 2)], [new("Äpfel.txt", 1)]);
+    var root = MakeFolder(RootPath, [child], [new("Äpfel", 0)]);
+    var folders = Read(root, search: "äPFEL", kind: SearchKind.Folders);
+    Check(folders.Matches == 1 && folders.Rows is [{ Name: "Äpfel", IsFolder: true, FileCount: 1, Skipped: 2 }],
+        "Ordner unter einem anders benannten Elternordner behalten ihre Summen.");
+    var files = Read(root, search: "äpfel", kind: SearchKind.Files);
+    Check(files.Matches == 2 && files.Rows.All(row => !row.IsFolder), "Nur Dateien, einschließlich Nullbyte-Dateien.");
+    Check(Read(root, search: "äpfel").Matches == 3, "Die normale Suche findet beide Arten.");
+    Check(Read(root, search: ".txt", kind: SearchKind.Folders).Matches == 0, "Kein passender Ordner.");
+    Check(Read(root, kind: SearchKind.Files).Rows.SequenceEqual(Read(root).Rows), "Leere Suche verändert den Baum nicht.");
+    Check(Read(root, search: "äpfel", filter: new(RootPath), kind: SearchKind.Folders).Rows.SequenceEqual(files.Rows),
+        "Die reine Dateiliste ignoriert die Ordnerwahl der Namenssuche.");
+
+    var branches = Enumerable.Range(1, 1205).Select(i =>
+        MakeFolder($"Test {i:D4}", [], [new($"Test {i:D4}.bin", i)])).ToArray();
+    var many = MakeFolder(RootPath, branches, []);
+    foreach (var kind in Enum.GetValues<SearchKind>())
+    foreach (bool descending in new[] { false, true })
+    {
+        var result = Read(many, Order.Size, descending, "test", kind: kind);
+        var sizes = Enumerable.Range(1, 1205).Select(i => (long)(descending ? 1206 - i : i));
+        if (kind == SearchKind.All) sizes = sizes.SelectMany(value => new[] { value, value });
+        Check(result.Matches == (kind == SearchKind.All ? 2410 : 1205) &&
+            result.Rows.Select(r => r.Bytes).SequenceEqual(sizes.Take(1000)) &&
+            result.Rows.All(row => kind == SearchKind.All || row.IsFolder == (kind == SearchKind.Folders)),
+            "Art vor Trefferzählung, Sortierung und Begrenzung anwenden.");
+    }
+    using var canceled = new CancellationTokenSource();
+    canceled.Cancel();
+    ExpectCanceled(() => Read(many, search: "test", token: canceled.Token, kind: SearchKind.Folders), canceled.Token);
 }
 
 static void VerifyFileFilter()

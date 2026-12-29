@@ -43,6 +43,7 @@ static partial class Program
                     await InstanceTests(temp);
                     await ColumnTests(temp);
                     await LargestFiles(temp);
+                    await SearchKinds(temp);
                 }
                 else if (args is ["--measure", var exe, var runs]) Environment.ExitCode = await LaunchMetrics(temp, exe, int.Parse(runs));
                 else if (args is ["--processes", var appPath]) await ProcessStarts(temp, appPath);
@@ -50,6 +51,7 @@ static partial class Program
                 else if (args is ["--columns"]) await ColumnTests(temp);
                 else if (args is ["--largest-during", var reference]) await LargestDuringScan(temp, reference);
                 else if (args is ["--largest"]) await LargestFiles(temp);
+                else if (args is ["--kinds"]) await SearchKinds(temp);
                 else if (args is ["--windows"]) await InstanceTests(temp);
                 else if (args is ["--queue"]) await FrameQueue(temp);
                 else if (args is ["--live-tree"]) { await LiveTree(temp); await FrameQueue(temp); }
@@ -217,6 +219,144 @@ static partial class Program
         using var file = File.Create(Path.Combine(output, name + ".png"));
         encoder.Save(file);
     }
+    static async Task SearchKinds(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Sucharten")).FullName;
+        var folder = Directory.CreateDirectory(Path.Join(root, "Projekt")).FullName;
+        var other = Directory.CreateDirectory(Path.Join(root, "Archiv")).FullName;
+        var file = Path.Join(other, "Projekt");
+        File.WriteAllBytes(file, [1]);
+        File.WriteAllBytes(Path.Join(folder, "Projekt.txt"), [2, 3]);
+        var w = Open(root, Path.Join(temp, "Kinds.txt"));
+        var rows = w.Rows;
+        Row At(int i) => (Row)rows.Items[i];
+        void Select(SearchKind kind)
+        {
+            Press(w.Kinds);
+            var menu = w.Kinds.ContextMenu!;
+            var items = menu.Items.Cast<MenuItem>().ToArray();
+            Check(menu.IsOpen && items.Length == 3 && items.Single(i => i.IsChecked).Header.Equals(w.KindLabel.Text), "Aktive Trefferart");
+            menu.IsOpen = false;
+            Choose(items.Single(i => i.Header.Equals(TextExtension.T(kind.ToString()))));
+        }
+
+        await Until(() => w.Current is { Scanning: false, Watching: true } && rows.Items.Count == 2, "Vollständiger Baum");
+        var worker = w.WorkerId;
+        Check(!w.Kinds.IsVisible, "Kein Filter im Baum");
+        w.Search.Focus();
+        w.Search.Text = "pROJ";
+        await Until(() => w.Count.Text == "3 Treffer" && rows.Items.Count == 3, "Alle Treffer");
+        Check(w.KindLabel.Text == "Alle" && w.Search.MoveFocus(new(FocusNavigationDirection.Next)) && w.Kinds.IsFocused,
+            "Trefferarten per Tab erreichen");
+        Select(SearchKind.Files);
+        await Until(() => rows.Items.Count == 2 && At(0).Name == "Projekt.txt", "Nur Dateien");
+        Check(w.Search.IsFocused && At(1).FullPath == file && w.Current!.Root.Bytes == 3 && w.Bytes.Text == "3 Byte",
+            "Fokus, Zweig und Gesamtgröße");
+        Press(w.ByName);
+        await Until(() => At(0).FullPath == file && At(1).Name == "Projekt.txt", "Dateien nach Namen");
+        rows.SelectedIndex = 0;
+        w.BeginRecycle(At(0), true);
+        await Until(() => w.ConfirmRecycle.IsEnabled, "Löschvorschau");
+        Check(w.RecyclePath.Text == file, "Gleichnamiger Ordner ausgeschlossen");
+        Press(w.CancelRecycle);
+        Check(File.Exists(file) && Directory.Exists(folder), "Löschung abgebrochen");
+        Select(SearchKind.Folders);
+        Select(SearchKind.All);
+        Select(SearchKind.Files);
+        Select(SearchKind.Folders);
+        await Until(() => rows.Items.Count == 1 && At(0).FullPath == folder && rows.SelectedIndex == -1, "Letzte Wahl gewinnt");
+        w.Search.Text = "Projekt.txt";
+        await Until(() => w.EmptyMessage.Text == "Keine Treffer" && rows.Items.Count == 0, "Nur Dateiname");
+        Check(w.KindLabel.Text == "Ordner" && w.Kinds.IsVisible, "Trefferart trotz leerer Liste");
+        w.Search.Text = "Projekt";
+        await Until(() => rows.Items.Count == 1 && At(0).FullPath == folder, "Neuer Begriff");
+        rows.SelectedIndex = 0;
+        Check(w.PrepareRowMenu(), "Ordnermenü");
+        Choose(rows.ContextMenu!.Items.OfType<MenuItem>().Single(m => m.Header.Equals(TextExtension.T("Largest"))));
+        w.Search.Text = "Projekt";
+        w.FileExtension.Text = "txt";
+        await Until(() => rows.Items.Count == 1 && At(0).Name == "Projekt.txt", "Größte Dateien unabhängig");
+        Check(!w.Kinds.IsVisible && !At(0).IsFolder, "Kein Typfilter in der Dateiliste");
+        Press(w.FileBack);
+        await Until(() => rows.Items.Count == 1 && (rows.SelectedItem as Row)?.FullPath == folder, "Ordnerwahl wiederhergestellt");
+        Check(w.Search.Text == "Projekt" && w.Kinds.IsVisible && w.KindLabel.Text == "Ordner", "Gleicher Suchtext bei Rückkehr");
+        Choose(MenuCommand(w, "Settings"));
+        Press(w.EnglishLanguage);
+        Press(w.Back);
+        await Until(() => w.Kinds.IsVisible && w.KindLabel.Text == "Folders" && w.Count.Text == "1 match", "Einstellungen");
+        Check(AutomationProperties.GetName(w.Kinds).StartsWith("Folders") && w.WorkerId == worker, "Zugänglicher Name und Scan");
+        var added = Directory.CreateDirectory(Path.Join(other, "Projektteam")).FullName;
+        await Until(() => w.Count.Text == "2 matches" && rows.Items.Cast<Row>().All(x => x.IsFolder), "Neuer Ordner");
+        Directory.Delete(added);
+        await Until(() => w.Count.Text == "1 match" && At(0).FullPath == folder, "Entfernter Ordner");
+        Press(w.Clear);
+        await Until(() => !w.Kinds.IsVisible && rows.Items.Count == 2 && w.Count.Text == "2 files", "Baum nach Leeren");
+        w.Search.Text = "Projekt";
+        await Until(() => w.KindLabel.Text == "All" && rows.Items.Count == 3, "Neue Suche");
+        Select(SearchKind.Files);
+        w.Search.Text = "   ";
+        await Until(() => !w.Kinds.IsVisible && w.Count.Text == "2 files", "Nur Leerzeichen");
+        w.Search.Text = "Projekt";
+        await Until(() => w.KindLabel.Text == "All" && rows.Items.Count == 3, "Rücksetzen nach Leerzeichen");
+        Select(SearchKind.Folders);
+        w.Start(other);
+        await Until(() => w.Current is { Scanning: false, Watching: true } && rows.Items.Count == 1 && !w.Kinds.IsVisible, "Zielwechsel");
+        w.Search.Text = "Projekt";
+        await Until(() => w.KindLabel.Text == "All" && w.Count.Text == "1 match" && At(0).FullPath == file, "Alle im neuen Ziel");
+        await KindScreenshots(w, Select);
+        w.Close();
+        await w.Saving;
+        Console.WriteLine("Trefferarten, Tastatur, Sortierung, Löschziel, Live-Aktualisierung, Sprache, Rückkehr und Zielwechsel geprüft.");
+    }
+
+    static async Task KindScreenshots(MainWindow w, Action<SearchKind> select)
+    {
+        const string output = "artifacts/screenshots/kinds";
+        const string term = "Projekt";
+        var project = new Folder("Projekt Nord", [], [new("Projektplan.pdf", 2048)], 2048, 1, 0);
+        var root = new Folder(@"D:\Archiv", [project, new("Projekt Süd", [], [], 0, 0, 0)], [new("Projekt.zip", 4096)], 6144, 2, 0);
+        async Task Capture(SearchKind kind, string name)
+        {
+            var view = Views.Build(root, [], w.Search.Text, Order.Name, false, default, kind: kind);
+            w.ShowFrame(new(1, new(root, false, true), view, 0));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Check(w.Location.Text == root.Name && w.Current?.Root.Name == root.Name, "Nur Beispieldaten in der Vorschau");
+            Snapshot(w.Body, name, w.Scale.ScaleX, output);
+        }
+        async Task Sample(SearchKind kind, string name, bool popup)
+        {
+            select(kind);
+            await Until(() => w.Rows.ItemsSource != null && w.Current?.Root.Name != root.Name, "Aktuelle Suchansicht");
+            await Capture(kind, name);
+            if (!popup) return;
+            Press(w.Kinds);
+            var menu = w.Kinds.ContextMenu!;
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Check(menu.IsOpen && menu.IsVisible && w.Kinds.ContextMenu == menu, "Menü bleibt geöffnet");
+            Snapshot(menu, name + "-Menu", 1, output);
+            menu.IsOpen = false;
+        }
+        w.Apply(new(Scheme.Light, 100, UiLanguage.German));
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        await Sample(SearchKind.All, "Alle", true);
+        await Sample(SearchKind.Files, "Dateien", false);
+        w.Width = w.MinWidth;
+        w.Height = w.MinHeight;
+        foreach (var language in new[] { UiLanguage.German, UiLanguage.English })
+        {
+            w.Apply(new(Scheme.Dark, 160, language));
+            await Until(() => Math.Abs(w.ActualWidth - w.Width) < 2, "Schmale Ansicht");
+            w.Search.Text = term;
+            await Sample(SearchKind.Folders, "Ordner-" + language, true);
+            w.Search.Text = "Projektplanung für das gesamte kommende Kalenderjahr";
+            w.Search.CaretIndex = w.Search.Text.Length;
+            await Until(() => w.Rows.Items.Count == 0 && w.EmptyMessage.Text == TextExtension.T("NoMatches"), "Langer Begriff");
+            Check(w.Search.ActualWidth > 100 && w.Rows.ActualHeight > 48 &&
+                w.Kinds.TranslatePoint(new Point(w.Kinds.ActualWidth, 0), w.Body).X <= w.Body.ActualWidth, "Platz für Trefferart");
+            await Capture(SearchKind.Folders, "Lang-" + language);
+        }
+    }
+
     static async Task LargestDuringScan(string temp, string path)
     {
         var w = Open(path, Path.Join(temp, "large-run.txt"));
