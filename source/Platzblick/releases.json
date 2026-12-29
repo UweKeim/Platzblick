@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.14.1",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Früher mit dem Scan beginnen",
+      "en": "An earlier start for scans"
+    },
+    "summary": {
+      "de": "Platzblick kann den Ordner schon einlesen, während sich das erste Fenster öffnet.",
+      "en": "Platzblick can start scanning the folder while the first window opens."
+    },
+    "changes": [
+      {
+        "id": "start-overlap",
+        "category": "view",
+        "de": "Wenn Ihre Einstellungen geladen sind und keine Rückfrage zum Fenster oder zu Administratorrechten nötig ist, beginnt der Scan bereits beim Fensteraufbau.",
+        "en": "Once your settings are loaded, the scan starts as the window opens unless you need to choose a window or confirm administrator access."
+      },
+      {
+        "id": "start-language",
+        "category": "view",
+        "de": "Beim Start und beim Sprachwechsel lädt Platzblick alle Texte der Oberfläche in einem Schritt. Das spart Zeit beim Aufbau des Fensters.",
+        "en": "At startup and when you switch languages, Platzblick applies all interface text at once. This reduces the time spent updating the window."
+      }
+    ],
+    "reviewed": "f26cd15bcb1f597da91af5c0ee08f183846922b3c0a84e62cdb35ba7ae50dba8"
+  },
+  {
     "version": "0.14.0",
     "date": "2026-12-29",
     "status": "release",

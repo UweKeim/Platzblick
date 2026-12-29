@@ -58,11 +58,15 @@ public partial class MainWindow : Window
         if (client == null) AutomaticUpdates.Visibility = Visibility.Collapsed;
         Width = Math.Min(Width, SystemParameters.WorkArea.Width * .95);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height * .94);
+        bool started = false;
         SourceInitialized += async (_, _) =>
         {
             if (Instances != null) Browser.IsEnabled = false;
-            Apply(loading.IsCompletedSuccessfully ? loading.Result : preferences);
+            var profileReady = loading.IsCompletedSuccessfully;
+            Apply(profileReady ? loading.Result : preferences);
             SystemEvents.UserPreferenceChanged += OnSystemChanged;
+            started = profileReady && startup.IsCompletedSuccessfully &&
+                TryStartBeforeLayout(start, startup.Result);
             var saved = await loading;
             if (!closed && !preferencesChanged && saved != preferences) Apply(saved);
         };
@@ -98,7 +102,10 @@ public partial class MainWindow : Window
         {
             scroll = FindScroll(Rows);
             await loading;
-            if (!closed) await BeginSession(start, startup);
+            if (closed) return;
+            if (!started && !await BeginSession(start, startup)) return;
+            pulse.Start();
+            await StartUpdates();
         };
         Closed += (_, _) =>
         {

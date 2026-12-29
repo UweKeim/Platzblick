@@ -10,6 +10,78 @@ using Platzblick.Core;
 
 static partial class Program
 {
+    static async Task StartupTests(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Fensterstart")).FullName;
+        var settings = Path.Join(temp, "Fensterstart.txt");
+        var client = Prepared(settings);
+        Check(new Preferences(Scheme.Light, 90, UiLanguage.English).Save(settings), "Englisches Testprofil");
+        MainWindow w;
+        using (File.Open(settings + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
+        {
+            w = new MainWindow(root, client, settings) { ShowActivated = false };
+            w.Show();
+            await Until(() => w.IsLoaded, "Fenster trotz belegter Profildatei geladen");
+            Check(w.WorkerId == null && w.Current == null && w.Location.Text != root, "Kein vorzeitiger Scan beim Warten auf das Profil");
+        }
+        await Until(() => w.Current is { Scanning: false, Watching: true } && w.AutomaticUpdates.IsEnabled,
+            "Leeres Ziel nach Freigabe des Profils");
+        Check(w.Rows.Items.Count == 0 && w.DriveLabel.Text == "Drive" && w.Scale.ScaleX == .9 &&
+            w.EmptyMessage.Text == TextExtension.T("Empty"), "Erstes Ergebnis mit gespeichertem Profil");
+        w.Close();
+        await w.Saving;
+
+        for (int i = 0; i < 160; i++) File.WriteAllBytes(Path.Join(root, $"Bild {i:D3}.jpg"), [1]);
+        var profile = Path.Join(temp, "Sofortstart.txt");
+        var updates = Prepared(profile);
+        var check = new TaskCompletionSource<Version?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        updates.Check = _ => check.Task;
+        Check(UpdateSettings.Edit(profile, s => s with { Automatic = true }), "Automatische Prüfung aktiviert");
+        w = new MainWindow(root, updates, profile) { ShowActivated = false, Instances = new WindowInstances(profile, false), Elevated = false };
+        w.Show();
+        await Until(() => updates.Checks == 1 && w.Current is { Watching: true, Scanning: false } && w.Rows.Items.Count == 101,
+            "Erste volle Seite trotz wartender Updateprüfung");
+        var worker = w.WorkerId;
+        Check(worker != null && w.Current!.Root.FileCount == 160 && w.Current.Root.Bytes == 160 &&
+            w.Rows.ItemContainerGenerator.ContainerFromIndex(0) is ListBoxItem { IsVisible: true }, "Sichtbare Seite und Summe");
+        var resources = w.Resources.MergedDictionaries.Count;
+        for (int i = 0; i < 6; i++)
+        {
+            bool english = i % 2 == 0;
+            w.Apply(new(english ? Scheme.Light : Scheme.Dark, english ? 90 : 160,
+                english ? UiLanguage.English : UiLanguage.German));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Check(w.DriveLabel.Text == (english ? "Drive" : "Laufwerk") &&
+                AutomationProperties.GetName(w.Hamburger) == (english ? "Menu" : "Menü") &&
+                w.Resources.MergedDictionaries.Count == resources && w.WorkerId == worker &&
+                w.Count.Text == (english ? "160 files" : "160 Dateien"), "Sprachwechsel ohne alte Texte oder weitere Scanner");
+        }
+        check.SetResult(null);
+        await Until(() => MenuCommand(w, "CheckUpdates").IsEnabled, "Updateprüfung beendet");
+        Check(updates.Checks == 1 && w.WorkerId == worker, "Einmalige Prüfung und unveränderter Scanner");
+
+        // Ab hier nur Beispieldaten für die Vorschau.
+        const long gb = 1L << 30;
+        static Folder Example(string name, int size, int count) => new(name, [], [new("Beispiel", size * gb)], size * gb, count, 0);
+        Folder[] folders = [Example("Videos", 165, 724), Example("Fotos", 64, 12011), Example("Projekte", 17, 536),
+            Example("Downloads", 5, 65), Example("Dokumente", 3, 502)];
+        var demo = new Folder(@"D:\Archiv", folders, [], folders.Sum(f => f.Bytes), folders.Sum(f => f.FileCount), 0);
+        w.Width = 1050;
+        w.Height = 650;
+        foreach (var (language, theme, name) in new[] {
+            (UiLanguage.German, Scheme.Dark, "Start"), (UiLanguage.English, Scheme.Light, "English") })
+        {
+            w.Apply(new(theme, 100, language));
+            w.ShowFrame(new(1, new(demo, false, true), Views.Build(demo, [], "", Order.Size, true, default), 0));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Check(w.Rows.Items.Count == folders.Length && w.Location.Text == demo.Name, "Vorschau enthält nur Beispieldaten");
+            Snapshot(w.Body, name, 1, "artifacts/screenshots/start");
+        }
+        w.Close();
+        await w.Saving;
+        Console.WriteLine("Verzögertes Profil, leeres Ziel, volle Seite, wartende Updateprüfung und wiederholter Sprachwechsel geprüft.");
+    }
+
     static async Task LanguageTests(string temp)
     {
         foreach (var name in new[] { "Platzblick.Strings", "Platzblick.Actions" })

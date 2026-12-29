@@ -10,6 +10,7 @@ public partial class MainWindow
 {
     long matches;
     CultureInfo? activeCulture;
+    ResourceDictionary? translations;
 
     void ApplyLanguage(UiLanguage language)
     {
@@ -17,7 +18,14 @@ public partial class MainWindow
         if (activeCulture == culture) return;
         activeCulture = culture;
         Display.SetCulture(culture);
-        LoadTexts(Resources);
+        // Erst die komplette Übersetzung austauschen. Sonst prüft WPF für jeden
+        // einzelnen Text die dynamischen Verweise im gesamten Fenster erneut.
+        var next = new ResourceDictionary();
+        LoadTexts(next);
+        var merged = Resources.MergedDictionaries;
+        if (translations == null) merged.Add(next);
+        else merged[merged.IndexOf(translations)] = next;
+        translations = next;
         Language = XmlLanguage.GetLanguage(culture.Name);
         UpdateTitle();
         if (Details.Visibility == Visibility.Visible)
