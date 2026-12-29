@@ -8,6 +8,7 @@ namespace Platzblick;
 public partial class MainWindow
 {
     readonly IUpdateClient? updateClient;
+    internal Func<Version, string, IProgress<int>, CancellationToken, Task> InstallAsUser { get; init; } = UpdateHandoff.InstallAsync;
     readonly DispatcherTimer daily = new() { Interval = TimeSpan.FromHours(1) };
     CancellationTokenSource? updateRequest;
     Version? available;
@@ -54,6 +55,9 @@ public partial class MainWindow
         if (closed) return;
         if ((state.Seen == null || state.Seen < CurrentVersion) && !Details.IsVisible && !RecyclePanel.IsVisible)
             ShowPage(state.Seen == null && !legacy ? Welcome : WhatsNew);
+        AlwaysAdmin.IsChecked = state.AlwaysAdmin;
+        AlwaysAdmin.IsEnabled = true;
+        LoadDiagnostics(state.Diagnostics);
         if (updateClient == null) return;
         AutomaticUpdates.IsChecked = state.Automatic;
         AutomaticUpdates.IsEnabled = true;
@@ -63,7 +67,7 @@ public partial class MainWindow
             updateMessage = "UpdateAvailable";
             RenderUpdate();
         }
-        if (!Elevated && saved)
+        if (saved)
         {
             daily.Tick += (_, _) => CheckUpdates(true);
             daily.Start();
@@ -75,13 +79,13 @@ public partial class MainWindow
     {
         bool enabled = AutomaticUpdates.IsChecked == true;
         if (!enabled && automaticCheck) updateRequest?.Cancel();
-        if (await EditUpdates(s => s with { Automatic = enabled }) && enabled && !closed)
-            CheckUpdates(true);
+        if (!await EditUpdates(s => s with { Automatic = enabled })) AutomaticUpdates.IsChecked = !enabled;
+        else if (enabled && !closed) CheckUpdates(true);
     }
 
     async void CheckUpdates(bool automatic)
     {
-        if (updateClient == null || closed || updateRequest != null || automatic && (Elevated || AutomaticUpdates.IsChecked != true)) return;
+        if (updateClient == null || closed || updateRequest != null || automatic && AutomaticUpdates.IsChecked != true) return;
         using var request = updateRequest = new CancellationTokenSource();
         automaticCheck = automatic;
         try
@@ -110,8 +114,9 @@ public partial class MainWindow
             var result = available;
             await EditUpdates(s => s with { Checked = DateTime.UtcNow, Available = result });
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            if (!request.IsCancellationRequested) RecordError(ErrorArea.Update, ex);
             if (!automatic && !request.IsCancellationRequested) updateMessage = "CheckFailed";
         }
         finally
@@ -128,13 +133,15 @@ public partial class MainWindow
         if (updateMessage == null) return;
         UpdateText.Text = updateMessage switch
         {
-            "UpdateAvailable" => T(Elevated ? "UpdateAdmin" : updateMessage, available!),
+            "UpdateAvailable" => T(updateMessage, available!),
             "Downloading" => T(updateMessage, download),
             _ => T(updateMessage)
         };
-        bool retry = updateMessage is "InstallFailed" or "UpdateCancelled";
-        bool offer = available != null && !Elevated && (retry || updateMessage == "UpdateAvailable");
+        bool retry = updateMessage is "InstallFailed" or "UserUpdateFailed" or "UpdateCancelled";
+        bool offer = available != null && (retry || updateMessage == "UpdateAvailable");
         InstallUpdate.Content = T(retry ? "RetryUpdate" : "InstallUpdate");
+        InstallUpdate.ToolTip = Elevated ? T("UpdateAdmin") : InstallUpdate.Content;
+        System.Windows.Automation.AutomationProperties.SetHelpText(InstallUpdate, (string)InstallUpdate.ToolTip);
         InstallUpdate.Visibility = offer ? Visibility.Visible : Visibility.Collapsed;
         InstallUpdate.IsEnabled = updateRequest == null && !launching;
         DismissUpdate.IsEnabled = !installing || download < 100 && updateRequest?.IsCancellationRequested == false;
@@ -166,7 +173,7 @@ public partial class MainWindow
 
     async void InstallUpdateClick(object sender, RoutedEventArgs e)
     {
-        if (updateClient == null || closed || Elevated || launching || moving || RecyclePanel.IsVisible || updateRequest != null ||
+        if (updateClient == null || closed || launching || moving || RecyclePanel.IsVisible || updateRequest != null ||
             available == null || !InstallUpdate.IsVisible) return;
         using var request = updateRequest = new CancellationTokenSource();
         installing = true;
@@ -190,13 +197,15 @@ public partial class MainWindow
         {
             await Saving;
             request.Token.ThrowIfCancellationRequested();
-            await updateClient.InstallAsync(available, target, progress, request.Token);
+            if (Elevated) await InstallAsUser(available, target, progress, request.Token);
+            else await updateClient.InstallAsync(available, target, progress, request.Token);
             installing = false;
             Close();
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            updateMessage = request.IsCancellationRequested ? "UpdateCancelled" : "InstallFailed";
+            if (!request.IsCancellationRequested) RecordError(ErrorArea.Update, ex);
+            updateMessage = request.IsCancellationRequested ? "UpdateCancelled" : Elevated ? "UserUpdateFailed" : "InstallFailed";
         }
         finally
         {

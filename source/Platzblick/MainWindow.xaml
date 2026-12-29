@@ -354,6 +354,16 @@
                                   Click="AutomaticUpdatesClick" AutomationProperties.Name="{DynamicResource Text.AutomaticUpdates}">
                             <TextBlock Text="{DynamicResource Text.AutomaticUpdates}" TextWrapping="Wrap" Margin="5,0,0,0"/>
                         </CheckBox>
+                        <CheckBox x:Name="AlwaysAdmin" IsEnabled="False" Foreground="{DynamicResource Ink}" Margin="0,14,0,0" VerticalContentAlignment="Center"
+                                  Click="AlwaysAdminClick" AutomationProperties.Name="{DynamicResource Text.AlwaysAdmin}">
+                            <TextBlock Text="{DynamicResource Text.AlwaysAdmin}" TextWrapping="Wrap" Margin="5,0,0,0"/>
+                        </CheckBox>
+                        <TextBlock Text="{DynamicResource Text.AlwaysAdminHint}" Foreground="{DynamicResource Muted}" Margin="21,4,0,0" TextWrapping="Wrap"/>
+                        <CheckBox x:Name="Diagnostics" IsEnabled="False" Foreground="{DynamicResource Ink}" Margin="0,14,0,0" VerticalContentAlignment="Center"
+                                  Click="DiagnosticsClick" AutomationProperties.Name="{DynamicResource Text.Diagnostics}">
+                            <TextBlock Text="{DynamicResource Text.Diagnostics}" TextWrapping="Wrap" Margin="5,0,0,0"/>
+                        </CheckBox>
+                        <TextBlock Text="{DynamicResource Text.DiagnosticsHint}" Foreground="{DynamicResource Muted}" Margin="21,4,0,0" TextWrapping="Wrap"/>
                     </StackPanel>
                     <StackPanel x:Name="Feedback" Visibility="Collapsed">
                         <StackPanel.Resources>
@@ -427,6 +437,21 @@
                                     </DockPanel>
                                 </Button>
                                 <StackPanel x:Name="PrivateOptions" Visibility="Collapsed"/>
+                                <Button x:Name="ShowLog" Click="ShowLogClick" HorizontalAlignment="Left" Padding="0,6" Visibility="Collapsed"
+                                        AutomationProperties.Name="{DynamicResource Text.ErrorLog}">
+                                    <DockPanel>
+                                        <TextBlock x:Name="LogArrow" Text="›" FontSize="18" Width="18"/>
+                                        <TextBlock Text="{DynamicResource Text.ErrorLog}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </Button>
+                                <StackPanel x:Name="LogOptions" Visibility="Collapsed">
+                                    <Border Background="{DynamicResource Bar}" Padding="10,7" Margin="0,3" CornerRadius="4">
+                                        <TextBlock x:Name="LogPreview" TextWrapping="Wrap"/>
+                                    </Border>
+                                    <CheckBox x:Name="AttachLog" AutomationProperties.Name="{DynamicResource Text.AttachLog}">
+                                        <TextBlock Text="{DynamicResource Text.AttachLog}" TextWrapping="Wrap"/>
+                                    </CheckBox>
+                                </StackPanel>
                             </StackPanel>
                             <TextBlock x:Name="FeedbackStatus" TextWrapping="Wrap" Margin="0,6,0,9" AutomationProperties.LiveSetting="Polite" Visibility="Collapsed"/>
                             <WrapPanel Margin="0,9,0,0">

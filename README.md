@@ -10,6 +10,10 @@ The app supports German and English, system, light and dark themes, and adjustab
 
 Choose **Give feedback** in the app or open the [English](https://platzblick.uwe.co/en/feedback/) or [German](https://platzblick.uwe.co/de/feedback/) feedback page. Send a private message without an account or start a public GitHub issue. Private messages go to the project's server, which emails them to the maintainer. Only attach screenshots you have checked for private details. You can black out areas before sending.
 
+In Settings, you can choose to run as administrator at startup. Declining the Windows prompt keeps Platzblick open with standard permissions. Official builds also check for updates in administrator mode. Windows Explorer starts the updater with standard permissions for the same user.
+
+The optional error log is off by default. It keeps up to eight errors in memory until you turn it off or close the window. Preview the log and opt in separately for each private report. GitHub issues never include the log automatically.
+
 ## Build and run
 
 Use Windows x64 with the .NET 11 SDK and PowerShell 7. The WPF application uses the Windows and .NET libraries. Open `Platzblick.slnx` in Visual Studio or run the following commands from the repository root.

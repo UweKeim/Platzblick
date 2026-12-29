@@ -136,4 +136,15 @@
   <data name="ErrorFallback" xml:space="preserve"><value>The operation failed. Refresh the view.</value></data>
   <data name="NewInThisVersion" xml:space="preserve"><value>What’s new in this version</value></data>
   <data name="ErrorMultipleLinks" xml:space="preserve"><value>Several entries refer to the same file. Please delete them individually.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Keep a local error log</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>This window keeps the last eight errors in memory without file or folder names. Turning this off or closing the window clears the log. You can review it under “Give feedback” before sharing it privately.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Error log (optional)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Include these entries in this private message</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Startup</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Scan</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Update</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Recycle Bin</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Image</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Feedback</value></data>
 </root>

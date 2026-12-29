@@ -39,8 +39,103 @@ static partial class Program
         }
     }
 
+    static async Task AdministratorStartup(string temp)
+    {
+        string start = Directory.CreateDirectory(Path.Join(temp, "Änderung und Ziel")).FullName;
+        var settings = Path.Join(temp, "Rechte.txt");
+        File.WriteAllText(settings + ".updates.json", """{"Automatic":false,"Seen":"0.4.0"}""");
+        var client = new FakeUpdates();
+        int requests = 0;
+        Action<ProcessStartInfo> launch = _ => throw new System.ComponentModel.Win32Exception(1223);
+        MainWindow Create(bool admin = false) => new(start, client, settings)
+        {
+            Elevated = admin, ShowActivated = false,
+            StartupTimeout = TimeSpan.FromSeconds(4),
+            Launch = info =>
+            {
+                Interlocked.Increment(ref requests);
+                Check(info.Verb == "runas" && info.ArgumentList is [var path, "--ready", _] && path == start, "Startziel");
+                launch(info);
+            }
+        };
+        async Task Ready(MainWindow window)
+        {
+            await Until(() => window.AlwaysAdmin.IsEnabled && window.Current?.Scanning == false &&
+                window.Body.IsEnabled, "Benutzbarer Start");
+            Check(window.Current!.Root.Name == start, "Scanpfad erhalten");
+        }
+        async Task Set(MainWindow window, bool value)
+        {
+            Choose(MenuItemAt(window, 0));
+            window.AlwaysAdmin.IsChecked = value;
+            window.AlwaysAdmin.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
+            await Until(() => window.AlwaysAdmin.IsEnabled, "Einstellung gespeichert");
+            Check(UpdateSettings.Read(settings).AlwaysAdmin == value && requests <= 2, "Administratoroption");
+        }
+        var normal = Create();
+        normal.Show();
+        await Ready(normal);
+        Check(requests == 0 && normal.WhatsNew.IsVisible && normal.AlwaysAdmin.IsChecked == false, "Altprofil");
+        Press(normal.Continue);
+        await Set(normal, true);
+        Check(requests == 0 && !UpdateSettings.Read(settings).Automatic, "Änderung erst beim Start");
+        normal.Close();
+
+        normal = Create();
+        normal.Show();
+        await Ready(normal);
+        Check(normal.IsVisible && normal.Status.Text.Contains("abgebrochen") && requests == 1 &&
+            !normal.Details.IsVisible && normal.AlwaysAdmin.IsChecked == true, "UAC abgelehnt und normal fortgesetzt");
+        normal.Close();
+
+        UpdateSettings.Edit(settings, s => s with { Seen = new Version(0, 4, 0) });
+        var request = new TaskCompletionSource<ProcessStartInfo>(TaskCreationOptions.RunContinuationsAsynchronously);
+        launch = info => request.SetResult(info);
+        normal = Create();
+        normal.Show();
+        var command = await request.Task.WaitAsync(Limit);
+        KeyDown(normal, Key.F5);
+        Check(normal.Current == null && normal.WorkerId == null && !normal.Body.IsEnabled &&
+            UpdateSettings.Read(settings).Seen == new Version(0, 4, 0), "Keine doppelte Arbeit");
+        var elevated = Create(true);
+        elevated.ConfirmStartup(Guid.ParseExact(command.ArgumentList[2], "N"));
+        elevated.Show();
+        await Ready(elevated);
+        await Until(() => !normal.IsVisible, "Automatische Übergabe");
+        Check(elevated.WhatsNew.IsVisible && elevated.AlwaysAdmin.IsChecked == true &&
+            requests == 2 && client.Checks == 0, "Erhöht, keine Schleife, Hinweise erst im Zielfenster");
+        Press(elevated.Continue);
+        await Set(elevated, false);
+        elevated.Close();
+
+        launch = _ => throw new System.ComponentModel.Win32Exception(1223);
+        var id = Guid.NewGuid();
+        using var ready = new EventWaitHandle(false, EventResetMode.ManualReset, MainWindow.SignalName(id));
+        normal = Create();
+        normal.ConfirmStartup(id, update: true, resumeAdmin: true);
+        normal.Show();
+        await Ready(normal);
+        Check(ready.WaitOne(0) && requests == 3 && !UpdateSettings.Read(settings).AlwaysAdmin &&
+            normal.Status.Text.Contains("abgebrochen"), "Erhöhter Neustart nach Update, Abbruch, keine dauerhafte Änderung");
+        normal.Close();
+        normal = Create();
+        normal.Show();
+        await Ready(normal);
+        Check(requests == 3 && normal.AlwaysAdmin.IsChecked == false, "Wieder normal");
+        normal.Close();
+
+        File.WriteAllText(settings + ".updates.json", "{");
+        normal = Create();
+        normal.Show();
+        await Ready(normal);
+        Check(requests == 3 && client.Checks == 0 && normal.AlwaysAdmin.IsChecked == false, "Defektes Profil");
+        normal.Close();
+        Console.WriteLine("Administratorstart, Altprofil, UAC-Abbruch, Übergabe, Rückkehr und Neustart geprüft.");
+    }
+
     static async Task Updates(string temp)
     {
+        await AdministratorStartup(temp);
         var root = Directory.CreateDirectory(Path.Join(temp, "Aktualisierung")).FullName;
         var path = Directory.CreateDirectory(Path.Join(root, "Neues Ziel")).FullName;
         File.WriteAllBytes(Path.Join(path, "Daten"), [1, 2]);
@@ -65,11 +160,13 @@ static partial class Program
                 "Hauptüberschrift, Versionstitel und Inhalt");
         }
         ProcessStartInfo? launched = null;
+        var standard = new FakeUpdates();
         MainWindow Start(bool elevated = false)
         {
             var w = new MainWindow(root, client, settings)
             {
-                Elevated = elevated, ShowActivated = false, Launch = command => launched = command
+                Elevated = elevated, ShowActivated = false, Launch = command => launched = command,
+                InstallAsUser = standard.InstallAsync
             };
             w.Show();
             return w;
@@ -124,8 +221,9 @@ static partial class Program
         w.Width = w.MinWidth;
         w.Height = w.MinHeight;
         await Ready(w);
+        await Until(() => client.Checks == 2 && MenuItemAt(w, 3).IsEnabled, "Tägliche Suche auch als Administrator");
         Check(w.WhatsNew.IsVisible && !w.Welcome.IsVisible && w.NewsChanges.Text.Contains(firstChange.GetProperty("en").GetString()!) &&
-            w.PageTitle.Text.Contains(MainWindow.CurrentVersion.ToString()) && client.Checks == 1, "Bestand und Administratorstart");
+            w.PageTitle.Text.Contains(MainWindow.CurrentVersion.ToString()) && client.Checks == 2, "Bestand und Administratorstart");
         CheckHeadings(w, "en", "What’s new in this version");
         Snapshot(w, "WhatsNewNarrow", 1.5);
         Press(w.NewsLink);
@@ -134,10 +232,24 @@ static partial class Program
         Press(w.Continue);
         client.Check = _ => Task.FromResult<Version?>(next);
         Choose(MenuItemAt(w, 3));
-        await Until(() => w.UpdateText.Text.Contains("administrator"), "Erhöhter Hinweis");
+        await Until(() => w.InstallUpdate.IsVisible && w.InstallUpdate.ToolTip.ToString()!.Contains("administrator") && w.InstallUpdate.IsEnabled, "Erhöhter Hinweis");
+        Check(w.InstallUpdate.IsVisible && client.Installs == 0 && standard.Installs == 0, "Angebot ohne Installation");
+        Check(w.Rows.ActualHeight > 30, "Erhöhtes Angebot lässt Platz für die Liste");
+        Snapshot(w, "AdminUpdate", 1.5);
+        standard.Install = (_, _) => Task.FromException(new IOException());
         Press(w.InstallUpdate);
-        Check(!w.InstallUpdate.IsVisible && client.Installs == 0, "Keine erhöhte Installation");
-        w.Close();
+        await Until(() => w.InstallUpdate.IsEnabled && w.UpdateText.Text.Contains("failed"), "Helfer nicht verfügbar");
+        standard.Install = async (progress, token) => { progress.Report(42); await Task.Delay(-1, token); };
+        Press(w.InstallUpdate);
+        Press(w.InstallUpdate);
+        await Until(() => w.UpdateText.Text.Contains("42%"), "Fortschritt vom Helfer");
+        Press(w.DismissUpdate);
+        await Until(() => w.InstallUpdate.IsEnabled && w.UpdateText.Text.Contains("cancelled"), "Helfer abgebrochen");
+        standard.Install = (_, _) => Task.CompletedTask;
+        Press(w.InstallUpdate);
+        await Until(() => !w.IsVisible, "Übernahme nach erfolgreicher Installation");
+        Check(standard.Installs == 3 && client.Installs == 0 && standard.Path == root && standard.Version == next,
+            "Installation ausschließlich über normalen Prozess");
         Check(await w.Saving, "Prüfung gespeichert");
 
         UpdateSettings.Edit(settings, s => s with { Seen = new Version(0, 3, 0) });
@@ -149,7 +261,7 @@ static partial class Program
         CheckHeadings(w, "de", "Neu in dieser Version");
         Snapshot(w, "Neu");
         Press(w.Continue);
-        Check(w.InstallUpdate.IsVisible && client.Checks == 2, "Gespeichertes Angebot");
+        Check(w.InstallUpdate.IsVisible && client.Checks == 3, "Gespeichertes Angebot");
         Choose(MenuItemAt(w, 0));
         w.AutomaticUpdates.IsChecked = false;
         w.AutomaticUpdates.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
@@ -159,7 +271,7 @@ static partial class Program
         UpdateSettings.Edit(settings, s => s with { Seen = next, Checked = default, Available = null });
         w = Start();
         await Ready(w);
-        Check(w.AutomaticUpdates.IsChecked == false && w.Browser.IsVisible && client.Checks == 2, "Älterer Build und abgeschaltete Prüfung");
+        Check(w.AutomaticUpdates.IsChecked == false && w.Browser.IsVisible && client.Checks == 3, "Älterer Build und abgeschaltete Prüfung");
         foreach (var response in new Version?[] { null, new(0, 1, 0), MainWindow.CurrentVersion })
         {
             client.Check = _ => Task.FromResult(response);
@@ -255,6 +367,11 @@ static partial class Program
         w = Start();
         await Ready(w);
         Check(!await w.Saving && w.Welcome.IsVisible && w.Status.Text.Contains("gespeichert"), "Schreibfehler und weiterlaufender Scan");
+        Press(w.Continue);
+        Choose(MenuItemAt(w, 0));
+        w.AlwaysAdmin.IsChecked = true;
+        w.AlwaysAdmin.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
+        await Until(() => w.AlwaysAdmin.IsEnabled && w.AlwaysAdmin.IsChecked == false, "Keine falsche Bestätigung bei Schreibfehler");
         w.Close();
         Console.WriteLine("Einführung, Versionshinweise, Prüfung, Abbruch, Neuversuch und simulierte Installation geprüft.");
     }

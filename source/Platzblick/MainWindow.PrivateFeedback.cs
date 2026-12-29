@@ -20,6 +20,7 @@ public partial class MainWindow
 
     void ShowFeedbackMode(bool personal)
     {
+        if (!personal) ResetLogPreview();
         ShowChoice(personal ? "PrivateMode" : "PublicFeedback", PrivateMode, PublicMode);
         PrivateForm.Visibility = personal ? Visibility.Visible : Visibility.Collapsed;
         PublicForm.Visibility = personal ? Visibility.Collapsed : Visibility.Visible;
@@ -45,7 +46,7 @@ public partial class MainWindow
         {
             var request = catalog = Task.Run(() => FeedbackApi.GetIssues(CancellationToken.None));
             try { await request; }
-            catch (Exception) { return; }
+            catch (Exception ex) { RecordError(ErrorArea.Feedback, ex); return; }
             if (closed || catalog != request || FeedbackMessage.Text.Trim().EnumerateRunes().Count() is < 10 or > 4000) return;
         }
         if (!catalog.IsCompletedSuccessfully) return;
@@ -96,7 +97,11 @@ public partial class MainWindow
             RemoveImage.Focus();
             ImageEditor.BringIntoView();
         }
-        catch (Exception) { ShowFeedbackStatus(T("ImageError")); }
+        catch (Exception ex)
+        {
+            RecordError(ErrorArea.Image, ex);
+            ShowFeedbackStatus(T("ImageError"));
+        }
         finally
         {
             imageLoading = false;
@@ -175,6 +180,8 @@ public partial class MainWindow
         var kind = (string)PrivateKinds.Children.Cast<RadioButton>().First(b => b.IsChecked == true).Tag;
         var lang = Display.Culture.TwoLetterISOLanguageName;
         var details = ChosenDetails(PrivateOptions);
+        if (AttachLog.IsVisible && AttachLog.IsChecked == true)
+            details = details.Length == 0 ? LogPreview.Text : details + "\n" + LogPreview.Text;
         var image = Preview.Source as WriteableBitmap;
         image?.Freeze();
         using var request = feedbackSend = new CancellationTokenSource();
@@ -200,10 +207,12 @@ public partial class MainWindow
                 NewFeedback.Visibility = Visibility.Visible;
                 NewFeedback.Focus();
             }
+            else if (result.Status is "FeedbackFailed" or "FeedbackUncertain") RecordError(ErrorArea.Feedback);
             ShowFeedbackStatus(T(result.Status, result.Reference ?? result.RetrySeconds.ToString(Display.Culture)));
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            if (!request.IsCancellationRequested) RecordError(ErrorArea.Feedback, ex);
             if (!closed) ShowFeedbackStatus(T(request.IsCancellationRequested ? "FeedbackCancelled" : "FeedbackUncertain"));
         }
         finally
@@ -230,6 +239,7 @@ public partial class MainWindow
             field.IsUndoEnabled = true;
         }
         ClearImage();
+        ResetLogPreview();
         foreach (CheckBox option in PrivateOptions.Children) option.IsChecked = false;
         if (PrivateOptions.Visibility == Visibility.Visible) MoreDetailsClick(this, new());
     }

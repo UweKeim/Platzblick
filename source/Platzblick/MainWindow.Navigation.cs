@@ -118,12 +118,19 @@ public partial class MainWindow
     void OpenElevated()
     {
         if (Elevated || launching || installing || moving || RecyclePanel.IsVisible) return;
-        var command = new ProcessStartInfo(Environment.ProcessPath!) { Verb = "runas", UseShellExecute = true };
-        command.ArgumentList.Add(target);
-        RunShell(command);
+        _ = Elevate(target);
     }
 
-    async void RunShell(ProcessStartInfo command)
+    Task Elevate(string path)
+    {
+        var command = new ProcessStartInfo(Environment.ProcessPath!) { Verb = "runas", UseShellExecute = true };
+        command.ArgumentList.Add(path);
+        return RunShellAsync(command);
+    }
+
+    void RunShell(ProcessStartInfo command) => _ = RunShellAsync(command);
+
+    async Task RunShellAsync(ProcessStartInfo command)
     {
         if (launching) return;
         launching = true;
@@ -157,6 +164,7 @@ public partial class MainWindow
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) { Notify(T("Cancelled")); }
         catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or UnauthorizedAccessException or IOException or WaitHandleCannotBeOpenedException)
         {
+            if (command.Verb == "runas") RecordError(ErrorArea.Start, ex);
             Notify(T(command.Verb == "runas" ? "ElevationError" : "ProjectError"));
         }
         finally { launching = false; if (!closed) RenderUpdate(); }

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
   <data name="AdminTitle" xml:space="preserve"><value>Platzblick · Administrator</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Always run as administrator</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>Windows will ask for permission at startup. If you decline, Platzblick opens with standard permissions.</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>Update failed. Try again with standard permissions.</value></data>
   <data name="AdminWaiting" xml:space="preserve"><value>Opening Platzblick as administrator…</value></data>
   <data name="AdminTimeout" xml:space="preserve"><value>The new window did not respond. This window will stay open.</value></data>
   <data name="PermanentMenu" xml:space="preserve"><value>Delete permanently…</value></data>
@@ -28,7 +31,7 @@
   <data name="CheckingUpdates" xml:space="preserve"><value>Checking for updates…</value></data>
   <data name="UpToDate" xml:space="preserve"><value>Platzblick is up to date.</value></data>
   <data name="UpdateAvailable" xml:space="preserve"><value>Version {0} is available.</value></data>
-  <data name="UpdateAdmin" xml:space="preserve"><value>Version {0} is available. Open Platzblick without administrator rights to install it.</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>Windows will ask for administrator permission again on restart.</value></data>
   <data name="InstallUpdate" xml:space="preserve"><value>Install and restart</value></data>
   <data name="DismissUpdate" xml:space="preserve"><value>Dismiss</value></data>
   <data name="Downloading" xml:space="preserve"><value>Downloading update… {0}%</value></data>

@@ -136,4 +136,15 @@
   <data name="ErrorFallback" xml:space="preserve"><value>Aktion fehlgeschlagen. Bitte die Ansicht aktualisieren.</value></data>
   <data name="NewInThisVersion" xml:space="preserve"><value>Neu in dieser Version</value></data>
   <data name="ErrorMultipleLinks" xml:space="preserve"><value>Mehrere Einträge verweisen auf dieselbe Datei. Bitte diese einzeln löschen.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Fehler lokal protokollieren</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>Platzblick merkt sich in diesem Fenster die letzten acht Fehler ohne Datei- oder Ordnernamen. Beim Ausschalten oder Schließen wird das Protokoll gelöscht. Sie können es vor dem privaten Versand unter „Feedback geben“ prüfen.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Fehlerprotokoll (optional)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Diese Einträge privat mitsenden</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Start</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Scan</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Update</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Papierkorb</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Bild</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Feedback</value></data>
 </root>

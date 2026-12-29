@@ -49,6 +49,7 @@ public partial class MainWindow : Window
         updateClient = client;
         settingsFile = settings ?? Preferences.DefaultFile(client != null);
         var loading = Task.Run(() => Preferences.Read(settingsFile));
+        var startup = Task.Run(ReadStartupSettings);
         InitializeComponent();
         if (client == null) AutomaticUpdates.Visibility = Visibility.Collapsed;
         Width = Math.Min(Width, SystemParameters.WorkArea.Width * .95);
@@ -81,14 +82,13 @@ public partial class MainWindow : Window
         Loaded += async (_, _) =>
         {
             scroll = FindScroll(Rows);
-            Start(start);
-            pulse.Start();
             await loading;
-            if (!closed) await StartUpdates();
+            if (!closed) await BeginSession(start, startup);
         };
         Closed += (_, _) =>
         {
             closed = true;
+            LoadDiagnostics(false);
             checkingTarget?.Cancel();
             pulse.Stop();
             daily.Stop();
@@ -151,6 +151,7 @@ public partial class MainWindow : Window
             elapsed.Stop();
             SetRunning(false);
             if (Current == null) EmptyMessage.Text = T("Failed");
+            RecordError(ErrorArea.Scan);
             Current = new(Current?.Root ?? new(path, [], [], 0, 0, 1), false, false, "Interrupted");
             CheckSelection();
             UpdateStatus();
@@ -253,6 +254,7 @@ public partial class MainWindow : Window
     internal void ShowFrame(Frame frame)
     {
         updating = null;
+        if (frame.State.Error != null && frame.State.Error != Current?.Error) RecordError(ErrorArea.Scan);
         var snapshot = Current = frame.State;
         if (!snapshot.Scanning || stopped) elapsed.Stop();
         else if (!elapsed.IsRunning) elapsed.Start();
@@ -474,6 +476,7 @@ public partial class MainWindow : Window
 
     void KeyPressed(object sender, KeyEventArgs e)
     {
+        if (!Body.IsEnabled) return;
         if (installing && e.Key == Key.Escape) CancelDownload();
         else if (installing && (download >= 100 || e.Key != Key.F || Keyboard.Modifiers != ModifierKeys.Control)) return;
         else if (e.Key == Key.Escape && Details.IsVisible) BackClick(this, e);

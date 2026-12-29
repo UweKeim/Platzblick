@@ -30,6 +30,7 @@ internal sealed class UpdateClient : IUpdateClient
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase
     };
 
+    internal bool ReturnToAdmin { get; init; }
     internal HttpClient Http { get; init; } = Client;
     internal string PublicKey { get; init; } = UpdateKey.Spki;
     internal Version Current { get; init; } = new(typeof(UpdateClient).Assembly.GetName().Version!.ToString(3));
@@ -169,7 +170,7 @@ internal sealed class UpdateClient : IUpdateClient
             key?.SetValue("DisplayVersion", version.ToString());
             var command = new ProcessStartInfo(Target) { UseShellExecute = false };
             command.ArgumentList.Add(scanPath);
-            command.ArgumentList.Add("--updated");
+            command.ArgumentList.Add(ReturnToAdmin ? "--updated-admin" : "--updated");
             command.ArgumentList.Add(id.ToString("N"));
             using var process = Start(command) ?? throw new InvalidOperationException();
             var timer = Stopwatch.StartNew();

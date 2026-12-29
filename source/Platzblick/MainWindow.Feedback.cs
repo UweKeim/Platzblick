@@ -19,6 +19,7 @@ public partial class MainWindow
         bool refresh = FeedbackMessage.Text.Length == 0 || PrivateOptions.Tag as string != Display.Culture.Name;
         if (refresh)
         {
+            ResetLogPreview();
             PrivateOptions.Children.Clear();
             PrivateOptions.Tag = Display.Culture.Name;
         }

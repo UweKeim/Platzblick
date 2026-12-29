@@ -2,8 +2,19 @@
 
 namespace Platzblick;
 
-internal record UpdateSettings(Version? Seen = null, bool Automatic = true, DateTime Checked = default, Version? Available = null)
+internal record UpdateSettings(Version? Seen = null, bool Automatic = true, DateTime Checked = default, Version? Available = null,
+    bool AlwaysAdmin = false, bool Diagnostics = false)
 {
+    internal static UpdateSettings Read(string settings)
+    {
+        try
+        {
+            return JsonSerializer.Deserialize<UpdateSettings>(File.ReadAllText(settings + ".updates.json")) ?? new();
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return new(); }
+        catch (JsonException) { return new(Automatic: false); }
+    }
+
     internal static bool Edit(string settings, Func<UpdateSettings, UpdateSettings> edit)
     {
         // Auch parallel gestartete Instanzen sollen Einführung und Tagesprüfung nur einmal zeigen bzw. ausführen.
@@ -15,12 +26,7 @@ internal record UpdateSettings(Version? Seen = null, bool Automatic = true, Date
             catch (AbandonedMutexException) { }
             try
             {
-                UpdateSettings current = new();
-                if (File.Exists(file))
-                {
-                    try { current = JsonSerializer.Deserialize<UpdateSettings>(File.ReadAllText(file)) ?? new(); }
-                    catch (JsonException) { current = new(Automatic: false); }
-                }
+                var current = Read(settings);
                 var next = edit(current);
                 if (current == next) return true;
                 Directory.CreateDirectory(Path.GetDirectoryName(file)!);

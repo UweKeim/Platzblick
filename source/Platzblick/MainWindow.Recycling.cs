@@ -105,7 +105,9 @@ public partial class MainWindow
         catch (OperationCanceledException) when (check.IsCancellationRequested) { }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            if (!closed && !check.IsCancellationRequested) ShowRecycleError(Display.Error(ex));
+            if (closed || check.IsCancellationRequested) return;
+            RecordError(permanent ? ErrorArea.Delete : ErrorArea.Recycle, ex);
+            ShowRecycleError(Display.Error(ex));
         }
         finally
         {
@@ -151,6 +153,7 @@ public partial class MainWindow
             CancelRecycle.IsEnabled = true;
         }
         if (closed) return;
+        if (error != null) RecordError(permanent ? ErrorArea.Delete : ErrorArea.Recycle, error);
         if (session != scan || error == null)
         {
             DismissRecycle();

@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.7.0",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Administratorstart und Updates",
+      "en": "Administrator startup and updates"
+    },
+    "summary": {
+      "de": "Sie können Platzblick bei jedem Start mit Administratorrechten öffnen. Auch in diesem Modus prüft Platzblick auf Wunsch täglich, ob ein Update verfügbar ist.",
+      "en": "You can run Platzblick as administrator every time it opens. Daily update checks also work in this mode."
+    },
+    "changes": [
+      {
+        "id": "always-admin",
+        "category": "scan",
+        "de": "Aktivieren Sie in den Einstellungen „Immer als Administrator starten“. Lehnen Sie die Windows-Abfrage ab, läuft Platzblick mit normalen Rechten weiter.",
+        "en": "Turn on “Always run as administrator” in Settings. If you decline the Windows prompt, Platzblick continues with standard permissions."
+      },
+      {
+        "id": "admin-update",
+        "category": "setup",
+        "de": "Auch als Administrator können Sie Updates suchen und installieren. Die Installation läuft mit normalen Rechten. Beim Neustart fragt Windows erneut nach Administratorrechten.",
+        "en": "You can check for updates and install them while running as administrator. Installation uses standard permissions. Windows asks for administrator permission again on restart."
+      },
+      {
+        "id": "optional-error-log",
+        "category": "view",
+        "de": "Auf Wunsch merkt sich Platzblick die letzten acht Fehler der Sitzung. Im privaten Feedback können Sie das Protokoll vor dem Senden prüfen und für diese Meldung auswählen.",
+        "en": "Platzblick can keep the last eight errors of the current session in memory. Preview the log and choose whether to include it with each private report."
+      }
+    ],
+    "reviewed": "42bfad180fe25322fc64323f749524e7c82ace671c9a7ae6668f60290e52f1cc"
+  },
+  {
     "version": "0.6.1",
     "date": "2026-12-29",
     "status": "release",

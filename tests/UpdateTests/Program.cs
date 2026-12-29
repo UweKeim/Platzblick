@@ -6,7 +6,23 @@ using System.Text.Json;
 using Microsoft.Win32;
 using Platzblick;
 
-if (args is [var path, "--updated", var id])
+if (args is ["--install-update", var keyId])
+{
+    Environment.ExitCode = await UpdateHandoff.RunAsync(Guid.ParseExact(keyId, "N"), new HandoffTests());
+    return;
+}
+if (args is ["--explorer"])
+{
+    try { await HandoffTests.Test(true); }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine(ex);
+        Environment.ExitCode = ex.HResult;
+    }
+    return;
+}
+
+if (args is [var path, "--updated" or "--updated-admin", var id])
 {
     if (path == "exit") return;
     if (path == "timeout") { await Task.Delay(10000); return; }
@@ -20,6 +36,7 @@ if (args is [var path, "--updated", var id])
 
 bool live = args is ["--live", _];
 if (args.Length != 0 && !live) throw new ArgumentException();
+if (!live) await HandoffTests.Test(false);
 var source = live ? Path.GetFullPath(args[1]) : Path.Join(AppContext.BaseDirectory, "Platzblick.exe");
 var previous = VersionOf(source);
 var root = Directory.CreateTempSubdirectory("Platzblick Update ä ").FullName;
@@ -90,7 +107,7 @@ finally
 
 Process Launch(ProcessStartInfo command)
 {
-    Check(command.FileName == target && command.ArgumentList[1] == "--updated", "Programm und Argumente");
+    Check(command.FileName == target && command.ArgumentList[1] == (live ? "--updated" : "--updated-admin"), "Programm und Argumente");
     command.CreateNoWindow = true;
     launched = Process.Start(command)!;
     return Process.GetProcessById(launched.Id);
@@ -118,7 +135,7 @@ async Task Scenarios(RegistryKey key, Process worker)
     using var http = new HttpClient(network);
     var client = new UpdateClient
     {
-        Http = http, Target = target, Registration = registration, Current = previous,
+        ReturnToAdmin = true, Http = http, Target = target, Registration = registration, Current = previous,
         PublicKey = Convert.ToBase64String(certificate.ExportSubjectPublicKeyInfo()),
         AvailableSpace = _ => space,
         StartupTimeout = TimeSpan.FromSeconds(4), Start = Launch
@@ -200,6 +217,14 @@ async Task Scenarios(RegistryKey key, Process worker)
     await Fail(version: new(100, 0, 0));
     network.Manifest = good;
 
+    Task<int>? helper = null;
+    Task ThroughHelper(Version version, IProgress<int> progress) =>
+        UpdateHandoff.InstallAsync(version, scan, progress, default,
+            id => helper = Task.Run(() => UpdateHandoff.RunAsync(id, client)), TimeSpan.FromSeconds(10));
+    await Reject(() => ThroughHelper(new Version(100, 0, 0), new Track(_ => { })));
+    Check(await helper! == 1, "Helfer verwirft geänderte Version");
+    Intact();
+
     await Fail("exit");
     Check(launched?.HasExited == true, "Start abgebrochen");
     launched!.Dispose();
@@ -212,7 +237,12 @@ async Task Scenarios(RegistryKey key, Process worker)
     {
         key.SetValue("InstallLocation", installed ? root : scan);
         var values = new List<int>();
-        await client.InstallAsync(next, scan, new Track(values.Add), default);
+        if (installed)
+        {
+            await ThroughHelper(next, new Track(values.Add));
+            Check(await helper! == 0, "Installation über Helfer");
+        }
+        else await client.InstallAsync(next, scan, new Track(values.Add), default);
         Check(values.Count > 1 && values.SequenceEqual(values.Distinct().Order()) && values.Last() == 100,
             "Fortschritt");
         Check(File.ReadAllText(Path.Join(scan, "started")) == target && File.ReadAllBytes(target).SequenceEqual(package),
