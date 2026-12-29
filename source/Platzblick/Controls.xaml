@@ -89,6 +89,17 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <Style x:Key="MenuSeparator" TargetType="Separator">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsEnabled" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Separator">
+                    <Border Background="{DynamicResource Line}" Height="1" Margin="8,4"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <Style TargetType="MenuItem">
         <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
         <Setter Property="Template">

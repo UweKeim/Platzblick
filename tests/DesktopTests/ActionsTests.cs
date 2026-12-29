@@ -23,10 +23,10 @@ static partial class Program
         original.Show();
         await Until(() => original.Current?.Scanning == false, "Normaler Start");
         Check(original.Title == $"Platzblick {MainWindow.CurrentVersion}", "Normaler Fenstertitel");
-        Choose(MenuItemAt(original, 1));
+        Choose(MenuCommand(original, "OpenAdmin"));
         var request = await launch.Task.WaitAsync(Limit);
         Check(request.ArgumentList is [var path, "--ready", _] && path == root && request.Verb == "runas" &&
-            request.UseShellExecute && !MenuItemAt(original, 1).IsEnabled, "Rechte und Mehrfachstart");
+            request.UseShellExecute && !MenuCommand(original, "OpenAdmin").IsEnabled, "Rechte und Mehrfachstart");
         var id = Guid.ParseExact(request.ArgumentList[2], "N");
         var normal = new MainWindow(root, Prepared(settings), settings) { Elevated = false, ShowActivated = false };
         normal.ConfirmStartup(id);
@@ -38,7 +38,7 @@ static partial class Program
         admin.ConfirmStartup(id);
         admin.Show();
         await Until(() => !original.IsVisible && admin.IsVisible && admin.Current?.Root.Name == root, "Übergabe");
-        Check(admin.Title == $"Platzblick {MainWindow.CurrentVersion} · Administrator" && !MenuItemAt(admin, 1).IsEnabled, "Administratortitel");
+        Check(admin.Title == $"Platzblick {MainWindow.CurrentVersion} · Administrator" && !MenuCommand(admin, "Elevated").IsEnabled, "Administratortitel");
         admin.Close();
         Console.WriteLine("Simulierter Rechtewechsel mit echter Fensterübernahme, Bereitschaft und Titel geprüft.");
     }

@@ -29,6 +29,7 @@ static partial class Program
                     await Pages(temp);
                     await LiveTree(temp);
                     await FrameQueue(temp);
+                    await MenuGroups(temp);
                     await Navigation(temp);
                     await Recycling(temp);
                     await PermanentActions(temp);
@@ -42,6 +43,7 @@ static partial class Program
                 }
                 else if (args is ["--measure", var exe, var runs]) Environment.ExitCode = await LaunchMetrics(temp, exe, int.Parse(runs));
                 else if (args is ["--processes", var appPath]) await ProcessStarts(temp, appPath);
+                else if (args is ["--menu"]) await MenuGroups(temp);
                 else if (args is ["--columns"]) await ColumnTests(temp);
                 else if (args is ["--windows"]) await InstanceTests(temp);
                 else if (args is ["--queue"]) await FrameQueue(temp);
@@ -63,7 +65,7 @@ static partial class Program
             finally
             {
                 foreach (var window in app.Windows.Cast<Window>().ToArray()) window.Close();
-                Directory.Delete(temp, true);
+                await RemoveMeasurementFolder(temp);
                 app.Shutdown();
             }
         };
@@ -194,11 +196,12 @@ static partial class Program
         }
     }
 
-    static void Snapshot(MainWindow window, string name, double factor = 1)
+    static void Snapshot(MainWindow window, string name, double factor = 1) => Snapshot(window.Body, name, factor);
+
+    static void Snapshot(FrameworkElement control, string name, double factor)
     {
         var output = Path.GetFullPath("artifacts/test");
         Directory.CreateDirectory(output);
-        var control = window.Body;
         var image = new RenderTargetBitmap((int)Math.Ceiling(control.ActualWidth * factor),
             (int)Math.Ceiling(control.ActualHeight * factor), 96 * factor, 96 * factor, PixelFormats.Pbgra32);
         var visual = new DrawingVisual();

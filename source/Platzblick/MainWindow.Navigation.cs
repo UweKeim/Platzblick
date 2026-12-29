@@ -35,19 +35,23 @@ public partial class MainWindow
     void OpenMenu(object sender, RoutedEventArgs e)
     {
         var menu = Menu(Hamburger);
+        menu.Resources[MenuItem.SeparatorStyleKey] = FindResource("MenuSeparator");
         menu.Placement = PlacementMode.Custom;
         menu.CustomPopupPlacementCallback = (popup, button, _) =>
         [
             new(new Point(button.Width - popup.Width, button.Height + 4), PopupPrimaryAxis.Horizontal),
             new(new Point(button.Width - popup.Width, -popup.Height - 4), PopupPrimaryAxis.Horizontal)
         ];
-        AddItem(menu, T("Settings"), () => ShowPage(Settings), icon: "\uE713", shortcut: T("SettingsKey"));
+        AddItem(menu, T("NewWindow"), NewWindow, icon: "\uE78B", shortcut: T("NewWindowKey")).IsEnabled = !launching && !installing;
         AddItem(menu, T(Elevated ? "Elevated" : "OpenAdmin"), OpenElevated, icon: "\uEA18").IsEnabled = !Elevated && !launching && !installing;
-        AddItem(menu, T("About"), () => ShowPage(About), icon: "\uE946", shortcut: "F1");
+        menu.Items.Add(new Separator());
+        AddItem(menu, T("Settings"), () => ShowPage(Settings), icon: "\uE713", shortcut: T("SettingsKey"));
         if (updateClient != null)
             AddItem(menu, T("CheckUpdates"), () => CheckUpdates(false), icon: "\uE895").IsEnabled = updateRequest == null;
+        menu.Items.Add(new Separator());
         AddItem(menu, T("FeedbackMenu"), () => ShowPage(Feedback), icon: "\uED15");
-        AddItem(menu, T("NewWindow"), NewWindow, icon: "\uE78B", shortcut: T("NewWindowKey")).IsEnabled = !launching && !installing;
+        AddItem(menu, T("About"), () => ShowPage(About), icon: "\uE946", shortcut: "F1");
+        menu.Items.Add(new Separator());
         AddItem(menu, T("Exit"), Close, icon: "\uE711");
         menu.IsOpen = true;
     }

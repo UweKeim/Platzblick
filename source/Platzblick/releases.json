@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.9.1",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Ein übersichtlicheres Hauptmenü",
+      "en": "A clearer main menu"
+    },
+    "summary": {
+      "de": "Fenster, Einstellungen und Hilfe sind jetzt im Menü gruppiert.",
+      "en": "The menu now groups window commands, settings and help."
+    },
+    "changes": [
+      {
+        "id": "menu-groups",
+        "category": "view",
+        "de": "Die ersten beiden Befehle öffnen ein neues Fenster oder starten Platzblick als Administrator. Die Einstellungen stehen bei der Updateprüfung, „Über Platzblick“ direkt vor „Beenden“.",
+        "en": "The first two commands open a new window or run Platzblick as administrator. Settings is next to the update check, and About Platzblick is just above Exit."
+      },
+      {
+        "id": "update-download-purpose",
+        "category": "setup",
+        "de": "Platzblick kennzeichnet den Download eines Updates, damit der Server ihn getrennt von direkten Downloads zählen kann. Die Kennzeichnung enthält keine Benutzer- oder Gerätekennung.",
+        "en": "Platzblick marks update downloads so the server can count them separately from direct downloads. The marker contains no user or device ID."
+      }
+    ],
+    "reviewed": "5ae284886e4b11d23c93d0bc6a9f88b767252172f3935308c2b7a6f24becdd75"
+  },
+  {
     "version": "0.9.0",
     "date": "2026-12-29",
     "status": "release",

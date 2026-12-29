@@ -38,7 +38,7 @@ static partial class Program
 
         w.Show();
         await Until(() => w.Current?.Watching == true, "Scan für Feedback");
-        var feedbackMenu = MenuItemAt(w, 4);
+        var feedbackMenu = MenuCommand(w, "FeedbackMenu");
         w.Start(root);
         Choose(feedbackMenu);
         Check(w.Feedback.Visibility == Visibility.Visible && w.Current == null, $"Feedback während des Scans {w.Feedback.Visibility} {w.Current?.Scanning}");
@@ -55,7 +55,7 @@ static partial class Program
             w.Width = narrow ? 580 : 1050;
             w.Height = narrow ? 510 : 760;
             w.Apply(new(narrow ? Scheme.Dark : Scheme.Light, narrow ? 160 : 100, en ? UiLanguage.English : UiLanguage.German));
-            var item = MenuItemAt(w, 4);
+            var item = MenuCommand(w, "FeedbackMenu");
             Check((string)item.Header == (en ? "Give feedback…" : "Feedback geben …"), "Feedbackmenü");
             Choose(item);
             Press(w.PublicMode);
@@ -108,12 +108,8 @@ static partial class Program
         w.Close();
         var local = new MainWindow(root, null, settings) { ShowActivated = false };
         local.Show();
-        Press(local.Hamburger);
-        var menu = local.Hamburger.ContextMenu!;
-        Check(menu.Items.Count == 6 && ((MenuItem)menu.Items[3]).Header.ToString() == TextExtension.T("FeedbackMenu") &&
-            ((MenuItem)menu.Items[4]).Header.ToString() == TextExtension.T("NewWindow"),
+        Check(MenuCommand(local, "FeedbackMenu").IsEnabled && MenuCommand(local, "NewWindow").IsEnabled,
             "Feedback auch ohne Updateprüfung");
-        menu.IsOpen = false;
         local.Close();
         await local.Saving;
         Console.WriteLine("Feedback DE/EN, Formulare, Datenschutz, Browserfehler, Zoom, Tab und laufender Scan geprüft.");

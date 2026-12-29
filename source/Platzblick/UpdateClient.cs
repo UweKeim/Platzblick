@@ -110,7 +110,9 @@ internal sealed class UpdateClient : IUpdateClient
         limit.CancelAfter(TimeSpan.FromMinutes(10));
         token = limit.Token;
         var url = $"{Site}download/Platzblick-{info.Version}-x64.exe";
-        using var response = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
+        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+        request.Headers.Add("X-Platzblick-Purpose", "update");
+        using var response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token);
         if (response.StatusCode != HttpStatusCode.OK ||
             response.Content.Headers.ContentLength is long length && length != info.Size)
             throw new InvalidDataException();

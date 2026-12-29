@@ -118,7 +118,7 @@ static partial class Program
             Check(w.Diagnostics.IsChecked == (enabled && saved), "Wirksame Einstellung");
         }
 
-        Choose(MenuItemAt(w, 0));
+        Choose(MenuCommand(w, "Settings"));
         Check(w.Diagnostics.IsChecked == false, "Alte Profile ohne Protokollierung");
         using (File.Open(file, FileMode.Open, FileAccess.Read, FileShare.None)) await Toggle(true, false);
         w.RecordError(ErrorArea.Scan);
@@ -137,7 +137,7 @@ static partial class Program
             Press(w.CancelRecycle);
         }
         Check(File.Exists(row.FullPath) && w.ShowLog.Visibility == Visibility.Visible, "Löschfehler ohne Datenverlust");
-        Choose(MenuItemAt(w, 4));
+        Choose(MenuCommand(w, "FeedbackMenu"));
         await Until(() => w.PrivateOptions.Children.Count >= 5, "Zusätzliche Angaben");
         await w.LoadImage(Path.Join(temp, "Geheim.png"));
         Check(w.ShowLog.IsVisible && !w.LogOptions.IsVisible, "Bildfehler protokolliert");
@@ -184,7 +184,7 @@ static partial class Program
         await Until(() => w.SendFeedback.IsVisible, "Abbruch mit Protokoll");
         Check(w.AttachLog.IsChecked == true && w.LogPreview.Text == preview, "Ausschnitt nach Abbruch unverändert");
         Press(w.Back);
-        Choose(MenuItemAt(w, 4));
+        Choose(MenuCommand(w, "FeedbackMenu"));
         Check(w.AttachLog.IsChecked == true && w.LogPreview.Text == preview, "Dieselbe private Meldung wieder geöffnet");
         handler.Block = false;
         Press(w.SendFeedback);
@@ -202,7 +202,7 @@ static partial class Program
         Press(w.ShowLog);
         w.AttachLog.IsChecked = true;
         Press(w.Back);
-        Choose(MenuItemAt(w, 0));
+        Choose(MenuCommand(w, "Settings"));
         await Toggle(false);
         Check(!UpdateSettings.Read(settings).Diagnostics && w.ShowLog.Visibility == Visibility.Collapsed, "Deaktivierung gespeichert");
         w.Close();
@@ -238,7 +238,7 @@ static partial class Program
             await Until(() => w.Current?.Watching == true, "Privater Entwurf");
             var lang = en ? UiLanguage.English : UiLanguage.German;
             w.Apply(new(Scheme.Light, 100, lang));
-            Choose(MenuItemAt(w, 4));
+            Choose(MenuCommand(w, "FeedbackMenu"));
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             Check(w.PrivateForm.IsVisible && !w.PublicForm.IsVisible && handler.Gets == 0, "Privat und ohne Netz starten");
             Check(w.FeedbackMessage.MoveFocus(new(FocusNavigationDirection.Next)) && w.FeedbackEmail.IsFocused, "Eingaben per Tab");
@@ -304,7 +304,7 @@ static partial class Program
             handler.Block = false;
             Check(handler.Posts.Count == 1 && w.Preview.Source != null && w.FeedbackEmail.Text == email, "Entwurf erhalten");
             Press(w.Back);
-            Choose(MenuItemAt(w, 4));
+            Choose(MenuCommand(w, "FeedbackMenu"));
             async Task Submit(int code, string key, string body = FeedbackHandler.Receipt)
             {
                 handler.Code = code;
@@ -366,7 +366,7 @@ static partial class Program
             };
             window.Show();
             await Until(() => window.Current?.Watching == true, "Ohne Katalog");
-            Choose(MenuItemAt(window, 4));
+            Choose(MenuCommand(window, "FeedbackMenu"));
             window.FeedbackMessage.Text = "Suchfilter search filter";
             await Until(() => handler.Gets == 1, "Katalog angefragt");
             Press(window.SendFeedback);

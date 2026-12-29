@@ -66,7 +66,7 @@ static partial class Program
         }
         async Task Set(MainWindow window, bool value)
         {
-            Choose(MenuItemAt(window, 0));
+            Choose(MenuCommand(window, "Settings"));
             window.AlwaysAdmin.IsChecked = value;
             window.AlwaysAdmin.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
             await Until(() => window.AlwaysAdmin.IsEnabled, "Einstellung gespeichert");
@@ -182,13 +182,8 @@ static partial class Program
         selfBuilt.Show();
         await Until(() => selfBuilt.Welcome.IsVisible && selfBuilt.Current?.Watching == true, "Einführung im Eigenbau");
         Press(selfBuilt.Continue);
-        Press(selfBuilt.Hamburger);
-        var menu = selfBuilt.Hamburger.ContextMenu!;
-        Check(!menu.Items.OfType<MenuItem>().Any(item => Equals(item.Header, TextExtension.T("CheckUpdates"))) &&
-            !selfBuilt.UpdateBar.IsVisible, "Kein offizielles Update im Eigenbau");
-        var settingsItem = (MenuItem)menu.Items[0];
-        menu.IsOpen = false;
-        Choose(settingsItem);
+        Check(!selfBuilt.UpdateBar.IsVisible, "Kein offizielles Update im Eigenbau");
+        Choose(MenuCommand(selfBuilt, "Settings"));
         Check(selfBuilt.Settings.IsVisible && !selfBuilt.AutomaticUpdates.IsVisible, "Update-Einstellung im Eigenbau");
         selfBuilt.Close();
         await selfBuilt.Saving;
@@ -221,7 +216,7 @@ static partial class Program
         w.Width = w.MinWidth;
         w.Height = w.MinHeight;
         await Ready(w);
-        await Until(() => client.Checks == 2 && MenuItemAt(w, 3).IsEnabled, "Tägliche Suche auch als Administrator");
+        await Until(() => client.Checks == 2 && MenuCommand(w, "CheckUpdates").IsEnabled, "Tägliche Suche auch als Administrator");
         Check(w.WhatsNew.IsVisible && !w.Welcome.IsVisible && w.NewsChanges.Text.Contains(firstChange.GetProperty("en").GetString()!) &&
             w.PageTitle.Text.Contains(MainWindow.CurrentVersion.ToString()) && client.Checks == 2, "Bestand und Administratorstart");
         CheckHeadings(w, "en", "What’s new in this version");
@@ -231,7 +226,7 @@ static partial class Program
         Check(launched!.FileName == "https://platzblick.uwe.co/en/releases/#v" + MainWindow.CurrentVersion, "Englischer Link");
         Press(w.Continue);
         client.Check = _ => Task.FromResult<Version?>(next);
-        Choose(MenuItemAt(w, 3));
+        Choose(MenuCommand(w, "CheckUpdates"));
         await Until(() => w.InstallUpdate.IsVisible && w.InstallUpdate.ToolTip.ToString()!.Contains("administrator") && w.InstallUpdate.IsEnabled, "Erhöhter Hinweis");
         Check(w.InstallUpdate.IsVisible && client.Installs == 0 && standard.Installs == 0, "Angebot ohne Installation");
         Check(w.Rows.ActualHeight > 30, "Erhöhtes Angebot lässt Platz für die Liste");
@@ -262,7 +257,7 @@ static partial class Program
         Snapshot(w, "Neu");
         Press(w.Continue);
         Check(w.InstallUpdate.IsVisible && client.Checks == 3, "Gespeichertes Angebot");
-        Choose(MenuItemAt(w, 0));
+        Choose(MenuCommand(w, "Settings"));
         w.AutomaticUpdates.IsChecked = false;
         w.AutomaticUpdates.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
         Check(await w.Saving, "Abschalten gespeichert");
@@ -275,27 +270,27 @@ static partial class Program
         foreach (var response in new Version?[] { null, new(0, 1, 0), MainWindow.CurrentVersion })
         {
             client.Check = _ => Task.FromResult(response);
-            Choose(MenuItemAt(w, 3));
-            await Until(() => w.UpdateText.Text == "Platzblick ist aktuell." && MenuItemAt(w, 3).IsEnabled, "Kein Update");
+            Choose(MenuCommand(w, "CheckUpdates"));
+            await Until(() => w.UpdateText.Text == "Platzblick ist aktuell." && MenuCommand(w, "CheckUpdates").IsEnabled, "Kein Update");
             Press(w.DismissUpdate);
             Check(!w.UpdateBar.IsVisible, "Hinweis geschlossen");
         }
         foreach (var error in new Exception[] { new IOException(), new TaskCanceledException(), new InvalidDataException() })
         {
             client.Check = _ => Task.FromException<Version?>(error);
-            Choose(MenuItemAt(w, 3));
+            Choose(MenuCommand(w, "CheckUpdates"));
             Check(w.UpdateText.Text.Contains("nicht geprüft") && !w.InstallUpdate.IsVisible, "Fehlgeschlagene Prüfung");
         }
         var checks = client.Checks;
         client.Check = async token => { await Task.Delay(-1, token); return null; };
-        Choose(MenuItemAt(w, 3));
-        Choose(MenuItemAt(w, 3));
+        Choose(MenuCommand(w, "CheckUpdates"));
+        Choose(MenuCommand(w, "CheckUpdates"));
         Check(client.Checks == checks + 1 && w.UpdateText.Text.Contains("Suche"), "Laufende Prüfung");
         Press(w.DismissUpdate);
-        await Until(() => !w.UpdateBar.IsVisible && MenuItemAt(w, 3).IsEnabled, "Prüfung abgebrochen");
+        await Until(() => !w.UpdateBar.IsVisible && MenuCommand(w, "CheckUpdates").IsEnabled, "Prüfung abgebrochen");
 
         client.Check = _ => Task.FromResult<Version?>(next);
-        Choose(MenuItemAt(w, 3));
+        Choose(MenuCommand(w, "CheckUpdates"));
         await Until(() => w.InstallUpdate.IsVisible && w.InstallUpdate.IsEnabled, "Angebot nach Fehler");
         w.Start(path);
         w.Width = w.MinWidth;
@@ -368,7 +363,7 @@ static partial class Program
         await Ready(w);
         Check(!await w.Saving && w.Welcome.IsVisible && w.Status.Text.Contains("gespeichert"), "Schreibfehler und weiterlaufender Scan");
         Press(w.Continue);
-        Choose(MenuItemAt(w, 0));
+        Choose(MenuCommand(w, "Settings"));
         w.AlwaysAdmin.IsChecked = true;
         w.AlwaysAdmin.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
         await Until(() => w.AlwaysAdmin.IsEnabled && w.AlwaysAdmin.IsChecked == false, "Keine falsche Bestätigung bei Schreibfehler");

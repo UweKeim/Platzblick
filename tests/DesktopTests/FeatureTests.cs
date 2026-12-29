@@ -4,6 +4,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
 using Platzblick;
 using Platzblick.Core;
@@ -32,14 +33,94 @@ static partial class Program
         Check(KeyDown(cancel, key) && !window.RecyclePanel.IsVisible, "Abbrechen per " + key);
     }
 
-    static MenuItem MenuItemAt(MainWindow window, int index)
+    static ContextMenu MainMenu(MainWindow window)
     {
         Press(window.Hamburger);
         var menu = window.Hamburger.ContextMenu!;
-        Check(menu.IsOpen && menu.Items.Count == 7, "Hauptmenü");
-        var item = (MenuItem)menu.Items[index];
+        Check(menu.IsOpen, "Hauptmenü");
+        return menu;
+    }
+
+    static MenuItem MenuCommand(MainWindow window, string key)
+    {
+        var menu = MainMenu(window);
+        var item = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, TextExtension.T(key)));
         menu.IsOpen = false;
         return item;
+    }
+
+    static async Task MenuGroups(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Hauptmenü")).FullName;
+        var prefs = Path.Join(temp, "Menü.txt");
+        var client = Prepared(prefs);
+        var reply = new TaskCompletionSource<Version?>();
+        client.Check = _ => reply.Task;
+
+        foreach (bool elevated in new[] { false, true })
+        foreach (bool updates in new[] { true, false })
+        {
+            var window = new MainWindow(root, updates ? client : null, prefs) { ShowActivated = false, Elevated = elevated };
+            window.Show();
+            await Until(() => window.Current?.Watching == true, "Menüfenster bereit");
+
+            var admin = elevated ? "Elevated" : "OpenAdmin";
+            List<string?> keys = ["NewWindow", admin, null, "Settings"];
+            if (updates) keys.Add("CheckUpdates");
+            keys.AddRange([null, "FeedbackMenu", "About", null, "Exit"]);
+            foreach (var (theme, language, zoom, screenshot) in new[]
+            {
+                (Scheme.Dark, UiLanguage.German, 100, "Menue-Dunkel"),
+                (Scheme.Light, UiLanguage.English, 100, "Menu-Light"),
+                (Scheme.Dark, UiLanguage.German, 160, "Menue-160")
+            })
+            {
+                window.Width = zoom == 160 ? window.MinWidth : 1050;
+                window.Height = zoom == 160 ? window.MinHeight : 700;
+                window.Apply(new(theme, zoom, language));
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                var menu = MainMenu(window);
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                var entries = menu.Items.Cast<object>().Select(item => item switch
+                {
+                    MenuItem entry => entry.Header as string ?? "",
+                    Separator => null,
+                    _ => ""
+                });
+                Check(entries.SequenceEqual(keys.Select(key => key == null ? null : TextExtension.T(key))),
+                    $"Menügruppen und Reihenfolge ({elevated}, {updates}, {language}, {zoom} %)");
+                Check(menu.Items.OfType<MenuItem>().Single(entry => Equals(entry.Header, TextExtension.T(admin))).IsEnabled == !elevated,
+                    "Administratoraktion nur im Standardfenster");
+                foreach (var separator in menu.Items.OfType<Separator>())
+                {
+                    var child = VisualTreeHelper.GetChildrenCount(separator) == 1 ? VisualTreeHelper.GetChild(separator, 0) : null;
+                    var line = child as Border;
+                    Check(separator.IsVisible && !separator.IsEnabled && !separator.Focusable &&
+                        line is { ActualHeight: > 0, Background: SolidColorBrush brush } &&
+                        brush.Color == ((SolidColorBrush)window.Resources["Line"]).Color,
+                        $"Sichtbarer, themengerechter Menütrenner ({line?.ActualHeight}, {line?.Background}, {window.Resources["Line"]})");
+                }
+                Point origin = window.PointToScreen(new(0, 0));
+                Point corner = window.PointToScreen(new(window.ActualWidth, window.ActualHeight));
+                Point start = menu.PointToScreen(new(0, 0));
+                Point end = menu.PointToScreen(new(menu.ActualWidth, menu.ActualHeight));
+                Check(start.X >= origin.X - 1 && end.X <= corner.X + 1 && start.Y >= origin.Y - 1 && end.Y <= corner.Y + 1,
+                    $"Menü vollständig im Fenster bei {zoom} % ({start}–{end})");
+                if (!elevated && updates) Snapshot(menu, screenshot, 1.5);
+                menu.IsOpen = false;
+            }
+            if (!elevated && updates)
+            {
+                Choose(MenuCommand(window, "CheckUpdates"));
+                await Until(() => client.Checks == 1, "Manuelle Updateprüfung");
+                Check(!MenuCommand(window, "CheckUpdates").IsEnabled, "Menüeintrag während der Prüfung deaktiviert");
+                reply.SetResult(null);
+                await Until(() => MenuCommand(window, "CheckUpdates").IsEnabled, "Menüeintrag nach Abschluss wieder aktiv");
+            }
+            window.Close();
+            await window.Saving;
+        }
+        Console.WriteLine("Menügruppen für beide Sprachen, Farben, Zoomstufen, Rechte und Updatequellen geprüft.");
     }
 
     static void Choose(MenuItem item) => item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
@@ -151,24 +232,9 @@ static partial class Program
             }
         };
         window.Show();
-        foreach (var (width, zoom) in new[] { (1050, 100), (580, 160) })
-        {
-            window.Width = width;
-            window.Apply(new(Scheme.Dark, zoom));
-            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
-            Press(window.Hamburger);
-            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
-            var menu = window.Hamburger.ContextMenu!;
-            var left = window.PointToScreen(new(0, 0)).X;
-            var right = window.PointToScreen(new(window.ActualWidth, 0)).X;
-            var start = menu.PointToScreen(new(0, 0)).X;
-            var end = menu.PointToScreen(new(menu.ActualWidth, 0)).X;
-            menu.IsOpen = false;
-            Check(start >= left - 1 && end <= right + 1, $"Menü außerhalb des Fensters bei {zoom} % ({left}..{right}, {start}..{end})");
-        }
         window.Width = 1050;
         window.Apply(new());
-        Choose(MenuItemAt(window, 0));
+        Choose(MenuCommand(window, "Settings"));
         await Until(() => window.Settings.IsVisible && window.Current?.Scanning == false, "Navigation mit Scan");
         var worker = window.WorkerId;
         Press(window.LightMode);
@@ -193,21 +259,21 @@ static partial class Program
         window.Height = 700;
         window.Toggle((Row)window.Rows.Items[0]);
         await Until(() => ((Row)window.Rows.Items[0]).Expanded, "Aufklappen vor Unterseite");
-        Choose(MenuItemAt(window, 0));
+        Choose(MenuCommand(window, "Settings"));
         Check(KeyDown(window, Key.Escape) && window.Browser.IsVisible && ((Row)window.Rows.Items[0]).Expanded,
             "Esc muss zum selben Baum zurückkehren");
-        Choose(MenuItemAt(window, 1));
+        Choose(MenuCommand(window, "OpenAdmin"));
         await Until(() => window.Status.Text.Contains("abgebrochen"), "UAC-Abbruch");
         Check(launched is { Verb: "runas", UseShellExecute: true } && launched.ArgumentList[0] == root && launched.ArgumentList[1] == "--ready",
             "Unverändertes Startziel");
-        Choose(MenuItemAt(window, 1));
+        Choose(MenuCommand(window, "OpenAdmin"));
         await Until(() => window.Status.Text.Contains("fehlgeschlagen"), "Startfehler");
-        Choose(MenuItemAt(window, 1));
+        Choose(MenuCommand(window, "OpenAdmin"));
         await Until(() => Volatile.Read(ref calls) == 3 && window.Status.Text.Contains("nicht gemeldet"), "Start ohne Rückmeldung");
         window.Search.Text = "Aufnahmen";
         await Until(() => window.Rows.Items.Count == 1, "Suche");
         window.Rows.SelectedIndex = 0;
-        Choose(MenuItemAt(window, 2));
+        Choose(MenuCommand(window, "About"));
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         Check(window.About.IsVisible && window.VersionText.Text.Contains(typeof(MainWindow).Assembly.GetName().Version!.ToString(3)), "Version");
         Snapshot(window, "Info");
@@ -221,11 +287,11 @@ static partial class Program
         KeyDown(window, Key.F1);
         Check(window.About.IsVisible, "F1");
         KeyDown(window, Key.Escape);
-        Choose(MenuItemAt(window, 6));
+        Choose(MenuCommand(window, "Exit"));
         Check(!window.IsVisible, "Beenden");
         var elevated = new MainWindow(root, Prepared(prefs), prefs) { ShowActivated = false, Elevated = true };
         elevated.Show();
-        Check(!MenuItemAt(elevated, 1).IsEnabled, "Bereits erhöht");
+        Check(!MenuCommand(elevated, "Elevated").IsEnabled, "Bereits erhöht");
         elevated.Close();
         Console.WriteLine("Hauptmenü, Seiten, Einstellungen, Versionsanzeige, Link und simulierter UAC-Start geprüft.");
     }

@@ -50,7 +50,7 @@ static partial class Program
         var first = OpenWindow(path);
         await Ready(first);
         var pid = first.WorkerId;
-        var menu = MenuItemAt(first, 5);
+        var menu = MenuCommand(first, "NewWindow");
         Check((string)menu.Header == "Neues Fenster" && menu.InputGestureText == "Strg+N", "Menüeintrag");
         Choose(menu);
         await Until(() => { lock (launches) return launches.Count == 1; }, "Neues Fenster per Menü");
@@ -136,7 +136,7 @@ static partial class Program
         client.Check = _ => Task.FromResult<Version?>(next);
         foreach (var w in new[] { first, second })
         {
-            Choose(MenuItemAt(w, 3));
+            Choose(MenuCommand(w, "CheckUpdates"));
             await Until(() => w.InstallUpdate.IsVisible && w.InstallUpdate.IsEnabled, "Update gefunden");
             Press(w.InstallUpdate);
             Check(w.UpdateText.Text.Contains("anderen Platzblick") && w.InstallUpdate.IsEnabled, "Hinweis und Wiederholung");

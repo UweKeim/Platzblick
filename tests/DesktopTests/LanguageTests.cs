@@ -43,7 +43,7 @@ static partial class Program
         var worker = window.WorkerId;
         string? SizeText() => Child<TextBlock>(window.Rows.ItemContainerGenerator.ContainerFromIndex(0), "RowSize")?.Text;
         Check(SizeText() == "1,5 KB" && window.Bytes.Text == "1,5 KB", "Deutsche Größenangabe");
-        Choose(MenuItemAt(window, 0));
+        Choose(MenuCommand(window, "Settings"));
         Press(window.EnglishLanguage);
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         Check(window.PageTitle.Text == "Settings" && window.DriveLabel.Text == "Drive" &&
@@ -59,7 +59,7 @@ static partial class Program
             (window.Rows.SelectedItem as Row)?.FullPath == path, "Aktive Ansicht beibehalten");
         Check(window.Bytes.Text == "1.5 KB" && SizeText() == "1.5 KB" && window.Status.Text == "Tracking changes" &&
             window.BySize.Content.ToString()!.Contains("Size"), "Englische Ansicht " + SizeText());
-        Check(MenuItemAt(window, 0).InputGestureText == "Ctrl+," && MenuItemAt(window, 6).Header.ToString() == "Exit", "Menü");
+        Check(MenuCommand(window, "Settings").InputGestureText == "Ctrl+," && MenuCommand(window, "Exit").Header.ToString() == "Exit", "Menü");
         Check(window.PrepareRowMenu(), "Kontextmenü");
         var actions = window.Rows.ContextMenu!.Items.Cast<MenuItem>().ToArray();
         Check(actions[^2].InputGestureText == "Del" && actions[^1].InputGestureText == "Shift+Del", "Löschkürzel");
@@ -69,7 +69,7 @@ static partial class Program
             "Warnung vor endgültigem Löschen");
         Press(window.CancelRecycle);
         Check(File.Exists(path) && !window.RecyclePanel.IsVisible, "Abbruch");
-        Choose(MenuItemAt(window, 2));
+        Choose(MenuCommand(window, "About"));
         Check((string)window.SourceLink.Content == "Source code on GitHub" &&
             (string)window.SourceLink.ToolTip == MainWindow.SourceUrl, "Englischer Quelltextlink");
         Check((string)window.History.Content == "Release notes" && (string)window.Project.ToolTip == MainWindow.ProjectUrl &&
@@ -95,7 +95,7 @@ static partial class Program
         Check(window.EmptyMessage.ToolTip?.ToString() == window.Status.Text, "Fehlerhinweis");
         window.Start(path);
         await Until(() => window.Status.Text == "Choose a folder or drive.", "Datei als Scanziel");
-        Choose(MenuItemAt(window, 0));
+        Choose(MenuCommand(window, "Settings"));
         Press(window.GermanLanguage);
         Check(window.PageTitle.Text == "Einstellungen" && window.Status.Text == "Bitte einen Ordner oder ein Laufwerk auswählen." &&
             Share() == "< 0,1 %" && TextExtension.T("FileCount", 1234) == "1.234 Dateien", "Zurück zu Deutsch");
@@ -109,7 +109,7 @@ static partial class Program
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-GB");
             window = Open(root, settings);
             await Until(() => window.Count.Text == "1 file" && window.Current?.Watching == true, "Windows-Vorgabe Englisch");
-            Choose(MenuItemAt(window, 0));
+            Choose(MenuCommand(window, "Settings"));
             Press(window.GermanLanguage);
             Check(window.PageTitle.Text == "Einstellungen", "Deutsch auf englischem System");
             Press(window.SystemLanguage);
@@ -198,8 +198,8 @@ static partial class Program
         var first = Open(root, settings);
         var second = Open(root, settings);
         await Until(() => first.Current?.Watching == true && second.Current?.Watching == true, "Zwei Fenster mit demselben Altprofil");
-        Choose(MenuItemAt(first, 0));
-        Choose(MenuItemAt(second, 0));
+        Choose(MenuCommand(first, "Settings"));
+        Choose(MenuCommand(second, "Settings"));
         Press(first.EnglishLanguage);
         Press(second.Larger);
         Press(first.LightMode);
@@ -232,7 +232,7 @@ static partial class Program
 
         var reopened = Open(root, settings);
         await Until(() => reopened.Current?.Watching == true, "Gemeinsames Profil nach Neustart");
-        Choose(MenuItemAt(reopened, 0));
+        Choose(MenuCommand(reopened, "Settings"));
         Check(reopened.PageTitle.Text == "Einstellungen" &&
             AutomationProperties.GetItemStatus(reopened.GermanLanguage) == TextExtension.T("Selected") &&
             reopened.DarkMode.Background == reopened.Resources["Primary"] && (string)reopened.Zoom.Content == "130 %",

@@ -296,7 +296,10 @@ sealed class Network(string manifest, byte[] bytes) : HttpMessageHandler
     {
         if (Offline) throw new HttpRequestException();
         if (request.Method != HttpMethod.Get || request.Content != null) throw new Exception("Unerwartete Nutzdaten");
-        if (request.RequestUri!.AbsoluteUri == "https://platzblick.uwe.co/update.json")
+        bool manifestRequest = request.RequestUri!.AbsoluteUri == "https://platzblick.uwe.co/update.json";
+        var purpose = request.Headers.TryGetValues("X-Platzblick-Purpose", out var values) ? values.Single() : null;
+        if (purpose != (manifestRequest ? null : "update")) throw new Exception("Nur Paketabrufe als Update kennzeichnen");
+        if (manifestRequest)
             return Task.FromResult(new HttpResponseMessage(Status) { Content = new StringContent(Manifest) });
         if (request.RequestUri.AbsoluteUri != "https://platzblick.uwe.co/download/Platzblick-99.0.0-x64.exe" &&
             request.RequestUri.AbsoluteUri != "https://platzblick.uwe.co/download/Platzblick-100.0.0-x64.exe")
