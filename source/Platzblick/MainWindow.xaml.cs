@@ -181,6 +181,7 @@ public partial class MainWindow : Window
 
     void ClearRows()
     {
+        ClearSkipped();
         ClearComparison();
         Compare.IsEnabled = Largest.IsEnabled = false;
         searchKind = SearchKind.All;
@@ -242,6 +243,7 @@ public partial class MainWindow : Window
         Compare.IsEnabled = false;
         SetRunning(false);
         UpdateStatus();
+        if (inspecting) UpdateSkipActions();
         if (Current == null)
         {
             CancelScan();
@@ -290,7 +292,9 @@ public partial class MainWindow : Window
     void SendRequest()
     {
         pending = false;
-        if (comparison != null)
+        if (inspecting)
+            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, ShowSkipped: true, Locate: jumpPath));
+        else if (comparison != null)
             scan?.Send(new(revision, target, [], "", sort, descending, stopped, Compare: comparison, Refresh: folderRefresh));
         else if (fileFilter != null)
             scan?.Send(new(revision, target, [], Search.Text.Trim(), Order.Size, true, stopped, Filter: fileFilter, Refresh: folderRefresh));
@@ -322,6 +326,12 @@ public partial class MainWindow : Window
         }
         Compare.IsEnabled = LiveReady;
         UpdateStatus();
+        if (inspecting)
+        {
+            RenderSkipped(frame.Skipped);
+            if (jumpPath != null) RevealFolder(jumpPath, frame.Location);
+            return;
+        }
         if (comparison != null)
         {
             Skipped.Text = "";
@@ -373,7 +383,23 @@ public partial class MainWindow : Window
         CheckSelection();
         if (restore?.Selected != null && (Largest.IsKeyboardFocused || Compare.IsKeyboardFocused)) Rows.Focus();
         if (scroll != null && (replace || Math.Abs(scroll.VerticalOffset - offset) > .01)) scroll.ScrollToVerticalOffset(offset);
-        if (opening && Rows.SelectedIndex >= 0 && Rows.Items[Rows.SelectedIndex] is Row { Expanded: true })
+        if (revealPath != null)
+        {
+            var path = revealPath;
+            revealPath = null;
+            if (path == Current.Root.Name)
+            {
+                scroll?.ScrollToHome();
+                Restart.Focus();
+            }
+            else if (Rows.SelectedItem is Row selectedRow && selectedRow.FullPath == path)
+            {
+                Rows.ScrollIntoView(selectedRow);
+                Rows.Focus();
+            }
+            else Notify(T("FolderMissing", Path.GetFileName(path)), true);
+        }
+        else if (opening && Rows.SelectedIndex >= 0 && Rows.Items[Rows.SelectedIndex] is Row { Expanded: true })
         {
             // Auch am unteren Fensterrand muss das erste Kind sichtbar werden.
             int child = Rows.SelectedIndex + 1;
@@ -612,7 +638,12 @@ public partial class MainWindow : Window
     void RefreshFolder(Row row)
     {
         if (!CanRefreshFolder || !row.IsFolder || row.Page != null || !Selected(row)) return;
-        folderRefresh = new(revision + 1, row.FullPath);
+        BeginFolderRefresh(row.FullPath);
+    }
+
+    void BeginFolderRefresh(string path)
+    {
+        folderRefresh = new(revision + 1, path);
         Compare.IsEnabled = false;
         noticeUntil = 0;
         UpdateStatus();
@@ -751,6 +782,13 @@ public partial class MainWindow : Window
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.OemMinus or Key.Subtract) SetZoom(preferences.Zoom - 10);
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.D0 or Key.NumPad0) SetZoom(100);
         else if (Details.IsVisible) return;
+        else if (inspecting && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
+            SkipBackClick(this, e);
+        else if (inspecting && e.Key == Key.F5 && Keyboard.Modifiers == ModifierKeys.Shift)
+        {
+            if (!e.IsRepeat && SkipRetry.IsEnabled && SkipRows.SelectedItem is SkippedRow row && row.Path != Current?.Root.Name)
+                SkipRetryClick(this, e);
+        }
         else if (e.Key == Key.F5 && Keyboard.Modifiers == ModifierKeys.Shift)
         {
             e.Handled = e.IsRepeat;
@@ -758,6 +796,7 @@ public partial class MainWindow : Window
         }
         else if (e.Key == Key.F5) Start(target);
         else if (e.Key == Key.O && Keyboard.Modifiers == ModifierKeys.Control) Browse(this, e);
+        else if (inspecting) return;
         else if (comparison != null && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
             CompareBackClick(this, e);
         else if (comparison != null) return;
@@ -863,6 +902,8 @@ public partial class MainWindow : Window
         Hint.Text = T(width < 445 && compact ? "SearchShort" : fileFilter == null ? "SearchHint" : "FileHint");
         LargestLabel.Visibility = CompareLabel.Visibility = width < 760 ? Visibility.Collapsed : Visibility.Visible;
         bool stacked = width < 580;
+        Resources["SkipReasonWidth"] = stacked ? 0d : 245d;
+        Resources["SkipStacked"] = stacked ? Visibility.Visible : Visibility.Collapsed;
         Resources["CompareNameWidth"] = stacked ? new GridLength(0) : new GridLength(1.7, GridUnitType.Star);
         Resources["CompareNameRow"] = stacked ? 0 : 1;
         Resources["CompareNameSpan"] = stacked ? 4 : 1;

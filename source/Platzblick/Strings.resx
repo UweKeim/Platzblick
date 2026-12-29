@@ -75,6 +75,24 @@
   <data name="Live" xml:space="preserve"><value>Änderungen werden verfolgt</value></data>
   <data name="Incomplete" xml:space="preserve"><value>Angehalten · Teilergebnis</value></data>
   <data name="Offline" xml:space="preserve"><value>Automatische Aktualisierung aus</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Übersprungene Einträge</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>Betroffene Ordner und Gründe anzeigen</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Zurück zur Liste (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>Keine weiteren Angaben verfügbar.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>Diese Einträge fehlen in den Größenangaben.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>Auszug mit {0:N0} Zeilen. Die Gesamtzahl umfasst alle Einträge.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>Keine Einträge mehr übersprungen.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Anzahl</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Grund</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Offline oder Cloud-Platzhalter</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Verknüpfung</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Zugriff verweigert</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>Nicht mehr vorhanden</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Lesefehler</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>Im Baum anzeigen</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Zum Ordner im Baum springen (Eingabe)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Alles neu scannen</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>Das gesamte Scanziel erneut einlesen (F5)</value></data>
   <data name="Ignored" xml:space="preserve"><value>{0:N0} übersprungen</value></data>
   <data name="Why" xml:space="preserve"><value>Nicht lesbare Einträge, Verknüpfungen und Cloud-Platzhalter werden ausgelassen.</value></data>
   <data name="NoMatches" xml:space="preserve"><value>Keine Treffer</value></data>

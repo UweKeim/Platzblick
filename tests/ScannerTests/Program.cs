@@ -13,6 +13,7 @@ static class Program
         {
             await InvalidTargets(temp);
             await Contents(Directory.CreateDirectory(Path.Join(temp, "Inhalt")).FullName);
+            await SkippedLimit(Directory.CreateDirectory(Path.Join(temp, "Auslassungen")).FullName);
             await Changes(Directory.CreateDirectory(Path.Join(temp, "Live")).FullName);
             await RefreshBranch(Directory.CreateDirectory(Path.Join(temp, "Aktualisieren")).FullName);
             await ConcurrentChanges(Directory.CreateDirectory(Path.Join(temp, "Parallel")).FullName, args.Contains("--stress"), args.Contains("--burst"));
@@ -30,6 +31,54 @@ static class Program
     static void Check(bool success, string message)
     {
         if (!success) throw new InvalidOperationException(message);
+    }
+
+    static void CheckSkipped(Snapshot snapshot, params SkippedRow[] expected)
+    {
+        var report = SkippedReport.Build(snapshot.Root, default);
+        Check(!report.Truncated && report.Total == snapshot.Root.Skipped && report.Total == expected.Sum(r => r.Count)
+            && report.Rows.SequenceEqual(expected), $"Auslassungen falsch: {string.Join(", ", report.Rows.AsEnumerable())}");
+    }
+
+    static async Task SkippedLimit(string root)
+    {
+        for (int i = 0; i < 101; i++)
+        {
+            var folder = Directory.CreateDirectory(Path.Join(root, $"Test{i:D3}")).FullName;
+            var file = Path.Join(folder, "nicht anzeigen");
+            File.WriteAllText(file, "x");
+            File.SetAttributes(file, FileAttributes.Offline);
+        }
+        await using var scan = new Scan(root);
+        var snapshot = await scan.Until(s => !s.Scanning);
+        var tree = snapshot.Root;
+        var report = SkippedReport.Build(tree, default);
+        Check(report is { Truncated: true, Total: 101, Rows.Length: 100 }
+            && report.Rows.All(r => r.Count == 1 && r.Reason == SkipReason.Offline && Path.GetDirectoryName(r.Path) == root)
+            && report.Rows.Distinct().Count() == 100
+            && report.Rows.SequenceEqual(SkippedReport.Build(tree, default).Rows), "Begrenzung oder Reihenfolge falsch.");
+        var exactly = tree with { Folders = tree.Folders[..100], Skipped = 100 };
+        Check(SkippedReport.Build(exactly, default) is { Truncated: false, Total: 100, Rows.Length: 100 },
+            "Bei genau 100 Zeilen fälschlich gekürzt.");
+        var deep = tree with { Name = Path.Join(root, string.Join(Path.DirectorySeparatorChar, Enumerable.Repeat(new string('x', 200), 12))) };
+        var reduced = SkippedReport.Build(deep, default);
+        Check(reduced is { Truncated: true, Total: 101, Rows.Length: > 0 and < 100 }
+            && reduced.Rows.Sum(r => r.Path.Length) <= 65536 && reduced.Rows.All(r => Path.GetDirectoryName(r.Path) == deep.Name),
+            "Pfadbudget überschritten oder Pfad abgeschnitten.");
+        try
+        {
+            SkippedReport.Build(tree, new CancellationToken(true));
+            throw new InvalidOperationException("Abbruch bei Auslassungen ignoriert.");
+        }
+        catch (OperationCanceledException) { }
+
+        var empty = new Folder("leer", [], [], 0, 0, 0);
+        var wide = tree with { Folders = [.. Enumerable.Repeat(empty, 200_000), .. tree.Folders] };
+        long start = GC.GetAllocatedBytesForCurrentThread();
+        var rows = SkippedReport.Build(wide, default);
+        long bytes = GC.GetAllocatedBytesForCurrentThread() - start;
+        Check(bytes < 1024 * 1024 && rows.Rows.SequenceEqual(report.Rows), "Zusatzspeicher wächst mit Ordnerbreite.");
+        Console.WriteLine($"Auslassungen: 200.101 Ordner, 101 betroffen, 100 Beispiele, {bytes:N0} B für die Übersicht.");
     }
 
     static async Task InvalidTargets(string root)
@@ -84,6 +133,12 @@ static class Program
         var offline = Path.Join(deep, "offline");
         File.WriteAllText(offline, "abcd");
         File.SetAttributes(offline, FileAttributes.Offline);
+        foreach (var name in new[] { "Platzhalter", "Wolke" })
+        {
+            var path = Path.Join(root, name);
+            File.WriteAllText(path, "x");
+            File.SetAttributes(path, FileAttributes.Offline);
+        }
         var loop = Path.Join(root, "Schleife");
         Junction(root, "Schleife", ".");
         try
@@ -91,7 +146,9 @@ static class Program
             await using var scan = new Scan(root + @"\.\");
             var snapshot = await scan.Until(s => !s.Scanning);
             Check(snapshot.Root.Name == root, "Zielpfad nicht normalisiert.");
-            Check(snapshot.Root is { FileCount: 3, Bytes: size + 3, Skipped: 2 }, $"Summen falsch: {snapshot.Root}");
+            Check(snapshot.Root is { FileCount: 3, Bytes: size + 3, Skipped: 4 }, $"Summen falsch: {snapshot.Root}");
+            CheckSkipped(snapshot, new(root, SkipReason.Offline, 2), new(root, SkipReason.Link, 1),
+                new(deep, SkipReason.Offline, 1));
             var folder = snapshot.Root;
             for (int i = 0; i < 48; i++)
             {
@@ -102,6 +159,7 @@ static class Program
             Snapshot? error = null;
             await Scanner.RunAsync(loop, s => error = s, default).WaitAsync(TimeSpan.FromSeconds(5));
             Check(error is { Error: not null, Watching: false, Root.Skipped: 1 }, "Junction als Ziel verfolgt.");
+            CheckSkipped(error!, new SkippedRow(loop, SkipReason.Link, 1));
             Check(File.GetAttributes(offline).HasFlag(FileAttributes.Offline), "Offline-Attribut verändert.");
         }
         finally
@@ -116,6 +174,7 @@ static class Program
         await using var scan = new Scan(root);
         var empty = await scan.Match(root);
         Check(empty.Root is { Bytes: 0, FileCount: 0 }, "Leerer Ordner.");
+        CheckSkipped(empty);
         var left = Directory.CreateDirectory(Path.Join(root, "links")).FullName;
         var right = Directory.CreateDirectory(Path.Join(root, "rechts")).FullName;
         var file = Path.Join(left, "alt.txt");
@@ -148,9 +207,11 @@ static class Program
         await scan.Match(root);
         var placeholder = Path.Join(left, "anderer Inhalt");
         File.SetAttributes(placeholder, FileAttributes.Offline);
-        await scan.Until(s => s.Root is { FileCount: 0, Skipped: 1 });
+        var skipped = await scan.Until(s => s.Root is { FileCount: 0, Skipped: 1 });
+        CheckSkipped(skipped, new SkippedRow(left, SkipReason.Offline, 1));
         File.SetAttributes(placeholder, FileAttributes.Normal);
-        await scan.Match(root);
+        CheckSkipped(await scan.Match(root));
+        CheckSkipped(skipped, new SkippedRow(left, SkipReason.Offline, 1));
         Directory.Delete(root, true);
         await scan.Until(s => !s.Watching && !s.Scanning && s.Error != null && s.Root.FileCount == 0);
         Console.WriteLine("Erstellen, Vergrößern, Verschieben, Löschen, Ersetzen und Entfernen der Wurzel geprüft.");
@@ -198,6 +259,8 @@ static class Program
             "Ausgelassene Einträge oder Summen im Elternordner falsch.");
         File.SetAttributes(file, FileAttributes.Normal);
         var live = await scan.Match(root);
+        CheckSkipped(live);
+        CheckSkipped(partial, new SkippedRow(deep, SkipReason.Offline, 1));
         Check(live.Refresh == partial.Refresh && original.Root.Bytes == 6 && before.Files.Single().Bytes == 3,
             "Abschlussmeldung verloren oder alte Ansicht verändert.");
 
@@ -206,6 +269,7 @@ static class Program
         {
             Check(!locked.IsInvalid, "Testordner ließ sich nicht sperren.");
             var denied = await scan.Refresh(scope, RefreshStatus.Unavailable);
+            CheckSkipped(denied, new SkippedRow(scope, SkipReason.Other, 1));
             Check(denied.Root is { Bytes: 3, FileCount: 2, Skipped: 1 }, "Gesperrten Ordner vollständig gemeldet.");
         }
         var unlocked = await scan.Refresh(scope, RefreshStatus.Complete);
@@ -253,10 +317,12 @@ static class Program
         await scan.Match(root);
         var unavailable = await scan.Refresh(outside, RefreshStatus.Unavailable,
             () => File.SetAttributes(outside, FileAttributes.Offline));
+        CheckSkipped(unavailable, new SkippedRow(Path.Join(root, "B"), SkipReason.Offline, 1));
         Check(unavailable.Root is { Bytes: 6, Skipped: 1 }, "Offline-Ordner weiter berücksichtigt.");
         File.SetAttributes(outside, FileAttributes.Normal);
         await scan.Match(root);
         var lost = await scan.Refresh(outside, RefreshStatus.Failed, () => Directory.Delete(root, true));
+        CheckSkipped(lost, new SkippedRow(root, SkipReason.Missing, 1));
         Check(!lost.Watching && lost.Error != null && lost.Root.FileCount == 0, "Verlust der Wurzel nicht erkannt.");
         Console.WriteLine("Teilbaum, Nachbarordner, Summen, Sperre, Platzhalter, Ersatz, Umbenennung und Junction geprüft.");
     }

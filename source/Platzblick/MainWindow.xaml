@@ -536,6 +536,78 @@
                 </DockPanel>
             </Border>
         </Grid>
+        <Grid x:Name="SkipDetails" Visibility="Collapsed" IsEnabled="{Binding IsEnabled, ElementName=Browser}">
+            <Grid.Resources>
+                <local:SkippedText x:Key="SkippedText"/>
+            </Grid.Resources>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DockPanel Margin="{Binding Margin, ElementName=Summary}">
+                <Button x:Name="SkipBack" Click="SkipBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
+                        ToolTip="{DynamicResource Text.SkipBack}" AutomationProperties.Name="{DynamicResource Text.SkipBack}">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
+                </Button>
+                <TextBlock x:Name="SkipTotal" DockPanel.Dock="Right" FontWeight="SemiBold" Margin="9,0,0,0"
+                           VerticalAlignment="Center" FontSize="{Binding FontSize, ElementName=Bytes}"
+                           Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource Caution}"/>
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Text.SkipTitle}" FontWeight="SemiBold" TextWrapping="Wrap"
+                               FontSize="{Binding FontSize, ElementName=Location}"/>
+                    <TextBlock x:Name="SkipInfo" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,3,0,0"
+                               AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </DockPanel>
+            <Border Grid.Row="1" BorderBrush="{DynamicResource Line}" BorderThickness="0,1" Background="{DynamicResource Bar}"
+                    TextElement.FontSize="14" TextElement.FontWeight="SemiBold" TextElement.Foreground="{DynamicResource Muted}">
+                <DockPanel Margin="16,8,0,8">
+                    <Border DockPanel.Dock="Right" Width="{x:Static SystemParameters.VerticalScrollBarWidth}"/>
+                    <TextBlock DockPanel.Dock="Right" Text="{DynamicResource Text.SkipCount}" Width="80" Style="{StaticResource Numeric}"
+                               TextAlignment="Right"/>
+                    <TextBlock DockPanel.Dock="Right" Text="{DynamicResource Text.SkipReason}" Width="{DynamicResource SkipReasonWidth}"/>
+                    <TextBlock Text="{DynamicResource Text.Folder}"/>
+                </DockPanel>
+            </Border>
+            <ListBox x:Name="SkipRows" Grid.Row="2" Background="{DynamicResource Surface}" BorderThickness="0" Padding="0"
+                     ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     VirtualizingPanel.ScrollUnit="Pixel" AutomationProperties.Name="{DynamicResource Text.SkipTitle}"
+                     SelectionChanged="SkipSelectionChanged" PreviewKeyDown="SkipKey">
+                <ListBox.Resources>
+                    <Style TargetType="ScrollBar" BasedOn="{StaticResource Scroll}"/>
+                </ListBox.Resources>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Converter={StaticResource SkippedText}}"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="13,8,0,8" ToolTip="{Binding Converter={StaticResource SkippedText}}">
+                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource Numeric}" TextAlignment="Right" Width="80"
+                                       Text="{Binding Converter={StaticResource SkippedText}, ConverterParameter=count}"/>
+                            <TextBlock DockPanel.Dock="Right" Width="{DynamicResource SkipReasonWidth}" VerticalAlignment="Center"
+                                       Text="{Binding Converter={StaticResource SkippedText}, ConverterParameter=reason}"/>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Text="{Binding Converter={StaticResource SkippedText}, ConverterParameter=folder}"
+                                           TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding Path}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"
+                                           Foreground="{DynamicResource Muted}" FontSize="13"/>
+                                <TextBlock Visibility="{DynamicResource SkipStacked}" Margin="0,3,0,0" TextWrapping="Wrap"
+                                           Text="{Binding Converter={StaticResource SkippedText}, ConverterParameter=reason}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <Border Grid.Row="3" Padding="9,7" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Bar}">
+                <WrapPanel HorizontalAlignment="Right">
+                    <Button x:Name="SkipJump" Click="SkipJumpClick" Margin="3,0" Content="{DynamicResource Text.SkipJump}"
+                            ToolTip="{DynamicResource Text.SkipJumpHint}"/>
+                    <Button x:Name="SkipRetry" Click="SkipRetryClick" Margin="3,0" ToolTipService.ShowOnDisabled="True"
+                            Background="{DynamicResource Primary}" Foreground="White"/>
+                </WrapPanel>
+            </Border>
+        </Grid>
         <Grid x:Name="Details" Visibility="Collapsed" Background="{DynamicResource Surface}">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
             <Border Background="{DynamicResource Bar}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="14,11">
@@ -797,8 +869,26 @@
             <DockPanel LastChildFill="True">
                 <Ellipse x:Name="Indicator" Width="8" Height="8" Fill="{DynamicResource Fill}" Margin="0,0,9,0"/>
                 <TextBlock x:Name="Duration" DockPanel.Dock="Right" FontSize="13" Margin="14,0,0,0" Foreground="{DynamicResource Muted}"/>
-                <TextBlock x:Name="Skipped" DockPanel.Dock="Right" FontSize="13" Foreground="{DynamicResource Caution}" Margin="9,0,0,0"
-                           ToolTip="{DynamicResource Text.Why}"/>
+                <Button x:Name="SkipButton" DockPanel.Dock="Right" Click="SkipClick" Padding="6,1" Margin="5,-3,-5,-3"
+                        Foreground="{DynamicResource Caution}" FontSize="13" ToolTip="{DynamicResource Text.SkipOpen}"
+                        AutomationProperties.Name="{Binding Text, ElementName=Skipped}">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Text, ElementName=Skipped}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsVisible, ElementName=Browser}" Value="False">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="Skipped"/>
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE76C;" Margin="6,0,0,0" FontSize="11"/>
+                    </StackPanel>
+                </Button>
                 <TextBlock x:Name="Status" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" TextTrimming="CharacterEllipsis"
                            AutomationProperties.LiveSetting="Polite" FontSize="13"/>
             </DockPanel>

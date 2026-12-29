@@ -5,8 +5,8 @@ namespace Platzblick.Core;
 public static class Scanner
 {
     // Windows FILE_ATTRIBUTE_RECALL_ON_OPEN und FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS.
-    private const FileAttributes Skip = FileAttributes.ReparsePoint | FileAttributes.Offline
-        | (FileAttributes)0x40000 | (FileAttributes)0x400000;
+    private const FileAttributes Offline = FileAttributes.Offline | (FileAttributes)0x40000 | (FileAttributes)0x400000;
+    private const FileAttributes Skip = FileAttributes.ReparsePoint | Offline;
 
     public static async Task RunAsync(string path, Action<Snapshot> publish, CancellationToken token,
         Func<RefreshRequest?>? nextRefresh = null)
@@ -19,7 +19,7 @@ public static class Scanner
         }
         catch (Exception ex) when (FileError(ex))
         {
-            publish(new(new(path, [], [], 0, 0, 1), false, false, ErrorKey(ex)));
+            publish(new(Unreadable(path, ex), false, false, ErrorKey(ex)));
             return;
         }
 
@@ -136,7 +136,7 @@ public static class Scanner
                 {
                     rootError = ErrorKey(ex);
                     root = new(path, null);
-                    root.View = root.View with { Skipped = 1 };
+                    root.View = Unreadable(path, ex);
                     dirty.Clear();
                 }
                 nextCheck = Environment.TickCount64 + 2000;
@@ -188,14 +188,35 @@ public static class Scanner
     private static void CheckDirectory(string path)
     {
         var attributes = File.GetAttributes(path);
+        if ((attributes & Skip) != 0)
+            throw new ScanException("ScanLink", Reason(attributes));
         if ((attributes & FileAttributes.Directory) == 0)
             throw new ScanException("ScanChoose");
-        if ((attributes & Skip) != 0)
-            throw new ScanException("ScanLink");
     }
 
     // Der Scanprozess kennt die aktuelle Anzeigesprache des Fensters nicht.
-    private sealed class ScanException(string key) : IOException(key);
+    private sealed class ScanException(string key, SkipReason reason = SkipReason.Other) : IOException(key)
+    {
+        public SkipReason Reason { get; } = reason;
+    }
+
+    private static SkipReason Reason(FileAttributes attributes) =>
+        (attributes & Offline) != 0 ? SkipReason.Offline : SkipReason.Link;
+
+    private static SkipReason Reason(Exception ex) => ex switch
+    {
+        ScanException scan => scan.Reason,
+        UnauthorizedAccessException => SkipReason.Denied,
+        DirectoryNotFoundException or FileNotFoundException => SkipReason.Missing,
+        _ => SkipReason.Other
+    };
+
+    private static Folder Unreadable(string path, Exception ex)
+    {
+        var counts = new int[(int)SkipReason.Other + 1];
+        counts[(int)Reason(ex)] = 1;
+        return new(path, [], [], 0, 0, 1) { DirectSkipped = counts };
+    }
 
     private static string ErrorKey(Exception ex) => ex switch
     {
@@ -214,8 +235,11 @@ public static class Scanner
         public readonly List<string> Folders = [];
         public readonly List<DiskFile> Files = [];
         public long Bytes;
-        public int Skipped;
+        public int[]? DirectSkipped;
         public string? Error;
+
+        public void Omit(SkipReason reason) =>
+            (DirectSkipped ??= new int[(int)SkipReason.Other + 1])[(int)reason]++;
     }
 
     private static readonly EnumerationOptions Enumeration = new()
@@ -231,15 +255,15 @@ public static class Scanner
         try
         {
             CheckPath(path, rootLength, token, out _);
-            var entries = new FileSystemEnumerable<(string? Name, long Bytes, bool IsDirectory)>(path,
+            var entries = new FileSystemEnumerable<(string? Name, long Bytes, FileAttributes Attributes)>(path,
                 static (ref FileSystemEntry e) => (e.Attributes & Skip) != 0
-                    ? default : (e.FileName.ToString(), e.Length, e.IsDirectory), Enumeration);
+                    ? (null, 0, e.Attributes) : (e.FileName.ToString(), e.Length, e.Attributes), Enumeration);
             foreach (var entry in entries)
             {
                 token.ThrowIfCancellationRequested();
                 if (entry.Name == null)
-                    result.Skipped++;
-                else if (entry.IsDirectory)
+                    result.Omit(Reason(entry.Attributes));
+                else if ((entry.Attributes & FileAttributes.Directory) != 0)
                     result.Folders.Add(entry.Name);
                 else
                 {
@@ -250,7 +274,7 @@ public static class Scanner
         }
         catch (Exception ex) when (FileError(ex))
         {
-            result.Skipped++;
+            result.Omit(Reason(ex));
             result.Error = ErrorKey(ex);
         }
         return result;
@@ -263,7 +287,6 @@ public static class Scanner
     {
         private readonly Node? _parent = parent;
         private long _bytes;
-        private int _skipped;
         public readonly int Depth = (parent?.Depth ?? -1) + 1;
         private bool _removed;
         public bool ReadError { get; private set; }
@@ -319,8 +342,8 @@ public static class Scanner
             ReadError = listing.Error != null;
             Loaded = true;
             _bytes = listing.Bytes;
-            _skipped = listing.Skipped;
-            View = new(View.Name, [], listing.Files.ToArray(), _bytes, listing.Files.Count, _skipped);
+            View = new(View.Name, [], listing.Files.ToArray(), _bytes, listing.Files.Count, listing.DirectSkipped?.Sum() ?? 0)
+                { DirectSkipped = listing.DirectSkipped };
             var ancestor = Children.Length > 0 ? this : _parent;
             while (ancestor != null && dirty.Add(ancestor))
                 ancestor = ancestor._parent;
@@ -329,7 +352,7 @@ public static class Scanner
         public void Sum()
         {
             long bytes = _bytes, count = View.Files.Length;
-            int skipped = _skipped;
+            int skipped = View.DirectSkipped?.Sum() ?? 0;
             var folders = new Folder[Children.Length];
             for (int i = 0; i < Children.Length; i++)
             {
@@ -338,7 +361,7 @@ public static class Scanner
                 count += child.FileCount;
                 skipped += child.Skipped;
             }
-            View = new(View.Name, folders, View.Files, bytes, count, skipped);
+            View = View with { Folders = folders, Bytes = bytes, FileCount = count, Skipped = skipped };
         }
     }
 

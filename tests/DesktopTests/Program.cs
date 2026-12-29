@@ -46,6 +46,7 @@ static partial class Program
                     await SearchKinds(temp);
                     await ComparisonTests(temp);
                     await FolderRefreshTests(temp);
+                    await SkippedTests(temp);
                 }
                 else if (args is ["--measure", var exe, var runs]) Environment.ExitCode = await LaunchMetrics(temp, exe, int.Parse(runs));
                 else if (args is ["--processes", var appPath]) await ProcessStarts(temp, appPath);
@@ -53,6 +54,7 @@ static partial class Program
                 else if (args is ["--columns"]) await ColumnTests(temp);
                 else if (args is ["--largest-during", var reference]) await LargestDuringScan(temp, reference);
                 else if (args is ["--largest"]) await LargestFiles(temp);
+                else if (args is ["--skipped"]) await SkippedTests(temp);
                 else if (args is ["--refresh"]) await FolderRefreshTests(temp);
                 else if (args is ["--changes"]) await ComparisonTests(temp);
                 else if (args is ["--kinds"]) await SearchKinds(temp);

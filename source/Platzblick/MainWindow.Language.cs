@@ -34,7 +34,12 @@ public partial class MainWindow
         RenderUpdate();
         SetRunning(!stopped && Current?.Scanning != false);
         UpdateColumns();
-        if (comparison != null)
+        if (inspecting)
+        {
+            RenderSkipped(skippedReport);
+            SkipRows.Items.Refresh();
+        }
+        else if (comparison != null)
         {
             RenderComparison(comparePage);
             CompareRows.Items.Refresh();

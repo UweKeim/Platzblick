@@ -129,6 +129,8 @@ public partial class MainWindow
 
     void RenderUpdate()
     {
+        SkipButton.IsEnabled = !installing;
+        if (inspecting) UpdateSkipActions();
         UpdateBar.Visibility = updateMessage != null && !RecyclePanel.IsVisible ? Visibility.Visible : Visibility.Collapsed;
         if (updateMessage == null) return;
         UpdateText.Text = updateMessage switch

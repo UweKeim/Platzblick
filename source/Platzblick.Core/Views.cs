@@ -124,7 +124,42 @@ public static class Views
         return entries;
     }
 
-    internal static Folder? FindScope(Folder root, string scope, CancellationToken token)
+    public static Dictionary<string, int>? LocateFolder(Folder root, string scope, Order order,
+        bool descending, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        var pages = new Dictionary<string, int>(StringComparer.Ordinal);
+        var path = root.Name;
+        var target = FindScope(root, scope, token, (parent, child) =>
+        {
+            pages.Add(path, PageOffset(parent, child, order, descending, token));
+            path = Path.Join(path, child.Name);
+        });
+        return target == null ? null : pages;
+    }
+
+    private static int PageOffset(Folder parent, Folder child, Order order, bool descending, CancellationToken token)
+    {
+        if (parent.Folders.Length + parent.Files.Length <= PageInfo.Limit) return 0;
+
+        // Für die Seite genügt die Zahl der Einträge vor dem Ziel.
+        var target = new Entry(child, parent.Bytes);
+        int rank = 0;
+        foreach (var folder in parent.Folders)
+        {
+            token.ThrowIfCancellationRequested();
+            if (Compare(new(folder, parent.Bytes), target, order, descending) < 0) rank++;
+        }
+        foreach (var file in parent.Files)
+        {
+            token.ThrowIfCancellationRequested();
+            if (Compare(new(file, parent.Bytes), target, order, descending) < 0) rank++;
+        }
+        return rank / PageInfo.Limit * PageInfo.Limit;
+    }
+
+    internal static Folder? FindScope(Folder root, string scope, CancellationToken token,
+        Action<Folder, Folder>? visit = null)
     {
         if (scope == root.Name) return root;
         var prefix = Path.EndsInDirectorySeparator(root.Name) ? root.Name : root.Name + Path.DirectorySeparatorChar;
@@ -142,6 +177,7 @@ public static class Views
                 break;
             }
             if (next == null) return null;
+            visit?.Invoke(root, next);
             root = next;
         }
         // Wie beim Scan beginnt die Pfadauflösung mit einem absoluten Namen.

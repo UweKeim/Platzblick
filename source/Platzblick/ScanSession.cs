@@ -11,8 +11,9 @@ namespace Platzblick;
 
 internal record Request(long Revision, string Path, string[] Expanded, string Search, Order Sort, bool Descending, bool Stop,
     Dictionary<string, int>? Pages = null, FileFilter? Filter = null, SearchKind Kind = SearchKind.All,
-    CompareRequest? Compare = null, RefreshRequest? Refresh = null);
-internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes, ComparePage? Comparison = null);
+    CompareRequest? Compare = null, RefreshRequest? Refresh = null, bool ShowSkipped = false, string? Locate = null);
+internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes, ComparePage? Comparison = null,
+    SkippedReport? Skipped = null, Dictionary<string, int>? Location = null);
 
 // Der vollständige Baum bleibt im Scanprozess. Über die
 // lokalen Standardstreams gehen nur Ansichtsanforderungen und die angezeigten Zeilen.
@@ -185,7 +186,17 @@ internal sealed class ScanSession : IDisposable
                 {
                     View table;
                     ComparePage? page = null;
-                    if (command.Compare is { } compare)
+                    SkippedReport? report = null;
+                    Dictionary<string, int>? location = null;
+                    if (command.ShowSkipped)
+                    {
+                        comparison = null;
+                        report = SkippedReport.Build(snapshot.Root, token);
+                        if (command.Locate is { } pathToShow)
+                            location = Views.LocateFolder(snapshot.Root, pathToShow, command.Sort, command.Descending, token);
+                        table = new([], 0);
+                    }
+                    else if (command.Compare is { } compare)
                     {
                         comparison ??= new();
                         page = comparison.Build(command.Stop ? snapshot with { Watching = false } : snapshot, compare, token);
@@ -199,7 +210,7 @@ internal sealed class ScanSession : IDisposable
                     }
                     var state = snapshot with { Root = snapshot.Root with { Files = [], Folders = [] } };
                     process.Refresh();
-                    var line = JsonSerializer.Serialize(new Frame(command.Revision, state, table, process.PeakWorkingSet64, page));
+                    var line = JsonSerializer.Serialize(new Frame(command.Revision, state, table, process.PeakWorkingSet64, page, report, location));
                     if (!token.IsCancellationRequested) output.WriteLine(line);
                     // Häufige Änderungen dürfen keine ununterbrochene Volltextsuche auslösen.
                     if (command.Search.Length > 0 || command.Filter != null) token.WaitHandle.WaitOne(450);

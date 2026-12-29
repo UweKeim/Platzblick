@@ -75,6 +75,24 @@
   <data name="Live" xml:space="preserve"><value>Tracking changes</value></data>
   <data name="Incomplete" xml:space="preserve"><value>Stopped · Partial results</value></data>
   <data name="Offline" xml:space="preserve"><value>Automatic updates off</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Skipped items</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>Show affected folders and reasons</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Back to the list (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>No further details are available.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>The reported sizes exclude these items.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>Showing a sample of {0:N0} rows. The total includes all skipped items.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>No items are currently skipped.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Count</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Reason</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Online-only or marked offline</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Link or junction</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Access denied</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>No longer available</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Read error</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>Show in tree</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Go to the folder in the tree (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Rescan all</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>Rescan the entire location (F5)</value></data>
   <data name="Ignored" xml:space="preserve"><value>{0:N0} skipped</value></data>
   <data name="Why" xml:space="preserve"><value>Unreadable items, links and cloud placeholders are skipped.</value></data>
   <data name="NoMatches" xml:space="preserve"><value>No matches</value></data>

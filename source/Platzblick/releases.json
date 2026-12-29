@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.14.0",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Warum fehlen Einträge?",
+      "en": "Why were items skipped?"
+    },
+    "summary": {
+      "de": "Klicken Sie in der Statusleiste auf die Zahl der übersprungenen Einträge. Platzblick zeigt die betroffenen Ordner und die Gründe.",
+      "en": "Select the skipped count in the status bar to see which folders are affected and why."
+    },
+    "changes": [
+      {
+        "id": "skipped-by-reason",
+        "category": "view",
+        "de": "Die Übersicht zählt pro Ordner unter anderem Verknüpfungen, Offline-Einträge und Zugriffsfehler getrennt. Bei vielen Auslassungen sehen Sie eine Auswahl und die Gesamtzahl.",
+        "en": "The report counts links, offline items and access errors separately for each folder. Large reports show a selection along with the full count."
+      },
+      {
+        "id": "skipped-folder-jump",
+        "category": "view",
+        "de": "„Im Baum anzeigen“ öffnet die passende Seite und markiert den Ordner. Esc schließt die Übersicht und bringt Sie zur vorherigen Ansicht zurück.",
+        "en": "Show in tree opens the right page and selects the folder. Press Esc in the report to return to the previous view."
+      },
+      {
+        "id": "skipped-folder-retry",
+        "category": "view",
+        "de": "Nach dem Scan können Sie bei aktiver Überwachung einen betroffenen Ordner direkt in der Übersicht erneut prüfen. Für das Scanziel selbst starten Sie den gesamten Scan neu.",
+        "en": "Once the scan finishes and live updates are active, you can retry an affected folder from the report. For the scan root, restart the entire scan."
+      }
+    ],
+    "reviewed": "c9d68ab78a4bc406220aa4e08e9cc2a1450ac6a327eb245d03e8269a445b557f"
+  },
+  {
     "version": "0.13.0",
     "date": "2026-12-29",
     "status": "release",

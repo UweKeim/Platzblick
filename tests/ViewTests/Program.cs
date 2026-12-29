@@ -16,6 +16,7 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Vergleich mit Seiten, sehr breiten Ebenen und Abbruch", VerifyComparisonPages),
     ("Viele Geschwister, alle Treffer und die besten 1000 in jeder Sortierung", VerifyWide),
     ("Seitenwechsel, Grenzwerte und Summen", VerifyPages),
+    ("Gezielter Ordnersprung über mehrere Seiten und Ebenen", VerifyLocateFolder),
     ("Tiefer Baum und Windows-Pfade oberhalb von MAX_PATH", VerifyDeep),
     ("Abbruch vor dem Start und während paralleler Abfragen", VerifyCancellation)
 ];
@@ -416,6 +417,14 @@ static void VerifyWide()
                 Order.Skipped => ByValue(all, row => row.Skipped, descending),
                 _ => descending ? all.Reverse() : all
             };
+            var target = Path.Join(root.Name, folders[777].Name);
+            var pages = Views.LocateFolder(root, target, order, descending, default)!;
+            int rank = reference.TakeWhile(r => r.Name != folders[777].Name).Count();
+            var jump = Views.Build(root, [.. pages.Keys], "", order, descending, default, pages);
+            Check(pages.Count == 1 && pages[root.Name] == rank / PageInfo.Limit * PageInfo.Limit &&
+                jump.Rows[1 + rank % PageInfo.Limit] is { IsFolder: true, Expanded: false } row && row.FullPath == target,
+                $"Ordnersprung unter {all.Length} Einträgen ({order}, absteigend {descending}).");
+
             var page = Read(root, order, descending);
             Check(page.Rows.Length == 101 && page.Rows.Skip(1).Select(r => r.Name).SequenceEqual(reference.Take(100).Select(r => r.Name)),
                 "Die erste Seite stimmt mit der Referenz überein.");
@@ -482,6 +491,34 @@ static void VerifyPages()
     }
 }
 
+static void VerifyLocateFolder()
+{
+    var files = Enumerable.Range(1, 200).Select(i => new DiskFile($"{i:D3}", 0)).ToArray();
+    var target = MakeFolder("Ziel", [], [new("leer", 0)], 1);
+    var parent = MakeFolder("Archiv", [target with { Name = "ziel" }, target], files[..99], 2);
+    foreach (var path in new[] { RootPath, @"C:\", @"\\Server\Freigabe" })
+    {
+        var root = MakeFolder(path, [MakeFolder("Archiv-alt", [], []), parent], files, 2);
+        var branch = Path.Join(path, parent.Name);
+        Check(Views.LocateFolder(root, path, Order.Name, false, default) is { Count: 0 },
+            "Für den Stamm wird kein Ordner aufgeklappt.");
+        foreach (var (name, offset) in new[] { ("Ziel", 0), ("ziel", 100) })
+        {
+            var scope = Path.Join(branch, name);
+            var pages = Views.LocateFolder(root, scope, Order.Share, true, default)!;
+            var tree = Views.Build(root, [.. pages.Keys], "", Order.Share, true, default, pages);
+            Check(pages.Count == 2 && pages[path] == 200 && pages[branch] == offset &&
+                tree.Rows.Single(r => r.FullPath == branch).Expanded &&
+                tree.Rows.Single(r => r.FullPath == scope) is { Depth: 1, Expanded: false, HasChildren: true },
+                "Gleiche Anteile bei 0 Byte, exakte Schreibweise auf Platz 100 und 101, nur Vorfahren öffnen.");
+        }
+        foreach (var invalid in new[] { "", path + @"-alt\Archiv", branch + @"\ZIEL", branch + @"\001",
+            branch + @"\Ziel\leer", branch + @"\..\Archiv", branch + @"-alt\Ziel", branch + @"\Ziel\" })
+            Check(Views.LocateFolder(root, invalid, Order.Size, false, default) == null,
+                $"Kein Sprung zu einer Datei oder einem fehlenden oder fremden Ordner ({invalid}).");
+    }
+}
+
 static void VerifyDeep()
 {
     const int depth = 1200;
@@ -497,6 +534,10 @@ static void VerifyDeep()
         path = Path.Join(path, "Ebene");
         expanded.Add(path);
     }
+    var pages = Views.LocateFolder(root, path, Order.Name, false, default)!;
+    var jump = Views.Build(root, [.. pages.Keys], "", Order.Name, false, default, pages);
+    Check(pages.Count == depth && pages.Values.All(offset => offset == 0) &&
+        jump.Rows.Length == depth && jump.Rows[^1].FullPath == path, "Sprung zum tiefsten Ordner ohne Aufklappen.");
     var comparison = new FolderComparison().Build(new(root, false, true), new(1, path), default);
     Check(comparison.Rows is [{ IsFiles: true, Now: 27 }], "Vergleich am tiefsten Pfad.");
     var expected = Path.Join(path, "Katze.dat");
@@ -522,15 +563,20 @@ static void VerifyCancellation()
 
     var files = new DiskFile[1_000_000];
     Array.Fill(files, new DiskFile("finde", 1));
-    var busy = MakeFolder(RootPath, [], files);
+    ExpectCanceled(() => Views.LocateFolder(empty, RootPath, Order.Name, false, canceled.Token), canceled.Token);
+    var busy = MakeFolder(RootPath, [MakeFolder("Ziel", [], [])], files);
+    AbortQuery(token => Views.LocateFolder(busy, Path.Join(RootPath, "Ziel"), Order.Name, false, token));
     foreach (var (search, filter) in new (string, FileFilter?)[] { ("", null), ("finde", null), ("", new(RootPath)) })
+        AbortQuery(token => Read(busy, Order.Skipped, search: search, token: token, filter: filter));
+
+    static void AbortQuery(Action<CancellationToken> run)
     {
         using var source = new CancellationTokenSource();
         using var started = new ManualResetEventSlim();
         var work = Task.Factory.StartNew(() =>
         {
             started.Set();
-            return Read(busy, Order.Skipped, search: search, token: source.Token, filter: filter);
+            run(source.Token);
         }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
 
         Check(started.Wait(TimeSpan.FromSeconds(5)), "Hintergrundabfrage startet.");
