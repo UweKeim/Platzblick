@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>../../source/Platzblick/app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../source/Platzblick/Platzblick.csproj"/></ItemGroup>
+  <ItemGroup><Compile Include="../RecycleTests/RecycleRestore.cs" Link="RecycleRestore.cs"/></ItemGroup>
+</Project>

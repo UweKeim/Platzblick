@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/App/">
+    <Project Path="source/Platzblick/Platzblick.csproj"/>
+    <Project Path="source/Platzblick.Core/Platzblick.Core.csproj"/>
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/RecycleTests/RecycleTests.csproj"/>
+    <Project Path="tests/UpdateTests/UpdateTests.csproj"/>
+    <Project Path="tests/ViewTests/ViewTests.csproj"/>
+    <Project Path="tests/ScannerTests/ScannerTests.csproj"/>
+    <Project Path="tests/DesktopTests/DesktopTests.csproj"/>
+    <Project Path="tests/ScanProbe/ScanProbe.csproj"/>
+  </Folder>
+</Solution>

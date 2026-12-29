@@ -1,0 +1,392 @@
+﻿using System.IO.Enumeration;
+
+namespace Platzblick.Core;
+
+public static class Scanner
+{
+    // Windows FILE_ATTRIBUTE_RECALL_ON_OPEN und FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS.
+    private const FileAttributes Skip = FileAttributes.ReparsePoint | FileAttributes.Offline
+        | (FileAttributes)0x40000 | (FileAttributes)0x400000;
+
+    public static async Task RunAsync(string path, Action<Snapshot> publish, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        try
+        {
+            path = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+            CheckDirectory(path);
+        }
+        catch (Exception ex) when (FileError(ex))
+        {
+            publish(new(new(path, [], [], 0, 0, 1), false, false, ErrorKey(ex)));
+            return;
+        }
+
+        var changes = new Changes();
+        using var watcher = changes.Start(path);
+        var root = new Node(path, null);
+        var dirty = new HashSet<Node>();
+        var nextUpdate = 0L;
+        string? rootError = null;
+
+        void Report(bool scanning)
+        {
+            token.ThrowIfCancellationRequested();
+            foreach (var node in dirty.OrderByDescending(n => n.Depth))
+                node.Sum();
+            dirty.Clear();
+            var error = rootError ?? changes.Error;
+            publish(new(root.View, scanning, error == null, error));
+            nextUpdate = Environment.TickCount64 + 250;
+        }
+
+        var options = new ParallelOptions
+        {
+            MaxDegreeOfParallelism = Math.Clamp(Environment.ProcessorCount / 3, 2, 6),
+            CancellationToken = token
+        };
+
+        async Task Scan(List<Job> jobs, Batch batch, bool partials = false)
+        {
+            long reconcileAt = Environment.TickCount64 + 750;
+            while (jobs.Count > 0)
+            {
+                var next = new List<Job>();
+                await Parallel.ForEachAsync(jobs, options, (job, ct) =>
+                {
+                    var listing = Read(job.Path, ct);
+                    lock (dirty)
+                    {
+                        ct.ThrowIfCancellationRequested();
+                        if (job.Target == root)
+                            rootError = listing.Error;
+                        job.Target.Apply(job.Path, listing, batch, next, dirty);
+                        if (partials && Environment.TickCount64 >= nextUpdate && rootError == null)
+                            Report(true);
+                    }
+                    return ValueTask.CompletedTask;
+                });
+                // Zwischen Ebenen schreibt kein Leser mehr. Noch offene Ordner liest der
+                // Hauptdurchgang ohnehin, abgetrennte Zweige dürfen nicht nachlaufen.
+                if (partials && Environment.TickCount64 >= reconcileAt)
+                {
+                    if (changes.Take(out _, partial: true) is { } update)
+                    {
+                        await Scan(update.Jobs(path, root), update);
+                        next.RemoveAll(job => job.Target.Detached);
+                    }
+                    reconcileAt = Environment.TickCount64 + 750;
+                }
+                jobs = next;
+            }
+        }
+
+        // Der Beobachter läuft vor dem ersten Lesen. Den Rest der aufgelaufenen Änderungen
+        // vor der ersten Abschlussmeldung abgleichen, soweit die Ereignisse vollständig sind.
+        await Scan([new(path, root)], new() { Full = true }, partials: true);
+        var nextCheck = Environment.TickCount64 + 2000;
+        var initial = true;
+        var fullRescan = false;
+        while (true)
+        {
+            token.ThrowIfCancellationRequested();
+            var batch = changes.Take(out var watching);
+            if (rootError == null && (batch != null || Environment.TickCount64 >= nextCheck))
+            {
+                try { CheckDirectory(path); }
+                catch (Exception ex) when (FileError(ex))
+                {
+                    rootError = ErrorKey(ex);
+                    root = new(path, null);
+                    root.View = root.View with { Skipped = 1 };
+                    dirty.Clear();
+                }
+                nextCheck = Environment.TickCount64 + 2000;
+            }
+
+            if (rootError == null && batch != null)
+            {
+                // Bei einem Überlauf die bisherige Ansicht bis zum vollständigen Abgleich behalten.
+                if (batch.Full)
+                {
+                    if (fullRescan)
+                    {
+                        changes.Error = "ScanOverflow";
+                        Report(false);
+                        return;
+                    }
+                    if (initial)
+                        Report(false);
+                    Report(true);
+                }
+                await Scan(batch.Jobs(path, root), batch);
+            }
+            if (initial || batch != null || rootError != null)
+                Report(false);
+            if (rootError != null || !watching)
+                return;
+            fullRescan = batch?.Full == true;
+            initial = false;
+            await Task.Delay(200, token);
+        }
+    }
+
+    private static void CheckDirectory(string path)
+    {
+        var attributes = File.GetAttributes(path);
+        if ((attributes & FileAttributes.Directory) == 0)
+            throw new ScanException("ScanChoose");
+        if ((attributes & Skip) != 0)
+            throw new ScanException("ScanLink");
+    }
+
+    // Der Scanprozess kennt die aktuelle Anzeigesprache des Fensters nicht.
+    private sealed class ScanException(string key) : IOException(key);
+
+    private static string ErrorKey(Exception ex) => ex switch
+    {
+        ScanException => ex.Message,
+        UnauthorizedAccessException => "ScanDenied",
+        ArgumentException or NotSupportedException => "Invalid",
+        DirectoryNotFoundException or FileNotFoundException => "PathMissing",
+        _ => "Failed"
+    };
+
+    private static bool FileError(Exception ex) =>
+        ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException;
+
+    private sealed class Listing
+    {
+        public readonly List<string> Folders = [];
+        public readonly List<DiskFile> Files = [];
+        public long Bytes;
+        public int Skipped;
+        public string? Error;
+    }
+
+    private static readonly EnumerationOptions Enumeration = new()
+    {
+        AttributesToSkip = 0,
+        IgnoreInaccessible = false,
+        BufferSize = 64 * 1024
+    };
+
+    private static Listing Read(string path, CancellationToken token)
+    {
+        var result = new Listing();
+        try
+        {
+            CheckDirectory(path);
+            var entries = new FileSystemEnumerable<(string? Name, long Bytes, bool IsDirectory)>(path,
+                static (ref FileSystemEntry e) => (e.Attributes & Skip) != 0
+                    ? default : (e.FileName.ToString(), e.Length, e.IsDirectory), Enumeration);
+            foreach (var entry in entries)
+            {
+                token.ThrowIfCancellationRequested();
+                if (entry.Name == null)
+                    result.Skipped++;
+                else if (entry.IsDirectory)
+                    result.Folders.Add(entry.Name);
+                else
+                {
+                    result.Files.Add(new(entry.Name, entry.Bytes));
+                    result.Bytes += entry.Bytes;
+                }
+            }
+        }
+        catch (Exception ex) when (FileError(ex))
+        {
+            result.Skipped++;
+            result.Error = ErrorKey(ex);
+        }
+        return result;
+    }
+
+    private readonly record struct Job(string Path, Node Target);
+
+    // Nur der interne Baum ist veränderlich. Alte Ansichten teilen unveränderte Teilbäume.
+    private sealed class Node(string name, Node? parent)
+    {
+        private readonly Node? _parent = parent;
+        private long _bytes;
+        private int _skipped;
+        public readonly int Depth = (parent?.Depth ?? -1) + 1;
+        private bool _removed;
+        public bool Loaded { get; private set; }
+        public bool Detached
+        {
+            get
+            {
+                for (Node? n = this; n != null; n = n._parent)
+                    if (n._removed) return true;
+                return false;
+            }
+        }
+        public Node[] Children = [];
+        public Folder View = new(name, [], [], 0, 0, 0);
+
+        public void Apply(string path, Listing listing, Batch batch, List<Job> next, HashSet<Node> dirty)
+        {
+            var previous = !batch.Full && Children.Length > 0
+                ? Children.ToDictionary(n => n.View.Name, StringComparer.Ordinal) : null;
+            Children = new Node[listing.Folders.Count];
+            for (int i = 0; i < Children.Length; i++)
+            {
+                string child = listing.Folders[i];
+                if (previous != null && !batch.Replaced(path, child) && previous.Remove(child, out var old))
+                    Children[i] = old;
+                else
+                {
+                    Children[i] = new(child, this);
+                    next.Add(new(Path.Join(path, child), Children[i]));
+                }
+            }
+
+            if (previous != null)
+                foreach (var removed in previous.Values)
+                    removed._removed = true;
+            Loaded = true;
+            _bytes = listing.Bytes;
+            _skipped = listing.Skipped;
+            View = new(View.Name, [], listing.Files.ToArray(), _bytes, listing.Files.Count, _skipped);
+            var ancestor = Children.Length > 0 ? this : _parent;
+            while (ancestor != null && dirty.Add(ancestor))
+                ancestor = ancestor._parent;
+        }
+
+        public void Sum()
+        {
+            long bytes = _bytes, count = View.Files.Length;
+            int skipped = _skipped;
+            var folders = new Folder[Children.Length];
+            for (int i = 0; i < Children.Length; i++)
+            {
+                var child = folders[i] = Children[i].View;
+                bytes += child.Bytes;
+                count += child.FileCount;
+                skipped += child.Skipped;
+            }
+            View = new(View.Name, folders, View.Files, bytes, count, skipped);
+        }
+    }
+
+    private sealed class Batch
+    {
+        public bool Full;
+        // Bei sehr vielen Ersetzungen pro Verzeichnis nur diesen Teilbaum neu einlesen.
+        private readonly Dictionary<string, HashSet<string>?> _parents = new(StringComparer.OrdinalIgnoreCase);
+
+        public void Add(string path, bool replaced)
+        {
+            if (Full || Path.GetDirectoryName(path) is not { } parent)
+                return;
+            if (!_parents.TryGetValue(parent, out var names))
+                _parents[parent] = names = new(StringComparer.OrdinalIgnoreCase);
+            if (replaced && names != null && names.Add(Path.GetFileName(path)) && names.Count > 1024)
+                _parents[parent] = null;
+            if (_parents.Count > 32768)
+            {
+                _parents.Clear();
+                Full = true;
+            }
+        }
+
+        public bool Replaced(string parent, string child) =>
+            _parents.TryGetValue(parent, out var names) && (names == null || names.Contains(child));
+
+        public List<Job> Jobs(string path, Node root)
+        {
+            if (Full)
+                return [new(path, root)];
+
+            var jobs = new HashSet<Job>();
+            foreach (string parent in _parents.Keys)
+            {
+                var node = root;
+                var current = path;
+                foreach (string part in Path.GetRelativePath(path, parent).Split(Path.DirectorySeparatorChar))
+                {
+                    var child = Array.Find(node.Children, c => c.View.Name.Equals(part, StringComparison.OrdinalIgnoreCase));
+                    if (child == null || Replaced(current, part))
+                        break;
+                    current = Path.Join(current, child.View.Name);
+                    node = child;
+                }
+                if (node.Loaded)
+                    jobs.Add(new(current, node));
+            }
+            return [.. jobs];
+        }
+    }
+
+    private sealed class Changes
+    {
+        private Batch? _pending;
+        public volatile string? Error;
+
+        public FileSystemWatcher? Start(string path)
+        {
+            FileSystemWatcher? watcher = null;
+            try
+            {
+                watcher = new(path)
+                {
+                    IncludeSubdirectories = true,
+                    // Ein aktives Laufwerk produziert auch ohne Benutzeraktion tausende Meldungen.
+                    // Netzwerkfreigaben erlauben höchstens 64 KiB.
+                    InternalBufferSize = Path.IsPathFullyQualified(path) && !path.StartsWith(@"\\")
+                        && new DriveInfo(path).DriveType == DriveType.Fixed ? 2 * 1024 * 1024 : 64 * 1024,
+                    NotifyFilter = NotifyFilters.DirectoryName | NotifyFilters.FileName | NotifyFilters.Size
+                        | NotifyFilters.Attributes
+                };
+                watcher.Created += Changed;
+                watcher.Deleted += Changed;
+                watcher.Changed += Changed;
+                watcher.Renamed += (_, e) =>
+                {
+                    Add(e.OldFullPath, true);
+                    Add(e.FullPath, true);
+                };
+                watcher.Error += (_, e) =>
+                {
+                    lock (this)
+                    {
+                        if (e.GetException() is not InternalBufferOverflowException)
+                            Error = "ScanStopped";
+                        _pending = new() { Full = true };
+                    }
+                };
+                watcher.EnableRaisingEvents = true;
+                return watcher;
+            }
+            catch (Exception ex) when (FileError(ex) || ex is System.ComponentModel.Win32Exception)
+            {
+                watcher?.Dispose();
+                Error = "ScanUnavailable";
+                return null;
+            }
+        }
+
+        private void Changed(object sender, FileSystemEventArgs e) =>
+            Add(e.FullPath, e.ChangeType != WatcherChangeTypes.Changed);
+
+        private void Add(string path, bool replaced)
+        {
+            lock (this)
+                (_pending ??= new()).Add(path, replaced);
+        }
+
+        public Batch? Take(out bool watching, bool partial = false)
+        {
+            lock (this)
+            {
+                watching = Error == null;
+                if (partial && _pending?.Full == true)
+                    return null;
+                var result = _pending;
+                _pending = null;
+                return result;
+            }
+        }
+    }
+}

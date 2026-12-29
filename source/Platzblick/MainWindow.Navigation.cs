@@ -1,0 +1,178 @@
+﻿using System.ComponentModel;
+using System.Diagnostics;
+using System.Security.Principal;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using Platzblick.Core;
+using static Platzblick.TextExtension;
+
+namespace Platzblick;
+
+public partial class MainWindow
+{
+    internal static string ProjectUrl => Display.Culture.TwoLetterISOLanguageName == "en"
+        ? "https://platzblick.uwe.co/en/" : "https://platzblick.uwe.co/";
+    internal static readonly Version CurrentVersion = new(typeof(MainWindow).Assembly.GetName().Version!.ToString(3));
+    internal static string SourceUrl => "https://github.com/UweKeim/Platzblick/tree/v" + CurrentVersion;
+    internal static string NotesUrl => ProjectUrl +
+        (Display.Culture.TwoLetterISOLanguageName == "en" ? "releases/" : "versionen/") + "#v" + CurrentVersion;
+    internal bool Elevated { get; init; } = IsAdministrator();
+    internal Action<ProcessStartInfo> Launch { get; init; } = info =>
+        (Process.Start(info) ?? throw new InvalidOperationException()).Dispose();
+    bool launching;
+    IInputElement? previousFocus;
+
+    internal static bool IsAdministrator()
+    {
+        using var identity = WindowsIdentity.GetCurrent();
+        return new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
+    }
+
+    void OpenMenu(object sender, RoutedEventArgs e)
+    {
+        var menu = Menu(Hamburger);
+        menu.Placement = PlacementMode.Custom;
+        menu.CustomPopupPlacementCallback = (popup, button, _) =>
+        [
+            new(new Point(button.Width - popup.Width, button.Height + 4), PopupPrimaryAxis.Horizontal),
+            new(new Point(button.Width - popup.Width, -popup.Height - 4), PopupPrimaryAxis.Horizontal)
+        ];
+        AddItem(menu, T("Settings"), () => ShowPage(Settings), icon: "\uE713", shortcut: T("SettingsKey"));
+        AddItem(menu, T(Elevated ? "Elevated" : "OpenAdmin"), OpenElevated, icon: "\uEA18").IsEnabled = !Elevated && !launching && !installing;
+        AddItem(menu, T("About"), () => ShowPage(About), icon: "\uE946", shortcut: "F1");
+        if (updateClient != null)
+            AddItem(menu, T("CheckUpdates"), () => CheckUpdates(false), icon: "\uE895").IsEnabled = updateRequest == null;
+        AddItem(menu, T("Exit"), Close, icon: "\uE711");
+        menu.IsOpen = true;
+    }
+
+    void ShowPage(StackPanel page)
+    {
+        DismissRecycle();
+        if (Details.Visibility != Visibility.Visible) previousFocus = Keyboard.FocusedElement;
+        PageTitle.Text = T(page.Name);
+        Welcome.Visibility = page == Welcome ? Visibility.Visible : Visibility.Collapsed;
+        WhatsNew.Visibility = page == WhatsNew ? Visibility.Visible : Visibility.Collapsed;
+        if (page == WhatsNew) LoadNotes();
+        bool startup = page == Welcome || page == WhatsNew;
+        Back.Visibility = startup ? Visibility.Collapsed : Visibility.Visible;
+        Continue.Visibility = startup ? Visibility.Visible : Visibility.Collapsed;
+        Settings.Visibility = page == Settings ? Visibility.Visible : Visibility.Collapsed;
+        About.Visibility = page == About ? Visibility.Visible : Visibility.Collapsed;
+        if (page == About)
+        {
+            VersionText.Text = T("Version", CurrentVersion);
+            Project.ToolTip = ProjectUrl;
+            History.ToolTip = NotesUrl;
+            SourceLink.ToolTip = SourceUrl;
+        }
+        Browser.Visibility = Visibility.Hidden;
+        Details.Visibility = Visibility.Visible;
+        PageScroll.ScrollToHome();
+        (startup ? Continue : Back).Focus();
+    }
+
+    void BackClick(object sender, RoutedEventArgs e)
+    {
+        Details.Visibility = Visibility.Collapsed;
+        Browser.Visibility = Visibility.Visible;
+        if (previousFocus is not UIElement { IsVisible: true } element || !element.Focus()) Hamburger.Focus();
+        previousFocus = null;
+    }
+
+    void ThemeClick(object sender, RoutedEventArgs e) =>
+        Change(preferences with { Theme = Enum.Parse<Scheme>((string)((Button)sender).Tag) });
+
+    void LanguageClick(object sender, RoutedEventArgs e) =>
+        Change(preferences with { Language = Enum.Parse<UiLanguage>((string)((Button)sender).Tag) });
+
+    static void ShowChoice(string choice, params Button[] options)
+    {
+        foreach (var b in options)
+        {
+            bool selected = (string)b.Tag == choice;
+            b.SetResourceReference(BackgroundProperty, selected ? "Primary" : "Bar");
+            b.SetResourceReference(ForegroundProperty, selected ? "OnPrimary" : "Ink");
+            AutomationProperties.SetName(b, T((string)b.Tag));
+            AutomationProperties.SetItemStatus(b, selected ? T("Selected") : "");
+        }
+    }
+
+    void ProjectClick(object sender, RoutedEventArgs e) => RunShell(new(ProjectUrl) { UseShellExecute = true });
+    void HistoryClick(object sender, RoutedEventArgs e) => RunShell(new(NotesUrl) { UseShellExecute = true });
+    void SourceClick(object sender, RoutedEventArgs e) => RunShell(new(SourceUrl) { UseShellExecute = true });
+
+    void OpenElevated()
+    {
+        if (Elevated || launching || installing || moving || RecyclePanel.IsVisible) return;
+        var command = new ProcessStartInfo(Environment.ProcessPath!) { Verb = "runas", UseShellExecute = true };
+        command.ArgumentList.Add(target);
+        RunShell(command);
+    }
+
+    async void RunShell(ProcessStartInfo command)
+    {
+        if (launching) return;
+        launching = true;
+        RenderUpdate();
+        try
+        {
+            if (command.Verb != "runas")
+            {
+                await Task.Run(() => Launch(command));
+                return;
+            }
+            var id = Guid.NewGuid();
+            using var ready = new EventWaitHandle(false, EventResetMode.ManualReset, SignalName(id));
+            command.ArgumentList.Add("--ready");
+            command.ArgumentList.Add(id.ToString("N"));
+            Notify(T("AdminWaiting"));
+            await Saving;
+            if (closed) return;
+            await Task.Run(() => Launch(command));
+            if (await Task.Run(() => ready.WaitOne(StartupTimeout)))
+            {
+                if (!closed) Close();
+            }
+            else if (!closed) Notify(T("AdminTimeout"));
+        }
+        catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) { Notify(T("Cancelled")); }
+        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or UnauthorizedAccessException or IOException or WaitHandleCannotBeOpenedException)
+        {
+            Notify(T(command.Verb == "runas" ? "ElevationError" : "ProjectError"));
+        }
+        finally { launching = false; if (!closed) RenderUpdate(); }
+    }
+
+    readonly Dictionary<string, int> pages = new(StringComparer.OrdinalIgnoreCase);
+    bool selectingPage;
+    string? updating;
+
+    void PageClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: Row { Page: { } page }, Tag: string action })
+            ChangePage(page, action);
+    }
+
+    void ChangePage(PageInfo page, string action)
+    {
+        int next = action switch
+        {
+            "0" => 0,
+            "1" => page.Offset - PageInfo.Limit,
+            "2" => page.End,
+            _ => (page.Total - 1) / PageInfo.Limit * PageInfo.Limit
+        };
+        if (next == page.Offset || next < 0 || next >= page.Total || scan == null) return;
+        DismissRecycle();
+        pages[page.Parent] = next;
+        selectingPage = true;
+        selection = page.Parent;
+        updating = "Busy";
+        UpdateStatus();
+        RequestView();
+    }
+}

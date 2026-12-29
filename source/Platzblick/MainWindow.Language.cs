@@ -1,0 +1,58 @@
+﻿using System.Globalization;
+using System.Windows;
+using System.Windows.Markup;
+using Platzblick.Core;
+using static Platzblick.TextExtension;
+
+namespace Platzblick;
+
+public partial class MainWindow
+{
+    long matches;
+    CultureInfo? activeCulture;
+
+    void ApplyLanguage(UiLanguage language)
+    {
+        var culture = Display.Resolve(language, CultureInfo.CurrentUICulture);
+        if (activeCulture == culture) return;
+        activeCulture = culture;
+        Display.SetCulture(culture);
+        LoadTexts(Resources);
+        Language = XmlLanguage.GetLanguage(culture.Name);
+        UpdateTitle();
+        if (Details.Visibility == Visibility.Visible)
+        {
+            if (WhatsNew.Visibility == Visibility.Visible) LoadNotes();
+            else PageTitle.Text = T(Settings.Visibility == Visibility.Visible ? "Settings" :
+                About.Visibility == Visibility.Visible ? "About" : "Welcome");
+        }
+        RenderUpdate();
+        SetRunning(!stopped && Current?.Scanning != false);
+        UpdateColumns();
+        if (Current != null) UpdateSummary(Current, Rows.Items.Count);
+        else EmptyMessage.Text = T(stopped ? "Incomplete" : "Loading");
+        if (Free.Text != "")
+        {
+            Free.Text = "";
+            nextDriveCheck = 0;
+        }
+        noticeUntil = 0;
+        UpdateStatus();
+    }
+
+    void UpdateSummary(Snapshot snapshot, int count)
+    {
+        var root = snapshot.Root;
+        Bytes.Text = Display.Size(root.Bytes);
+        Skipped.Text = root.Skipped > 0 ? T("Ignored", root.Skipped) : "";
+        bool searching = Search.Text.Trim() != "";
+        if (searching)
+            Count.Text = count < matches ? T("Limited", count, matches) :
+                matches == 1 ? T("OneMatch") : T("Matches", matches);
+        else Count.Text = root.FileCount == 1 ? T("OneFile") : T("FileCount", root.FileCount);
+        EmptyMessage.Text = count > 0 ? "" : stopped ? T("Incomplete") :
+            snapshot.Scanning ? T("Loading") : snapshot.Error != null ? T("Failed") :
+            searching ? T("NoMatches") : root.Skipped > 0 ? T("NoItems") : T("Empty");
+        EmptyMessage.ToolTip = snapshot.Error == null ? null : T(snapshot.Error);
+    }
+}

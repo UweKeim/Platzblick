@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>Platzblick.Bootstrap</StartupObject>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Platzblick.ico</ApplicationIcon>
+    <Version>0.4.2</Version>
+    <Product>Platzblick</Product>
+    <Description>Ordner und Dateien nach Größe durchsuchen</Description>
+    <SatelliteResourceLanguages>de;en</SatelliteResourceLanguages>
+    <NeutralLanguage>de</NeutralLanguage>
+    <DebugType>embedded</DebugType>
+    <EnableCompressionInSingleFile Condition="'$(PublishSingleFile)' == 'true'">true</EnableCompressionInSingleFile>
+    <!-- WPF 11.0.1 needs DirectWriteForwarder.dll on disk. Recheck with the next SDK (dotnet/sdk#57465). -->
+    <IncludeAllContentForSelfExtract Condition="'$(PublishSingleFile)' == 'true'">true</IncludeAllContentForSelfExtract>
+    <DefineConstants Condition="'$(OfficialRelease)' == 'true'">$(DefineConstants);PLATZBLICK_OFFICIAL</DefineConstants>
+    <InformationalVersion Condition="'$(OfficialRelease)' == 'true'">$(Version)+official</InformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Platzblick.Core/Platzblick.Core.csproj" />
+    <InternalsVisibleTo Include="DesktopTests" />
+    <InternalsVisibleTo Include="UpdateTests" />
+    <EmbeddedResource Include="releases.json" LogicalName="Platzblick.releases.json" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,206 @@
+[
+  {
+    "version": "0.4.2",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Platzblick ist Open Source",
+      "en": "Platzblick is open source"
+    },
+    "summary": {
+      "de": "Sie können den Quelltext auf GitHub lesen und Platzblick selbst erstellen.",
+      "en": "You can read the source on GitHub and build Platzblick yourself."
+    },
+    "changes": [
+      {
+        "id": "source-code",
+        "category": "view",
+        "de": "Unter „Über Platzblick“ führt ein Link direkt zum Quelltext Ihrer Version. Die Windows-Anwendung steht unter der MIT-Lizenz.",
+        "en": "A link in About Platzblick takes you to the source code for your version. The Windows app is available under the MIT license."
+      },
+      {
+        "id": "source-builds",
+        "category": "setup",
+        "de": "Selbst erstellte Versionen verwenden eigene Einstellungen und beziehen keine Updates der offiziellen Ausgabe.",
+        "en": "Local builds keep their settings separate and do not receive updates from the official release channel."
+      }
+    ],
+    "reviewed": "2e4e1667e038b82599e61b483694b9032dbe7b51231fc9902534674475cbf418"
+  },
+  {
+    "version": "0.4.1",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Signiertes Setup und Programm",
+      "en": "Signed installer and application"
+    },
+    "summary": {
+      "de": "Windows kann den Herausgeber von Platzblick beim Öffnen prüfen.",
+      "en": "Windows can verify the publisher when you open Platzblick."
+    },
+    "changes": [
+      {
+        "id": "authenticode",
+        "category": "setup",
+        "de": "Das Setup und die Programmdatei sind digital signiert. In den Dateieigenschaften finden Sie die Signatur und den Zeitstempel.",
+        "en": "The installer and the application are digitally signed. You can check the signature and timestamp in the file properties."
+      },
+      {
+        "id": "runtime",
+        "category": "setup",
+        "de": "Platzblick bringt .NET 11 mit. Sie müssen keine zusätzliche Laufzeit installieren.",
+        "en": "Platzblick includes .NET 11. You don’t need to install a separate runtime."
+      },
+      {
+        "id": "middle-dot",
+        "category": "view",
+        "de": "Ein kleiner Punkt trennt die Angaben in Seitentiteln, Linkvorschauen und der Titelleiste im Administratormodus.",
+        "en": "A middle dot separates the parts of each page title, link preview and administrator window title."
+      }
+    ],
+    "reviewed": "124bae8a733a434889e4b756e18dfe6c1598ba7c4e22832966d047bc8e1ffc96"
+  },
+  {
+    "version": "0.4.0",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Updates direkt in Platzblick",
+      "en": "Update from within Platzblick"
+    },
+    "summary": {
+      "de": "Platzblick meldet neue Versionen. Sie entscheiden, wann Sie das Update installieren.",
+      "en": "Platzblick lets you know when a new version is available. You choose when to install it."
+    },
+    "changes": [
+      {
+        "id": "updates",
+        "category": "setup",
+        "de": "Im Menü können Sie jederzeit nach Updates suchen. Die tägliche Prüfung lässt sich in den Einstellungen ausschalten.",
+        "en": "Check for updates at any time from the menu. You can turn off daily checks in Settings."
+      },
+      {
+        "id": "welcome",
+        "category": "view",
+        "de": "Beim ersten Start hilft eine kurze Einführung. Nach einem Update sehen Sie die wichtigsten Änderungen.",
+        "en": "A short guide helps you get started. After an update, you’ll see what’s new."
+      },
+      {
+        "id": "confirm",
+        "category": "files",
+        "de": "Beim Löschen steht „Abbrechen“ jetzt rechts und ist vorausgewählt. Mit Enter oder der Leertaste brechen Sie ab.",
+        "en": "Cancel is now on the right and has focus when you open a delete prompt. Press Enter or Space to cancel."
+      },
+      {
+        "id": "toolbar",
+        "category": "scan",
+        "de": "Das Symbol für „Aktualisieren“ lässt mehr Platz für die Suche. F5 startet den Scan erneut.",
+        "en": "The Refresh icon leaves more room for search. Press F5 to scan again."
+      },
+      {
+        "id": "links",
+        "category": "view",
+        "de": "Die Website hat eigene Seiten für Versionshistorie und Impressum. Sprache und Darstellung wählen Sie in zwei kompakten Menüs.",
+        "en": "The website now has separate pages for the release history and legal notice. Two compact menus control the language and appearance."
+      }
+    ],
+    "reviewed": "1ee53217f3819751cbc60d9e0d968b6c225c2cb90718bf448ad614266a2724dc"
+  },
+  {
+    "version": "0.3.0",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Platzblick spricht Englisch",
+      "en": "Platzblick now speaks English"
+    },
+    "summary": {
+      "de": "Programm und Setup gibt es auf Deutsch und Englisch.",
+      "en": "Both the app and installer are available in English and German."
+    },
+    "changes": [
+      {
+        "id": "language",
+        "category": "view",
+        "de": "Die Oberfläche folgt der Windows-Sprache. In den Einstellungen können Sie die Sprache selbst wählen.",
+        "en": "The app follows your Windows language. You can also choose a language in Settings."
+      },
+      {
+        "id": "delete",
+        "category": "files",
+        "de": "Entf nutzt weiterhin den Papierkorb. Umschalt+Entf löscht nach einer eigenen Bestätigung endgültig.",
+        "en": "Delete still moves items to the Recycle Bin. Shift+Delete permanently deletes them after a separate confirmation."
+      },
+      {
+        "id": "administrator",
+        "category": "scan",
+        "de": "Beim Wechsel zu Administratorrechten bleibt der gewählte Pfad erhalten. Das bisherige Fenster schließt erst, wenn das neue bereit ist.",
+        "en": "Switching to administrator mode keeps the same path. The original window closes only when the new one is ready."
+      }
+    ],
+    "reviewed": "851f53bf33f1f462624a2c74a7dbed1017edbfd9fb7569bf24c283ca25bf49d4"
+  },
+  {
+    "version": "0.2.0",
+    "date": "2026-12-29",
+    "status": "milestone",
+    "title": {
+      "de": "Große Ordner in kleineren Schritten öffnen",
+      "en": "Browse large folders in smaller batches"
+    },
+    "summary": {
+      "de": "Die Liste zeigt 100 Einträge pro Seite. Die Suche erfasst alle Seiten.",
+      "en": "The list shows 100 items per page. Search covers every page."
+    },
+    "changes": [
+      {
+        "id": "shares",
+        "category": "view",
+        "de": "Farbige Balken zeigen, wie viel Platz ein Eintrag im übergeordneten Ordner belegt.",
+        "en": "Coloured bars show how much of the parent folder each item takes up."
+      },
+      {
+        "id": "recycle",
+        "category": "files",
+        "de": "Einzelne Dateien oder ganze Ordner lassen sich nach Bestätigung in den Papierkorb verschieben.",
+        "en": "Move a file or an entire folder to the Recycle Bin after confirmation."
+      },
+      {
+        "id": "setup",
+        "category": "setup",
+        "de": "Das Setup installiert Platzblick für das eigene Benutzerkonto und legt einen Eintrag im Startmenü an.",
+        "en": "The installer sets up Platzblick for your Windows account and adds a Start menu shortcut."
+      }
+    ],
+    "reviewed": "3deec025690f99a46492be808e2f0dcaf9a58e894f97c1af5cb42c008d780c29"
+  },
+  {
+    "version": "0.1.0",
+    "date": "2026-12-28",
+    "status": "milestone",
+    "title": {
+      "de": "Die größten Dateien zuerst",
+      "en": "Largest files first"
+    },
+    "summary": {
+      "de": "Platzblick zeigt die Ordnerstruktur und summiert die Dateigrößen auf jeder Ebene.",
+      "en": "Platzblick displays your folder tree and adds up file sizes at every level."
+    },
+    "changes": [
+      {
+        "id": "live",
+        "category": "scan",
+        "de": "Schon während des Scans können Sie suchen und sortieren. Platzblick verfolgt Änderungen, solange das Fenster geöffnet ist.",
+        "en": "Search and sort while the scan runs. Platzblick tracks changes while the window is open."
+      },
+      {
+        "id": "display",
+        "category": "view",
+        "de": "Schriftgröße und helle oder dunkle Darstellung lassen sich anpassen.",
+        "en": "Adjust the text size and switch between light and dark modes."
+      }
+    ],
+    "reviewed": "f7b0b1ca036b5f4fa5416c2999086909a7655a0f250482618f243f61dab44cc5"
+  }
+]

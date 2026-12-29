@@ -1,0 +1,32 @@
+﻿# Platzblick
+
+[Download for Windows x64](https://platzblick.uwe.co/en/) · [Release history](https://platzblick.uwe.co/en/releases/) · [Deutsch](https://platzblick.uwe.co/) · [MIT license](LICENSE)
+
+Platzblick shows which files and folders take up space on a Windows PC. Start with a drive or folder, expand the largest entries and search while the scan runs. The view tracks changes on disk. A separate process scans directories so the window stays usable.
+
+The app supports German and English, system, light and dark themes, and adjustable text size. Scans stay on your computer. You can move individual items to the Recycle Bin or permanently delete them after confirmation.
+
+## Build and run
+
+Use Windows x64 with the .NET 11 SDK and PowerShell 7. The WPF application uses the Windows and .NET libraries. Open `Platzblick.slnx` in Visual Studio or run the following commands from the repository root.
+
+```powershell
+dotnet build Platzblick.slnx -c Release
+dotnet run --project source/Platzblick -- "C:\Program Files"
+```
+
+Run `./publish.ps1` to build a standalone executable in `artifacts/win-x64-<version>/Platzblick.exe`. The app includes the .NET desktop runtime. It extracts the bundled files on first launch.
+
+Local builds keep their settings in `%LOCALAPPDATA%\Platzblick.Dev` and do not check for official updates. For signed builds with the built-in updater, use the [project website](https://platzblick.uwe.co/en/).
+
+## Tests
+
+Run `./test.ps1` in an interactive Windows session with the Recycle Bin enabled. File operations, including permanent deletion and recovery from the Recycle Bin, use temporary test data. To compare a scan with an independent file count, supply a stable, readable folder.
+
+```powershell
+./test.ps1 -ReferenceFolder "C:\Program Files\dotnet"
+```
+
+## Source releases
+
+Each published version has a matching Git tag, starting with `v0.4.2`. This repository contains the Windows application, scanner, tests and build instructions. The release notes are embedded from [releases.json](source/Platzblick/releases.json). The [MIT license](LICENSE) applies to the source distributed here.

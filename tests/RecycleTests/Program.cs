@@ -1,0 +1,133 @@
+﻿using Platzblick.Core;
+using System.Diagnostics;
+
+static void Check(bool success, string message)
+{
+    if (!success) throw new InvalidOperationException(message);
+}
+
+static async Task Rejected(Task task, string scenario)
+{
+    try { await task.WaitAsync(TimeSpan.FromSeconds(15)); }
+    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+    {
+        Check(ex.Message.Length > 0, "Fehlermeldung fehlt.");
+        Console.WriteLine($"{scenario}: {ex.Message}");
+        return;
+    }
+    throw new InvalidOperationException($"{scenario} wurde nicht verhindert.");
+}
+
+static async Task RoundTrip(string root, string path, bool folder)
+{
+    if (folder) Directory.CreateDirectory(path);
+    string file = folder ? Path.Combine(path, "Inhalt") : path;
+    File.WriteAllText(file, "Grüße aus dem Papierkorb");
+    if (!folder) File.SetAttributes(file, FileAttributes.Hidden);
+    var target = await RecycleTarget.PrepareAsync(root, path, folder);
+    Check(File.Exists(file), "Vorbereitung hat den Eintrag verändert.");
+    try
+    {
+        var move = target.MoveAsync();
+        await Rejected(target.MoveAsync(), "Zweiter Klick");
+        await move.WaitAsync(TimeSpan.FromSeconds(15));
+        Check(!Path.Exists(path), "Original ist noch vorhanden.");
+    }
+    finally
+    {
+        if (!Path.Exists(path)) await RecycleRestore.RestoreAsync(path);
+    }
+    await Rejected(target.MoveAsync(), "Erneute Verwendung nach Wiederherstellung");
+    Check(File.ReadAllText(file) == "Grüße aus dem Papierkorb", "Inhalt der Wiederherstellung stimmt nicht.");
+    if (!folder)
+    {
+        Check(File.GetAttributes(file).HasFlag(FileAttributes.Hidden), "Versteckt-Attribut fehlt.");
+        File.SetAttributes(file, FileAttributes.Normal);
+    }
+    Console.WriteLine(folder ? "Ordner mit Inhalt wiederhergestellt." : "Datei wiederhergestellt.");
+}
+
+static async Task Boundaries(string root)
+{
+    var volume = Path.GetPathRoot(root)!;
+    var file = Path.Join(root, "Datei");
+    File.WriteAllText(file, "Original");
+    await Rejected(RecycleTarget.PrepareAsync(root, root, true), "Scanwurzel");
+    await Rejected(RecycleTarget.PrepareAsync(volume, volume, true), "Laufwerkswurzel");
+    await Rejected(RecycleTarget.PrepareAsync(root[..^1], file, false), "Ähnlicher Pfad außerhalb");
+    await Rejected(RecycleTarget.PrepareAsync(root, Path.Join(root, "..", "Datei"), false), "Relativ");
+    await Rejected(RecycleTarget.PrepareAsync(root, file + ":stream", false), "Datenstrom");
+    await Rejected(RecycleTarget.PrepareAsync(root, file, true), "Falscher Typ");
+    await Rejected(RecycleTarget.PrepareAsync(@"\\server\share", @"\\server\share\Datei", false), "Netzwerk");
+    await Rejected(RecycleTarget.PrepareAsync(volume, volume + "$RECYCLE.BIN", true), "Papierkorb");
+    await Rejected(RecycleTarget.PrepareAsync(volume, volume + @"$Recycle.Bin\Datei", false), "Im Papierkorb");
+    var pending = await RecycleTarget.PrepareAsync(root, file, false);
+    using (File.Open(file, FileMode.Open, FileAccess.Read, FileShare.None))
+        await Rejected(pending.MoveAsync(), "Gesperrt");
+    Check(File.ReadAllText(file) == "Original", "Geschützte Daten wurden verändert.");
+
+    File.SetAttributes(file, FileAttributes.Offline);
+    await Rejected(RecycleTarget.PrepareAsync(root, file, false), "Offline");
+    File.SetAttributes(file, FileAttributes.Normal);
+    pending = await RecycleTarget.PrepareAsync(root, file, false);
+    File.Delete(file);
+    await Rejected(pending.MoveAsync(), "Bereits entfernt");
+    await Rejected(RecycleTarget.PrepareAsync(root, file, false), "Fehlt");
+    File.WriteAllText(file, "alt");
+    pending = await RecycleTarget.PrepareAsync(root, file, false);
+    File.Delete(file);
+    File.WriteAllText(file, "neu");
+    await Rejected(pending.MoveAsync(), "Ersatzdatei");
+    Check(File.ReadAllText(file) == "neu", "Ersatzdatei wurde verändert.");
+
+    var folder = Directory.CreateDirectory(Path.Join(root, "Ordner")).FullName;
+    pending = await RecycleTarget.PrepareAsync(root, folder, true);
+    Directory.Move(folder, folder + "-alt");
+    Directory.CreateDirectory(folder);
+    await Rejected(pending.MoveAsync(), "Ersatzordner");
+    Check(Directory.Exists(folder), "Ersatzordner wurde verändert.");
+
+    var child = Path.Join(folder, "Kind");
+    File.WriteAllText(child, "Original");
+    pending = await RecycleTarget.PrepareAsync(root, folder, true);
+    using (File.Open(child, FileMode.Open, FileAccess.Read, FileShare.None))
+        await Rejected(pending.MoveAsync(), "Gesperrtes Kind im Ordner");
+    Check(File.ReadAllText(child) == "Original", "Gesperrter Ordner wurde verändert.");
+
+    pending = await RecycleTarget.PrepareAsync(root, child, false);
+    Directory.Move(folder, folder + "-neu");
+    using var junction = Process.Start(new ProcessStartInfo("cmd.exe", "/d /c mklink /J Ordner Ordner-neu")
+    {
+        WorkingDirectory = root,
+        CreateNoWindow = true,
+        UseShellExecute = false,
+        RedirectStandardOutput = true
+    })!;
+    await junction.WaitForExitAsync();
+    Check(junction.ExitCode == 0, "Test-Junction fehlgeschlagen.");
+    try
+    {
+        await Rejected(pending.MoveAsync(), "Nachträglich umgeleiteter Pfad zum selben Objekt");
+        await Rejected(RecycleTarget.PrepareAsync(root, folder, true), "Junction");
+        await Rejected(RecycleTarget.PrepareAsync(folder, child, false), "Umgeleitete Wurzel");
+        Check(File.ReadAllText(child) == "Original", "Umgeleitete Daten wurden verändert.");
+    }
+    finally { Directory.Delete(folder); }
+}
+
+var root = Directory.CreateTempSubdirectory($"Platzblick Papierkorb {Guid.NewGuid():N} ").FullName;
+try
+{
+    await PermanentTests.Run(root);
+    await Boundaries(root);
+    var file = Path.Join(root, "Prüfung 你好.txt");
+    await RoundTrip(root, file, false);
+    await RoundTrip(root, file, false);
+    await RoundTrip(root + '\\', Path.Join(root, "Ordner mit Inhalt"), true);
+}
+finally
+{
+    Directory.Delete(root, true);
+    Check(!Path.Exists(root), "Testverzeichnis blieb bestehen.");
+}
+Console.WriteLine("Alle Papierkorbprüfungen erfolgreich.");

@@ -1,0 +1,241 @@
+﻿namespace Platzblick.Core;
+
+public enum Order { Size, Name, Files, Share }
+
+public sealed record Row(string Name, string FullPath, bool IsFolder, long Bytes, long FileCount,
+    int Skipped, int Depth, double Fraction, bool Expanded, bool HasChildren, PageInfo? Page = null);
+
+public sealed record PageInfo(string Parent, int Offset, int Total, long OtherBytes, bool FilesOnly)
+{
+    public const int Limit = 100;
+    public int End => Offset + Math.Min(Limit, Total - Offset);
+    public bool HasPrevious => Offset > 0;
+    public bool HasNext => End < Total;
+}
+
+public sealed record View(Row[] Rows, long Matches);
+
+public static class Views
+{
+    private const int SearchLimit = 1000;
+
+    public static View Build(Folder root, HashSet<string> expanded, string search, Order order,
+        bool descending, CancellationToken token, IReadOnlyDictionary<string, int>? pages = null)
+    {
+        token.ThrowIfCancellationRequested();
+        return search.Length == 0
+            ? BuildTree(root, expanded, order, descending, token, pages)
+            : BuildSearch(root, search, order, descending, token);
+    }
+
+    private static View BuildTree(Folder root, HashSet<string> expanded, Order order,
+        bool descending, CancellationToken token, IReadOnlyDictionary<string, int>? pages)
+    {
+        if (expanded.Comparer != StringComparer.OrdinalIgnoreCase)
+        {
+            var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var path in expanded)
+            {
+                token.ThrowIfCancellationRequested();
+                paths.Add(path);
+            }
+            expanded = paths;
+        }
+
+        var comparer = Comparer<Entry>.Create((left, right) =>
+        {
+            token.ThrowIfCancellationRequested();
+            return Compare(left, right, order, descending);
+        });
+        var rows = new List<Row>();
+        var pending = new Stack<TreeLevel>();
+        void Open(Folder parent, string path, int depth)
+        {
+            int total = parent.Folders.Length + parent.Files.Length;
+            int offset = 0;
+            if (total > PageInfo.Limit && pages != null && pages.TryGetValue(path, out int requested))
+                offset = Math.Clamp(requested, 0, total - 1) / PageInfo.Limit * PageInfo.Limit;
+            var children = SortChildren(parent, comparer, token, offset);
+            if (total > PageInfo.Limit)
+            {
+                var page = new PageInfo(path, offset, total, parent.Bytes - children.Sum(c => c.Bytes), parent.Folders.Length == 0);
+                // Navigationszeilen haben absichtlich keinen Dateisystempfad.
+                rows.Add(new("", "", false, 0, 0, 0, depth, 0, false, false, page));
+            }
+            pending.Push(new(children, path, depth, 0));
+        }
+
+        Open(root, root.Name, 0);
+        while (pending.TryPop(out var level))
+        {
+            for (var index = level.Start; index < level.Children.Length; index++)
+            {
+                token.ThrowIfCancellationRequested();
+                var entry = level.Children[index];
+                var path = Path.Join(level.Path, entry.Name);
+                var hasChildren = entry.Folder is { } folder &&
+                    (folder.Folders.Length != 0 || folder.Files.Length != 0);
+                var open = hasChildren && expanded.Contains(path);
+                rows.Add(entry.CreateRow(path, level.Depth, open, hasChildren));
+                if (!open)
+                    continue;
+
+                if (index + 1 < level.Children.Length)
+                    pending.Push(level with { Start = index + 1 });
+                Open(entry.Folder!, path, level.Depth + 1);
+                break;
+            }
+        }
+
+        token.ThrowIfCancellationRequested();
+        return new(rows.ToArray(), rows.Count);
+    }
+
+    private static Entry[] SortChildren(Folder folder, IComparer<Entry> comparer, CancellationToken token, int offset)
+    {
+        var entries = new Entry[folder.Folders.Length + folder.Files.Length];
+        var index = 0;
+        foreach (var child in folder.Folders)
+        {
+            token.ThrowIfCancellationRequested();
+            entries[index++] = new(child, folder.Bytes);
+        }
+        foreach (var file in folder.Files)
+        {
+            token.ThrowIfCancellationRequested();
+            entries[index++] = new(file, folder.Bytes);
+        }
+
+        try
+        {
+            if (entries.Length > PageInfo.Limit)
+                return entries.Order(comparer).Skip(offset).Take(PageInfo.Limit).ToArray();
+            Array.Sort(entries, comparer);
+        }
+        catch (InvalidOperationException exception) when (exception.InnerException is OperationCanceledException)
+        {
+            token.ThrowIfCancellationRequested();
+            throw;
+        }
+        return entries;
+    }
+
+    private static View BuildSearch(Folder root, string search, Order order, bool descending,
+        CancellationToken token)
+    {
+        // Der schlechteste Treffer steht vorn und kann bei einem besseren sofort entfallen.
+        var comparer = Comparer<SearchMatch>.Create((left, right) =>
+        {
+            var orderResult = Compare(right.Entry, left.Entry, order, descending);
+            return orderResult == 0 ? right.Sequence.CompareTo(left.Sequence) : orderResult;
+        });
+        var selected = new PriorityQueue<SearchLevel, SearchMatch>(SearchLimit, comparer);
+        long matches = 0;
+
+        void Keep(Entry entry, SearchLevel parent)
+        {
+            var match = new SearchMatch(entry, matches++);
+            if (selected.Count < SearchLimit)
+                selected.Enqueue(parent, match);
+            else
+                selected.EnqueueDequeue(parent, match);
+        }
+
+        SearchLevel? level = new(root, null);
+        while (level is not null)
+        {
+            token.ThrowIfCancellationRequested();
+            var folder = level.Folder;
+            if (level.NextFolder == 0)
+            {
+                foreach (var file in folder.Files)
+                {
+                    token.ThrowIfCancellationRequested();
+                    if (file.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
+                        Keep(new(file, folder.Bytes), level);
+                }
+            }
+
+            if (level.NextFolder == folder.Folders.Length)
+            {
+                level = level.Parent;
+                continue;
+            }
+
+            var child = folder.Folders[level.NextFolder++];
+            if (child.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
+                Keep(new(child, folder.Bytes), level);
+            level = new(child, level);
+        }
+
+        var rows = new Row[selected.Count];
+        for (var index = rows.Length - 1; selected.TryDequeue(out var parent, out var match); index--)
+        {
+            token.ThrowIfCancellationRequested();
+            var path = ResolvePath(parent, match.Entry.Name, token);
+            rows[index] = match.Entry.CreateRow(path, 0, false, false);
+        }
+        token.ThrowIfCancellationRequested();
+        return new(rows, matches);
+    }
+
+    private static string ResolvePath(SearchLevel parent, string name, CancellationToken token)
+    {
+        var parts = new string[parent.Depth + 2];
+        parts[^1] = name;
+        for (SearchLevel? level = parent; level is not null; level = level.Parent)
+        {
+            token.ThrowIfCancellationRequested();
+            parts[level.Depth] = level.Folder.Name;
+        }
+        return Path.Join(parts);
+    }
+
+    private static int Compare(Entry left, Entry right, Order order, bool descending)
+    {
+        var result = order switch
+        {
+            Order.Size => left.Bytes.CompareTo(right.Bytes),
+            Order.Files => left.FileCount.CompareTo(right.FileCount),
+            Order.Share => left.Fraction.CompareTo(right.Fraction),
+            _ => StringComparer.OrdinalIgnoreCase.Compare(left.Name, right.Name)
+        };
+        if (result != 0)
+            return descending ? -Math.Sign(result) : result;
+
+        result = StringComparer.OrdinalIgnoreCase.Compare(left.Name, right.Name);
+        if (result != 0)
+            return result;
+
+        result = StringComparer.Ordinal.Compare(left.Name, right.Name);
+        return order == Order.Name && descending ? -Math.Sign(result) : result;
+    }
+
+    private readonly record struct TreeLevel(Entry[] Children, string Path, int Depth, int Start);
+
+    private sealed class SearchLevel(Folder folder, SearchLevel? parent)
+    {
+        public Folder Folder { get; } = folder;
+        public SearchLevel? Parent { get; } = parent;
+        public int Depth { get; } = parent is null ? 0 : parent.Depth + 1;
+        public int NextFolder { get; set; }
+    }
+
+    private readonly record struct SearchMatch(Entry Entry, long Sequence);
+
+    private readonly record struct Entry(string Name, long Bytes, long FileCount, double Fraction, Folder? Folder)
+    {
+        public Entry(Folder folder, long parentBytes)
+            : this(folder.Name, folder.Bytes, folder.FileCount, Share(folder.Bytes, parentBytes), folder) { }
+
+        public Entry(DiskFile file, long parentBytes)
+            : this(file.Name, file.Bytes, 1, Share(file.Bytes, parentBytes), null) { }
+
+        public Row CreateRow(string path, int depth, bool expanded, bool hasChildren) =>
+            new(Name, path, Folder is not null, Bytes, FileCount, Folder?.Skipped ?? 0,
+                depth, Fraction, expanded, hasChildren);
+
+        private static double Share(long bytes, long parentBytes) =>
+            parentBytes > 0 ? Math.Clamp((double)bytes / parentBytes, 0, 1) : 0;
+    }
+}

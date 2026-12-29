@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Drive" xml:space="preserve"><value>Laufwerk</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Laufwerk auswählen</value></data>
+  <data name="Folder" xml:space="preserve"><value>Ordner</value></data>
+  <data name="Choose" xml:space="preserve"><value>Ordner auswählen</value></data>
+  <data name="Stop" xml:space="preserve"><value>Anhalten</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="Search" xml:space="preserve"><value>Dateien und Ordner suchen</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Suchen (Strg+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>Suche löschen</value></data>
+  <data name="Smaller" xml:space="preserve"><value>Schrift verkleinern (Strg+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>Schrift vergrößern (Strg++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>Standardgröße (Strg+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>Darstellung</value></data>
+  <data name="Auto" xml:space="preserve"><value>System</value></data>
+  <data name="Dark" xml:space="preserve"><value>Dunkel</value></data>
+  <data name="Light" xml:space="preserve"><value>Hell</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Size" xml:space="preserve"><value>Größe</value></data>
+  <data name="Share" xml:space="preserve"><value>Anteil</value></data>
+  <data name="Files" xml:space="preserve"><value>Dateien</value></data>
+  <data name="Total" xml:space="preserve"><value>Dateigröße</value></data>
+  <data name="Details" xml:space="preserve"><value>Summe der Dateigrößen (1 KB = 1.024 Byte). Der Speicherbedarf kann abweichen. Mehrfach verknüpfte Dateien zählen je Pfad.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Anteil am übergeordneten Ordner. Ab 20 % orange, ab 50 % rot.</value></data>
+  <data name="Go" xml:space="preserve"><value>Im Explorer anzeigen</value></data>
+  <data name="Copy" xml:space="preserve"><value>Pfad kopieren</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>Diesen Ordner untersuchen</value></data>
+  <data name="Expand" xml:space="preserve"><value>Ordner auf- oder zuklappen</value></data>
+  <data name="Searching" xml:space="preserve"><value>Suche läuft …</value></data>
+  <data name="Loading" xml:space="preserve"><value>Scan läuft …</value></data>
+  <data name="Live" xml:space="preserve"><value>Änderungen werden verfolgt</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Angehalten · Teilergebnis</value></data>
+  <data name="Offline" xml:space="preserve"><value>Automatische Aktualisierung aus</value></data>
+  <data name="Ignored" xml:space="preserve"><value>{0:N0} übersprungen</value></data>
+  <data name="Why" xml:space="preserve"><value>Nicht lesbare Einträge, Verknüpfungen und Cloud-Platzhalter werden ausgelassen.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Keine Treffer</value></data>
+  <data name="Empty" xml:space="preserve"><value>Dieser Ordner ist leer.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>Keine lesbaren Einträge</value></data>
+  <data name="Failed" xml:space="preserve"><value>Ordner konnte nicht eingelesen werden.</value></data>
+  <data name="Matches" xml:space="preserve"><value>{0:N0} Treffer</value></data>
+  <data name="Limited" xml:space="preserve"><value>{0:N0} von {1:N0} Treffern</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Bitte einen gültigen Ordner auswählen.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Pfad kopiert</value></data>
+  <data name="ShellError" xml:space="preserve"><value>Explorer konnte nicht geöffnet werden.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>Zwischenablage ist belegt.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Einstellung konnte nicht gespeichert werden.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} Dateien</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 Datei</value></data>
+  <data name="Root" xml:space="preserve"><value>Untersuchter Ordner</value></data>
+  <data name="Busy" xml:space="preserve"><value>Wird aktualisiert …</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Noch keine Einträge</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>Byte|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>Teilergebnis</value></data>
+  <data name="List" xml:space="preserve"><value>Ordner und Dateien</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>Keine Laufwerke verfügbar</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>Ordner nicht erreichbar. Bitte ein anderes Ziel auswählen.</value></data>
+  <data name="Free" xml:space="preserve"><value>{0} frei von {1}</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Scan unterbrochen. Bitte erneut starten.</value></data>
+  <data name="Up" xml:space="preserve"><value>Übergeordneten Ordner öffnen (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>Menü</value></data>
+  <data name="Settings" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="About" xml:space="preserve"><value>Über Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>Zurück</value></data>
+  <data name="Exit" xml:space="preserve"><value>Beenden</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Als Administrator öffnen …</value></data>
+  <data name="Elevated" xml:space="preserve"><value>Als Administrator geöffnet</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>Öffnen mit Administratorrechten fehlgeschlagen.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Start als Administrator abgebrochen.</value></data>
+  <data name="Version" xml:space="preserve"><value>Version {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>Projektseite öffnen</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>Die Projektseite konnte nicht geöffnet werden.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick zeigt, welche Ordner und Dateien am meisten Speicherplatz belegen.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>Schriftgröße</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Strg + Plus oder Minus  ·  Strg + 0 für 100 %</value></data>
+  <data name="FileRange" xml:space="preserve"><value>{0:N0}–{1:N0} von {2:N0} Dateien</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>{0:N0}–{1:N0} von {2:N0} Einträgen</value></data>
+  <data name="Others" xml:space="preserve"><value>{0:N0} weitere · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>Erste Seite</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Vorherige Seite</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Nächste Seite</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Letzte Seite</value></data>
+  <data name="Opening" xml:space="preserve"><value>Ordner wird geöffnet …</value></data>
+  <data name="Recycle" xml:space="preserve"><value>In den Papierkorb</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>In den Papierkorb …</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>„{0}“ verschieben</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>„{0}“ mit gesamtem Inhalt verschieben</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Moving" xml:space="preserve"><value>Wird in den Papierkorb verschoben …</value></data>
+  <data name="Moved" xml:space="preserve"><value>In den Papierkorb verschoben</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>Verschieben fehlgeschlagen. Bitte die Ansicht aktualisieren.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>Bitte zuerst die Ansicht mit F5 aktualisieren.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Eintrag wird geprüft …</value></data>
+  <data name="Selected" xml:space="preserve"><value>Ausgewählt</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>Suchen</value></data>
+  <data name="Language" xml:space="preserve"><value>Sprache</value></data>
+  <data name="German" xml:space="preserve"><value>Deutsch</value></data>
+  <data name="English" xml:space="preserve"><value>English</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Strg+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Entf</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Umschalt+Entf</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>1 Treffer</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 Byte</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>Zu viele Änderungen für einen zuverlässigen Abgleich. Bitte erneut scannen.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>Bitte einen Ordner oder ein Laufwerk auswählen.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>Verknüpfungen und Cloud-Platzhalter werden übersprungen.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>Überwachung beendet. Bitte den Ordner erneut öffnen.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>Live-Aktualisierung nicht verfügbar. Bitte mit F5 aktualisieren.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>Keine Berechtigung zum Lesen dieses Ordners.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>Bitte einen Eintrag auf einem lokalen Laufwerk auswählen.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>Bitte eine Datei oder einen Unterordner innerhalb des Scanbereichs auswählen.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>Der Papierkorb und sein Inhalt sind geschützt.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>Der Eintrag wurde inzwischen ersetzt. Bitte neu auswählen.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>Der Papierkorb steht hier nur auf lokalen Festplatten zur Verfügung.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>Der Pfad führt über eine Umleitung oder einen Cloud-Platzhalter.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>Umleitungen und Cloud-Platzhalter können nicht verschoben werden.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>Die Art des Eintrags hat sich geändert. Bitte neu auswählen.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows konnte den ausgewählten Pfad nicht eindeutig bestätigen.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows konnte die Identität des Eintrags nicht bestätigen.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>Der Eintrag wurde bereits verschoben oder entfernt.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>Die Berechtigung zum Verschieben fehlt.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>Eine Datei oder ein Ordner ist gesperrt. Bitte zuerst schließen.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>Auf dem Laufwerk ist zu wenig Platz für den Papierkorb.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>Auf diesem Laufwerk ist kein Papierkorb verfügbar.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>Der Eintrag ist zu groß für den Papierkorb.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>Der Pfad ist zu lang für den Papierkorb.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows kann diesen Eintrag nicht in den Papierkorb verschieben.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows hat einen anderen Pfad als den ausgewählten gemeldet.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows hat das Verschieben in den Papierkorb nicht bestätigt.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>Die Berechtigung zum Löschen fehlt.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>Schreibgeschützte Einträge können nicht endgültig gelöscht werden.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>Umleitungen und Cloud-Platzhalter können nicht endgültig gelöscht werden.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows konnte den Eintrag nicht endgültig löschen.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>Der Ordner wurde nur teilweise gelöscht. Bitte den verbleibenden Inhalt prüfen.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>Zugriff verweigert.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>Aktion fehlgeschlagen. Bitte die Ansicht aktualisieren.</value></data>
+</root>

@@ -1,0 +1,120 @@
+﻿using Microsoft.Win32.SafeHandles;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace Platzblick.Core;
+
+public sealed partial class RecycleTarget
+{
+    private readonly string path;
+    private readonly bool isFolder;
+    private readonly FileId original;
+    private int used;
+
+    private RecycleTarget(string path, bool isFolder)
+    {
+        this.path = path;
+        this.isFolder = isFolder;
+        original = Identify();
+    }
+
+    public static Task<RecycleTarget> PrepareAsync(string root, string path, bool isFolder) => Task.Run(() =>
+    {
+        if (string.IsNullOrEmpty(path) || path.Length < 4 || !char.IsAsciiLetter(path[0]) || path[1..3] != @":\")
+            throw new IOException("Bitte einen Eintrag auf einem lokalen Laufwerk auswählen.");
+
+        var parts = path[3..].Split('\\');
+        var invalid = Path.GetInvalidFileNameChars();
+        if (string.IsNullOrEmpty(root) || !Path.IsPathFullyQualified(root) ||
+            !path.StartsWith(Path.EndsInDirectorySeparator(root) ? root : root + '\\', StringComparison.Ordinal) ||
+            parts.Any(part => part.Length == 0 || part[^1] is '.' or ' ' || part.IndexOfAny(invalid) >= 0))
+            throw new IOException("Bitte eine Datei oder einen Unterordner innerhalb des Scanbereichs auswählen.");
+
+        if (parts[0].Equals("$Recycle.Bin", StringComparison.OrdinalIgnoreCase))
+            throw new IOException("Der Papierkorb und sein Inhalt sind geschützt.");
+        return new RecycleTarget(path, isFolder);
+    });
+
+    public Task MoveAsync() => ExecuteOnce(() =>
+    {
+        Verify();
+        RecycleShell.Move(path, Verify);
+    });
+
+    private Task ExecuteOnce(Action action)
+    {
+        if (Interlocked.Exchange(ref used, 1) != 0)
+            return Task.FromException(new IOException("Dieser Vorgang wurde bereits gestartet."));
+        return Task.Run(action);
+    }
+
+    private void Verify()
+    {
+        if (Identify() != original)
+            throw new IOException("Der Eintrag wurde inzwischen ersetzt. Bitte neu auswählen.");
+    }
+
+    private const FileAttributes Skip = FileAttributes.ReparsePoint | FileAttributes.Offline |
+        (FileAttributes)0x40000 | (FileAttributes)0x400000;
+
+    private FileId Identify()
+    {
+        if (new DriveInfo(path[..3]).DriveType != DriveType.Fixed)
+            throw new IOException("Der Papierkorb steht hier nur auf lokalen Festplatten zur Verfügung.");
+
+        // Bereits oberhalb des Scanbereichs kann eine Junction auf ein anderes Ziel verweisen.
+        for (int i = path.IndexOf('\\', 3); i >= 0; i = path.IndexOf('\\', i + 1))
+            if ((File.GetAttributes(path[..i]) & Skip) != 0)
+                throw new IOException("Der Pfad führt über eine Umleitung oder einen Cloud-Platzhalter.");
+
+        using var handle = Open(path, 0, FileShare.ReadWrite | FileShare.Delete);
+        return Identify(handle, path, isFolder, false);
+    }
+
+    private static SafeFileHandle Open(string path, uint access, FileShare share)
+    {
+        const uint backupSemantics = 0x02000000, openReparsePoint = 0x00200000;
+        var handle = CreateFileW(@"\\?\" + path, access, share, 0, FileMode.Open,
+            backupSemantics | openReparsePoint, 0);
+        if (handle.IsInvalid)
+            throw access == 0 ? RecycleShell.Error(Marshal.GetHRForLastWin32Error()) : DeleteError();
+        return handle;
+    }
+
+    private static FileId Identify(SafeFileHandle handle, string path, bool isFolder, bool permanent)
+    {
+        var attributes = File.GetAttributes(handle);
+        if ((attributes & Skip) != 0)
+            throw new IOException(permanent ? "Umleitungen und Cloud-Platzhalter können nicht endgültig gelöscht werden."
+                : "Umleitungen und Cloud-Platzhalter können nicht verschoben werden.");
+        if (permanent && attributes.HasFlag(FileAttributes.ReadOnly))
+            throw new IOException("Schreibgeschützte Einträge können nicht endgültig gelöscht werden.");
+        if (attributes.HasFlag(FileAttributes.Directory) != isFolder)
+            throw new IOException("Die Art des Eintrags hat sich geändert. Bitte neu auswählen.");
+
+        // Kurznamen und Laufwerksaliase dürfen die Pfadprüfung nicht umgehen.
+        var finalPath = new StringBuilder(path.Length + 5);
+        if (GetFinalPathNameByHandleW(handle, finalPath, finalPath.Capacity, 0) != path.Length + 4 ||
+            !finalPath.ToString().Equals(@"\\?\" + path, StringComparison.Ordinal))
+            throw new IOException("Windows konnte den ausgewählten Pfad nicht eindeutig bestätigen.");
+
+        const int fileIdInfo = 18;
+        if (!GetFileInformationByHandleEx(handle, fileIdInfo, out var id, Marshal.SizeOf<FileId>()) ||
+            id.Id == Guid.Empty)
+            throw new IOException("Windows konnte die Identität des Eintrags nicht bestätigen.");
+        return id;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private readonly record struct FileId(ulong Volume, Guid Id);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+    private static extern SafeFileHandle CreateFileW(string path, uint access, FileShare share,
+        nint security, FileMode mode, uint flags, nint template);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern uint GetFinalPathNameByHandleW(SafeFileHandle file, StringBuilder path, int size, uint flags);
+
+    [DllImport("kernel32.dll")]
+    private static extern bool GetFileInformationByHandleEx(SafeFileHandle file, int type, out FileId id, int size);
+}
