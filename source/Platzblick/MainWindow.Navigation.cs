@@ -45,6 +45,7 @@ public partial class MainWindow
         AddItem(menu, T("About"), () => ShowPage(About), icon: "\uE946", shortcut: "F1");
         if (updateClient != null)
             AddItem(menu, T("CheckUpdates"), () => CheckUpdates(false), icon: "\uE895").IsEnabled = updateRequest == null;
+        AddItem(menu, T("FeedbackMenu"), () => ShowPage(Feedback), icon: "\uED15");
         AddItem(menu, T("Exit"), Close, icon: "\uE711");
         menu.IsOpen = true;
     }
@@ -62,6 +63,8 @@ public partial class MainWindow
         Continue.Visibility = startup ? Visibility.Visible : Visibility.Collapsed;
         Settings.Visibility = page == Settings ? Visibility.Visible : Visibility.Collapsed;
         About.Visibility = page == About ? Visibility.Visible : Visibility.Collapsed;
+        Feedback.Visibility = page == Feedback ? Visibility.Visible : Visibility.Collapsed;
+        if (page == Feedback) PrepareFeedback();
         if (page == About)
         {
             VersionText.Text = T("Version", CurrentVersion);
@@ -123,6 +126,11 @@ public partial class MainWindow
             if (command.Verb != "runas")
             {
                 await Task.Run(() => Launch(command));
+                if (!closed && notice == T("ProjectError"))
+                {
+                    noticeUntil = 0;
+                    UpdateStatus();
+                }
                 return;
             }
             var id = Guid.NewGuid();

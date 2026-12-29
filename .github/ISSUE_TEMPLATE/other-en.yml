@@ -1,0 +1,25 @@
+name: "Other feedback · English"
+description: "A question or comment about Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**This issue is public.** Remove personal details, file names and paths, including those in images. [Browse existing issues](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "What would you like to tell us?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "When did you notice this?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technical details (optional)"
+      description: "Check these details before submitting. The Platzblick and Windows versions can help."
+    validations:
+      required: false

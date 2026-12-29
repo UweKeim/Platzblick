@@ -1,0 +1,25 @@
+name: "Sonstige Rückmeldung · Deutsch"
+description: "Eine Frage oder ein anderer Hinweis zu Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**Diese Meldung ist öffentlich.** Bitte entfernen Sie persönliche Angaben, Dateinamen und Pfade auch aus Bildern. [Bisherige Meldungen ansehen](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Was möchten Sie uns mitteilen?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "In welcher Situation ist Ihnen das aufgefallen?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technische Angaben (freiwillig)"
+      description: "Prüfen Sie die Angaben vor dem Absenden. Hilfreich sind die Versionen von Platzblick und Windows."
+    validations:
+      required: false

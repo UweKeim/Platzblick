@@ -39,4 +39,24 @@
   <data name="CheckFailed" xml:space="preserve"><value>Updates konnten nicht geprüft werden. Bitte später erneut versuchen.</value></data>
   <data name="InstallFailed" xml:space="preserve"><value>Update fehlgeschlagen.</value></data>
   <data name="RetryUpdate" xml:space="preserve"><value>Erneut versuchen</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>Feedback geben …</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Feedback geben</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>Öffentlich auf GitHub</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>Für eine neue Meldung brauchen Sie ein GitHub-Konto. Die Meldung ist nach dem Absenden öffentlich. Bitte geben Sie keine persönlichen Daten an.</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>Vorhandene Meldungen ansehen</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>Technische Angaben (optional)</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>Beim Öffnen des Formulars erhält GitHub die ausgewählten Angaben über die Webadresse. Datei- und Ordnernamen werden nicht übertragen.</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>Erfasste Dateien · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>Scandauer · {0:N1} s</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>Laufwerk · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Lokaler Datenträger</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>Wechseldatenträger</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Netzlaufwerk</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>RAM-Disk</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>Formular auf GitHub öffnen</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>Fehler</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>Wunsch</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>Geschwindigkeit</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>Sonstiges</value></data>
 </root>

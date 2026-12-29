@@ -57,7 +57,7 @@ static partial class Program
             (window.Rows.SelectedItem as Row)?.FullPath == path, "Aktive Ansicht beibehalten");
         Check(window.Bytes.Text == "1.5 KB" && SizeText() == "1.5 KB" && window.Status.Text == "Tracking changes" &&
             window.BySize.Content.ToString()!.Contains("Size"), "Englische Ansicht " + SizeText());
-        Check(MenuItemAt(window, 0).InputGestureText == "Ctrl+," && MenuItemAt(window, 4).Header.ToString() == "Exit", "Menü");
+        Check(MenuItemAt(window, 0).InputGestureText == "Ctrl+," && MenuItemAt(window, 5).Header.ToString() == "Exit", "Menü");
         Check(window.PrepareRowMenu(), "Kontextmenü");
         var actions = window.Rows.ContextMenu!.Items.Cast<MenuItem>().ToArray();
         Check(actions[^2].InputGestureText == "Del" && actions[^1].InputGestureText == "Shift+Del", "Löschkürzel");

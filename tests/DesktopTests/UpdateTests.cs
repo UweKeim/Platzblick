@@ -76,7 +76,8 @@ static partial class Program
         Press(selfBuilt.Continue);
         Press(selfBuilt.Hamburger);
         var menu = selfBuilt.Hamburger.ContextMenu!;
-        Check(menu.Items.Count == 4 && !selfBuilt.UpdateBar.IsVisible, "Kein offizielles Update im Eigenbau");
+        Check(!menu.Items.OfType<MenuItem>().Any(item => Equals(item.Header, TextExtension.T("CheckUpdates"))) &&
+            !selfBuilt.UpdateBar.IsVisible, "Kein offizielles Update im Eigenbau");
         var settingsItem = (MenuItem)menu.Items[0];
         menu.IsOpen = false;
         Choose(settingsItem);

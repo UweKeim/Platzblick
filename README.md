@@ -6,6 +6,10 @@ Platzblick shows which files and folders take up space on a Windows PC. Start wi
 
 The app supports German and English, system, light and dark themes, and adjustable text size. Scans stay on your computer. You can move individual items to the Recycle Bin or permanently delete them after confirmation.
 
+## Feedback
+
+Choose **Give feedback** in the app or open the [English](https://platzblick.uwe.co/en/feedback/) or [German](https://platzblick.uwe.co/de/feedback/) feedback page. GitHub issues are public. Remove names, file paths and private details before posting.
+
 ## Build and run
 
 Use Windows x64 with the .NET 11 SDK and PowerShell 7. The WPF application uses the Windows and .NET libraries. Open `Platzblick.slnx` in Visual Studio or run the following commands from the repository root.

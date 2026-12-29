@@ -353,6 +353,39 @@
                             <TextBlock Text="{DynamicResource Text.AutomaticUpdates}" TextWrapping="Wrap" Margin="5,0,0,0"/>
                         </CheckBox>
                     </StackPanel>
+                    <StackPanel x:Name="Feedback" Visibility="Collapsed">
+                        <TextBlock Text="{DynamicResource Text.PublicFeedback}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="FeedbackNotice" Text="{DynamicResource Text.FeedbackNotice}" TextWrapping="Wrap" Margin="0,8,0,2"/>
+                        <Button x:Name="ExistingIssues" Click="ExistingIssuesClick" HorizontalAlignment="Left" Padding="0,7"
+                                Foreground="{DynamicResource Focus}" Content="{DynamicResource Text.ExistingIssues}"/>
+                        <TextBlock Text="{DynamicResource Text.FeedbackData}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,16,0,7"/>
+                        <TextBlock Text="{DynamicResource Text.FeedbackPrivacy}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                        <StackPanel x:Name="FeedbackOptions">
+                            <StackPanel.Resources>
+                                <Style TargetType="CheckBox">
+                                    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+                                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                    <Setter Property="Padding" Value="7,0,0,0"/>
+                                    <Setter Property="Margin" Value="0,5"/>
+                                    <Setter Property="HorizontalAlignment" Value="Left"/>
+                                </Style>
+                            </StackPanel.Resources>
+                        </StackPanel>
+                        <TextBlock Text="{DynamicResource Text.OpenIssue}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,19,0,12"/>
+                        <WrapPanel x:Name="FeedbackCategories">
+                            <WrapPanel.Resources>
+                                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                    <Setter Property="Background" Value="{DynamicResource Bar}"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+                                    <Setter Property="Margin" Value="0,0,7,7"/>
+                                </Style>
+                            </WrapPanel.Resources>
+                            <Button Tag="bug" Click="NewIssueClick" Content="{DynamicResource Text.FeedbackBug}"/>
+                            <Button Tag="feature" Click="NewIssueClick" Content="{DynamicResource Text.FeedbackFeature}"/>
+                            <Button Tag="performance" Click="NewIssueClick" Content="{DynamicResource Text.FeedbackPerformance}"/>
+                            <Button Tag="other" Click="NewIssueClick" Content="{DynamicResource Text.FeedbackOther}"/>
+                        </WrapPanel>
+                    </StackPanel>
                     <StackPanel x:Name="About">
                         <StackPanel Orientation="Horizontal">
                             <Viewbox Width="48" Height="48" Margin="0,0,14,0">

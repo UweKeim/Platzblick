@@ -1,0 +1,32 @@
+name: "Report a bug · English"
+description: "Something does not work as expected."
+body:
+  - type: markdown
+    attributes:
+      value: "**This issue is public.** Remove personal details, file names and paths, including those in images. [Browse existing issues](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How can we reproduce the problem?"
+      description: "List the steps starting from when you open Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "What happened?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technical details (optional)"
+      description: "Check these details before submitting. The Platzblick and Windows versions can help."
+    validations:
+      required: false

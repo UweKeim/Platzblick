@@ -39,4 +39,24 @@
   <data name="CheckFailed" xml:space="preserve"><value>Could not check for updates. Please try again later.</value></data>
   <data name="InstallFailed" xml:space="preserve"><value>Update failed.</value></data>
   <data name="RetryUpdate" xml:space="preserve"><value>Try again</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>Give feedback…</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Give feedback</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>Public feedback on GitHub</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>You need a GitHub account to submit an issue. Once submitted, your issue is public. Please leave out personal information.</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>View existing issues</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>Technical details (optional)</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>When you open the form, GitHub receives the selected details in the URL. File and folder names stay on your device.</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>Files scanned · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>Scan time · {0:N1} s</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>Drive · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Fixed</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>Removable</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Network</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>RAM disk</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>Open a form on GitHub</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>Bug</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>Feature request</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>Performance</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>Other</value></data>
 </root>

@@ -1,0 +1,25 @@
+name: "Funktion vorschlagen · Deutsch"
+description: "Eine Funktion fehlt oder könnte einfacher sein."
+body:
+  - type: markdown
+    attributes:
+      value: "**Diese Meldung ist öffentlich.** Bitte entfernen Sie persönliche Angaben, Dateinamen und Pfade auch aus Bildern. [Bisherige Meldungen ansehen](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Was möchten Sie mit Platzblick erledigen?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Was würde Ihnen dabei helfen?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technische Angaben (freiwillig)"
+      description: "Prüfen Sie die Angaben vor dem Absenden. Hilfreich sind die Versionen von Platzblick und Windows."
+    validations:
+      required: false

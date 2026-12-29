@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.5.0",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Feedback direkt aus Platzblick",
+      "en": "Give feedback from Platzblick"
+    },
+    "summary": {
+      "de": "Über „Feedback geben“ im Menü gelangen Sie zum passenden öffentlichen Formular auf GitHub.",
+      "en": "Choose “Give feedback” in the menu to open the relevant public form on GitHub."
+    },
+    "changes": [
+      {
+        "id": "feedback-forms",
+        "category": "feedback",
+        "de": "Für Fehler, Wünsche, Verzögerungen und andere Rückmeldungen gibt es eigene Formulare auf Deutsch und Englisch. Sie können auch bisherige Meldungen ansehen.",
+        "en": "Separate forms in English and German cover bugs, feature requests, slowdowns and other feedback. You can also browse existing issues."
+      },
+      {
+        "id": "feedback-details",
+        "category": "feedback",
+        "de": "Sie entscheiden, welche technischen Angaben Platzblick ins Formular einträgt. Datei- und Ordnernamen bleiben auf Ihrem PC.",
+        "en": "You choose which technical details Platzblick fills in. File and folder names stay on your PC."
+      }
+    ],
+    "reviewed": "d35d434d0ca1444eca2304cb2bff2bca38b4ee26912eee4c684814b475e379ba"
+  },
+  {
     "version": "0.4.3",
     "date": "2026-12-29",
     "status": "release",

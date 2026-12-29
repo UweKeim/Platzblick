@@ -32,8 +32,10 @@ static partial class Program
                     await PermanentActions(temp);
                     await Elevation(temp);
                     await LanguageTests(temp);
+                    await FeedbackTests(temp);
                     await Updates(temp);
                 }
+                else if (args is ["--feedback"]) await FeedbackTests(temp);
                 else if (args is ["--updates"]) { await LanguageTests(temp); await Updates(temp); }
                 else if (args is ["--during", var path, var after]) await WhileScanning(temp, path, long.Parse(after));
                 else if (args is ["--during", var branch]) await WhileScanning(temp, branch);

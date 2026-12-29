@@ -1,0 +1,119 @@
+﻿using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Threading;
+using Platzblick;
+using Platzblick.Core;
+
+static partial class Program
+{
+    static async Task FeedbackTests(string temp)
+    {
+        const string issues = "https://github.com/UweKeim/Platzblick/issues";
+        var root = Directory.CreateDirectory(Path.Join(temp, "Nicht senden")).FullName;
+        var path = Path.Join(root, "Privat & #1.txt");
+        File.WriteAllText(path, "Geheim");
+        var settings = Path.Join(temp, "Feedback.txt");
+        ProcessStartInfo? launched = null;
+        bool fail = false;
+        var w = new MainWindow(root, Prepared(settings), settings)
+        {
+            ShowActivated = false,
+            Launch = info =>
+            {
+                if (fail) throw new Win32Exception(2);
+                launched = info;
+            }
+        };
+        async Task OpenLink(Button button, string expected)
+        {
+            launched = null;
+            Press(button);
+            await Until(() => launched != null, "Browserstart");
+            Check(launched!.UseShellExecute && launched.FileName == expected && launched.Arguments == "", "Feedbackadresse");
+        }
+
+        w.Show();
+        await Until(() => w.Current?.Watching == true, "Scan für Feedback");
+        var feedbackMenu = MenuItemAt(w, 4);
+        w.Start(root);
+        Choose(feedbackMenu);
+        Check(w.Feedback.Visibility == Visibility.Visible && w.Current == null, $"Feedback während des Scans {w.Feedback.Visibility} {w.Current?.Scanning}");
+        await Until(() => w.Current?.Watching == true, "Scan bei offener Feedbackseite");
+        Check(w.Feedback.IsVisible && w.FeedbackOptions.Children.Count <= 4 && KeyDown(w, Key.Escape) && w.Browser.IsVisible, "Unvollständige Angaben");
+        var worker = w.WorkerId!.Value;
+        w.Search.Text = "Privat &";
+        await Until(() => w.Count.Text == "1 Treffer", "Suchbegriff vor Feedback");
+        w.Rows.SelectedIndex = 0;
+        foreach (bool en in new[] { false, true })
+        foreach (bool narrow in new[] { false, true })
+        {
+            var language = en ? "en" : "de";
+            w.Width = narrow ? 580 : 1050;
+            w.Height = narrow ? 510 : 760;
+            w.Apply(new(narrow ? Scheme.Dark : Scheme.Light, narrow ? 160 : 100, en ? UiLanguage.English : UiLanguage.German));
+            var item = MenuItemAt(w, 4);
+            Check((string)item.Header == (en ? "Give feedback…" : "Feedback geben …"), "Feedbackmenü");
+            Choose(item);
+            await Until(() => w.FeedbackOptions.Children.Count >= 5 &&
+                ((string)((CheckBox)w.FeedbackOptions.Children[^1]).Content).StartsWith(en ? "Drive" : "Laufwerk"), "Laufwerkstyp");
+            Check(w.Feedback.IsVisible && !w.Browser.IsVisible && w.PageTitle.Text == (en ? "Give feedback" : "Feedback geben") &&
+                w.FeedbackNotice.Text.Contains(en ? "GitHub account" : "GitHub-Konto") &&
+                w.FeedbackNotice.Text.Contains(en ? "public" : "öffentlich"), "Hinweise auf Konto und Öffentlichkeit");
+            var boxes = w.FeedbackOptions.Children.Cast<CheckBox>().ToArray();
+            var buttons = w.FeedbackCategories.Children.Cast<Button>().ToArray();
+            Check(boxes.All(b => b.IsChecked == false) && buttons.Length == 4, "Keine Vorauswahl");
+            Check((string)boxes[0].Content == "Platzblick " + MainWindow.CurrentVersion &&
+                (string)boxes[1].Content == "Windows " + Environment.OSVersion.Version &&
+                ((string)boxes[^3].Content).EndsWith("1") && ((string)boxes[^2].Content).EndsWith(" s"), "Scanwerte");
+            foreach (var control in boxes.Cast<Control>().Concat(buttons).Append(w.ExistingIssues))
+            {
+                var right = control.TranslatePoint(new Point(control.ActualWidth, 0), w.PageContent).X;
+                Check(control.IsVisible && control.IsTabStop && right <= w.PageContent.ActualWidth + 1, "Bedienung bei Zoom");
+            }
+            Snapshot(w, "Feedback-" + language + (narrow ? "-narrow" : ""));
+            Check(w.ExistingIssues.MoveFocus(new(FocusNavigationDirection.Next)) && boxes[0].IsFocused, "Tab zu technischen Angaben");
+            Check(boxes[^1].MoveFocus(new(FocusNavigationDirection.Next)) && buttons[0].IsFocused, "Tab zum Formular");
+            if (narrow)
+            {
+                buttons[^1].BringIntoView();
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                Check(w.PageScroll.VerticalOffset > 0, "Scrollen zum letzten Formular");
+                Snapshot(w, "Feedback-" + language + "-end");
+            }
+            string Form(string kind) => $"{issues}/new?template={kind}-{language}.yml";
+            string[] kinds = ["bug", "feature", "performance", "other"];
+            for (int i = 0; i < buttons.Length; i++) await OpenLink(buttons[i], Form(kinds[i]));
+            boxes[0].IsChecked = true;
+            await OpenLink(buttons[0], Form("bug") + "&environment=Platzblick%20" + MainWindow.CurrentVersion);
+            foreach (var box in boxes) box.IsChecked = true;
+            var details = string.Join("\n", boxes.Select(b => (string)b.Content));
+            Check(!details.Contains('\\') && !details.Contains("Privat") && !details.Contains("Nicht senden"), "Keine Pfade oder Dateinamen");
+            await OpenLink(w.ExistingIssues, issues);
+            fail = true;
+            Press(buttons[2]);
+            await Until(() => w.Status.Text == TextExtension.T("ProjectError"), "Browserfehler");
+            fail = false;
+            await OpenLink(buttons[2], Form("performance") + "&environment=" + Uri.EscapeDataString(details));
+            Check(w.Status.Text != TextExtension.T("ProjectError"), "Browserfehler nach erfolgreichem Start");
+            if (narrow) Check(KeyDown(w, Key.Escape), "Escape");
+            else Press(w.Back);
+            Check(w.Browser.IsVisible && w.WorkerId == worker && w.Search.Text == "Privat &" &&
+                (w.Rows.SelectedItem as Row)?.FullPath == path, "Scan, Filter und Auswahl nach Feedback");
+        }
+        w.Close();
+        var local = new MainWindow(root, null, settings) { ShowActivated = false };
+        local.Show();
+        Press(local.Hamburger);
+        var menu = local.Hamburger.ContextMenu!;
+        Check(menu.Items.Count == 5 && ((MenuItem)menu.Items[3]).Header.ToString() == TextExtension.T("FeedbackMenu"),
+            "Feedback auch ohne Updateprüfung");
+        menu.IsOpen = false;
+        local.Close();
+        await local.Saving;
+        Console.WriteLine("Feedback DE/EN, Formulare, Datenschutz, Browserfehler, Zoom, Tab und laufender Scan geprüft.");
+    }
+}

@@ -1,0 +1,34 @@
+name: "Verzögerung melden · Deutsch"
+description: "Ein Vorgang dauert lange oder Platzblick reagiert nicht."
+body:
+  - type: markdown
+    attributes:
+      value: "**Diese Meldung ist öffentlich.** Bitte entfernen Sie persönliche Angaben, Dateinamen und Pfade auch aus Bildern. [Bisherige Meldungen ansehen](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Wobei tritt die Verzögerung auf?"
+      description: "Zum Beispiel beim Aufklappen eines Ordners oder beim Suchen."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Wie lange dauert der Vorgang ungefähr?"
+      description: "Wenn Platzblick gar nicht mehr reagiert, geben Sie an, wie lange Sie gewartet haben."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "Wann lässt sich das wiederholen?"
+      description: "Zum Beispiel nur beim ersten Scan oder bei jedem Versuch."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technische Angaben (freiwillig)"
+      description: "Prüfen Sie die Angaben vor dem Absenden. Hilfreich sind die Versionen von Platzblick und Windows."
+    validations:
+      required: false

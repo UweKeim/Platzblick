@@ -1,0 +1,25 @@
+name: "Request a feature · English"
+description: "A feature is missing or could be easier to use."
+body:
+  - type: markdown
+    attributes:
+      value: "**This issue is public.** Remove personal details, file names and paths, including those in images. [Browse existing issues](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "What are you trying to do in Platzblick?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "What would help you do that?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technical details (optional)"
+      description: "Check these details before submitting. The Platzblick and Windows versions can help."
+    validations:
+      required: false

@@ -23,6 +23,11 @@ public partial class MainWindow
         if (Details.Visibility == Visibility.Visible)
         {
             if (WhatsNew.Visibility == Visibility.Visible) LoadNotes();
+            else if (Feedback.Visibility == Visibility.Visible)
+            {
+                PageTitle.Text = T("Feedback");
+                PrepareFeedback();
+            }
             else PageTitle.Text = T(Settings.Visibility == Visibility.Visible ? "Settings" :
                 About.Visibility == Visibility.Visible ? "About" : "Welcome");
         }

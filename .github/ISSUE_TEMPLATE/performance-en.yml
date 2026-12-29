@@ -1,0 +1,34 @@
+name: "Report a slowdown · English"
+description: "An action takes too long or Platzblick stops responding."
+body:
+  - type: markdown
+    attributes:
+      value: "**This issue is public.** Remove personal details, file names and paths, including those in images. [Browse existing issues](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Which action is slow?"
+      description: "For example, expanding a folder or searching."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Roughly how long does it take?"
+      description: "If Platzblick stops responding, tell us how long you waited."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "When does it happen again?"
+      description: "For example, only on the first scan or on every attempt."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technical details (optional)"
+      description: "Check these details before submitting. The Platzblick and Windows versions can help."
+    validations:
+      required: false

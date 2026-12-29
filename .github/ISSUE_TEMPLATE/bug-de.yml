@@ -1,0 +1,32 @@
+name: "Fehler melden · Deutsch"
+description: "Etwas funktioniert anders als erwartet."
+body:
+  - type: markdown
+    attributes:
+      value: "**Diese Meldung ist öffentlich.** Bitte entfernen Sie persönliche Angaben, Dateinamen und Pfade auch aus Bildern. [Bisherige Meldungen ansehen](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Wie lässt sich der Fehler auslösen?"
+      description: "Nennen Sie die Schritte ab dem Start von Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Was ist passiert?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Was hätten Sie erwartet?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technische Angaben (freiwillig)"
+      description: "Prüfen Sie die Angaben vor dem Absenden. Hilfreich sind die Versionen von Platzblick und Windows."
+    validations:
+      required: false
