@@ -17,6 +17,10 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Viele Geschwister, alle Treffer und die besten 1000 in jeder Sortierung", VerifyWide),
     ("Seitenwechsel, Grenzwerte und Summen", VerifyPages),
     ("Gezielter Ordnersprung über mehrere Seiten und Ebenen", VerifyLocateFolder),
+    ("Direkte kleine Dateien, Schwellenwert, Pfade und Anteile", VerifyGroups),
+    ("Unabhängige Gruppenseiten, Sortieren und Schrumpfen", VerifyGroupPages),
+    ("Ordnersprung bei gleichnamiger Gruppe an der Seitengrenze", VerifyGroupLocation),
+    ("Erste und letzte Seite einer Million gruppierter Dateien", VerifyLargeGroup),
     ("Tiefer Baum und Windows-Pfade oberhalb von MAX_PATH", VerifyDeep),
     ("Abbruch vor dem Start und während paralleler Abfragen", VerifyCancellation)
 ];
@@ -519,6 +523,145 @@ static void VerifyLocateFolder()
     }
 }
 
+static void VerifyGroups()
+{
+    const string label = "Kleine Dateien";
+    var sub = MakeFolder(label, [], [new("leer", 0), new("leer2", 0)], 2);
+    var root = MakeFolder(RootPath, [sub], [new("a.dat", 2), new("b.dat", 8), new("c.dat", 10)], 3);
+    var subPath = Path.Join(RootPath, label);
+    View Grouped(long below, HashSet<string>? open = null) =>
+        Views.Build(root, open ?? [], "", Order.Name, false, default, groupBelow: below, groupName: label);
+
+    foreach (var below in new long[] { -1, 0, 1, 8 })
+        Check(Grouped(below).Rows.SequenceEqual(Read(root).Rows), "Keine oder nur eine kleine Datei bleibt einzeln.");
+    var tree = Grouped(10);
+    Check(tree.Rows is [{ Name: "c.dat", Bytes: 10 }, { IsFolder: true, Skipped: 2 },
+        { Name: label, FullPath: "", IsFolder: false, FileCount: 2, Bytes: 10, Skipped: 0, Fraction: 0.5,
+            GroupParent: RootPath, Expanded: false, HasChildren: true }], "Grenze, Summen, Anteil und Auslassungen.");
+    var group = tree.Rows[^1];
+    Check(group.IsGroup && group.Key == "\0" + RootPath && tree.Rows[1].Key == subPath,
+        "Der Schlüssel eines gleichnamigen Ordners bleibt unabhängig.");
+    var json = System.Text.Json.JsonSerializer.Serialize(group);
+    Check(!json.Contains("\"Key\"") && !json.Contains("\"IsGroup\"") &&
+        System.Text.Json.JsonSerializer.Deserialize<Row>(json) == group, "Gruppenschlüssel wird lokal abgeleitet.");
+    var expanded = Grouped(10, [subPath, group.Key.ToLowerInvariant(), "\0" + subPath]);
+    Check(expanded.Rows is [_, { Expanded: true }, { IsGroup: true, Depth: 1, Fraction: 0, Expanded: true },
+        { Depth: 2, Fraction: 0 }, { Depth: 2, Fraction: 0 }, { IsGroup: true, Expanded: true },
+        { Depth: 1, Fraction: 0.2 }, { Depth: 1, Fraction: 0.8 }], "Getrennte Gruppen mit eigenen Anteilen.");
+    var real = expanded.Rows.Where(r => !r.IsGroup).OrderBy(r => r.Key);
+    var original = Read(root, expanded: [subPath]).Rows.OrderBy(r => r.Key);
+    Check(real.Select(r => (r.FullPath, r.Bytes, r.FileCount)).SequenceEqual(
+        original.Select(r => (r.FullPath, r.Bytes, r.FileCount))), "Alle echten Pfade bleiben einmal erhalten.");
+    Check(!System.Text.Json.JsonSerializer.Serialize(tree.Rows[0]).Contains("GroupParent"),
+        "Echte Dateien benötigen kein zusätzliches Feld.");
+    Check(Grouped(11).Rows.Single(r => r.IsGroup) is { FileCount: 3, Bytes: 20, Fraction: 1 },
+        "Eine höhere Grenze nimmt die bislang einzelne Datei auf.");
+    var sameFile = MakeFolder(RootPath, [], [new(label, 10), new("a", 5), new("b", 5)]);
+    Check(Views.Build(sameFile, [group.Key], "", Order.Size, true, default, groupBelow: 10, groupName: label).Rows
+        is [{ Name: label, IsGroup: false }, { Name: label, IsGroup: true }, { Name: "a" }, { Name: "b" }],
+        "Auch bei gleichem Dateinamen und gleicher Größe steht der echte Eintrag zuerst.");
+
+    foreach (var (search, filter) in new (string, FileFilter?)[] { (".dat", null), (label, null), ("", new(RootPath)) })
+    {
+        var result = Views.Build(root, [], search, Order.Name, false, default, filter: filter, groupBelow: 10, groupName: label);
+        Check(result.Rows.SequenceEqual(Read(root, search: search, filter: filter).Rows),
+            "Suche und größte Dateien zeigen die echten Treffer.");
+    }
+}
+
+static void VerifyGroupPages()
+{
+    const string key = "\0" + RootPath;
+    var large = Enumerable.Range(0, 100).Select(i => new DiskFile($"A{i:D3}", 300)).ToArray();
+    var small = Enumerable.Range(0, 301).Select(i => new DiskFile($"B{i:D3}", i % 23)).ToArray();
+    var root = MakeFolder(RootPath, [], [.. large, .. small.Reverse()]);
+    var pages = new Dictionary<string, int> { [RootPath] = 100 };
+    View Page(Folder folder, Order order, bool desc) =>
+        Views.Build(folder, [key], "", order, desc, default, pages, groupBelow: 300, groupName: "Z");
+    foreach (var order in Enum.GetValues<Order>())
+    foreach (var desc in new[] { false, true })
+    {
+        // Die Gruppe ist größer als jede einzelne Datei und steht bei gleichem Wert alphabetisch am Ende.
+        pages[RootPath] = desc && order != Order.Skipped ? 0 : 100;
+        var expected = order switch
+        {
+            Order.Size or Order.Share => desc ? small.OrderByDescending(f => f.Bytes) : small.OrderBy(f => f.Bytes),
+            Order.Name when desc => small.Reverse(),
+            _ => small
+        };
+        var seen = new List<string>();
+        for (int i = 0; i < small.Length; i += PageInfo.Limit)
+        {
+            pages[key] = i;
+            var rows = Page(root, order, desc).Rows;
+            var outer = rows[0].Page!;
+            var inner = rows.Single(r => r.Page?.Parent == key).Page!;
+            var files = rows.Where(r => r.Depth == 1 && r.Page == null).ToArray();
+            Check(outer is { Parent: RootPath, Total: 101, FilesOnly: false } && outer.Offset == pages[RootPath] &&
+                outer.OtherBytes + rows.Where(r => r.Depth == 0).Sum(r => r.Bytes) == root.Bytes,
+                "Sammelzeile zählt vor dem Blättern einmal.");
+            Check(inner is { Total: 301, FilesOnly: true } && inner.Offset == i &&
+                inner.OtherBytes + files.Sum(r => r.Bytes) == small.Sum(f => f.Bytes), "Unabhängige Gruppenseiten.");
+            seen.AddRange(files.Select(r => r.FullPath));
+        }
+        Check(seen.SequenceEqual(expected.Select(f => Path.Join(RootPath, f.Name))),
+            $"Vollständige Gruppenseiten ({order}, absteigend {desc}).");
+    }
+    pages[RootPath] = pages[key] = int.MaxValue;
+    foreach (var count in new[] { 201, 200, 101, 100, 99, 2, 1, 0 })
+    {
+        var changed = MakeFolder(RootPath, [], [.. large[..99], .. small[..count]]);
+        var rows = Page(changed, Order.Name, false).Rows;
+        Check(rows.Count(r => r.IsGroup) == (count >= 2 ? 1 : 0) && rows.Count(r => r.Page != null) == (count > 100 ? 1 : 0)
+            && rows.Count(r => r.Depth == 0) == 99 + Math.Min(count, 1), "Wegfall der Elternseite und der Gruppe.");
+        Check(count == 0 || rows[^1].Name == small[count - 1].Name, "Nach Wegfall einer Seite bleibt die letzte Datei sichtbar.");
+    }
+}
+
+static void VerifyGroupLocation()
+{
+    var middle = MakeFolder("M", [], [new("a", 5), new("b", 5)]);
+    var folders = Enumerable.Range(0, 99).SelectMany(i => new[] { middle with { Name = $"A{i}" },
+        middle with { Name = $"Z{i}" } }).Append(middle).ToArray();
+    var root = MakeFolder(RootPath, folders, middle.Files);
+    foreach (var order in Enum.GetValues<Order>())
+    foreach (var desc in new[] { false, true })
+    {
+        var path = Path.Join(RootPath, "M");
+        var pages = Views.LocateFolder(root, path, order, desc, default, 10, "M")!;
+        var first = Views.Build(root, [], "", order, desc, default, pages, groupBelow: 10, groupName: "M");
+        Check(pages[RootPath] == 0 && first.Rows[^1].FullPath == path, "Echter Ordner bei Gleichstand auf Platz 100.");
+        pages[RootPath] = 100;
+        var second = Views.Build(root, [], "", order, desc, default, pages, groupBelow: 10, groupName: "M");
+        Check(second.Rows[1].IsGroup, "Gleichnamige Gruppe auf Platz 101.");
+        var label = order == Order.Name && desc ? "N" : "L";
+        pages = Views.LocateFolder(root, path, order, desc, default, 10, label)!;
+        var jump = Views.Build(root, [], "", order, desc, default, pages, groupBelow: 10, groupName: label);
+        Check(pages[RootPath] == 100 && jump.Rows[1].FullPath == path,
+            "Die vorangestellte Gruppe verschiebt den Zielordner auf Seite zwei.");
+    }
+}
+
+static void VerifyLargeGroup()
+{
+    var files = new DiskFile[1_000_000];
+    for (int i = 0; i < files.Length; i++)
+        files[i] = new($"Datei-{i}", i);
+    var root = MakeFolder(RootPath, [], files);
+    var before = GC.GetAllocatedBytesForCurrentThread();
+    var closed = Views.Build(root, [], "", Order.Size, true, default, groupBelow: files.Length, groupName: "Alle");
+    Check(closed.Rows is [{ FileCount: 1_000_000, Bytes: 499_999_500_000 }], "Große Gruppe mit 64-Bit-Summe.");
+    var key = closed.Rows[0].Key;
+    foreach (var offset in new[] { 0, 999_900 })
+    {
+        var rows = Views.Build(root, [key], "", Order.Size, true, default, new Dictionary<string, int> { [key] = offset },
+            groupBelow: files.Length, groupName: "Alle").Rows;
+        Check(rows.Length == 102 && rows[2].Bytes == 999_999 - offset && rows[^1].Bytes == 999_900 - offset,
+            "Erste und letzte Seite einer Million Dateien.");
+    }
+    Check(GC.GetAllocatedBytesForCurrentThread() - before < 1_000_000, "Keine zweite vollständige Dateiliste.");
+}
+
 static void VerifyDeep()
 {
     const int depth = 1200;
@@ -545,6 +688,13 @@ static void VerifyDeep()
     var tree = Read(root, expanded: expanded);
     Check(tree.Rows.Length == depth + 1 && tree.Rows[^1].Depth == depth && tree.Rows[^1].FullPath == expected,
         "Tiefste sichtbare Datei bleibt erreichbar.");
+    var grouped = MakeFolder("Ebene", [], [new("Katze.dat", 27), new("leer", 0)]);
+    for (var index = 1; index < depth; index++)
+        grouped = MakeFolder("Ebene", [grouped], []);
+    var groupedTree = Views.Build(MakeFolder(RootPath, [grouped], []), [.. expanded, "\0" + path], "",
+        Order.Name, false, default, groupBelow: 28, groupName: "Gruppe");
+    Check(groupedTree.Rows[^3].GroupParent == path && groupedTree.Rows[^2].FullPath == expected &&
+        groupedTree.Rows[^2].Depth == depth + 1, "Geöffnete Gruppe am Ende eines tiefen Baums.");
     var search = Read(root, search: "Katze");
     Check(search.Rows is [{ Depth: 0, Bytes: 27, Fraction: 1 }] && search.Rows[0].FullPath == expected,
         "Globale Suche findet die Datei auch im geschlossenen tiefen Baum.");
@@ -565,6 +715,8 @@ static void VerifyCancellation()
     Array.Fill(files, new DiskFile("finde", 1));
     ExpectCanceled(() => Views.LocateFolder(empty, RootPath, Order.Name, false, canceled.Token), canceled.Token);
     var busy = MakeFolder(RootPath, [MakeFolder("Ziel", [], [])], files);
+    AbortQuery(token => Views.Build(busy, ["\0" + RootPath], "", Order.Size, true, token, groupBelow: 2, groupName: "Alle"));
+    AbortQuery(token => Views.LocateFolder(busy, Path.Join(RootPath, "Ziel"), Order.Name, false, token, 2, "Alle"));
     AbortQuery(token => Views.LocateFolder(busy, Path.Join(RootPath, "Ziel"), Order.Name, false, token));
     foreach (var (search, filter) in new (string, FileFilter?)[] { ("", null), ("finde", null), ("", new(RootPath)) })
         AbortQuery(token => Read(busy, Order.Skipped, search: search, token: token, filter: filter));

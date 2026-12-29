@@ -11,7 +11,8 @@ namespace Platzblick;
 
 internal record Request(long Revision, string Path, string[] Expanded, string Search, Order Sort, bool Descending, bool Stop,
     Dictionary<string, int>? Pages = null, FileFilter? Filter = null, SearchKind Kind = SearchKind.All,
-    CompareRequest? Compare = null, RefreshRequest? Refresh = null, bool ShowSkipped = false, string? Locate = null);
+    CompareRequest? Compare = null, RefreshRequest? Refresh = null, bool ShowSkipped = false, string? Locate = null,
+    long GroupBelow = 0, string GroupName = "");
 internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes, ComparePage? Comparison = null,
     SkippedReport? Skipped = null, Dictionary<string, int>? Location = null);
 
@@ -193,7 +194,8 @@ internal sealed class ScanSession : IDisposable
                         comparison = null;
                         report = SkippedReport.Build(snapshot.Root, token);
                         if (command.Locate is { } pathToShow)
-                            location = Views.LocateFolder(snapshot.Root, pathToShow, command.Sort, command.Descending, token);
+                            location = Views.LocateFolder(snapshot.Root, pathToShow, command.Sort, command.Descending, token,
+                                command.GroupBelow, command.GroupName);
                         table = new([], 0);
                     }
                     else if (command.Compare is { } compare)
@@ -206,7 +208,8 @@ internal sealed class ScanSession : IDisposable
                     {
                         comparison = null;
                         table = Views.Build(snapshot.Root, new(command.Expanded, StringComparer.OrdinalIgnoreCase),
-                            command.Search, command.Sort, command.Descending, token, command.Pages, command.Filter, command.Kind);
+                            command.Search, command.Sort, command.Descending, token, command.Pages, command.Filter, command.Kind,
+                            command.GroupBelow, command.GroupName);
                     }
                     var state = snapshot with { Root = snapshot.Root with { Files = [], Folders = [] } };
                     process.Refresh();

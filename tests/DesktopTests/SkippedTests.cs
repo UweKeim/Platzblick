@@ -176,6 +176,73 @@ static partial class Program
         Console.WriteLine("Auslassungen, Rückkehr, Seitensprung, erneute Prüfung, Live-Änderungen und Abbruch geprüft.");
     }
 
+    static async Task GroupedJump(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Seitensprung")).FullName;
+        var scope = Directory.CreateDirectory(Path.Join(root, "Fotos")).FullName;
+        var target = Directory.CreateDirectory(Path.Join(scope, "Ziel")).FullName;
+        var placeholder = Path.Join(target, "Platzhalter");
+        File.WriteAllBytes(placeholder, [1]);
+        File.SetAttributes(placeholder, FileAttributes.Offline);
+        await Task.Run(() =>
+        {
+            for (int i = 0; i < 99; i++) Directory.CreateDirectory(Path.Join(scope, $"Archiv {i:D3}"));
+            for (int i = 0; i < 114; i++) File.WriteAllBytes(Path.Join(scope, $"Bild {i:D3}"), [1]);
+        });
+        var profile = Path.Join(temp, "Sprung.txt");
+        Check(new Preferences(GroupBelow: 1 << 20).Save(profile), "Testprofil mit Gruppierung");
+        bool low = false;
+        var w = new MainWindow(root, Prepared(profile), profile)
+        {
+            ShowActivated = false, MemoryLimit = _ => Volatile.Read(ref low)
+        };
+        w.Show();
+        var rows = w.Rows;
+        IEnumerable<Row> Visible() => rows.Items.Cast<Row>();
+        Row? Page(string key) => Visible().SingleOrDefault(r => r.Page?.Parent == key);
+        await Until(() => w.SkipButton.IsVisible && w.Current is { Scanning: false, Watching: true }, "Platzhalter gefunden");
+        var worker = w.WorkerId;
+        Press(w.SkipButton);
+        await Until(() => w.SkipJump.IsEnabled && w.SkipRows.SelectedItem is SkippedRow r && r.Path == target, "Sprungziel");
+        Press(w.SkipJump);
+        // Ohne Gruppierung läge das Ziel auf Seite drei.
+        await Until(() => rows.IsVisible && rows.SelectedItem is Row r && r.FullPath == target &&
+            Page(scope)?.Page is { Offset: 100, Total: 101 }, "Gruppierung beim Seitensprung berücksichtigt");
+
+        rows.SelectedItem = Page(scope);
+        Check(KeyDown(rows, Key.Left), "Erste Ordnerseite");
+        await Until(() => Visible().Any(r => r.IsGroup), "Sammelzeile");
+        var group = Visible().Single(r => r.IsGroup);
+        w.Toggle(group);
+        await Until(() => Page(group.Key)?.Page?.Total == 114, "Eigene Seitennavigation für die Gruppe");
+        rows.SelectedItem = Page(group.Key);
+        Check(KeyDown(rows, Key.Right), "Zweite Gruppenseite");
+        await Until(() => Page(group.Key)?.Page?.Offset == 100, "Letzte 14 Dateien");
+        Check(Page(scope)?.Page?.Offset == 0 && Visible().Count(r => r.FullPath != "" && !r.IsFolder) == 14,
+            "Gruppenwechsel lässt die Ordnerseite stehen");
+        rows.SelectedItem = Visible().Single(r => r.FullPath == scope);
+        Check(w.PrepareRowMenu(), "Ordnermenü neben geöffneter Gruppe");
+        Choose(rows.ContextMenu!.Items.OfType<MenuItem>().Single(i => Equals(i.Header, TextExtension.T("RefreshFolder"))));
+        await Until(() => w.Current?.Refresh?.Status == RefreshStatus.Partial, "Aktualisierung mit Platzhalter");
+        Check(w.WorkerId == worker && Page(group.Key)?.Page?.Offset == 100 && Page(scope)?.Page?.Offset == 0 &&
+            w.Current!.Root is { Bytes: 114, FileCount: 114, Skipped: 1 }, "Ordner und Gruppe bleiben nach Aktualisierung auf ihren Seiten");
+
+        rows.SelectedItem = Visible().Single(r => r.IsGroup);
+        w.Apply(new(Scheme.Light, 100, UiLanguage.English, GroupBelow: 1 << 20));
+        await Until(() => rows.SelectedItem is Row { IsGroup: true, Expanded: true, Name: "files under 1 MB" },
+            "Sprachwechsel in geöffneter Gruppe");
+        Check(Page(group.Key)?.Page?.Offset == 100 && Page(scope)?.Page?.Offset == 0, "Seitennummern beim Sprachwechsel erhalten");
+        w.Stop();
+        await Until(() => w.Status.Text == TextExtension.T("Incomplete"), "Anhalten mit offener Gruppe");
+        Check(!w.PrepareRowMenu() && !w.RecyclePanel.IsVisible, "Keine Aktionen für die angehaltene Gruppe");
+        Volatile.Write(ref low, true);
+        await Until(() => w.Current?.Error == "ScanMemory" && w.WorkerId == null, "Speichergrenze bei Gruppierung");
+        Check(rows.Items.Count == 0 && rows.SelectedItem == null && !w.SkipButton.IsVisible, "Keine alten Gruppendaten");
+        w.Close();
+        await w.Saving;
+        Console.WriteLine("Gruppierter Sprung, unabhängige Seiten, Teilaktualisierung, Sprachwechsel, Abbruch und Speichergrenze geprüft.");
+    }
+
     static async Task SkippedScreenshots(MainWindow w)
     {
         SkippedRow[] rows =

@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.15.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Kleine Dateien gruppieren",
+      "en": "Group small files"
+    },
+    "summary": {
+      "de": "Platzblick kann kleine Dateien pro Ordner in einer aufklappbaren Zeile zusammenfassen. Sie sehen auf einen Blick, wie viele es sind und wie viel Platz sie zusammen brauchen.",
+      "en": "Platzblick can group small files in each folder into one expandable row. It shows the number of files and their combined size."
+    },
+    "changes": [
+      {
+        "id": "group-size",
+        "category": "view",
+        "de": "Wählen Sie unter „Einstellungen“ eine Grenze von 100 KB, 1 MB, 10 MB oder 100 MB. Ab zwei Dateien unter dieser Grenze erscheint eine Gruppe. Standardmäßig ist die Gruppierung aus.",
+        "en": "In Settings, choose a threshold of 100 KB, 1 MB, 10 MB or 100 MB. A group appears when a folder contains at least two files below that size. Grouping is off by default."
+      },
+      {
+        "id": "group-open",
+        "category": "view",
+        "de": "Klappen Sie die Gruppe auf, um einzelne Dateien im Explorer anzuzeigen oder zu löschen. Die Suche und „Größte Dateien“ zeigen weiterhin jede Datei einzeln.",
+        "en": "Expand a group to show individual files in File Explorer or delete them. Search and Largest files still list each file separately."
+      }
+    ],
+    "reviewed": "0c03de749eef620c8dfc1688c90211fcd3b3c0c005b4eeae6d7712956f56cc86"
+  },
+  {
     "version": "0.14.1",
     "date": "2026-12-30",
     "status": "release",

@@ -40,6 +40,7 @@ public partial class MainWindow : Window
     long after, noticeUntil, nextDriveCheck;
     string notice = "";
     string? selection;
+    string groupName = "";
     ScrollViewer? scroll;
     bool resetScroll, refreshing;
     sealed record PreviousList(string Search, Row? Selected, double Offset);
@@ -300,14 +301,16 @@ public partial class MainWindow : Window
     {
         pending = false;
         if (inspecting)
-            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, ShowSkipped: true, Locate: jumpPath));
+            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, ShowSkipped: true,
+                Locate: jumpPath, GroupBelow: preferences.GroupBelow, GroupName: groupName));
         else if (comparison != null)
             scan?.Send(new(revision, target, [], "", sort, descending, stopped, Compare: comparison, Refresh: folderRefresh));
         else if (fileFilter != null)
             scan?.Send(new(revision, target, [], Search.Text.Trim(), Order.Size, true, stopped, Filter: fileFilter, Refresh: folderRefresh));
         else
             scan?.Send(new(revision, target, [.. expanded], Search.Text.Trim(), sort, descending, stopped,
-                pages.Count > 0 ? new(pages) : null, Kind: searchKind, Refresh: folderRefresh));
+                pages.Count > 0 ? new(pages) : null, Kind: searchKind, Refresh: folderRefresh,
+                GroupBelow: preferences.GroupBelow, GroupName: groupName));
     }
 
     internal void ShowFrame(Frame frame)
@@ -373,7 +376,7 @@ public partial class MainWindow : Window
         var offset = restore?.Offset ?? (resetScroll ? 0 : scroll?.VerticalOffset ?? 0);
         var current = restore?.Selected ?? (resetScroll ? null : Rows.SelectedItem as Row);
         bool selectPage = selection == null ? current?.Page != null : selectingPage;
-        var selected = resetScroll && restore == null ? null : selection ?? current?.Page?.Parent ?? current?.FullPath;
+        var selected = resetScroll && restore == null ? null : selection ?? current?.Page?.Parent ?? current?.Key;
         bool opening = selection != null && !selectPage && expanded.Contains(selection);
         selection = null;
         selectingPage = false;
@@ -383,7 +386,7 @@ public partial class MainWindow : Window
         if (selected != null)
         {
             Rows.SelectedIndex = Array.FindIndex(rows, r => string.Equals(
-                selectPage ? r.Page?.Parent : r.FullPath, selected, StringComparison.Ordinal));
+                selectPage ? r.Page?.Parent : r.Key, selected, StringComparison.Ordinal));
         }
         refreshing = false;
         MeasureFirstRow();
@@ -430,7 +433,7 @@ public partial class MainWindow : Window
         int split = 0;
         if (delta != 0)
             while (split < Math.Min(rows.Length, visible.Count) &&
-                rows[split].FullPath == visible[split].FullPath &&
+                rows[split].Key == visible[split].Key &&
                 rows[split].Page?.Parent == visible[split].Page?.Parent) split++;
 
         // Bei einer neuen Suche oder umfassender Umsortierung einmal neu binden,
@@ -603,13 +606,13 @@ public partial class MainWindow : Window
     {
         if (!row.HasChildren || scan == null || Search.Text.Trim() != "") return;
         DismissRecycle();
-        selection = row.FullPath;
+        selection = row.Key;
         selectingPage = false;
-        if (expanded.Add(row.FullPath)) updating = "Opening";
+        if (expanded.Add(row.Key)) updating = "Opening";
         else
         {
-            expanded.Remove(row.FullPath);
-            pages.Remove(row.FullPath);
+            expanded.Remove(row.Key);
+            pages.Remove(row.Key);
             updating = "Busy";
         }
         UpdateStatus();
@@ -664,7 +667,7 @@ public partial class MainWindow : Window
 
     internal bool PrepareRowMenu()
     {
-        if (Rows.SelectedItem is not Row { Page: null } row) return false;
+        if (Rows.SelectedItem is not Row { Page: null, IsGroup: false } row) return false;
         var menu = Rows.ContextMenu!;
         menu.Tag = row;
         menu.Resources[MenuItem.SeparatorStyleKey] = FindResource("MenuSeparator");
@@ -691,6 +694,7 @@ public partial class MainWindow : Window
 
     void CopyPath(Row row)
     {
+        if (row.FullPath.Length == 0) return;
         try { Clipboard.SetText(row.FullPath); Notify(T("Copied")); }
         catch (System.Runtime.InteropServices.ExternalException) { Notify(T("CopyError")); }
     }
@@ -704,6 +708,7 @@ public partial class MainWindow : Window
 
     async void OpenInExplorer(Row row)
     {
+        if (row.FullPath.Length == 0) return;
         try
         {
             await Task.Run(() =>
@@ -871,12 +876,27 @@ public partial class MainWindow : Window
 
     internal void Apply(Preferences p)
     {
+        bool regroup = p.GroupBelow != preferences.GroupBelow;
         preferences = p;
         columns = ColumnSpec.Decode(p.Columns);
         Palette.Apply(this, Palette.IsDark(p.Theme));
         ApplyLanguage(p.Language);
         ShowChoice(p.Theme.ToString(), AutoMode, LightMode, DarkMode);
         ShowChoice(p.Language.ToString(), SystemLanguage, GermanLanguage, EnglishLanguage);
+        var option = p.GroupOption;
+        ShowChoice(option, GroupOff, Group100K, Group1M, Group10M, Group100M);
+        var label = p.GroupBelow > 0 ? T("GroupName", T(option)) : "";
+        bool relabel = label != groupName;
+        groupName = label;
+        if (regroup)
+        {
+            pages.Clear();
+            expanded.RemoveWhere(key => key.StartsWith('\0'));
+            selectingPage = false;
+            selection = null;
+        }
+        if (scan != null && (regroup || relabel) && !inspecting && comparison == null &&
+            fileFilter == null && !ShowKinds) RequestView();
         Scale.ScaleX = Scale.ScaleY = p.Zoom / 100.0;
         Zoom.Content = (p.Zoom / 100.0).ToString("P0", Display.Culture);
         Larger.IsEnabled = p.Zoom < 160;
@@ -891,6 +911,12 @@ public partial class MainWindow : Window
         var previous = Saving;
         Saving = Task.Run(async () => { await previous; return Preferences.Edit(settingsFile, edit); });
         if (!await Saving && !closed) Notify(T("SaveError"));
+    }
+
+    void GroupClick(object sender, RoutedEventArgs e)
+    {
+        long size = Preferences.GroupSizes[(string)((Button)sender).Tag];
+        Change(p => p with { GroupBelow = size });
     }
 
     void SmallerClick(object sender, RoutedEventArgs e) => SetZoom(preferences.Zoom - 10);

@@ -251,7 +251,7 @@
                 <ListBox.Resources>
                     <Style TargetType="ScrollBar" BasedOn="{StaticResource Scroll}"/>
                     <DataTemplate x:Key="Paging">
-                        <Border Background="{DynamicResource Bar}" Padding="9,4" ToolTip="{Binding Page.Parent}">
+                        <Border Background="{DynamicResource Bar}" Padding="9,4" ToolTip="{Binding Converter={StaticResource Display}, ConverterParameter=pagePath}">
                             <DockPanel Margin="{Binding Converter={StaticResource Display}, ConverterParameter=pageIndent}">
                                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
                                     <Button x:Name="FirstPage" Padding="7,6" Tag="0" Click="PageClick" IsEnabled="{Binding Page.HasPrevious}"
@@ -326,6 +326,9 @@
                                             <Path Fill="#FFC757" Data="M0,7 H22 V16 Q22,18 20,18 H2 Q0,18 0,16 Z"/>
                                         </Canvas>
                                     </Viewbox>
+                                    <Path x:Name="GroupIcon" Visibility="Collapsed" Stroke="{DynamicResource Focus}" StrokeThickness="1.4"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center" StrokeLineJoin="Round"
+                                          Data="M0,4 V18 H12 M4,0 H13 L17,4 V14 H4 Z M12,0 V5 H17 M7,8 H14 M7,11 H12"/>
                                     <Path x:Name="FileIcon" Stroke="{DynamicResource Page}" StrokeThickness="1.25"
                                           HorizontalAlignment="Center" VerticalAlignment="Center" StrokeLineJoin="Round"
                                           Data="M1,0 H9 L14,5 V17 H1 Z M9,0 V5 H14 M4,9 H11 M4,12 H9"/>
@@ -333,7 +336,7 @@
                                 <TextBlock x:Name="SkippedIndicator" DockPanel.Dock="Right" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
                                            VerticalAlignment="Center" Text="&#xE7BA;" Foreground="{DynamicResource Caution}" Margin="5,0"/>
                                 <StackPanel VerticalAlignment="Center" Margin="0,6,3,6">
-                                    <TextBlock x:Name="FileName" Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="FileName" Text="{Binding Converter={StaticResource Display}, ConverterParameter=name}" TextTrimming="CharacterEllipsis"/>
                                     <TextBlock x:Name="ParentName" FontSize="13" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis"
                                                Text="{Binding Converter={StaticResource Display}, ConverterParameter=parent}" Visibility="Collapsed"/>
                                 </StackPanel>
@@ -369,6 +372,12 @@
                                 <Setter TargetName="FileName" Property="FontWeight" Value="SemiBold"/>
                                 <Setter TargetName="DirectoryIcon" Property="Visibility" Value="Visible"/>
                                 <Setter TargetName="FileIcon" Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsGroup}" Value="True">
+                                <Setter TargetName="FileName" Property="TextWrapping" Value="Wrap"/>
+                                <Setter TargetName="GroupIcon" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="FileIcon" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="FileName" Property="FontWeight" Value="SemiBold"/>
                             </DataTrigger>
                             <DataTrigger Binding="{Binding HasChildren}" Value="True">
                                 <Setter TargetName="Toggle" Property="Visibility" Value="Visible"/>
@@ -689,6 +698,15 @@
                             <Button x:Name="Larger" Content="A+" FontSize="18" Padding="8,3" Click="LargerClick" ToolTip="{DynamicResource Text.Larger}" AutomationProperties.Name="{DynamicResource Text.Larger}"/>
                         </StackPanel>
                         <TextBlock Text="{DynamicResource Text.ZoomHint}" Foreground="{DynamicResource Muted}" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                        <TextBlock Text="{DynamicResource Text.GroupTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,22,0,12" TextWrapping="Wrap"/>
+                        <WrapPanel AutomationProperties.Name="{DynamicResource Text.GroupTitle}">
+                            <Button x:Name="GroupOff" Content="{DynamicResource Text.GroupOff}" Tag="GroupOff" Click="GroupClick" Margin="0,0,6,6" BorderBrush="{DynamicResource Line}"/>
+                            <Button x:Name="Group100K" Content="{DynamicResource Text.Group100K}" Tag="Group100K" Click="GroupClick" Margin="0,0,6,6" BorderBrush="{DynamicResource Line}"/>
+                            <Button x:Name="Group1M" Content="{DynamicResource Text.Group1M}" Tag="Group1M" Click="GroupClick" Margin="0,0,6,6" BorderBrush="{DynamicResource Line}"/>
+                            <Button x:Name="Group10M" Content="{DynamicResource Text.Group10M}" Tag="Group10M" Click="GroupClick" Margin="0,0,6,6" BorderBrush="{DynamicResource Line}"/>
+                            <Button x:Name="Group100M" Content="{DynamicResource Text.Group100M}" Tag="Group100M" Click="GroupClick" Margin="0,0,6,6" BorderBrush="{DynamicResource Line}"/>
+                        </WrapPanel>
+                        <TextBlock Text="{DynamicResource Text.GroupHint}" Foreground="{DynamicResource Muted}" Margin="0,4,0,0" TextWrapping="Wrap"/>
                         <CheckBox x:Name="AutomaticUpdates" IsEnabled="False" Foreground="{DynamicResource Ink}" Margin="0,22,0,0" VerticalContentAlignment="Center"
                                   Click="AutomaticUpdatesClick" AutomationProperties.Name="{DynamicResource Text.AutomaticUpdates}">
                             <TextBlock Text="{DynamicResource Text.AutomaticUpdates}" TextWrapping="Wrap" Margin="5,0,0,0"/>

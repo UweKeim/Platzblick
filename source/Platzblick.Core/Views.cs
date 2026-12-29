@@ -1,10 +1,19 @@
-﻿namespace Platzblick.Core;
+﻿using System.Text.Json.Serialization;
+
+namespace Platzblick.Core;
 
 public enum Order { Size, Name, Files, Share, Skipped }
 public enum SearchKind { All, Files, Folders }
 
 public sealed record Row(string Name, string FullPath, bool IsFolder, long Bytes, long FileCount,
-    int Skipped, int Depth, double Fraction, bool Expanded, bool HasChildren, PageInfo? Page = null);
+    int Skipped, int Depth, double Fraction, bool Expanded, bool HasChildren, PageInfo? Page = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? GroupParent = null)
+{
+    [JsonIgnore] public bool IsGroup => GroupParent is not null;
+    [JsonIgnore] public string Key => IsGroup ? GroupKey(GroupParent!) : FullPath;
+
+    internal static string GroupKey(string parent) => "\0" + parent;
+}
 
 public sealed record PageInfo(string Parent, int Offset, int Total, long OtherBytes, bool FilesOnly)
 {
@@ -24,16 +33,17 @@ public static class Views
 
     public static View Build(Folder root, HashSet<string> expanded, string search, Order order,
         bool descending, CancellationToken token, IReadOnlyDictionary<string, int>? pages = null,
-        FileFilter? filter = null, SearchKind kind = SearchKind.All)
+        FileFilter? filter = null, SearchKind kind = SearchKind.All, long groupBelow = 0, string groupName = "")
     {
         token.ThrowIfCancellationRequested();
         return search.Length == 0 && filter == null
-            ? BuildTree(root, expanded, order, descending, token, pages)
+            ? BuildTree(root, expanded, order, descending, token, pages, groupBelow, groupName)
             : BuildSearch(root, search, order, descending, token, filter, kind);
     }
 
     private static View BuildTree(Folder root, HashSet<string> expanded, Order order,
-        bool descending, CancellationToken token, IReadOnlyDictionary<string, int>? pages)
+        bool descending, CancellationToken token, IReadOnlyDictionary<string, int>? pages,
+        long groupBelow, string groupName)
     {
         if (expanded.Comparer != StringComparer.OrdinalIgnoreCase)
         {
@@ -53,20 +63,28 @@ public static class Views
         });
         var rows = new List<Row>();
         var pending = new Stack<TreeLevel>();
-        void Open(Folder parent, string path, int depth)
+        void Open(Folder parent, string path, int depth, Entry? inside = null)
         {
-            int total = parent.Folders.Length + parent.Files.Length;
+            var group = inside ?? SmallFiles(parent, groupBelow, groupName, token);
+            int hidden = group is { } small ? (int)small.FileCount - 1 : 0;
+            int total = inside != null ? (int)inside.Value.FileCount :
+                parent.Folders.Length + parent.Files.Length - hidden;
+            var key = inside != null ? Row.GroupKey(path) : path;
             int offset = 0;
-            if (total > PageInfo.Limit && pages != null && pages.TryGetValue(path, out int requested))
+            if (total > PageInfo.Limit && pages != null && pages.TryGetValue(key, out int requested))
                 offset = Math.Clamp(requested, 0, total - 1) / PageInfo.Limit * PageInfo.Limit;
-            var children = SortChildren(parent, comparer, token, offset);
+            var children = inside is { } opened
+                ? GroupPage(parent.Files, groupBelow, opened, comparer, token, offset)
+                : SortChildren(parent, comparer, token, offset, total, group, groupBelow);
             if (total > PageInfo.Limit)
             {
-                var page = new PageInfo(path, offset, total, parent.Bytes - children.Sum(c => c.Bytes), parent.Folders.Length == 0);
+                var other = (inside?.Bytes ?? parent.Bytes) - children.Sum(c => c.Bytes);
+                var filesOnly = inside != null || (parent.Folders.Length == 0 && group == null);
+                var page = new PageInfo(key, offset, total, other, filesOnly);
                 // Navigationszeilen haben absichtlich keinen Dateisystempfad.
                 rows.Add(new("", "", false, 0, 0, 0, depth, 0, false, false, page));
             }
-            pending.Push(new(children, path, depth, 0));
+            pending.Push(new(children, parent, path, depth, 0));
         }
 
         Open(root, root.Name, 0);
@@ -76,17 +94,23 @@ public static class Views
             {
                 token.ThrowIfCancellationRequested();
                 var entry = level.Children[index];
-                var path = Path.Join(level.Path, entry.Name);
-                var hasChildren = entry.Folder is { } folder &&
+                var path = entry.IsGroup ? Row.GroupKey(level.Path) : Path.Join(level.Path, entry.Name);
+                var hasChildren = entry.IsGroup || entry.Folder is { } folder &&
                     (folder.Folders.Length != 0 || folder.Files.Length != 0);
                 var open = hasChildren && expanded.Contains(path);
-                rows.Add(entry.CreateRow(path, level.Depth, open, hasChildren));
+                rows.Add(entry.IsGroup
+                    ? new(entry.Name, "", false, entry.Bytes, entry.FileCount, 0, level.Depth, entry.Fraction,
+                        open, true, GroupParent: level.Path)
+                    : entry.CreateRow(path, level.Depth, open, hasChildren));
                 if (!open)
                     continue;
 
                 if (index + 1 < level.Children.Length)
                     pending.Push(level with { Start = index + 1 });
-                Open(entry.Folder!, path, level.Depth + 1);
+                if (entry.IsGroup)
+                    Open(level.Parent, level.Path, level.Depth + 1, entry);
+                else
+                    Open(entry.Folder!, path, level.Depth + 1);
                 break;
             }
         }
@@ -95,10 +119,54 @@ public static class Views
         return new(rows.ToArray(), rows.Count);
     }
 
-    private static Entry[] SortChildren(Folder folder, IComparer<Entry> comparer, CancellationToken token, int offset)
+    private static Entry? SmallFiles(Folder folder, long below, string name, CancellationToken token)
     {
-        var entries = new Entry[folder.Folders.Length + folder.Files.Length];
+        if (below <= 0 || folder.Files.Length < 2) return null;
+        long bytes = 0;
+        int count = 0;
+        foreach (var file in folder.Files)
+        {
+            token.ThrowIfCancellationRequested();
+            if (file.Bytes >= below) continue;
+            bytes += file.Bytes;
+            count++;
+        }
+        return count < 2 ? null : new Entry(name, bytes, count, Entry.Share(bytes, folder.Bytes), null);
+    }
+
+    private static Entry[] GroupPage(DiskFile[] files, long below, Entry group, IComparer<Entry> comparer,
+        CancellationToken token, int offset)
+    {
+        // Nur Positionen bis zum näheren Listenende behalten. Keine zweite Dateiliste für große Gruppen.
+        int remaining = (int)group.FileCount - offset;
+        int length = Math.Min(remaining, PageInfo.Limit);
+        bool fromEnd = remaining < offset + length;
+        int keep = fromEnd ? remaining : offset + length;
+        Entry At(int index) => new(files[index], group.Bytes);
+        var selected = new PriorityQueue<int, int>(keep, Comparer<int>.Create((left, right) =>
+            fromEnd ? comparer.Compare(At(left), At(right)) : comparer.Compare(At(right), At(left))));
+        for (int i = 0; i < files.Length; i++)
+        {
+            token.ThrowIfCancellationRequested();
+            if (files[i].Bytes >= below) continue;
+            if (selected.Count < keep)
+                selected.Enqueue(i, i);
+            else
+                selected.EnqueueDequeue(i, i);
+        }
+
+        var page = new Entry[length];
+        for (int i = 0; i < length; i++)
+            page[fromEnd ? i : length - 1 - i] = At(selected.Dequeue());
+        return page;
+    }
+
+    private static Entry[] SortChildren(Folder folder, IComparer<Entry> comparer, CancellationToken token,
+        int offset, int total, Entry? group, long groupBelow)
+    {
+        var entries = new Entry[total];
         var index = 0;
+        if (group is { } small) entries[index++] = small;
         foreach (var child in folder.Folders)
         {
             token.ThrowIfCancellationRequested();
@@ -107,7 +175,8 @@ public static class Views
         foreach (var file in folder.Files)
         {
             token.ThrowIfCancellationRequested();
-            entries[index++] = new(file, folder.Bytes);
+            if (group == null || file.Bytes >= groupBelow)
+                entries[index++] = new(file, folder.Bytes);
         }
 
         try
@@ -125,26 +194,28 @@ public static class Views
     }
 
     public static Dictionary<string, int>? LocateFolder(Folder root, string scope, Order order,
-        bool descending, CancellationToken token)
+        bool descending, CancellationToken token, long groupBelow = 0, string groupName = "")
     {
         token.ThrowIfCancellationRequested();
         var pages = new Dictionary<string, int>(StringComparer.Ordinal);
         var path = root.Name;
         var target = FindScope(root, scope, token, (parent, child) =>
         {
-            pages.Add(path, PageOffset(parent, child, order, descending, token));
+            pages.Add(path, PageOffset(parent, child, order, descending, token, groupBelow, groupName));
             path = Path.Join(path, child.Name);
         });
         return target == null ? null : pages;
     }
 
-    private static int PageOffset(Folder parent, Folder child, Order order, bool descending, CancellationToken token)
+    private static int PageOffset(Folder parent, Folder child, Order order, bool descending,
+        CancellationToken token, long groupBelow, string groupName)
     {
         if (parent.Folders.Length + parent.Files.Length <= PageInfo.Limit) return 0;
 
         // Für die Seite genügt die Zahl der Einträge vor dem Ziel.
         var target = new Entry(child, parent.Bytes);
-        int rank = 0;
+        var group = SmallFiles(parent, groupBelow, groupName, token);
+        int rank = group is { } small && Compare(small, target, order, descending) < 0 ? 1 : 0;
         foreach (var folder in parent.Folders)
         {
             token.ThrowIfCancellationRequested();
@@ -153,6 +224,7 @@ public static class Views
         foreach (var file in parent.Files)
         {
             token.ThrowIfCancellationRequested();
+            if (group != null && file.Bytes < groupBelow) continue;
             if (Compare(new(file, parent.Bytes), target, order, descending) < 0) rank++;
         }
         return rank / PageInfo.Limit * PageInfo.Limit;
@@ -287,10 +359,11 @@ public static class Views
             return result;
 
         result = StringComparer.Ordinal.Compare(left.Name, right.Name);
+        if (result == 0) return left.IsGroup.CompareTo(right.IsGroup);
         return order == Order.Name && descending ? -Math.Sign(result) : result;
     }
 
-    private readonly record struct TreeLevel(Entry[] Children, string Path, int Depth, int Start);
+    private readonly record struct TreeLevel(Entry[] Children, Folder Parent, string Path, int Depth, int Start);
 
     private sealed class SearchLevel(Folder folder, SearchLevel? parent)
     {
@@ -310,13 +383,14 @@ public static class Views
         public Entry(DiskFile file, long parentBytes)
             : this(file.Name, file.Bytes, 1, Share(file.Bytes, parentBytes), null) { }
 
+        public bool IsGroup => Folder == null && FileCount > 1;
         public int Skipped => Folder?.Skipped ?? 0;
 
         public Row CreateRow(string path, int depth, bool expanded, bool hasChildren) =>
             new(Name, path, Folder is not null, Bytes, FileCount, Skipped,
                 depth, Fraction, expanded, hasChildren);
 
-        private static double Share(long bytes, long parentBytes) =>
+        public static double Share(long bytes, long parentBytes) =>
             parentBytes > 0 ? Math.Clamp((double)bytes / parentBytes, 0, 1) : 0;
     }
 }

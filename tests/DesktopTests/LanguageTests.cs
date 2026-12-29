@@ -99,6 +99,16 @@ static partial class Program
         var settings = Path.Join(temp, "Language.txt");
         File.WriteAllLines(settings, ["Dark", "110"]);
         Check(Preferences.Read(settings) == new Preferences(Scheme.Dark, 110), "Ältere Einstellungen");
+        foreach (var invalid in new[] { "", "0", "999", "-1", "Group500M" })
+        {
+            File.WriteAllLines(settings, ["Dark", "110", "English", "", invalid]);
+            Check(Preferences.Read(settings) == new Preferences(Scheme.Dark, 110, UiLanguage.English), "Unbekannte Gruppierung ignorieren");
+        }
+        foreach (var size in Preferences.GroupSizes.Values)
+        {
+            var profile = new Preferences(Scheme.Dark, 110, UiLanguage.German, GroupBelow: size);
+            Check(profile.Save(settings) && Preferences.Read(settings) == profile, "Grenzwert ohne geänderte Spalten speichern");
+        }
         File.WriteAllLines(settings, ["Dark", "110", "999"]);
         Check(Preferences.Read(settings) == new Preferences(Scheme.Dark, 110), "Unbekannte Sprache");
 
@@ -275,14 +285,15 @@ static partial class Program
         Press(first.EnglishLanguage);
         Press(second.Larger);
         Press(first.LightMode);
+        Press(second.Group10M);
         Check(first.PageTitle.Text == "Settings" && first.LightMode.Background == first.Resources["Primary"] &&
             second.Scale.ScaleX == 1.2, "Sofortige Wirkung der drei Einstellungen");
         var both = await Task.WhenAll(first.Saving, second.Saving);
-        Check(both.All(saved => saved) && Preferences.Read(settings) == new Preferences(Scheme.Light, 120, UiLanguage.English),
-            "Parallele Änderungen von Sprache, Zoom und Design zusammenführen");
+        Check(both.All(saved => saved) && Preferences.Read(settings) == new Preferences(Scheme.Light, 120, UiLanguage.English, GroupBelow: 10 << 20),
+            "Parallele Änderungen von Sprache, Zoom, Gruppierung und Design zusammenführen");
 
         Press(second.DarkMode);
-        Check(await second.Saving && Preferences.Read(settings) == new Preferences(Scheme.Dark, 120, UiLanguage.English),
+        Check(await second.Saving && Preferences.Read(settings) == new Preferences(Scheme.Dark, 120, UiLanguage.English, GroupBelow: 10 << 20),
             "Erneute Auswahl des im Fenster angezeigten Designs als letzte Änderung speichern");
         string original = File.ReadAllText(settings);
         using (File.Open(settings, FileMode.Open, FileAccess.Read, FileShare.None))
@@ -294,12 +305,12 @@ static partial class Program
         Check(File.ReadAllText(settings) == original, "Gesperrtes Profil bleibt erhalten");
 
         Press(second.Larger);
-        Check(await second.Saving && Preferences.Read(settings) == new Preferences(Scheme.Dark, 130, UiLanguage.English),
+        Check(await second.Saving && Preferences.Read(settings) == new Preferences(Scheme.Dark, 130, UiLanguage.English, GroupBelow: 10 << 20),
             "Anderes Fenster nach Freigabe speichern");
         Press(first.GermanLanguage);
         first.Close();
         second.Close();
-        Check(await first.Saving && Preferences.Read(settings) == new Preferences(Scheme.Dark, 130, UiLanguage.German),
+        Check(await first.Saving && Preferences.Read(settings) == new Preferences(Scheme.Dark, 130, UiLanguage.German, GroupBelow: 10 << 20),
             "Gleiche Auswahl nach Speicherfehler wiederholen und sofort schließen");
 
         var reopened = Open(root, settings);
@@ -307,6 +318,7 @@ static partial class Program
         Choose(MenuCommand(reopened, "Settings"));
         Check(reopened.PageTitle.Text == "Einstellungen" &&
             AutomationProperties.GetItemStatus(reopened.GermanLanguage) == TextExtension.T("Selected") &&
+            AutomationProperties.GetItemStatus(reopened.Group10M) == TextExtension.T("Selected") &&
             reopened.DarkMode.Background == reopened.Resources["Primary"] && (string)reopened.Zoom.Content == "130 %",
             "Neustart übernimmt alle gespeicherten Felder");
         reopened.Close();

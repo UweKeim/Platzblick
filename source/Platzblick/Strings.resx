@@ -56,7 +56,7 @@
   <data name="Files" xml:space="preserve"><value>Dateien</value></data>
   <data name="Total" xml:space="preserve"><value>Dateigröße</value></data>
   <data name="Details" xml:space="preserve"><value>Summe der Dateigrößen (1 KB = 1.024 Byte). Der Speicherbedarf kann abweichen. Mehrfach verknüpfte Dateien zählen je Pfad.</value></data>
-  <data name="ShareHint" xml:space="preserve"><value>Anteil am übergeordneten Ordner. Ab 20 % orange, ab 50 % rot.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Anteil am Ordner oder an der Gruppe. Ab 20 % orange, ab 50 % rot.</value></data>
   <data name="Go" xml:space="preserve"><value>Im Explorer anzeigen</value></data>
   <data name="Copy" xml:space="preserve"><value>Pfad kopieren</value></data>
   <data name="ScanHere" xml:space="preserve"><value>Als Scanziel öffnen</value></data>
@@ -209,4 +209,12 @@
   <data name="LogRecycle" xml:space="preserve"><value>Papierkorb</value></data>
   <data name="LogImage" xml:space="preserve"><value>Bild</value></data>
   <data name="LogFeedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Kleine Dateien gruppieren</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Ab zwei Dateien unter der gewählten Größe erscheint im Ordner eine aufklappbare Gruppe. In der Suche sehen Sie weiterhin jede Datei einzeln.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>Dateien unter {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Aus</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
 </root>

@@ -11,7 +11,7 @@ public partial class MainWindow
     CancellationTokenSource? checkingTarget;
     bool moving, closeAfterMove, permanent;
 
-    bool Selected(Row row) => Rows.SelectedItem is Row { Page: null } current &&
+    bool Selected(Row row) => Rows.SelectedItem is Row { Page: null, IsGroup: false } current &&
         current.FullPath == row.FullPath && current.IsFolder == row.IsFolder;
 
     void CheckSelection()

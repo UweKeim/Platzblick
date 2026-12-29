@@ -56,7 +56,7 @@
   <data name="Files" xml:space="preserve"><value>Files</value></data>
   <data name="Total" xml:space="preserve"><value>Total file size</value></data>
   <data name="Details" xml:space="preserve"><value>Sum of file sizes (1 KB = 1,024 bytes). Space on disk may differ. Hard links count once per path.</value></data>
-  <data name="ShareHint" xml:space="preserve"><value>Share of the parent folder. Orange from 20%, red from 50%.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Share of the parent folder or group. Orange from 20%, red from 50%.</value></data>
   <data name="Go" xml:space="preserve"><value>Show in File Explorer</value></data>
   <data name="Copy" xml:space="preserve"><value>Copy path</value></data>
   <data name="ScanHere" xml:space="preserve"><value>Open as scan location</value></data>
@@ -209,4 +209,12 @@
   <data name="LogRecycle" xml:space="preserve"><value>Recycle Bin</value></data>
   <data name="LogImage" xml:space="preserve"><value>Image</value></data>
   <data name="LogFeedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Group small files</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Each folder with two or more files below this size shows them in an expandable group. Search still lists each file separately.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>files under {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Off</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
 </root>

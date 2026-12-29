@@ -83,11 +83,13 @@ public class Display : IValueConverter
             "pageIndent" => new Thickness(6 + Math.Min(3, row.Depth) * 9, 0, 0, 0),
             "indent" => new Thickness(6 + Math.Min(8, row.Depth) * 18, 0, 0, 0),
             "toggle" => row.Expanded ? "\uE70D" : "\uE76C",
+            "pagePath" when row.Page is { } page => page.Parent.TrimStart('\0'),
+            "name" or "path" or "range" when row.IsGroup => $"{row.FileCount.ToString("N0", Culture)} {row.Name}",
             "range" when row.Page is { } p => TextExtension.T(p.FilesOnly ? "FileRange" : "EntryRange", p.Offset + 1, p.End, p.Total),
             "others" when row.Page is { } p => TextExtension.T("Others", p.Total - (p.End - p.Offset), Size(p.OtherBytes)),
             "band" => Band(row.Fraction),
             "bytes" => Size(row.Bytes),
-            "files" => row.IsFolder ? row.FileCount.ToString("N0", Culture) : "—",
+            "files" => row.IsFolder || row.IsGroup ? row.FileCount.ToString("N0", Culture) : "—",
             "skipped" => row.IsFolder ? row.Skipped.ToString("N0", Culture) : "—",
             "share" => Share(row.Fraction),
             "parent" => Path.GetDirectoryName(row.FullPath) ?? "",
@@ -103,8 +105,17 @@ internal enum Scheme { Auto, Light, Dark }
 
 internal enum UiLanguage { Auto, German, English }
 
-internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLanguage Language = UiLanguage.Auto, string? Columns = null)
+internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLanguage Language = UiLanguage.Auto, string? Columns = null,
+    long GroupBelow = 0)
 {
+    internal static readonly Dictionary<string, long> GroupSizes = new()
+    {
+        ["GroupOff"] = 0, ["Group100K"] = 100 * 1024, ["Group1M"] = 1 << 20,
+        ["Group10M"] = 10 << 20, ["Group100M"] = 100 << 20
+    };
+
+    internal string GroupOption => GroupSizes.Single(s => s.Value == GroupBelow).Key;
+
     internal static string DefaultFile(bool official) => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), official ? "Platzblick" : "Platzblick.Dev", "Anzeige.txt");
 
@@ -126,7 +137,8 @@ internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLangua
             if (Enum.TryParse<Scheme>(reader.ReadLine(), out var mode) && Enum.IsDefined(mode) &&
                 int.TryParse(reader.ReadLine(), out var zoom) && zoom is >= 90 and <= 160)
                 return new(mode, zoom, Enum.TryParse<UiLanguage>(reader.ReadLine(), out var language)
-                    && Enum.IsDefined(language) ? language : UiLanguage.Auto, ColumnSpec.Encode(ColumnSpec.Decode(reader.ReadLine())));
+                    && Enum.IsDefined(language) ? language : UiLanguage.Auto, ColumnSpec.Encode(ColumnSpec.Decode(reader.ReadLine())),
+                    GroupSizes.GetValueOrDefault(reader.ReadLine() ?? ""));
         }
         catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException) { }
         return new();
@@ -146,7 +158,8 @@ internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLangua
             try
             {
                 var lines = new List<string> { next.Theme.ToString(), next.Zoom.ToString(CultureInfo.InvariantCulture), next.Language.ToString() };
-                if (next.Columns != null) lines.Add(next.Columns);
+                if (next.Columns != null || next.GroupBelow > 0) lines.Add(next.Columns ?? "");
+                if (next.GroupBelow > 0) lines.Add(next.GroupOption);
                 File.WriteAllLines(temp, lines);
                 File.Move(temp, file, overwrite: true);
                 return true;
