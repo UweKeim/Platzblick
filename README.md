@@ -8,7 +8,7 @@ The app supports German and English, system, light and dark themes, and adjustab
 
 ## Feedback
 
-Choose **Give feedback** in the app or open the [English](https://platzblick.uwe.co/en/feedback/) or [German](https://platzblick.uwe.co/de/feedback/) feedback page. GitHub issues are public. Remove names, file paths and private details before posting.
+Choose **Give feedback** in the app or open the [English](https://platzblick.uwe.co/en/feedback/) or [German](https://platzblick.uwe.co/de/feedback/) feedback page. Send a private message without an account or start a public GitHub issue. Private messages go to the project's server, which emails them to the maintainer. Only attach screenshots you have checked for private details. You can black out areas before sending.
 
 ## Build and run
 

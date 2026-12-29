@@ -14,8 +14,20 @@ public partial class MainWindow
 
     async void PrepareFeedback()
     {
+        ShowFeedbackMode(true);
+        if (catalog?.IsFaulted == true) catalog = null;
+        bool refresh = FeedbackMessage.Text.Length == 0 || PrivateOptions.Tag as string != Display.Culture.Name;
+        if (refresh)
+        {
+            PrivateOptions.Children.Clear();
+            PrivateOptions.Tag = Display.Culture.Name;
+        }
         FeedbackOptions.Children.Clear();
-        void Offer(string value) => FeedbackOptions.Children.Add(new CheckBox { Content = value });
+        void Offer(string value)
+        {
+            FeedbackOptions.Children.Add(new CheckBox { Content = value });
+            if (refresh) PrivateOptions.Children.Add(new CheckBox { Content = value });
+        }
 
         Offer($"Platzblick {CurrentVersion}");
         Offer($"Windows {Environment.OSVersion.Version}");
@@ -56,13 +68,15 @@ public partial class MainWindow
 
     void ExistingIssuesClick(object sender, RoutedEventArgs e) => RunShell(new(IssuesUrl) { UseShellExecute = true });
 
+    static string ChosenDetails(StackPanel options) => string.Join("\n", options.Children.Cast<CheckBox>()
+        .Where(item => item.IsChecked == true).Select(item => (string)item.Content));
+
     void NewIssueClick(object sender, RoutedEventArgs e)
     {
         if (sender is not Button { Tag: "bug" or "feature" or "performance" or "other" } button) return;
         var language = Display.Culture.TwoLetterISOLanguageName;
         var url = $"{IssuesUrl}/new?template={button.Tag}-{language}.yml";
-        var details = string.Join("\n", FeedbackOptions.Children.Cast<CheckBox>()
-            .Where(item => item.IsChecked == true).Select(item => (string)item.Content));
+        var details = ChosenDetails(FeedbackOptions);
         if (details.Length > 0) url += "&environment=" + Uri.EscapeDataString(details);
         RunShell(new(url) { UseShellExecute = true });
     }

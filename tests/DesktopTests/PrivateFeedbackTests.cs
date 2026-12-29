@@ -1,0 +1,255 @@
+﻿using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Text.Json;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using Platzblick;
+
+static partial class Program
+{
+    sealed class FeedbackHandler : HttpMessageHandler
+    {
+        const string endpoint = "https://platzblick.uwe.co/api/feedback";
+        internal const string Receipt = """{"ok":true,"reference":"PB-012345ABCDEF"}""";
+        internal string? Catalog = """
+            {"issues":[{"number":12,"title":"Suchfilter search filter","state":"open","fixedIn":null},
+              {"number":15,"title":"Suchfilter search filter","state":"closed","fixedIn":"0.5.0"},
+              {"number":0,"title":"Suchfilter search filter","state":"open"},
+              {"number":16,"title":"Suchfilter search filter","state":"closed","fixedIn":"1.0.0?evil=1"}]}
+            """;
+        internal readonly List<byte[]> Posts = [];
+        internal int Gets;
+        internal bool BadRequest;
+        internal bool Block;
+        internal string Reply = Receipt;
+        internal int Code = 200;
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
+        {
+            if (request.Method == HttpMethod.Get && request.RequestUri!.OriginalString == endpoint + "/issues" && request.Content == null)
+            {
+                Interlocked.Increment(ref Gets);
+                return new(HttpStatusCode.OK) { Content = new StringContent(Catalog ?? throw new HttpRequestException()) };
+            }
+            if (request.Method != HttpMethod.Post || request.RequestUri!.OriginalString != endpoint ||
+                request.Content?.Headers.ContentType?.MediaType != "application/json")
+            {
+                BadRequest = true;
+                throw new HttpRequestException();
+            }
+            Posts.Add(await request.Content.ReadAsByteArrayAsync(token));
+            if (Block) await Task.Delay(Timeout.Infinite, token);
+            if (Code == 0) throw new HttpRequestException();
+            var response = new HttpResponseMessage((HttpStatusCode)Code) { Content = new StringContent(Reply) };
+            if (Code == 429) response.Headers.RetryAfter = new(TimeSpan.FromSeconds(27));
+            return response;
+        }
+    }
+
+    static BitmapSource Pixels(int width, int height, bool noise = false)
+    {
+        var pixels = new byte[width * height * 4];
+        if (noise) new Random(21).NextBytes(pixels);
+        else Array.Fill(pixels, (byte)255);
+        return BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgra32, null, pixels, width * 4);
+    }
+
+    static void WriteImage(string path, BitmapSource source, BitmapEncoder encoder)
+    {
+        using var file = File.Create(path);
+        encoder.Frames.Add(BitmapFrame.Create(source));
+        encoder.Save(file);
+    }
+
+    static BitmapSource Decode(byte[] png)
+    {
+        using var stream = new MemoryStream(png);
+        var decoder = new PngBitmapDecoder(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+        return new FormatConvertedBitmap(decoder.Frames.Single(), PixelFormats.Bgra32, null, 0);
+    }
+
+    static void CheckMask(BitmapSource image)
+    {
+        int Pixel(int x, int y)
+        {
+            int[] color = new int[1];
+            image.CopyPixels(new Int32Rect(x, y, 1, 1), color, 4, 0);
+            return color[0];
+        }
+        Check(Pixel(5, 5) == -1 && Pixel(301, 201) == unchecked((int)0xff000000) &&
+            Pixel(499, 299) == unchecked((int)0xff000000), "Undurchsichtige Schwärzung im Bild");
+    }
+
+    static async Task PrivateFeedbackTests(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Eigene Daten")).FullName;
+        var path = Path.Join(root, "Lokales Bild.png");
+        File.WriteAllText(path, "kein Bild");
+        var large = Path.Join(root, "Groß.jpg");
+        WriteImage(large, Pixels(5000, 1700), new JpegBitmapEncoder());
+        var resized = FeedbackImage.Load(large);
+        Check(resized.PixelWidth <= 4096 && resized.PixelHeight * resized.PixelWidth <= 8_000_000, "Große JPEG-Datei");
+        var compressed = FeedbackImage.Encode(Pixels(1300, 1000, true));
+        Check(compressed.Length <= 2 * 1024 * 1024 && Decode(compressed).PixelWidth < 1300, "PNG-Größenlimit");
+        string email = "test" + (char)64 + "example.invalid";
+        Check(FeedbackClient.ValidEmail(email) && !FeedbackClient.ValidEmail("Name <" + email + ">") &&
+            !FeedbackClient.ValidEmail(email + "\n") && !FeedbackClient.ValidEmail("ä" + email) &&
+            !FeedbackClient.ValidEmail(new string('a', 255) + email), "Kontaktadresse");
+        foreach (bool en in new[] { false, true })
+        {
+            var handler = new FeedbackHandler();
+            using var http = new HttpClient(handler);
+            var api = new FeedbackClient { Http = http };
+            var settings = Path.Join(temp, "Privat-" + en);
+            string? link = null;
+            var w = new MainWindow(root, Prepared(settings), settings)
+            {
+                FeedbackApi = api, Launch = info => link = info.FileName, ShowActivated = false
+            };
+            w.Show();
+            await Until(() => w.Current?.Watching == true, "Privater Entwurf");
+            var lang = en ? UiLanguage.English : UiLanguage.German;
+            w.Apply(new(Scheme.Light, 100, lang));
+            Choose(MenuItemAt(w, 4));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Check(w.PrivateForm.IsVisible && !w.PublicForm.IsVisible && handler.Gets == 0, "Privat und ohne Netz starten");
+            Check(w.FeedbackMessage.MoveFocus(new(FocusNavigationDirection.Next)) && w.FeedbackEmail.IsFocused, "Eingaben per Tab");
+            Snapshot(w, "Private-" + lang);
+            foreach (var value in new[] { "", "123456789 ", new string('a', 4001) })
+            {
+                w.FeedbackMessage.Text = value;
+                Press(w.SendFeedback);
+                Check(w.FeedbackStatus.Text == TextExtension.T("FeedbackLength"), "Nachrichtenlänge");
+            }
+            w.FeedbackMessage.Text = "  Suchfilter search filter – приват  ";
+            w.FeedbackEmail.Text = "ungültig";
+            Press(w.SendFeedback);
+            Check(handler.Posts.Count == 0 && w.FeedbackStatus.Text == TextExtension.T("FeedbackBadEmail"), "Keine ungültigen Daten senden");
+            w.FeedbackEmail.Text = email;
+            await Until(() => w.IssueMatches.Children.Count == 4, "Lokale Vorschläge und gültige Version");
+            var matches = w.IssueMatches.Children.Cast<Button>().ToArray();
+            Press(matches[0]);
+            await Until(() => link == "https://github.com/UweKeim/Platzblick/issues/12", "Öffentliche Meldung");
+            Press(matches[2]);
+            await Until(() => link == (en ? "https://platzblick.uwe.co/en/releases/#v0.5.0" :
+                "https://platzblick.uwe.co/de/versionen/#v0.5.0"), "Freigegebene Version");
+            if (!en)
+            {
+                await w.LoadImage(path);
+                Check(w.Preview.Source == null && w.FeedbackStatus.Text == TextExtension.T("ImageError"), "Defektes Bild");
+                WriteImage(path, Pixels(800, 400), new PngBitmapEncoder());
+            }
+            await w.LoadImage(path);
+            Press(w.RemoveImage);
+            Check(!w.ImageEditor.IsVisible && w.Preview.Source == null, "Bild entfernt");
+            await w.LoadImage(path);
+            w.Width = 580;
+            w.Height = 510;
+            w.Apply(new(Scheme.Dark, 160, lang));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Check(w.Preview.RenderSize == w.MaskCanvas.RenderSize && w.MaskCanvas.ActualWidth > 0, "Bildmaße bei Zoom");
+            w.SimilarIssues.BringIntoView();
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Snapshot(w, "Similar-" + lang, 1.5);
+            var size = w.MaskCanvas.RenderSize;
+            w.Redact(new Rect(.375 * size.Width, .5 * size.Height, .25 * size.Width, .25 * size.Height));
+            CheckMask((WriteableBitmap)w.Preview.Source!);
+            w.Preview.BringIntoView();
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Snapshot(w, "PrivateMask-" + lang, 1.5);
+            Press(w.MoreDetails);
+            ((CheckBox)w.PrivateOptions.Children[0]).IsChecked = true;
+            Press(w.PublicMode);
+            Press((Button)w.FeedbackCategories.Children[0]);
+            await Until(() => link == "https://github.com/UweKeim/Platzblick/issues/new?template=bug-" + (en ? "en" : "de") + ".yml",
+                "Privater Entwurf bleibt lokal");
+            Press(w.PrivateMode);
+            Check(handler.Gets == 1 && handler.Posts.Count == 0 && !handler.BadRequest, "Katalog ohne Eingaben");
+            ((RadioButton)w.PrivateKinds.Children[2]).IsChecked = true;
+            handler.Block = true;
+            Press(w.SendFeedback);
+            Press(w.SendFeedback);
+            await Until(() => handler.Posts.Count == 1 && w.CancelFeedback.IsVisible, "Doppelklick");
+            if (en) Press(w.CancelFeedback);
+            else Check(KeyDown(w, Key.Escape), "Abbruch per Escape");
+            await Until(() => w.SendFeedback.IsVisible && w.FeedbackStatus.Text == TextExtension.T("FeedbackCancelled"), "Abbruchstatus");
+            handler.Block = false;
+            Check(handler.Posts.Count == 1 && w.Preview.Source != null && w.FeedbackEmail.Text == email, "Entwurf erhalten");
+            Press(w.Back);
+            Choose(MenuItemAt(w, 4));
+            async Task Submit(int code, string key, string body = FeedbackHandler.Receipt)
+            {
+                handler.Code = code;
+                handler.Reply = body;
+                int count = handler.Posts.Count;
+                Press(w.SendFeedback);
+                await Until(() => handler.Posts.Count > count && !w.CancelFeedback.IsVisible, "Antwort " + code);
+                Check(w.FeedbackStatus.Text == TextExtension.T(key, code == 429 ? "27" : "PB-012345ABCDEF"), "Rückmeldung " + code);
+            }
+            foreach (int code in new[] { 400, 413, 415, 422 }) await Submit(code, "FeedbackInvalid");
+            foreach (int code in new[] { 0, 302, 409 }) await Submit(code, "FeedbackUncertain");
+            await Submit(200, "FeedbackUncertain", """{"ok":true,"reference":"fake"}""");
+            await Submit(200, "FeedbackUncertain", """{"ok":false,"reference":"PB-012345ABCDEF"}""");
+            await Submit(200, "FeedbackUncertain", "oops");
+            await Submit(429, "FeedbackWait");
+            await Submit(503, "FeedbackFailed");
+            Check(handler.Posts.All(p => p.SequenceEqual(handler.Posts[0])), "Identische Wiederholungen");
+            using var data = JsonDocument.Parse(handler.Posts[0]);
+            var report = data.RootElement;
+            Check(report.GetProperty("message").GetString() == w.FeedbackMessage.Text.Trim() &&
+                report.GetProperty("kind").GetString() == "performance" && report.GetProperty("email").GetString() == email &&
+                report.GetProperty("lang").GetString() == (en ? "en" : "de") &&
+                report.GetProperty("environment").GetString() == "Platzblick " + MainWindow.CurrentVersion &&
+                report.GetProperty("id").GetGuid().Version == 4 && report.EnumerateObject().Count() == 7, "Übermittelte Felder");
+            CheckMask(Decode(report.GetProperty("image").GetBytesFromBase64()));
+            var original = w.FeedbackMessage.Text;
+            w.FeedbackMessage.Text = original + " Änderung";
+            await Submit(409, "FeedbackUncertain");
+            using var changed = JsonDocument.Parse(handler.Posts.Last());
+            Check(changed.RootElement.GetProperty("id").GetGuid() != report.GetProperty("id").GetGuid(), "Geänderter Entwurf");
+            w.FeedbackMessage.Text = original;
+            await Submit(200, "FeedbackSent");
+            Check(handler.Posts.Last().SequenceEqual(handler.Posts.First()) && w.NewFeedback.IsVisible &&
+                w.Preview.Source == null && w.FeedbackEmail.Text == "" && w.FeedbackMessage.Text == "" &&
+                !w.FeedbackMessage.CanUndo && !w.FeedbackEmail.CanUndo && !handler.BadRequest, "Eingang und Löschung");
+            Snapshot(w, "Receipt-" + lang, 1.5);
+            Press(w.NewFeedback);
+            foreach (var kind in w.PrivateKinds.Children.Cast<RadioButton>())
+            {
+                kind.IsChecked = true;
+                w.FeedbackMessage.Text = string.Concat(Enumerable.Repeat("😀", kind.Tag.ToString() == "bug" ? 4000 : 10));
+                await Submit(200, "FeedbackSent");
+                using var minimal = JsonDocument.Parse(handler.Posts.Last());
+                Check(minimal.RootElement.EnumerateObject().Count() == 4 &&
+                    minimal.RootElement.GetProperty("kind").GetString() == (string)kind.Tag, "Minimale Nachricht");
+                Press(w.NewFeedback);
+            }
+            w.Close();
+        }
+        foreach (var catalog in new[] { null, "{}", """{"issues":[]}""", "invalid" })
+        {
+            var handler = new FeedbackHandler { Catalog = catalog };
+            using var http = new HttpClient(handler);
+            var settings = Path.Join(temp, "OhneKatalog");
+            var window = new MainWindow(root, Prepared(settings), settings)
+            {
+                FeedbackApi = new FeedbackClient { Http = http }, ShowActivated = false
+            };
+            window.Show();
+            await Until(() => window.Current?.Watching == true, "Ohne Katalog");
+            Choose(MenuItemAt(window, 4));
+            window.FeedbackMessage.Text = "Suchfilter search filter";
+            await Until(() => handler.Gets == 1, "Katalog angefragt");
+            Press(window.SendFeedback);
+            await Until(() => window.NewFeedback.IsVisible, "Versand ohne Katalog");
+            Check(!window.SimilarIssues.IsVisible && handler.Posts.Count == 1 && !handler.BadRequest, "Katalog optional");
+            window.Close();
+        }
+        Console.WriteLine("Privates Feedback, lokale Vergleiche, Bildschwärzung, Abbruch, Doppelklick, Wiederholung und Referenz offline geprüft.");
+    }
+}

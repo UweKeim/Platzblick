@@ -245,9 +245,10 @@ static void VerifyCancellation()
         }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
 
         Check(started.Wait(TimeSpan.FromSeconds(5)), "Hintergrundabfrage startet.");
-        source.CancelAfter(5);
         var other = Read(MakeFolder(RootPath, [], [new("andere Datei", 7)]));
         Names(other, "andere Datei");
+        // Direkt vom Testthread abbrechen. Ein Timer kann erst nach der Abfrage eingeplant werden.
+        source.Cancel();
         ExpectCanceled(() => work.WaitAsync(TimeSpan.FromSeconds(5)).GetAwaiter().GetResult(), source.Token);
     }
 }

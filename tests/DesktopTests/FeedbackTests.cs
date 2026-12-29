@@ -58,6 +58,7 @@ static partial class Program
             var item = MenuItemAt(w, 4);
             Check((string)item.Header == (en ? "Give feedback…" : "Feedback geben …"), "Feedbackmenü");
             Choose(item);
+            Press(w.PublicMode);
             await Until(() => w.FeedbackOptions.Children.Count >= 5 &&
                 ((string)((CheckBox)w.FeedbackOptions.Children[^1]).Content).StartsWith(en ? "Drive" : "Laufwerk"), "Laufwerkstyp");
             Check(w.Feedback.IsVisible && !w.Browser.IsVisible && w.PageTitle.Text == (en ? "Give feedback" : "Feedback geben") &&

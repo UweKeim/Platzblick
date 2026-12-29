@@ -91,6 +91,7 @@ public partial class MainWindow : Window
             closed = true;
             pulse.Stop();
             daily.Stop();
+            feedbackSend?.Cancel();
             updateRequest?.Cancel();
             SystemEvents.UserPreferenceChanged -= OnSystemChanged;
             CancelScan();

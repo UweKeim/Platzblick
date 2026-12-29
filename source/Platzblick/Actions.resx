@@ -59,4 +59,30 @@
   <data name="FeedbackFeature" xml:space="preserve"><value>Wunsch</value></data>
   <data name="FeedbackPerformance" xml:space="preserve"><value>Geschwindigkeit</value></data>
   <data name="FeedbackOther" xml:space="preserve"><value>Sonstiges</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>Privat</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>Kein Konto nötig. Der Platzblick-Server leitet Ihre Nachricht per E-Mail an den Entwickler weiter. Sie bleibt privat.</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>Nachricht (10 bis 4.000 Zeichen)</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>E-Mail-Adresse für Rückfragen (optional)</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>Ähnliche Meldungen auf GitHub</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>Offen</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>Geschlossen</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>Behoben in Version {0}</value></data>
+  <data name="AddImage" xml:space="preserve"><value>Bild hinzufügen …</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>Bild entfernen</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>Ziehen Sie mit der Maus ein Rechteck über vertrauliche Angaben. Prüfen Sie die Schwärzungen vor dem Senden.</value></data>
+  <data name="Preview" xml:space="preserve"><value>Bildvorschau</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>Bild wird geladen …</value></data>
+  <data name="ImageError" xml:space="preserve"><value>Das Bild konnte nicht geladen werden. Wählen Sie eine PNG- oder JPEG-Datei bis 32 MB und 64 Megapixel.</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>Privat senden</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>Neue Nachricht</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>Bitte geben Sie 10 bis 4.000 Zeichen ein.</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>Prüfen Sie die E-Mail-Adresse oder lassen Sie das Feld leer.</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>Nachricht wird gesendet …</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>Vielen Dank. Ihre Nachricht ist eingegangen. Ihre Referenz ist {0}.</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>Die Angaben wurden nicht angenommen. Prüfen Sie Ihre Eingaben und das Bild.</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>Der Eingang ist unklar. Senden Sie die Nachricht später unverändert erneut, um eine doppelte Meldung zu vermeiden.</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>Senden fehlgeschlagen. Bitte versuchen Sie es später erneut.</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>Zu viele Anfragen. Bitte versuchen Sie es später erneut.</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>Zu viele Anfragen. Bitte warten Sie {0} Sekunden.</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>Abgebrochen. Die Nachricht kann bereits eingegangen sein. Bei einem neuen Versuch den Inhalt unverändert lassen.</value></data>
 </root>

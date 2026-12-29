@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.6.0",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Privates Feedback ohne Konto",
+      "en": "Private feedback without an account"
+    },
+    "summary": {
+      "de": "Sie können uns direkt in Platzblick oder auf der Website eine private Nachricht schicken. Für öffentliche Meldungen steht weiterhin GitHub zur Verfügung.",
+      "en": "You can send us a private message from Platzblick or the website. You can still use GitHub for public issues."
+    },
+    "changes": [
+      {
+        "id": "feedback-private",
+        "category": "feedback",
+        "de": "Unser Server leitet Ihre Nachricht per E-Mail weiter. Ihre eigene E-Mail-Adresse ist nur für eine Antwort nötig.",
+        "en": "Our server forwards your message by email. You only need to provide an email address if you want a reply."
+      },
+      {
+        "id": "feedback-image",
+        "category": "feedback",
+        "de": "Sie können ein Bild anhängen und private Bereiche vor dem Senden schwärzen.",
+        "en": "You can attach an image and black out private details before sending."
+      },
+      {
+        "id": "feedback-related",
+        "category": "feedback",
+        "de": "Beim Schreiben sehen Sie passende öffentliche Meldungen und, soweit bekannt, die Version mit der Korrektur. Der Vergleich läuft auf Ihrem Gerät.",
+        "en": "As you type, you can see related public issues and the version that fixed them, when known. Your device compares the text locally."
+      }
+    ],
+    "reviewed": "47849436978279a9b57aa7d7b1ce7081cf4cba13b894484bb63502f5fe3c9f36"
+  },
+  {
     "version": "0.5.0",
     "date": "2026-12-29",
     "status": "release",

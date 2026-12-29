@@ -1,0 +1,90 @@
+﻿using System.Net;
+using System.Net.Http;
+using System.Net.Mail;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
+
+namespace Platzblick;
+
+internal record FeedbackReport(Guid Id, string Lang, string Kind, string Message, string? Email, string? Environment, byte[]? Image);
+internal record FeedbackResult(string Status, string? Reference = null, int RetrySeconds = 0);
+internal record PublicIssue(int Number, string Title, string State, string? FixedIn);
+
+internal sealed class FeedbackClient
+{
+    const string Endpoint = "https://platzblick.uwe.co/api/feedback";
+    static readonly HttpClient Client = new(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false })
+    {
+        MaxResponseContentBufferSize = 512 * 1024, Timeout = TimeSpan.FromSeconds(35)
+    };
+    static readonly JsonSerializerOptions Json = new()
+    {
+        AllowDuplicateProperties = false, PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+    };
+    internal HttpClient Http { get; init; } = Client;
+    readonly Dictionary<string, Guid> pending = [];
+    sealed record Receipt(bool Ok, string? Reference);
+    sealed record Catalog(PublicIssue[]? Issues);
+
+    internal static bool ValidEmail(string email) => email.Length == 0 ||
+        email.Length <= 254 && email.All(c => c is > ' ' and < '\x7f') &&
+        MailAddress.TryCreate(email, out var address) && address.Address == email &&
+        address.Host.Contains('.') && !address.Host.EndsWith('.');
+
+    internal async Task<FeedbackResult> Send(FeedbackReport report, CancellationToken token)
+    {
+        // Keep only a fingerprint for retries, never the submitted text or original image.
+        var key = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(report, Json)));
+        if (!pending.TryGetValue(key, out var id)) pending[key] = id = Guid.NewGuid();
+        using var content = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(report with { Id = id }, Json));
+        content.Headers.ContentType = new("application/json");
+        using var response = await Http.PostAsync(Endpoint, content, token).ConfigureAwait(false);
+        switch (response.StatusCode)
+        {
+            case HttpStatusCode.OK:
+                var receipt = JsonSerializer.Deserialize<Receipt>(await response.Content.ReadAsByteArrayAsync(token), Json);
+                if (receipt is { Ok: true, Reference: { } reference } && Regex.IsMatch(reference, @"\APB-[A-F0-9]{12}\z"))
+                {
+                    pending.Clear();
+                    return new("FeedbackSent", reference);
+                }
+                return new("FeedbackUncertain");
+            case HttpStatusCode.BadRequest or HttpStatusCode.RequestEntityTooLarge or
+                HttpStatusCode.UnsupportedMediaType or HttpStatusCode.UnprocessableEntity:
+                return new("FeedbackInvalid");
+            case HttpStatusCode.TooManyRequests:
+                var retry = response.Headers.RetryAfter;
+                var wait = retry?.Delta ?? retry?.Date - DateTimeOffset.UtcNow;
+                return wait?.TotalSeconds is > 0 and <= int.MaxValue
+                    ? new("FeedbackWait", RetrySeconds: (int)Math.Ceiling(wait.Value.TotalSeconds))
+                    : new("FeedbackLimit");
+            case HttpStatusCode.ServiceUnavailable:
+                return new("FeedbackFailed");
+            default:
+                return new("FeedbackUncertain");
+        }
+    }
+
+    internal async Task<PublicIssue[]> GetIssues(CancellationToken token)
+    {
+        using var response = await Http.GetAsync(Endpoint + "/issues", token).ConfigureAwait(false);
+        if (response.StatusCode != HttpStatusCode.OK) return [];
+        var data = JsonSerializer.Deserialize<Catalog>(await response.Content.ReadAsByteArrayAsync(token), Json);
+        return (data?.Issues ?? []).Where(i => i is { Number: > 0, State: "open" or "closed", Title.Length: > 0 and <= 256 }
+            && !i.Title.Any(char.IsControl)).Take(500).ToArray();
+    }
+
+    internal static IEnumerable<PublicIssue> Similar(PublicIssue[] issues, string text)
+    {
+        static IEnumerable<string> Words(string value) =>
+            Regex.Split(value.ToLowerInvariant(), @"[^\p{L}\d]+").Where(w => w.Length >= 4 &&
+                w is not ("platzblick" or "nicht" or "einen" or "eine" or "einer" or "wird" or "with" or "that" or "when" or "this" or "from"));
+        var words = Words(text).ToHashSet();
+        return issues.Select(i => (Issue: i, Score: Words(i.Title).Intersect(words).Count()))
+            .Where(item => item.Score > 0).OrderByDescending(item => item.Score).Take(3).Select(item => item.Issue);
+    }
+}

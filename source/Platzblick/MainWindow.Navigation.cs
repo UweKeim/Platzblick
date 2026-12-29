@@ -17,8 +17,9 @@ public partial class MainWindow
         ? "https://platzblick.uwe.co/en/" : "https://platzblick.uwe.co/de/";
     internal static readonly Version CurrentVersion = new(typeof(MainWindow).Assembly.GetName().Version!.ToString(3));
     internal static string SourceUrl => "https://github.com/UweKeim/Platzblick/tree/v" + CurrentVersion;
-    internal static string NotesUrl => ProjectUrl +
-        (Display.Culture.TwoLetterISOLanguageName == "en" ? "releases/" : "versionen/") + "#v" + CurrentVersion;
+    internal static string NotesUrl => NotesFor(CurrentVersion);
+    static string NotesFor(Version version) => ProjectUrl +
+        (Display.Culture.TwoLetterISOLanguageName == "en" ? "releases/" : "versionen/") + "#v" + version;
     internal bool Elevated { get; init; } = IsAdministrator();
     internal Action<ProcessStartInfo> Launch { get; init; } = info =>
         (Process.Start(info) ?? throw new InvalidOperationException()).Dispose();
@@ -52,6 +53,7 @@ public partial class MainWindow
 
     void ShowPage(StackPanel page)
     {
+        if (feedbackSend != null) return;
         DismissRecycle();
         if (Details.Visibility != Visibility.Visible) previousFocus = Keyboard.FocusedElement;
         PageTitle.Text = T(page.Name);
@@ -80,6 +82,11 @@ public partial class MainWindow
 
     void BackClick(object sender, RoutedEventArgs e)
     {
+        if (feedbackSend != null)
+        {
+            feedbackSend.Cancel();
+            return;
+        }
         Details.Visibility = Visibility.Collapsed;
         Browser.Visibility = Visibility.Visible;
         if (previousFocus is not UIElement { IsVisible: true } element || !element.Focus()) Hamburger.Focus();
