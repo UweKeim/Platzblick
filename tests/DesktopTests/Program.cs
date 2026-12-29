@@ -27,6 +27,8 @@ static partial class Program
                 {
                     await Components(temp);
                     await Pages(temp);
+                    await LiveTree(temp);
+                    await FrameQueue(temp);
                     await Navigation(temp);
                     await Recycling(temp);
                     await PermanentActions(temp);
@@ -36,6 +38,9 @@ static partial class Program
                     await PrivateFeedbackTests(temp);
                     await Updates(temp);
                 }
+                else if (args is ["--queue"]) await FrameQueue(temp);
+                else if (args is ["--live-tree"]) { await LiveTree(temp); await FrameQueue(temp); }
+                else if (args is ["--watched", var root, var leaf]) await WhileScanning(temp, leaf, long.MaxValue, root);
                 else if (args is ["--feedback"]) { await FeedbackTests(temp); await PrivateFeedbackTests(temp); }
                 else if (args is ["--updates"]) { await LanguageTests(temp); await Updates(temp); }
                 else if (args is ["--during", var path, var after]) await WhileScanning(temp, path, long.Parse(after));

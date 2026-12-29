@@ -69,6 +69,9 @@ public class Display : IValueConverter
         return n.ToString(i == 0 ? "N0" : "N1", Culture) + " " + Units[i];
     }
 
+    internal static string Share(double fraction) =>
+        fraction is > 0 and < .001 ? "< " + .001.ToString("P1", Culture) : fraction.ToString("P1", Culture);
+
     internal static string Band(double fraction) => fraction >= .5 ? "Hot" : fraction >= .2 ? "Warm" : "Fill";
 
     public object Convert(object value, Type type, object parameter, CultureInfo culture)
@@ -85,7 +88,7 @@ public class Display : IValueConverter
             "band" => Band(row.Fraction),
             "bytes" => Size(row.Bytes),
             "files" => row.IsFolder ? row.FileCount.ToString("N0", Culture) : "—",
-            "share" => row.Fraction is > 0 and < .001 ? "< " + .001.ToString("P1", Culture) : row.Fraction.ToString("P1", Culture),
+            "share" => Share(row.Fraction),
             "parent" => Path.GetDirectoryName(row.FullPath) ?? "",
             "path" => row.FullPath + (row.Skipped > 0 ? "\n" + TextExtension.T("Ignored", row.Skipped) : ""),
             _ => row.Name

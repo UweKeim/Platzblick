@@ -1,8 +1,10 @@
 ﻿using System.Diagnostics;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Channels;
+using System.Windows.Threading;
 using Platzblick.Core;
 
 namespace Platzblick;
@@ -22,6 +24,18 @@ internal sealed class ScanSession : IDisposable
     volatile bool disposed;
     internal int ProcessId { get; private set; }
 
+    // Pro Scan darf nur eine Rückmeldung auf den Dispatcher warten.
+    Frame? waiting;
+    internal void Post(Frame frame, Dispatcher dispatcher, Action<Frame> show)
+    {
+        if (Interlocked.Exchange(ref waiting, frame) != null) return;
+        dispatcher.BeginInvoke(DispatcherPriority.Input, () =>
+        {
+            var latest = Interlocked.Exchange(ref waiting, null)!;
+            if (!disposed) show(latest);
+        });
+    }
+
     internal void Send(Request request) => requests.Writer.TryWrite(request);
 
     public void Dispose()
@@ -30,8 +44,36 @@ internal sealed class ScanSession : IDisposable
         requests.Writer.TryComplete();
     }
 
-    internal async Task Run(Action<Frame> receive, Action failed)
+    [StructLayout(LayoutKind.Sequential)]
+    struct MemoryStatus
     {
+        public uint Size, Load;
+        public ulong Physical, FreePhysical, Commit, FreeCommit, Virtual, FreeVirtual, Extended;
+    }
+
+    [DllImport("kernel32.dll")]
+    static extern bool GlobalMemoryStatusEx(ref MemoryStatus status);
+
+    internal static bool LowMemory(long used, ulong physical, ulong free, ulong commit, ulong remaining)
+    {
+        const ulong mib = 1024 * 1024;
+        // Auch beim Neuaufbau nach einem Überlauf Platz für Windows lassen.
+        return used >= 256 * (long)mib &&
+            ((ulong)used > physical / 2 || free < Math.Min(physical / 20, 1024 * mib) ||
+             remaining < Math.Min(commit / 20, 1024 * mib));
+    }
+
+    internal static bool MemoryLimitReached(Process worker)
+    {
+        var status = new MemoryStatus { Size = (uint)Marshal.SizeOf<MemoryStatus>() };
+        if (!GlobalMemoryStatusEx(ref status)) return false;
+        worker.Refresh();
+        return LowMemory(worker.PrivateMemorySize64, status.Physical, status.FreePhysical, status.Commit, status.FreeCommit);
+    }
+
+    internal async Task Run(Action<Frame> receive, Action<string> failed, Func<Process, bool> memoryLimit)
+    {
+        var error = "Interrupted";
         string exe = Assembly.GetEntryAssembly() == typeof(Bootstrap).Assembly &&
             !string.Equals(Path.GetFileName(Environment.ProcessPath), "dotnet.exe", StringComparison.OrdinalIgnoreCase)
                 ? Environment.ProcessPath! : Path.Join(AppContext.BaseDirectory, "Platzblick.exe");
@@ -57,8 +99,25 @@ internal sealed class ScanSession : IDisposable
             });
             try
             {
-                while (!disposed && worker.StandardOutput.ReadLine() is { } line)
+                var check = Task.Delay(1000);
+                var read = worker.StandardOutput.ReadLineAsync();
+                while (!disposed)
+                {
+                    if (check.IsCompleted || await Task.WhenAny(read, check) == check)
+                    {
+                        if (memoryLimit(worker))
+                        {
+                            error = "ScanMemory";
+                            worker.Kill();
+                            break;
+                        }
+                        check = Task.Delay(1000);
+                    }
+                    if (!read.IsCompleted) continue;
+                    if (await read is not { } line) break;
                     receive(JsonSerializer.Deserialize<Frame>(line)!);
+                    read = worker.StandardOutput.ReadLineAsync();
+                }
             }
             finally
             {
@@ -67,7 +126,7 @@ internal sealed class ScanSession : IDisposable
             }
         }
         catch (Exception ex) when (ex is IOException or JsonException or System.ComponentModel.Win32Exception or InvalidOperationException) { }
-        if (!disposed) failed();
+        if (!disposed) failed(error);
     }
 
     // EOF beendet den Prozess auch dann, wenn das Hauptfenster unerwartet verschwindet.

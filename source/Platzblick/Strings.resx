@@ -56,6 +56,7 @@
   <data name="NoDrives" xml:space="preserve"><value>Keine Laufwerke verfügbar</value></data>
   <data name="PathMissing" xml:space="preserve"><value>Ordner nicht erreichbar. Bitte ein anderes Ziel auswählen.</value></data>
   <data name="Free" xml:space="preserve"><value>{0} frei von {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>Scan wegen Speichermangel beendet. Bitte einen kleineren Ordner wählen.</value></data>
   <data name="Interrupted" xml:space="preserve"><value>Scan unterbrochen. Bitte erneut starten.</value></data>
   <data name="Up" xml:space="preserve"><value>Übergeordneten Ordner öffnen (Alt+↑)</value></data>
   <data name="AppMenu" xml:space="preserve"><value>Menü</value></data>

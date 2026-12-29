@@ -47,6 +47,13 @@ public partial class MainWindow
 
     void UpdateSummary(Snapshot snapshot, int count)
     {
+        if (scan == null && snapshot.Error != null)
+        {
+            Bytes.Text = "—";
+            Count.Text = Skipped.Text = "";
+            EmptyMessage.ToolTip = EmptyMessage.Text = T(snapshot.Error);
+            return;
+        }
         var root = snapshot.Root;
         Bytes.Text = Display.Size(root.Bytes);
         Skipped.Text = root.Skipped > 0 ? T("Ignored", root.Skipped) : "";

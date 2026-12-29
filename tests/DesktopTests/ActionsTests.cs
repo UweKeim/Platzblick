@@ -22,7 +22,7 @@ static partial class Program
         };
         original.Show();
         await Until(() => original.Current?.Scanning == false, "Normaler Start");
-        Check(original.Title == "Platzblick", "Normaler Fenstertitel");
+        Check(original.Title == $"Platzblick {MainWindow.CurrentVersion}", "Normaler Fenstertitel");
         Choose(MenuItemAt(original, 1));
         var request = await launch.Task.WaitAsync(Limit);
         Check(request.ArgumentList is [var path, "--ready", _] && path == root && request.Verb == "runas" &&
@@ -38,7 +38,7 @@ static partial class Program
         admin.ConfirmStartup(id);
         admin.Show();
         await Until(() => !original.IsVisible && admin.IsVisible && admin.Current?.Root.Name == root, "Übergabe");
-        Check(admin.Title == "Platzblick · Administrator" && !MenuItemAt(admin, 1).IsEnabled, "Administratortitel");
+        Check(admin.Title == $"Platzblick {MainWindow.CurrentVersion} · Administrator" && !MenuItemAt(admin, 1).IsEnabled, "Administratortitel");
         admin.Close();
         Console.WriteLine("Simulierter Rechtewechsel mit echter Fensterübernahme, Bereitschaft und Titel geprüft.");
     }

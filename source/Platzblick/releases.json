@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.7.1",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Ordner bei laufenden Änderungen öffnen",
+      "en": "Opening folders during live updates"
+    },
+    "summary": {
+      "de": "Beim Aufklappen großer Ordnerbäume bleibt die Liste ruhiger, auch wenn sich gleichzeitig Dateien ändern.",
+      "en": "The folder list stays steadier as you expand large trees while files are changing."
+    },
+    "changes": [
+      {
+        "id": "stable-folders",
+        "category": "view",
+        "de": "Kleine Größenänderungen zeichnen nur die betroffenen Zeilen neu. Treffen mehrere Aktualisierungen kurz hintereinander ein, zeigt Platzblick den neuesten Stand.",
+        "en": "Small changes in size only refresh the affected rows. When several updates arrive in quick succession, Platzblick shows the latest one."
+      },
+      {
+        "id": "memory-stop",
+        "category": "scan",
+        "de": "Wird der Arbeitsspeicher knapp, beendet Platzblick den Scan mit einem Hinweis. Sie können dann einen kleineren Ordner auswählen.",
+        "en": "If memory runs low, Platzblick stops the scan and lets you know. You can then choose a smaller folder."
+      },
+      {
+        "id": "title-version",
+        "category": "view",
+        "de": "Die Titelleiste zeigt die laufende Version von Platzblick. So ist sie auch auf Screenshots zu sehen.",
+        "en": "The title bar shows the running version of Platzblick so you can see it in screenshots."
+      }
+    ],
+    "reviewed": "28f3da1847cad95c1ec2753b02e25ca0eac5d6c4a7cf6b115332d112a392f72c"
+  },
+  {
     "version": "0.7.0",
     "date": "2026-12-29",
     "status": "release",

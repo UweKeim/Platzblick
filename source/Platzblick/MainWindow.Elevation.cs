@@ -11,7 +11,7 @@ public partial class MainWindow
     Task cleanup = Task.CompletedTask;
     bool adminChild;
 
-    void UpdateTitle() => Title = Elevated ? T("AdminTitle") : "Platzblick";
+    void UpdateTitle() => Title = Elevated ? T("AdminTitle", CurrentVersion) : $"Platzblick {CurrentVersion}";
 
     async void AlwaysAdminClick(object sender, RoutedEventArgs e)
     {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="AdminTitle" xml:space="preserve"><value>Platzblick · Administrator</value></data>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · Administrator</value></data>
   <data name="AlwaysAdmin" xml:space="preserve"><value>Always run as administrator</value></data>
   <data name="AlwaysAdminHint" xml:space="preserve"><value>Windows will ask for permission at startup. If you decline, Platzblick opens with standard permissions.</value></data>
   <data name="UserUpdateFailed" xml:space="preserve"><value>Update failed. Try again with standard permissions.</value></data>

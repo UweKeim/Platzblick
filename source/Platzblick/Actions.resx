@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="AdminTitle" xml:space="preserve"><value>Platzblick · Administrator</value></data>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · Administrator</value></data>
   <data name="AlwaysAdmin" xml:space="preserve"><value>Immer als Administrator starten</value></data>
   <data name="AlwaysAdminHint" xml:space="preserve"><value>Windows fragt beim nächsten Start nach. Wenn Sie ablehnen, öffnet sich Platzblick mit normalen Rechten.</value></data>
   <data name="UserUpdateFailed" xml:space="preserve"><value>Update fehlgeschlagen. Versuchen Sie es ohne Administratorrechte.</value></data>

@@ -16,7 +16,7 @@ namespace Platzblick;
 public partial class MainWindow : Window
 {
     readonly HashSet<string> expanded = new(StringComparer.OrdinalIgnoreCase);
-    readonly ObservableCollection<Row> visible = [];
+    ObservableCollection<Row> visible = [];
     readonly Stopwatch elapsed = new();
     readonly DispatcherTimer pulse = new() { Interval = TimeSpan.FromMilliseconds(100) };
     readonly string settingsFile;
@@ -26,6 +26,7 @@ public partial class MainWindow : Window
     Preferences preferences = new();
     bool preferencesChanged;
     internal Task<bool> Saving { get; private set; } = Task.FromResult(true);
+    internal Func<Process, bool> MemoryLimit { get; init; } = ScanSession.MemoryLimitReached;
     internal int? WorkerId => scan?.ProcessId;
     internal Snapshot? Current { get; private set; }
     string target = "";
@@ -121,10 +122,8 @@ public partial class MainWindow : Window
         Current = null;
         pending = false;
         expanded.Clear();
-        Search.Clear();
-        selection = null;
-        Rows.ItemsSource = null;
-        visible.Clear();
+        ClearRows();
+        Search.IsEnabled = true;
         Up.Visibility = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(path)) is { Length: > 0 }
             ? Visibility.Visible : Visibility.Collapsed;
         Location.Text = path;
@@ -133,29 +132,42 @@ public partial class MainWindow : Window
         Bytes.Text = "…";
         Count.Text = "";
         EmptyMessage.Text = T("Loading");
+        EmptyMessage.ToolTip = null;
         Skipped.Text = "";
         SetRunning(true);
         UpdateColumns();
         elapsed.Restart();
         var session = scan = new();
         SendRequest();
-        _ = Task.Run(() => session.Run(frame => Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
+        _ = Task.Run(() => session.Run(value => session.Post(value, Dispatcher, frame =>
         {
             if (session != scan || closed || revision != frame.Revision) return;
             PeakBytes = frame.PeakBytes;
             ShowFrame(frame);
-        }), () => Dispatcher.BeginInvoke(() =>
+        }), error => Dispatcher.BeginInvoke(() =>
         {
             if (session != scan || closed) return;
             CancelScan();
             elapsed.Stop();
             SetRunning(false);
-            if (Current == null) EmptyMessage.Text = T("Failed");
             RecordError(ErrorArea.Scan);
-            Current = new(Current?.Root ?? new(path, [], [], 0, 0, 1), false, false, "Interrupted");
+            stopped = false;
+            Current = new(new(path, [], [], 0, 0, 0), false, false, error);
+            ClearRows();
+            Search.IsEnabled = false;
+            UpdateSummary(Current, 0);
+            noticeUntil = 0;
             CheckSelection();
             UpdateStatus();
-        })));
+        }), MemoryLimit));
+    }
+
+    void ClearRows()
+    {
+        Search.Clear();
+        selection = null;
+        Rows.ItemsSource = null;
+        visible.Clear();
     }
 
     async void ReadCapacity()
@@ -280,8 +292,8 @@ public partial class MainWindow : Window
             }
         }
         scroll ??= FindScroll(Rows);
+        bool resetPosition = resetScroll;
         var offset = resetScroll ? 0 : scroll?.VerticalOffset ?? 0;
-        bool replace = Rows.ItemsSource != visible || visible.Count != rows.Length;
         var current = Rows.SelectedItem as Row;
         bool selectPage = selection == null ? current?.Page != null : selectingPage;
         var selected = resetScroll ? null : selection ?? current?.Page?.Parent ?? current?.FullPath;
@@ -290,20 +302,7 @@ public partial class MainWindow : Window
         selectingPage = false;
         resetScroll = false;
         refreshing = true;
-        // Bei laufenden Scans nur die tatsächlich veränderten Zeilen neu zeichnen.
-        if (Rows.ItemsSource == visible && visible.Count == rows.Length)
-        {
-            for (int i = 0; i < rows.Length; i++)
-                if (visible[i] != rows[i]) visible[i] = rows[i];
-        }
-        else if (rows.Length <= 500)
-        {
-            Rows.ItemsSource = null;
-            visible.Clear();
-            foreach (var row in rows) visible.Add(row);
-            Rows.ItemsSource = visible;
-        }
-        else Rows.ItemsSource = rows;
+        bool replace = UpdateRows(rows) || resetPosition;
         if (selected != null)
         {
             Rows.SelectedIndex = Array.FindIndex(rows, r => string.Equals(
@@ -319,6 +318,45 @@ public partial class MainWindow : Window
             if (Rows.Items[child] is Row { Page: not null }) child++;
             Rows.ScrollIntoView(Rows.Items[child]);
         }
+    }
+
+    // Ein geändertes Byte im Elternordner ändert die Bruchteile aller Geschwister.
+    // Die Tabelle benötigt nur den sichtbaren Anteil und die richtige Balkenfarbe.
+    static bool SameDisplay(Row old, Row next) => old == next ||
+        old.Fraction != next.Fraction && old with { Fraction = next.Fraction } == next &&
+        Display.Band(old.Fraction) == Display.Band(next.Fraction) &&
+        Display.Share(old.Fraction) == Display.Share(next.Fraction);
+
+    bool UpdateRows(Row[] rows)
+    {
+        // Beim Öffnen und Schließen verschiebt sich der gesamte nachfolgende Ast.
+        // Die gleich gebliebenen Listenelemente samt Mausziel und Fokus behalten.
+        int delta = rows.Length - visible.Count;
+        int split = 0;
+        if (delta != 0)
+            while (split < Math.Min(rows.Length, visible.Count) &&
+                rows[split].FullPath == visible[split].FullPath &&
+                rows[split].Page?.Parent == visible[split].Page?.Parent) split++;
+
+        // Bei einer neuen Suche oder umfassender Umsortierung einmal neu binden,
+        // statt Tausende einzelne WPF-Benachrichtigungen auszulösen.
+        const int limit = 128;
+        var changes = new List<int>();
+        for (int i = 0; i < rows.Length && changes.Count + Math.Abs(delta) <= limit; i++)
+        {
+            if (i >= split && i < split + delta) continue;
+            if (!SameDisplay(visible[i < split ? i : i - delta], rows[i])) changes.Add(i);
+        }
+        if (Rows.ItemsSource == null || changes.Count + Math.Abs(delta) > limit)
+        {
+            Rows.ItemsSource = visible = new(rows);
+            return true;
+        }
+
+        for (int i = 0; i < -delta; i++) visible.RemoveAt(split);
+        for (int i = 0; i < delta; i++) visible.Insert(split + i, rows[split + i]);
+        foreach (int i in changes) visible[i] = rows[i];
+        return false;
     }
 
     void UpdateColumns()

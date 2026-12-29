@@ -47,7 +47,7 @@ static partial class Program
         Check(window.PageTitle.Text == "Settings" && window.DriveLabel.Text == "Drive" &&
             AutomationProperties.GetName(window.Hamburger) == "Menu" &&
             AutomationProperties.GetItemStatus(window.EnglishLanguage) == "Selected" &&
-            (string)window.Zoom.Content == "110%" && window.Title == "Platzblick · Administrator", "Englische Einstellungen");
+            (string)window.Zoom.Content == "110%" && window.Title == $"Platzblick {MainWindow.CurrentVersion} · Administrator", "Englische Einstellungen");
         Check(window.DarkMode.Background == window.Resources["Primary"] && await window.Saving &&
             Preferences.Read(settings) == new Preferences(Scheme.Dark, 110, UiLanguage.English), "Englisch gespeichert");
         Snapshot(window, "SettingsEnglish", 1.5);
