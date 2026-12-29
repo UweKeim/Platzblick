@@ -101,4 +101,21 @@
   <data name="UpdatingHint" xml:space="preserve"><value>Ein anderes Fenster installiert ein Update. Versuchen Sie es nach der Installation erneut.</value></data>
   <data name="BusyHint" xml:space="preserve"><value>Ein anderes Fenster antwortet gerade nicht. Versuchen Sie es in einem Moment erneut.</value></data>
   <data name="CloseOtherWindows" xml:space="preserve"><value>Schließen Sie die anderen Platzblick-Fenster und versuchen Sie es erneut.</value></data>
+  <data name="Columns" xml:space="preserve"><value>Spalten</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>Spalten anpassen</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>Name bleibt links und nutzt den freien Platz.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Übersprungen</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>Nach links oder rechts ziehen, um die Breite zu ändern.</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>Spalte</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>Breite</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>Position</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>Für alle Spalten das Fenster verbreitern.</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>Übernehmen</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>Standard</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>Standardansicht wiederherstellen</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>{0} schmaler</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>{0} breiter</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>{0} nach links verschieben</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>{0} nach rechts verschieben</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>Sortiert nach {0}</value></data>
 </root>

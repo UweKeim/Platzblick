@@ -88,6 +88,7 @@ public class Display : IValueConverter
             "band" => Band(row.Fraction),
             "bytes" => Size(row.Bytes),
             "files" => row.IsFolder ? row.FileCount.ToString("N0", Culture) : "—",
+            "skipped" => row.IsFolder ? row.Skipped.ToString("N0", Culture) : "—",
             "share" => Share(row.Fraction),
             "parent" => Path.GetDirectoryName(row.FullPath) ?? "",
             "path" => row.FullPath + (row.Skipped > 0 ? "\n" + TextExtension.T("Ignored", row.Skipped) : ""),
@@ -102,7 +103,7 @@ internal enum Scheme { Auto, Light, Dark }
 
 internal enum UiLanguage { Auto, German, English }
 
-internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLanguage Language = UiLanguage.Auto)
+internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLanguage Language = UiLanguage.Auto, string? Columns = null)
 {
     internal static string DefaultFile(bool official) => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), official ? "Platzblick" : "Platzblick.Dev", "Anzeige.txt");
@@ -125,7 +126,7 @@ internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLangua
             if (Enum.TryParse<Scheme>(reader.ReadLine(), out var mode) && Enum.IsDefined(mode) &&
                 int.TryParse(reader.ReadLine(), out var zoom) && zoom is >= 90 and <= 160)
                 return new(mode, zoom, Enum.TryParse<UiLanguage>(reader.ReadLine(), out var language)
-                    && Enum.IsDefined(language) ? language : UiLanguage.Auto);
+                    && Enum.IsDefined(language) ? language : UiLanguage.Auto, ColumnSpec.Encode(ColumnSpec.Decode(reader.ReadLine())));
         }
         catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException) { }
         return new();
@@ -144,7 +145,9 @@ internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLangua
             string temp = file + "." + Guid.NewGuid().ToString("N");
             try
             {
-                File.WriteAllLines(temp, [next.Theme.ToString(), next.Zoom.ToString(CultureInfo.InvariantCulture), next.Language.ToString()]);
+                var lines = new List<string> { next.Theme.ToString(), next.Zoom.ToString(CultureInfo.InvariantCulture), next.Language.ToString() };
+                if (next.Columns != null) lines.Add(next.Columns);
+                File.WriteAllLines(temp, lines);
                 File.Move(temp, file, overwrite: true);
                 return true;
             }

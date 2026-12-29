@@ -93,17 +93,72 @@
                     <TextBlock Text="{DynamicResource Text.Total}" Foreground="{DynamicResource Muted}" HorizontalAlignment="Right" Margin="0,2,0,0"/>
                 </StackPanel>
             </Grid>
-            <Border x:Name="ColumnHeader" Grid.Row="2" BorderBrush="{DynamicResource Line}" BorderThickness="0,1" Background="{DynamicResource Bar}">
-                <Grid Margin="3,0,0,0">
+            <Border x:Name="ColumnHeader" Grid.Row="2" BorderBrush="{DynamicResource Line}" BorderThickness="0,1"
+                    Background="{DynamicResource Bar}" MouseRightButtonUp="HeaderContext" PreviewKeyDown="HeaderKeys">
+                <Border.Resources>
+                    <Style x:Key="ColumnGrip" TargetType="Thumb">
+                        <Setter Property="Width" Value="10"/>
+                        <Setter Property="HorizontalAlignment" Value="Left"/>
+                        <Setter Property="Margin" Value="-5,0,0,0"/>
+                        <Setter Property="Cursor" Value="SizeWE"/>
+                        <Setter Property="Focusable" Value="False"/>
+                        <Setter Property="ToolTip" Value="{DynamicResource Text.DragColumn}"/>
+                        <EventSetter Event="DragStarted" Handler="GripStart"/>
+                        <EventSetter Event="DragDelta" Handler="GripMove"/>
+                        <EventSetter Event="DragCompleted" Handler="GripEnd"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Thumb">
+                                    <Grid Background="Transparent">
+                                        <Border x:Name="Bar" Width="1" Margin="0,8" Background="{DynamicResource Line}"/>
+                                    </Grid>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Bar" Property="Background" Value="{DynamicResource Focus}"/>
+                                            <Setter TargetName="Bar" Property="Width" Value="2"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Border.Resources>
+                <Grid x:Name="HeadingGrid" Margin="3,0,0,0" SizeChanged="HeadingSizeChanged">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition/><ColumnDefinition Width="117"/>
-                        <ColumnDefinition x:Name="ShareColumn" Width="230"/><ColumnDefinition x:Name="FilesColumn" Width="118"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="{DynamicResource Slot1}"/>
+                        <ColumnDefinition Width="{DynamicResource Slot2}"/>
+                        <ColumnDefinition Width="{DynamicResource Slot3}"/>
+                        <ColumnDefinition Width="{DynamicResource Slot4}"/>
                         <ColumnDefinition Width="{x:Static SystemParameters.VerticalScrollBarWidth}"/>
                     </Grid.ColumnDefinitions>
-                    <Button x:Name="ByName" Style="{StaticResource Column}" Padding="18,7" HorizontalContentAlignment="Left" Click="Sort" Tag="Name"/>
-                    <Button x:Name="BySize" Grid.Column="1" Style="{StaticResource Column}" Click="Sort" Tag="Size" ToolTip="{DynamicResource Text.Details}"/>
-                    <Button x:Name="ByShare" Grid.Column="2" Style="{StaticResource Column}" Click="Sort" Tag="Share" ToolTip="{DynamicResource Text.ShareHint}"/>
-                    <Button x:Name="ByFiles" Grid.Column="3" Style="{StaticResource Column}" Click="Sort" Tag="Files"/>
+                    <DockPanel>
+                        <Button x:Name="ChooseColumns" DockPanel.Dock="Right" Click="OpenColumns" Margin="0,2,7,2" Padding="6,4"
+                                ToolTip="{DynamicResource Text.ConfigureColumns}" AutomationProperties.Name="{DynamicResource Text.ConfigureColumns}">
+                            <StackPanel Orientation="Horizontal">
+                                <Grid Width="16" Height="14">
+                                    <Border BorderBrush="{DynamicResource Muted}" BorderThickness="1" CornerRadius="2"/>
+                                    <Border BorderBrush="{DynamicResource Muted}" BorderThickness="1,0" Margin="5,0"/>
+                                </Grid>
+                                <TextBlock x:Name="ColumnLabel" Text="{DynamicResource Text.Columns}" FontSize="13" Foreground="{DynamicResource Muted}" Margin="6,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        <TextBlock x:Name="HiddenSort" DockPanel.Dock="Right" Visibility="Collapsed" Foreground="{DynamicResource Focus}"
+                                   VerticalAlignment="Center" FontSize="13" Margin="0,0,6,0" TextTrimming="CharacterEllipsis"/>
+                        <Button x:Name="ByName" Style="{StaticResource Column}" Padding="12,7,0,7" HorizontalContentAlignment="Left" Click="Sort" Tag="Name"/>
+                    </DockPanel>
+                    <Button x:Name="BySize" Grid.Column="{DynamicResource SizeIndex}" Visibility="{DynamicResource SizeShown}"
+                            Style="{StaticResource Column}" Click="Sort" Tag="Size" ToolTip="{DynamicResource Text.Details}"/>
+                    <Button x:Name="ByShare" Grid.Column="{DynamicResource ShareIndex}" Visibility="{DynamicResource ShareShown}"
+                            Style="{StaticResource Column}" Click="Sort" Tag="Share" ToolTip="{DynamicResource Text.ShareHint}"/>
+                    <Button x:Name="ByFiles" Grid.Column="{DynamicResource FilesIndex}" Visibility="{DynamicResource FilesShown}"
+                            Style="{StaticResource Column}" Click="Sort" Tag="Files"/>
+                    <Button x:Name="BySkipped" Grid.Column="{DynamicResource SkippedIndex}" Visibility="{DynamicResource SkippedShown}"
+                            Style="{StaticResource Column}" Click="Sort" Tag="Skipped" ToolTip="{DynamicResource Text.Why}"/>
+                    <Thumb Tag="Size" Style="{StaticResource ColumnGrip}" Grid.Column="{DynamicResource SizeIndex}" Visibility="{DynamicResource SizeShown}"/>
+                    <Thumb Tag="Share" Style="{StaticResource ColumnGrip}" Grid.Column="{DynamicResource ShareIndex}" Visibility="{DynamicResource ShareShown}"/>
+                    <Thumb Tag="Files" Style="{StaticResource ColumnGrip}" Grid.Column="{DynamicResource FilesIndex}" Visibility="{DynamicResource FilesShown}"/>
+                    <Thumb Tag="Skipped" Style="{StaticResource ColumnGrip}" Grid.Column="{DynamicResource SkippedIndex}" Visibility="{DynamicResource SkippedShown}"/>
                 </Grid>
             </Border>
             <ListBox x:Name="Rows" Grid.Row="3" BorderThickness="0" Padding="0" Background="{DynamicResource Surface}"
@@ -146,9 +201,11 @@
                     <DataTemplate x:Key="Entry">
                         <Grid MinHeight="38" ToolTip="{Binding Converter={StaticResource Display}, ConverterParameter=path}">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition/><ColumnDefinition Width="117"/>
-                                <ColumnDefinition Width="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=ShareWidth}"/>
-                                <ColumnDefinition Width="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=FileWidth}"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="{DynamicResource Slot1}"/>
+                                <ColumnDefinition Width="{DynamicResource Slot2}"/>
+                                <ColumnDefinition Width="{DynamicResource Slot3}"/>
+                                <ColumnDefinition Width="{DynamicResource Slot4}"/>
                             </Grid.ColumnDefinitions>
                             <DockPanel>
                                     <DockPanel.Style>
@@ -185,11 +242,11 @@
                                                Text="{Binding Converter={StaticResource Display}, ConverterParameter=parent}" Visibility="Collapsed"/>
                                 </StackPanel>
                             </DockPanel>
-                            <TextBlock x:Name="RowSize" Grid.Column="1" Style="{StaticResource Numeric}" FontWeight="SemiBold"
+                            <TextBlock x:Name="RowSize" Grid.Column="{DynamicResource SizeIndex}" Visibility="{DynamicResource SizeShown}" Style="{StaticResource Numeric}" FontWeight="SemiBold"
                                        Text="{Binding Converter={StaticResource Display}, ConverterParameter=bytes}"/>
-                            <Grid Grid.Column="2" ClipToBounds="True">
+                            <Grid x:Name="RowShare" Grid.Column="{DynamicResource ShareIndex}" Visibility="{DynamicResource ShareShown}" ClipToBounds="True">
                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="78"/></Grid.ColumnDefinitions>
-                                <Grid x:Name="Graph" ToolTip="{DynamicResource Text.ShareHint}" Height="8" Margin="15,0,0,0">
+                                <Grid x:Name="Graph" Visibility="{DynamicResource GraphShown}" ToolTip="{DynamicResource Text.ShareHint}" Height="8" Margin="15,0,0,0">
                                     <Border Background="{DynamicResource Track}" CornerRadius="3"/>
                                     <Border x:Name="ShareBar" Background="{DynamicResource Fill}" CornerRadius="3">
                                         <Border.RenderTransform><ScaleTransform ScaleX="{Binding Fraction}"/></Border.RenderTransform>
@@ -198,8 +255,12 @@
                                 <TextBlock Grid.Column="1" Style="{StaticResource Numeric}" Foreground="{DynamicResource Muted}"
                                            Text="{Binding Converter={StaticResource Display}, ConverterParameter=share}"/>
                             </Grid>
-                            <TextBlock Grid.Column="3" Style="{StaticResource Numeric}" Foreground="{DynamicResource Muted}"
+                            <TextBlock x:Name="RowFiles" Grid.Column="{DynamicResource FilesIndex}" Visibility="{DynamicResource FilesShown}"
+                                       Style="{StaticResource Numeric}" Foreground="{DynamicResource Muted}"
                                        Text="{Binding Converter={StaticResource Display}, ConverterParameter=files}"/>
+                            <TextBlock x:Name="RowSkipped" Grid.Column="{DynamicResource SkippedIndex}" Visibility="{DynamicResource SkippedShown}"
+                                       Style="{StaticResource Numeric}" Foreground="{DynamicResource Caution}"
+                                       Text="{Binding Converter={StaticResource Display}, ConverterParameter=skipped}"/>
                         </Grid>
                         <DataTemplate.Triggers>
                             <DataTrigger Binding="{Binding Converter={StaticResource Display}, ConverterParameter=band}" Value="Hot">
@@ -218,6 +279,7 @@
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Skipped}" Value="0">
                                 <Setter TargetName="SkippedIndicator" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="RowSkipped" Property="Foreground" Value="{DynamicResource Muted}"/>
                             </DataTrigger>
                             <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=Tag}" Value="Search">
                                 <Setter TargetName="ParentName" Property="Visibility" Value="Visible"/>
@@ -535,6 +597,124 @@
                 <TextBlock x:Name="Status" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" TextTrimming="CharacterEllipsis"
                            AutomationProperties.LiveSetting="Polite" FontSize="13"/>
             </DockPanel>
+        </Border>
+        <Border x:Name="ColumnsPanel" Grid.RowSpan="3" Visibility="Collapsed" Background="#77070D19" Padding="8"
+                KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle">
+            <Border x:Name="ColumnsCard" MaxWidth="508" Padding="22" Background="{DynamicResource Surface}"
+                    BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" VerticalAlignment="Center">
+                <Grid>
+                    <Grid.Resources>
+                        <Style TargetType="CheckBox">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="CheckBox">
+                                        <Border x:Name="FocusRing" BorderBrush="Transparent" BorderThickness="1" CornerRadius="4" Padding="2,4,0,4" Background="Transparent">
+                                            <DockPanel>
+                                                <Border x:Name="Box" Width="16" Height="16" BorderBrush="{DynamicResource Page}" CornerRadius="4"
+                                                        BorderThickness="1" Margin="0,0,7,0" VerticalAlignment="Center">
+                                                    <Path x:Name="Tick" Data="M 0,4 L 3.5,7.5 10,0" StrokeThickness="1.7" StrokeLineJoin="Round"
+                                                          Stroke="{DynamicResource OnPrimary}" Visibility="Hidden" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ContentPresenter VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Box" Property="Background" Value="{DynamicResource Primary}"/>
+                                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Primary}"/>
+                                                <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Focus}"/>
+                                            </Trigger>
+                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                                <Setter TargetName="FocusRing" Property="BorderBrush" Value="{DynamicResource Focus}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                        <Style x:Key="Step" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Width" Value="28"/>
+                            <Setter Property="Height" Value="30"/>
+                            <Setter Property="Padding" Value="0"/>
+                        </Style>
+                        <Style x:Key="ColumnCaption" TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+                            <Setter Property="FontSize" Value="13"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="TextAlignment" Value="Center"/>
+                        </Style>
+                    </Grid.Resources>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Text.ConfigureColumns}" FontSize="21" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="ColumnsIntro" Text="{DynamicResource Text.ColumnIntro}" Foreground="{DynamicResource Muted}" Margin="0,6,0,9" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" x:Name="ColumnScroll" IsTabStop="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource Scroll}"/></ScrollViewer.Resources>
+                        <StackPanel>
+                            <Grid x:Name="ChoiceHead" Margin="0,9,0,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/><ColumnDefinition Width="98"/><ColumnDefinition Width="{DynamicResource MoveWidth}"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource ColumnCaption}" TextAlignment="Left" Text="{DynamicResource Text.ColumnTitle}"/>
+                                <TextBlock Grid.Column="1" Style="{StaticResource ColumnCaption}" Text="{DynamicResource Text.ColumnWidth}"/>
+                                <TextBlock Grid.Column="2" Style="{StaticResource ColumnCaption}" Text="{DynamicResource Text.ColumnOrder}" HorizontalAlignment="Right" Width="62"/>
+                            </Grid>
+                            <ItemsControl x:Name="ColumnOptions">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="{DynamicResource QuietLine}" BorderThickness="0,1,0,0" Padding="{DynamicResource ColumnSpacing}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition/><ColumnDefinition Width="98"/><ColumnDefinition Width="{DynamicResource MoveWidth}"/>
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox x:Name="ShowField" Content="{Binding Label}" IsChecked="{Binding Visible, Mode=OneWay}"
+                                                          Click="EditColumn" Cursor="Hand" Foreground="{DynamicResource Ink}" HorizontalAlignment="Left"
+                                                          VerticalAlignment="Center" FontSize="{DynamicResource ChoiceFont}"/>
+                                                <Border Grid.Column="1" Background="{DynamicResource Bar}" CornerRadius="6" BorderThickness="1"
+                                                        BorderBrush="{DynamicResource Line}" VerticalAlignment="Center">
+                                                    <DockPanel>
+                                                        <Button x:Name="Narrower" DockPanel.Dock="Left" Content="−" Click="EditColumn" Style="{StaticResource Step}"
+                                                                IsEnabled="{Binding CanShrink}" AutomationProperties.Name="{Binding Shrink}" ToolTip="{Binding Shrink}"/>
+                                                        <Button x:Name="Wider" DockPanel.Dock="Right" Content="+" Click="EditColumn" Style="{StaticResource Step}"
+                                                                IsEnabled="{Binding CanGrow}" AutomationProperties.Name="{Binding Grow}" ToolTip="{Binding Grow}"/>
+                                                        <TextBlock Text="{Binding WidthText}" VerticalAlignment="Center" TextAlignment="Center" FontSize="13"
+                                                                   Foreground="{DynamicResource Muted}" AutomationProperties.LiveSetting="Polite"/>
+                                                    </DockPanel>
+                                                </Border>
+                                                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                                                    <Button x:Name="MoveLeft" Click="EditColumn" Style="{StaticResource Step}" Margin="0,0,5,0" IsEnabled="{Binding CanMoveLeft}"
+                                                            ToolTip="{Binding Left}" AutomationProperties.Name="{Binding Left}">
+                                                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE70E;" FontSize="13"/>
+                                                    </Button>
+                                                    <Button x:Name="MoveRight" Click="EditColumn" Style="{StaticResource Step}" IsEnabled="{Binding CanMoveRight}"
+                                                            ToolTip="{Binding Right}" AutomationProperties.Name="{Binding Right}">
+                                                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE70D;" FontSize="13"/>
+                                                    </Button>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock x:Name="ColumnWarning" Margin="0,6,0,3" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"
+                                       FontSize="13" Text="{DynamicResource Text.NarrowColumns}" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <DockPanel x:Name="ColumnActions" Grid.Row="2" Margin="0,14,0,0">
+                        <Button x:Name="CancelColumns" DockPanel.Dock="Right" Click="CloseColumns" Padding="9,7" Content="{DynamicResource Text.Cancel}"/>
+                        <Button x:Name="ApplyColumns" DockPanel.Dock="Right" Click="CloseColumns" Margin="0,0,6,0" Padding="10,7"
+                                Background="{DynamicResource Primary}" Foreground="{DynamicResource OnPrimary}" Content="{DynamicResource Text.ApplyColumns}"/>
+                        <Button x:Name="ResetColumns" HorizontalAlignment="Left" Click="DefaultColumns" Foreground="{DynamicResource Focus}"
+                                Padding="4,7" Content="{DynamicResource Text.DefaultColumns}" ToolTip="{DynamicResource Text.ResetColumns}"/>
+                    </DockPanel>
+                </Grid>
+            </Border>
         </Border>
         <Border x:Name="StartupPanel" Grid.RowSpan="3" Visibility="Collapsed" Background="{DynamicResource Surface}"
                 Padding="12" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle">

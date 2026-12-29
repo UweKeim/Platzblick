@@ -1,6 +1,6 @@
 ﻿namespace Platzblick.Core;
 
-public enum Order { Size, Name, Files, Share }
+public enum Order { Size, Name, Files, Share, Skipped }
 
 public sealed record Row(string Name, string FullPath, bool IsFolder, long Bytes, long FileCount,
     int Skipped, int Depth, double Fraction, bool Expanded, bool HasChildren, PageInfo? Page = null);
@@ -198,6 +198,7 @@ public static class Views
             Order.Size => left.Bytes.CompareTo(right.Bytes),
             Order.Files => left.FileCount.CompareTo(right.FileCount),
             Order.Share => left.Fraction.CompareTo(right.Fraction),
+            Order.Skipped => left.Skipped.CompareTo(right.Skipped),
             _ => StringComparer.OrdinalIgnoreCase.Compare(left.Name, right.Name)
         };
         if (result != 0)
@@ -231,8 +232,10 @@ public static class Views
         public Entry(DiskFile file, long parentBytes)
             : this(file.Name, file.Bytes, 1, Share(file.Bytes, parentBytes), null) { }
 
+        public int Skipped => Folder?.Skipped ?? 0;
+
         public Row CreateRow(string path, int depth, bool expanded, bool hasChildren) =>
-            new(Name, path, Folder is not null, Bytes, FileCount, Folder?.Skipped ?? 0,
+            new(Name, path, Folder is not null, Bytes, FileCount, Skipped,
                 depth, Fraction, expanded, hasChildren);
 
         private static double Share(long bytes, long parentBytes) =>

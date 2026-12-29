@@ -7,6 +7,7 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Leere Ansicht und Anteil bei 0 Byte", VerifyEmpty),
     ("Baumstruktur, lange Größen, ausgeklappte und wieder geschlossene Ordner", VerifyTree),
     ("Sortierrichtungen und unabhängige Sortierung je Ordnerebene", VerifySorting),
+    ("Übersprungene Einträge und Gleichstände im Baum und in der Suche", VerifySkipped),
     ("Globale Suche nach Namen, Ordnern und Anteilen", VerifySearch),
     ("Viele Geschwister, alle Treffer und die besten 1000 in jeder Sortierung", VerifyWide),
     ("Seitenwechsel, Grenzwerte und Summen", VerifyPages),
@@ -89,6 +90,43 @@ static void VerifySorting()
         "Delta", "Alpha", "C", "B", "A", "Beta", "Eins", "Zwei", "Echo", "leer");
 }
 
+static void VerifySkipped()
+{
+    var first = MakeFolder("Fund-A", [MakeFolder("Fund-y", [], [], 1)], [new("Fund-Selbst", 10)], 3);
+    var second = MakeFolder("Fund-B", [MakeFolder("Fund-y", [], [], 1)], [], 3);
+    var none = MakeFolder("Fund-c", [], []);
+    var most = MakeFolder("Fund-Gross", [], [], int.MaxValue);
+    var root = MakeFolder(RootPath, [second, none, first, most, MakeFolder("Fund-C", [], [])], [new("Fund-Datei", 100)]);
+    var expanded = new HashSet<string> { Path.Join(RootPath, first.Name) };
+
+    var tree = Read(root, Order.Skipped, expanded: expanded);
+    Names(tree, "Fund-C", "Fund-c", "Fund-Datei", "Fund-A", "Fund-Selbst", "Fund-y", "Fund-B", "Fund-Gross");
+    Check(tree.Rows.Select(row => row.Skipped).SequenceEqual(new[] { 0, 0, 0, 3, 0, 1, 3, int.MaxValue }),
+        "Dateien melden 0 und die Ordner behalten ihre vorhandenen Summen.");
+    Names(Read(root, Order.Skipped, true, expanded: expanded),
+        "Fund-Gross", "Fund-A", "Fund-y", "Fund-Selbst", "Fund-B", "Fund-C", "Fund-c", "Fund-Datei");
+
+    var ascending = Read(root, Order.Skipped, search: "fund-");
+    Names(ascending, "Fund-C", "Fund-c", "Fund-Datei", "Fund-Selbst", "Fund-y", "Fund-y", "Fund-A", "Fund-B", "Fund-Gross");
+    var descending = Read(root, Order.Skipped, true, "fund-");
+    Names(descending, "Fund-Gross", "Fund-A", "Fund-B", "Fund-y", "Fund-y", "Fund-C", "Fund-c", "Fund-Datei", "Fund-Selbst");
+
+    var expectedPaths = new[] { Path.Join(RootPath, second.Name, "Fund-y"), Path.Join(RootPath, first.Name, "Fund-y") };
+    foreach (var view in new[] { ascending, descending })
+    {
+        Check(view.Matches == 9 && view.Rows.Where(row => row.Name == "Fund-y").Select(row => row.FullPath).SequenceEqual(expectedPaths),
+            "Gleichnamige Treffer bleiben in der Reihenfolge, in der die Suche sie gefunden hat.");
+    }
+
+    var empty = MakeFolder(RootPath, [], [], 1);
+    foreach (var reverse in new[] { false, true })
+    {
+        Names(Read(empty, Order.Skipped, reverse));
+        var noMatches = Read(root, Order.Skipped, reverse, "fehlt");
+        Check(noMatches.Rows.Length == 0 && noMatches.Matches == 0, "Ohne Treffer bleibt die Suche leer.");
+    }
+}
+
 static void VerifySearch()
 {
     var first = MakeFolder("Fund A", [], [new("Änderung.bin", 39), new("intern", 1)], 3);
@@ -131,10 +169,10 @@ static void VerifyWide()
         files[index] = new($"Treffer-{id:D5}.bin", id % 1200);
     }
     for (var index = 0; index < folders.Length; index++)
-        folders[index] = MakeFolder($"Treffer-Ordner-{index:D4}", [], [new("Schatten", index), new("null", 0)]);
+        folders[index] = MakeFolder($"Treffer-Ordner-{index:D4}", [], [new("Schatten", index), new("null", 0)], index % 9);
     var root = MakeFolder(RootPath, folders, files);
     var all = files.Select(f => new Row(f.Name, "", false, f.Bytes, 1, 0, 0, (double)f.Bytes / root.Bytes, false, false))
-        .Concat(folders.Select(f => new Row(f.Name, "", true, f.Bytes, f.FileCount, 0, 0, (double)f.Bytes / root.Bytes, false, false)))
+        .Concat(folders.Select(f => new Row(f.Name, "", true, f.Bytes, f.FileCount, f.Skipped, 0, (double)f.Bytes / root.Bytes, false, false)))
         .OrderBy(f => f.Name, StringComparer.OrdinalIgnoreCase).ToArray();
 
     foreach (var order in Enum.GetValues<Order>())
@@ -147,6 +185,7 @@ static void VerifyWide()
                 Order.Size => ByValue(all, row => row.Bytes, descending),
                 Order.Share => ByValue(all, row => row.Fraction, descending),
                 Order.Files => ByValue(all, row => row.FileCount, descending),
+                Order.Skipped => ByValue(all, row => row.Skipped, descending),
                 _ => descending ? all.Reverse() : all
             };
             var page = Read(root, order, descending);
@@ -156,6 +195,17 @@ static void VerifyWide()
                 "Trefferzahl und Listenlimit sind unabhängig voneinander.");
             Check(search.Rows.Select(row => row.Name).SequenceEqual(reference.Take(1000).Select(row => row.Name)),
                 $"Die besten Treffer stimmen mit der Referenz überein ({order}, absteigend {descending}).");
+            if (order == Order.Skipped)
+            {
+                foreach (var offset in new[] { all.Length / 2, all.Length - PageInfo.Limit })
+                {
+                    var requested = new Dictionary<string, int> { [root.Name] = offset };
+                    var result = Views.Build(root, [], "", order, descending, default, requested);
+                    Check(result.Rows[0].Page?.Offset == offset &&
+                        result.Rows.Skip(1).Select(row => row.Name).SequenceEqual(reference.Skip(offset).Take(PageInfo.Limit).Select(row => row.Name)),
+                        $"Die Seite ab {offset} stimmt mit der Referenz überein ({order}, absteigend {descending}).");
+                }
+            }
         }
     }
 
@@ -241,7 +291,7 @@ static void VerifyCancellation()
         var work = Task.Factory.StartNew(() =>
         {
             started.Set();
-            return Read(busy, search: search, token: source.Token);
+            return Read(busy, Order.Skipped, search: search, token: source.Token);
         }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
 
         Check(started.Wait(TimeSpan.FromSeconds(5)), "Hintergrundabfrage startet.");

@@ -101,4 +101,21 @@
   <data name="UpdatingHint" xml:space="preserve"><value>Another window is installing an update. Try again after installation.</value></data>
   <data name="BusyHint" xml:space="preserve"><value>Another window is not responding. Try again in a moment.</value></data>
   <data name="CloseOtherWindows" xml:space="preserve"><value>Close the other Platzblick windows and try again.</value></data>
+  <data name="Columns" xml:space="preserve"><value>Columns</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>Customize columns</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>Name stays on the left and uses the remaining space.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Skipped</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>Drag left or right to resize.</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>Column</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>Width</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>Position</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>Widen the window to see more columns.</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>Apply</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>Defaults</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>Restore the default layout</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>Make {0} narrower</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>Make {0} wider</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>Move {0} left</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>Move {0} right</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>Sorted by {0}</value></data>
 </root>

@@ -38,13 +38,6 @@ public partial class MainWindow : Window
     ScrollViewer? scroll;
     bool resetScroll, refreshing;
 
-    public static readonly DependencyProperty ShareWidthProperty =
-        DependencyProperty.Register(nameof(ShareWidth), typeof(GridLength), typeof(MainWindow));
-    public static readonly DependencyProperty FileWidthProperty =
-        DependencyProperty.Register(nameof(FileWidth), typeof(GridLength), typeof(MainWindow));
-    public GridLength ShareWidth { get => (GridLength)GetValue(ShareWidthProperty); set => SetValue(ShareWidthProperty, value); }
-    public GridLength FileWidth { get => (GridLength)GetValue(FileWidthProperty); set => SetValue(FileWidthProperty, value); }
-
     internal MainWindow(string start, IUpdateClient? client, string? settings = null)
     {
         updateClient = client;
@@ -83,7 +76,7 @@ public partial class MainWindow : Window
         };
         CommandBindings.Add(new CommandBinding(ApplicationCommands.New, (_, _) => NewWindow(),
             (_, e) => e.CanExecute = Browser.IsVisible && Browser.IsEnabled && !RecyclePanel.IsVisible &&
-                !StartupPanel.IsVisible && !launching && !moving && !installing && target.Length != 0));
+                draft == null && !StartupPanel.IsVisible && !launching && !moving && !installing && target.Length != 0));
         Activated += (_, _) => Instances?.Active();
         Loaded += async (_, _) =>
         {
@@ -370,7 +363,8 @@ public partial class MainWindow : Window
 
     void UpdateColumns()
     {
-        foreach (var b in new[] { ByName, BySize, ByShare, ByFiles })
+        ShowSort();
+        foreach (var b in new[] { ByName, BySize, ByShare, ByFiles, BySkipped })
         {
             string key = (string)b.Tag;
             b.Content = T(key) + (sort.ToString() == key ? descending ? "  ↓" : "  ↑" : "");
@@ -523,6 +517,17 @@ public partial class MainWindow : Window
 
     void KeyPressed(object sender, KeyEventArgs e)
     {
+        if (draft != null)
+        {
+            if (e.Key == Key.Escape) { CloseColumns(CancelColumns, e); e.Handled = true; }
+            return;
+        }
+        if (resizing != null && e.Key == Key.Escape && Mouse.Captured is Thumb thumb)
+        {
+            thumb.CancelDrag();
+            e.Handled = true;
+            return;
+        }
         if (StartupPanel.IsVisible)
         {
             if (e.Key == Key.Escape) { startDecision?.TrySetResult(null); e.Handled = true; }
@@ -614,6 +619,7 @@ public partial class MainWindow : Window
     internal void Apply(Preferences p)
     {
         preferences = p;
+        columns = ColumnSpec.Decode(p.Columns);
         Palette.Apply(this, Palette.IsDark(p.Theme));
         ApplyLanguage(p.Language);
         ShowChoice(p.Theme.ToString(), AutoMode, LightMode, DarkMode);
@@ -649,7 +655,6 @@ public partial class MainWindow : Window
         bool icons = compact && width < 670;
         Hint.Text = T(width < 445 && compact ? "SearchShort" : "SearchHint");
         bool split = !compact && width < 670;
-        Tag = width < 530 ? "Narrow" : "";
         DriveLabel.Visibility = FolderLabel.Visibility = icons ? Visibility.Collapsed : Visibility.Visible;
         Toolbar.Padding = compact ? new Thickness(8, 4, 8, 4) : new Thickness(14, 11, 14, 11);
         Summary.Margin = compact ? new Thickness(15, 3, 14, 3) : new Thickness(22, 16, 24, 16);
@@ -661,10 +666,7 @@ public partial class MainWindow : Window
         Grid.SetColumnSpan(SearchFrame, split ? 3 : 1);
         Grid.SetRow(SearchFrame, split ? 1 : 0);
         SearchFrame.Margin = split ? new Thickness(0, 7, 0, 0) : icons ? new Thickness(3, 0, 3, 0) : new Thickness(10, 0, 12, 0);
-        ShareWidth = ShareColumn.Width = new GridLength(width < 510 ? 0 : width < 735 ? 84 : Math.Clamp(width * .23, 140, 320));
-        FileWidth = FilesColumn.Width = new GridLength(width < 650 ? 0 : 118);
-        ByFiles.Visibility = FileWidth.Value == 0 ? Visibility.Collapsed : Visibility.Visible;
-        ByShare.Visibility = ShareWidth.Value == 0 ? Visibility.Collapsed : Visibility.Visible;
+        ArrangeColumns();
         Free.Visibility = width < 670 ? Visibility.Collapsed : Visibility.Visible;
         Duration.Visibility = width < 550 ? Visibility.Collapsed : Visibility.Visible;
     }

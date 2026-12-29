@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.9.0",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Spalten im Ordnerbaum anpassen",
+      "en": "Customize folder tree columns"
+    },
+    "summary": {
+      "de": "Wählen Sie, welche Spalten Sie sehen möchten. Platzblick merkt sich die Reihenfolge und Breite für den nächsten Start.",
+      "en": "Choose which columns to show. Platzblick remembers their order and widths the next time you open it."
+    },
+    "changes": [
+      {
+        "id": "tree-columns",
+        "category": "view",
+        "de": "Klicken Sie auf Spalten oder mit der rechten Maustaste auf die Kopfzeile. Dort können Sie Spalten einblenden, ausblenden und verschieben. Name bleibt links sichtbar.",
+        "en": "Click Columns or right-click the header to show, hide and reorder columns. Name stays visible on the left."
+      },
+      {
+        "id": "skipped-count",
+        "category": "scan",
+        "de": "Die neue Spalte Übersprungen zeigt, wie viele Einträge der Scan pro Ordner ausgelassen hat. Ein Klick auf die Überschrift sortiert die Ordner danach.",
+        "en": "The new Skipped column shows how many entries the scan skipped in each folder. Click the heading to sort by that count."
+      },
+      {
+        "id": "column-width",
+        "category": "view",
+        "de": "Ziehen Sie die Trennlinien in der Kopfzeile oder ändern Sie die Breite mit Plus und Minus. Im schmalen Fenster blendet Platzblick Spalten vorübergehend aus. Die Sortierung bleibt sichtbar.",
+        "en": "Drag the dividers in the header or adjust widths with the plus and minus buttons. Narrow windows temporarily hide columns while keeping the sort order visible."
+      }
+    ],
+    "reviewed": "825dd04ddc14a7bd68fac6049e926eb86658ce8958a4fa61aec1864f81982301"
+  },
+  {
     "version": "0.8.0",
     "date": "2026-12-29",
     "status": "release",

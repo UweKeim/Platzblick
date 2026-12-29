@@ -38,9 +38,11 @@ static partial class Program
                     await PrivateFeedbackTests(temp);
                     await Updates(temp);
                     await InstanceTests(temp);
+                    await ColumnTests(temp);
                 }
                 else if (args is ["--measure", var exe, var runs]) Environment.ExitCode = await LaunchMetrics(temp, exe, int.Parse(runs));
                 else if (args is ["--processes", var appPath]) await ProcessStarts(temp, appPath);
+                else if (args is ["--columns"]) await ColumnTests(temp);
                 else if (args is ["--windows"]) await InstanceTests(temp);
                 else if (args is ["--queue"]) await FrameQueue(temp);
                 else if (args is ["--live-tree"]) { await LiveTree(temp); await FrameQueue(temp); }
