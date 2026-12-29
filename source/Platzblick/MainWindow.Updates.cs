@@ -137,7 +137,7 @@ public partial class MainWindow
             "Downloading" => T(updateMessage, download),
             _ => T(updateMessage)
         };
-        bool retry = updateMessage is "InstallFailed" or "UserUpdateFailed" or "UpdateCancelled";
+        bool retry = updateMessage is "InstallFailed" or "UserUpdateFailed" or "UpdateCancelled" or "CloseOtherWindows";
         bool offer = available != null && (retry || updateMessage == "UpdateAvailable");
         InstallUpdate.Content = T(retry ? "RetryUpdate" : "InstallUpdate");
         InstallUpdate.ToolTip = Elevated ? T("UpdateAdmin") : InstallUpdate.Content;
@@ -175,6 +175,12 @@ public partial class MainWindow
     {
         if (updateClient == null || closed || launching || moving || RecyclePanel.IsVisible || updateRequest != null ||
             available == null || !InstallUpdate.IsVisible) return;
+        if (Instances?.TryBeginUpdate() == false)
+        {
+            updateMessage = "CloseOtherWindows";
+            RenderUpdate();
+            return;
+        }
         using var request = updateRequest = new CancellationTokenSource();
         installing = true;
         Drives.IsEnabled = Choose.IsEnabled = Up.IsEnabled = Restart.IsEnabled = Hamburger.IsEnabled = Settings.IsEnabled = false;
@@ -210,6 +216,7 @@ public partial class MainWindow
         finally
         {
             installing = false;
+            Instances?.EndUpdate();
             updateRequest = null;
             if (!closed)
             {

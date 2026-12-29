@@ -91,4 +91,14 @@
   <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} Byte)</value></data>
   <data name="RetryRemoval" xml:space="preserve"><value>Schließen Sie diesen Hinweis und wählen Sie den Eintrag für einen neuen Versuch erneut aus.</value></data>
   <data name="CloseRemoval" xml:space="preserve"><value>Schließen</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Neues Fenster</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Strg+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>Die Scans überschneiden sich</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>Ein anderer Scan erfasst diesen Ordner ganz oder teilweise. Ein zweiter Scan braucht mehr Arbeitsspeicher.</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>Fenster anzeigen</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>Separat scannen</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick ist beschäftigt</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>Ein anderes Fenster installiert ein Update. Versuchen Sie es nach der Installation erneut.</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>Ein anderes Fenster antwortet gerade nicht. Versuchen Sie es in einem Moment erneut.</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>Schließen Sie die anderen Platzblick-Fenster und versuchen Sie es erneut.</value></data>
 </root>

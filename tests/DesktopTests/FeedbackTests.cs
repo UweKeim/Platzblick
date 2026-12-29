@@ -110,7 +110,8 @@ static partial class Program
         local.Show();
         Press(local.Hamburger);
         var menu = local.Hamburger.ContextMenu!;
-        Check(menu.Items.Count == 5 && ((MenuItem)menu.Items[3]).Header.ToString() == TextExtension.T("FeedbackMenu"),
+        Check(menu.Items.Count == 6 && ((MenuItem)menu.Items[3]).Header.ToString() == TextExtension.T("FeedbackMenu") &&
+            ((MenuItem)menu.Items[4]).Header.ToString() == TextExtension.T("NewWindow"),
             "Feedback auch ohne Updateprüfung");
         menu.IsOpen = false;
         local.Close();

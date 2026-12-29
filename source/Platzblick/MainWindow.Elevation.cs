@@ -10,6 +10,7 @@ public partial class MainWindow
     TaskCompletionSource<bool>? updateReady;
     Task cleanup = Task.CompletedTask;
     bool adminChild;
+    Action? confirmExisting;
 
     void UpdateTitle() => Title = Elevated ? T("AdminTitle", CurrentVersion) : $"Platzblick {CurrentVersion}";
 
@@ -28,7 +29,7 @@ public partial class MainWindow
         var resume = updateReady != null && await updateReady.Task;
         if (closed) return;
         LoadDiagnostics(settings.Diagnostics);
-        bool ask = !Elevated && !adminChild && (settings.AlwaysAdmin || resume);
+        bool ask = !Benchmark && !Elevated && !adminChild && (settings.AlwaysAdmin || resume);
         if (ask)
         {
             Body.IsEnabled = false;
@@ -38,6 +39,7 @@ public partial class MainWindow
             if (closed) return;
         }
         Body.IsEnabled = true;
+        if (!await ClaimWindow(start)) return;
         // Erst das bleibende Fenster startet den Scan und quittiert die Versionshinweise.
         var message = ask ? notice : "";
         Start(start);
@@ -51,11 +53,13 @@ public partial class MainWindow
         adminChild = !update;
         if (Elevated == update) return;
         if (update) updateReady = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        if (!update) confirmExisting = () => Signal(this, EventArgs.Empty);
         ContentRendered += Signal;
 
         void Signal(object? sender, EventArgs args)
         {
             ContentRendered -= Signal;
+            confirmExisting = null;
             bool confirmed = false;
             try
             {

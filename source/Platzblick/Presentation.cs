@@ -111,26 +111,62 @@ internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLangua
     {
         try
         {
-            var lines = File.ReadAllLines(file);
-            if (lines is [var theme, var size, ..] &&
-                Enum.TryParse<Scheme>(theme, out var mode) && Enum.IsDefined(mode) &&
-                int.TryParse(size, out var zoom) && zoom is >= 90 and <= 160)
-                return new(mode, zoom, lines.Length >= 3 && Enum.TryParse<UiLanguage>(lines[2], out var language)
-                    && Enum.IsDefined(language) ? language : UiLanguage.Auto);
+            using var profileLock = LockProfile(file + ".lock", allowReadWithoutLock: true);
+            return ReadProfile(file);
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
-        return new();
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return new(); }
     }
 
-    internal bool Save(string file)
+    static Preferences ReadProfile(string file)
     {
         try
         {
+            using var reader = File.OpenText(file);
+            if (Enum.TryParse<Scheme>(reader.ReadLine(), out var mode) && Enum.IsDefined(mode) &&
+                int.TryParse(reader.ReadLine(), out var zoom) && zoom is >= 90 and <= 160)
+                return new(mode, zoom, Enum.TryParse<UiLanguage>(reader.ReadLine(), out var language)
+                    && Enum.IsDefined(language) ? language : UiLanguage.Auto);
+        }
+        catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException) { }
+        return new();
+    }
+
+    internal bool Save(string file) => Edit(file, _ => this);
+
+    internal static bool Edit(string file, Func<Preferences, Preferences> edit)
+    {
+        try
+        {
+            file = Path.GetFullPath(file);
             Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-            File.WriteAllLines(file, [Theme.ToString(), Zoom.ToString(CultureInfo.InvariantCulture), Language.ToString()]);
-            return true;
+            using var profileLock = LockProfile(file + ".lock");
+            var next = edit(ReadProfile(file));
+            string temp = file + "." + Guid.NewGuid().ToString("N");
+            try
+            {
+                File.WriteAllLines(temp, [next.Theme.ToString(), next.Zoom.ToString(CultureInfo.InvariantCulture), next.Language.ToString()]);
+                File.Move(temp, file, overwrite: true);
+                return true;
+            }
+            finally { File.Delete(temp); }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
+    }
+
+    // Unter Windows kann auch ein offener Leser den Austausch der Profildatei verhindern.
+    static FileStream? LockProfile(string file, bool allowReadWithoutLock = false)
+    {
+        const int sharingViolation = unchecked((int)0x80070020);
+        long start = Environment.TickCount64;
+        while (true)
+        {
+            try { return File.Open(file, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
+            catch (UnauthorizedAccessException) when (allowReadWithoutLock) { return null; }
+            catch (IOException e) when (e.HResult == sharingViolation && Environment.TickCount64 - start < 2000)
+            {
+                Thread.Sleep(20);
+            }
+        }
     }
 }
 

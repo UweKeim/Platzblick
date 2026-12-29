@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.8.0",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Offene Scans wiederfinden",
+      "en": "Return to an open scan"
+    },
+    "summary": {
+      "de": "Beim erneuten Start holt Platzblick das passende Fenster nach vorn. So bleibt Ihr Arbeitsstand erhalten und derselbe Scan läuft nur einmal.",
+      "en": "When you start Platzblick again, it brings the matching window to the front. You keep your place and avoid running the same scan twice."
+    },
+    "changes": [
+      {
+        "id": "reuse-scan",
+        "category": "scan",
+        "de": "Ohne Ordnerangabe kehren Sie zum zuletzt aktiven Fenster zurück. Öffnen Sie denselben Ordner erneut, bleiben Suche, Auswahl und Scrollposition erhalten.",
+        "en": "Start without a folder to return to the last active window. Reopen the same folder to keep your search, selection and scroll position."
+      },
+      {
+        "id": "compare-windows",
+        "category": "view",
+        "de": "Mit Strg+N öffnen Sie ein neues Fenster zum Vergleichen. Wenn sich zwei Scanbereiche überschneiden, können Sie beim Start zum offenen Fenster wechseln oder separat scannen.",
+        "en": "Press Ctrl+N to open another window for comparison. When scan locations overlap at startup, you can switch to the open window or scan separately."
+      },
+      {
+        "id": "shared-preferences",
+        "category": "setup",
+        "de": "Änderungen an Schriftgröße, Sprache und Design aus verschiedenen Fenstern bleiben beim nächsten Start erhalten. Für ein Update schließen Sie die übrigen Fenster.",
+        "en": "Changes to text size, language and theme made in different windows are saved for the next start. Close the other windows before installing an update."
+      }
+    ],
+    "reviewed": "99bf5574b98ca0f289c92ff98a9e134d059580b78eede68ac6b26f6fe5a68d00"
+  },
+  {
     "version": "0.7.1",
     "date": "2026-12-29",
     "status": "release",

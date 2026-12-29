@@ -57,6 +57,7 @@ public partial class MainWindow : Window
         Height = Math.Min(Height, SystemParameters.WorkArea.Height * .94);
         SourceInitialized += async (_, _) =>
         {
+            if (Instances != null) Browser.IsEnabled = false;
             Apply(loading.IsCompletedSuccessfully ? loading.Result : preferences);
             SystemEvents.UserPreferenceChanged += OnSystemChanged;
             var saved = await loading;
@@ -80,6 +81,10 @@ public partial class MainWindow : Window
             closeAfterMove = true;
             e.Cancel = true;
         };
+        CommandBindings.Add(new CommandBinding(ApplicationCommands.New, (_, _) => NewWindow(),
+            (_, e) => e.CanExecute = Browser.IsVisible && Browser.IsEnabled && !RecyclePanel.IsVisible &&
+                !StartupPanel.IsVisible && !launching && !moving && !installing && target.Length != 0));
+        Activated += (_, _) => Instances?.Active();
         Loaded += async (_, _) =>
         {
             scroll = FindScroll(Rows);
@@ -89,6 +94,8 @@ public partial class MainWindow : Window
         Closed += (_, _) =>
         {
             closed = true;
+            startDecision?.TrySetResult(null);
+            Instances?.Detach();
             LoadDiagnostics(false);
             checkingTarget?.Cancel();
             pulse.Stop();
@@ -119,6 +126,7 @@ public partial class MainWindow : Window
         noticeUntil = 0;
         after = 0;
         target = path;
+        Instances?.SetTarget(path);
         Current = null;
         pending = false;
         expanded.Clear();
@@ -309,6 +317,7 @@ public partial class MainWindow : Window
                 selectPage ? r.Page?.Parent : r.FullPath, selected, StringComparison.Ordinal));
         }
         refreshing = false;
+        MeasureFirstRow();
         CheckSelection();
         if (scroll != null && (replace || Math.Abs(scroll.VerticalOffset - offset) > .01)) scroll.ScrollToVerticalOffset(offset);
         if (opening && Rows.SelectedIndex >= 0 && Rows.Items[Rows.SelectedIndex] is Row { Expanded: true })
@@ -514,7 +523,12 @@ public partial class MainWindow : Window
 
     void KeyPressed(object sender, KeyEventArgs e)
     {
-        if (!Body.IsEnabled) return;
+        if (StartupPanel.IsVisible)
+        {
+            if (e.Key == Key.Escape) { startDecision?.TrySetResult(null); e.Handled = true; }
+            return;
+        }
+        if (!Body.IsEnabled || !Browser.IsEnabled && !installing) return;
         if (installing && e.Key == Key.Escape) CancelDownload();
         else if (installing && (download >= 100 || e.Key != Key.F || Keyboard.Modifiers != ModifierKeys.Control)) return;
         else if (e.Key == Key.Escape && Details.IsVisible) BackClick(this, e);
@@ -611,19 +625,19 @@ public partial class MainWindow : Window
         Fit();
     }
 
-    internal async void Change(Preferences next)
+    internal async void Change(Func<Preferences, Preferences> edit)
     {
         preferencesChanged = true;
-        Apply(next);
+        Apply(edit(preferences));
         var previous = Saving;
-        Saving = Task.Run(async () => { await previous; return next.Save(settingsFile); });
+        Saving = Task.Run(async () => { await previous; return Preferences.Edit(settingsFile, edit); });
         if (!await Saving && !closed) Notify(T("SaveError"));
     }
 
     void SmallerClick(object sender, RoutedEventArgs e) => SetZoom(preferences.Zoom - 10);
     void LargerClick(object sender, RoutedEventArgs e) => SetZoom(preferences.Zoom + 10);
     void ResetZoom(object sender, RoutedEventArgs e) => SetZoom(100);
-    void SetZoom(int size) => Change(preferences with { Zoom = Math.Clamp(size, 90, 160) });
+    void SetZoom(int size) => Change(p => p with { Zoom = Math.Clamp(size, 90, 160) });
 
     void WindowSizeChanged(object sender, SizeChangedEventArgs e) => Fit();
 

@@ -36,7 +36,7 @@ static partial class Program
     {
         Press(window.Hamburger);
         var menu = window.Hamburger.ContextMenu!;
-        Check(menu.IsOpen && menu.Items.Count == 6, "Hauptmenü");
+        Check(menu.IsOpen && menu.Items.Count == 7, "Hauptmenü");
         var item = (MenuItem)menu.Items[index];
         menu.IsOpen = false;
         return item;
@@ -221,7 +221,7 @@ static partial class Program
         KeyDown(window, Key.F1);
         Check(window.About.IsVisible, "F1");
         KeyDown(window, Key.Escape);
-        Choose(MenuItemAt(window, 5));
+        Choose(MenuItemAt(window, 6));
         Check(!window.IsVisible, "Beenden");
         var elevated = new MainWindow(root, Prepared(prefs), prefs) { ShowActivated = false, Elevated = true };
         elevated.Show();

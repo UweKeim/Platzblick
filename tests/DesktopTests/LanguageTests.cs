@@ -23,6 +23,7 @@ static partial class Program
         Check(Display.Resolve(UiLanguage.Auto, CultureInfo.GetCultureInfo("de-AT")).Name == "de-DE" &&
             Display.Resolve(UiLanguage.Auto, CultureInfo.GetCultureInfo("en-GB")).Name == "en-US" &&
             Display.Resolve(UiLanguage.Auto, CultureInfo.GetCultureInfo("fr-FR")).Name == "en-US", "Windows-Sprache");
+        await PreferencesStorage(temp);
         var settings = Path.Join(temp, "Language.txt");
         File.WriteAllLines(settings, ["Dark", "110"]);
         Check(Preferences.Read(settings) == new Preferences(Scheme.Dark, 110), "Ältere Einstellungen");
@@ -32,6 +33,7 @@ static partial class Program
         var root = Directory.CreateDirectory(Path.Join(temp, "Sprache")).FullName;
         var path = Path.Join(root, "Prüfung.dat");
         File.WriteAllBytes(path, new byte[1536]);
+        await ParallelPreferences(root, Path.Join(temp, "Parallel.txt"));
         var window = new MainWindow(root, Prepared(settings), settings) { ShowActivated = false, Elevated = true };
         window.Show();
         await Until(() => window.Current?.Watching == true && window.Rows.Items.Count == 1, "Sprachtest");
@@ -57,7 +59,7 @@ static partial class Program
             (window.Rows.SelectedItem as Row)?.FullPath == path, "Aktive Ansicht beibehalten");
         Check(window.Bytes.Text == "1.5 KB" && SizeText() == "1.5 KB" && window.Status.Text == "Tracking changes" &&
             window.BySize.Content.ToString()!.Contains("Size"), "Englische Ansicht " + SizeText());
-        Check(MenuItemAt(window, 0).InputGestureText == "Ctrl+," && MenuItemAt(window, 5).Header.ToString() == "Exit", "Menü");
+        Check(MenuItemAt(window, 0).InputGestureText == "Ctrl+," && MenuItemAt(window, 6).Header.ToString() == "Exit", "Menü");
         Check(window.PrepareRowMenu(), "Kontextmenü");
         var actions = window.Rows.ContextMenu!.Items.Cast<MenuItem>().ToArray();
         Check(actions[^2].InputGestureText == "Del" && actions[^1].InputGestureText == "Shift+Del", "Löschkürzel");
@@ -117,5 +119,124 @@ static partial class Program
         }
         finally { CultureInfo.CurrentUICulture = system; }
         Console.WriteLine("Sprachen, Einstellungen, Neustart, Suche, Auswahl, Zahlen und Fehlermeldungen geprüft.");
+    }
+
+    static async Task PreferencesStorage(string temp)
+    {
+        temp = Path.Join(temp, "Profile");
+        var file = Path.Join(temp, "Preferences.txt");
+        var light = new Preferences(Scheme.Light, 90, UiLanguage.German);
+        var dark = new Preferences(Scheme.Dark, 160, UiLanguage.English);
+        Check(Preferences.Read(file) == new Preferences() && light.Save(file) && Preferences.Read(file) == light, "Profildatei neu anlegen");
+        File.WriteAllText(file, "Beschädigtes Profil");
+        Check(Preferences.Read(file) == new Preferences() &&
+            Preferences.Edit(file, p => p with { Zoom = 120 }) && Preferences.Read(file) == new Preferences(Zoom: 120),
+            "Beschädigtes Profil mit Standardwerten und der gewählten Einstellung wiederherstellen");
+
+        Check(light.Save(file), "Prüfprofil bereitstellen");
+        using (File.Open(file, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            Check(Preferences.Read(file) == light && !dark.Save(file) && Preferences.Read(file) == light,
+                "Fehlgeschlagener Dateiaustausch lässt das vorherige Profil lesbar");
+            var companions = Directory.EnumerateFiles(temp).Where(path => path.StartsWith(file + ".", StringComparison.OrdinalIgnoreCase));
+            Check(companions.SequenceEqual([file + ".lock"]), "Temporäre Datei nach Fehler entfernen");
+        }
+        string lockFile = file + ".lock";
+        var attributes = File.GetAttributes(lockFile);
+        try
+        {
+            File.SetAttributes(lockFile, attributes | FileAttributes.ReadOnly);
+            Check(Preferences.Read(file) == light && !dark.Save(file), "Profil mit schreibgeschützter Sperrdatei lesen");
+        }
+        finally { File.SetAttributes(lockFile, attributes); }
+        using (File.Open(lockFile, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            var other = Path.Join(temp, "AnderesProfil.txt");
+            var waiting = Task.Run(() => dark.Save(file));
+            Check(dark.Save(other) && Preferences.Read(other) == dark, "Unabhängiges Profil trotz Sperre speichern");
+            Check(!await waiting, "Belegte Schreibsperre begrenzt abwarten");
+        }
+        Check(Preferences.Read(file) == light && dark.Save(file) && Preferences.Read(file) == dark,
+            "Nach Freigabe der Schreibsperre erneut speichern");
+
+        using var stop = new CancellationTokenSource();
+        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var observedLight = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var reader = Task.Run(async () =>
+        {
+            while (!stop.IsCancellationRequested)
+            {
+                var saved = Preferences.Read(file);
+                started.TrySetResult();
+                Check(saved == light || saved == dark, "Gleichzeitige Leser sehen nur vollständige Profile");
+                if (saved == light) observedLight.TrySetResult();
+                await Task.Delay(1);
+            }
+        });
+        try
+        {
+            await started.Task.WaitAsync(Limit);
+            Check(await Task.Run(() => light.Save(file)), "Speichern während paralleler Leser");
+            await observedLight.Task.WaitAsync(Limit);
+            await Task.Run(() =>
+            {
+                for (int i = 0; i < 50; i++)
+                    Check((i % 2 == 0 ? light : dark).Save(file), "Speichern während paralleler Leser");
+            });
+        }
+        finally
+        {
+            stop.Cancel();
+            await reader;
+        }
+        Check(Preferences.Read(file) == dark, "Letzter gespeicherter Stand nach parallelen Lesezugriffen");
+    }
+
+    static async Task ParallelPreferences(string root, string settings)
+    {
+        File.WriteAllLines(settings, ["Dark", "110"]);
+        var first = Open(root, settings);
+        var second = Open(root, settings);
+        await Until(() => first.Current?.Watching == true && second.Current?.Watching == true, "Zwei Fenster mit demselben Altprofil");
+        Choose(MenuItemAt(first, 0));
+        Choose(MenuItemAt(second, 0));
+        Press(first.EnglishLanguage);
+        Press(second.Larger);
+        Press(first.LightMode);
+        Check(first.PageTitle.Text == "Settings" && first.LightMode.Background == first.Resources["Primary"] &&
+            second.Scale.ScaleX == 1.2, "Sofortige Wirkung der drei Einstellungen");
+        var both = await Task.WhenAll(first.Saving, second.Saving);
+        Check(both.All(saved => saved) && Preferences.Read(settings) == new Preferences(Scheme.Light, 120, UiLanguage.English),
+            "Parallele Änderungen von Sprache, Zoom und Design zusammenführen");
+
+        Press(second.DarkMode);
+        Check(await second.Saving && Preferences.Read(settings) == new Preferences(Scheme.Dark, 120, UiLanguage.English),
+            "Erneute Auswahl des im Fenster angezeigten Designs als letzte Änderung speichern");
+        string original = File.ReadAllText(settings);
+        using (File.Open(settings, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            Press(first.GermanLanguage);
+            Check(!await first.Saving && first.PageTitle.Text == "Einstellungen", "Sprachwechsel trotz gesperrtem Profil");
+            await Until(() => first.Status.Text == TextExtension.T("SaveError"), "Sichtbarer Speicherfehler");
+        }
+        Check(File.ReadAllText(settings) == original, "Gesperrtes Profil bleibt erhalten");
+
+        Press(second.Larger);
+        Check(await second.Saving && Preferences.Read(settings) == new Preferences(Scheme.Dark, 130, UiLanguage.English),
+            "Anderes Fenster nach Freigabe speichern");
+        Press(first.GermanLanguage);
+        first.Close();
+        second.Close();
+        Check(await first.Saving && Preferences.Read(settings) == new Preferences(Scheme.Dark, 130, UiLanguage.German),
+            "Gleiche Auswahl nach Speicherfehler wiederholen und sofort schließen");
+
+        var reopened = Open(root, settings);
+        await Until(() => reopened.Current?.Watching == true, "Gemeinsames Profil nach Neustart");
+        Choose(MenuItemAt(reopened, 0));
+        Check(reopened.PageTitle.Text == "Einstellungen" &&
+            AutomationProperties.GetItemStatus(reopened.GermanLanguage) == TextExtension.T("Selected") &&
+            reopened.DarkMode.Background == reopened.Resources["Primary"] && (string)reopened.Zoom.Content == "130 %",
+            "Neustart übernimmt alle gespeicherten Felder");
+        reopened.Close();
     }
 }

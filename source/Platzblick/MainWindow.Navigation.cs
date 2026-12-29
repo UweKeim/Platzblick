@@ -47,6 +47,7 @@ public partial class MainWindow
         if (updateClient != null)
             AddItem(menu, T("CheckUpdates"), () => CheckUpdates(false), icon: "\uE895").IsEnabled = updateRequest == null;
         AddItem(menu, T("FeedbackMenu"), () => ShowPage(Feedback), icon: "\uED15");
+        AddItem(menu, T("NewWindow"), NewWindow, icon: "\uE78B", shortcut: T("NewWindowKey")).IsEnabled = !launching && !installing;
         AddItem(menu, T("Exit"), Close, icon: "\uE711");
         menu.IsOpen = true;
     }
@@ -93,11 +94,17 @@ public partial class MainWindow
         previousFocus = null;
     }
 
-    void ThemeClick(object sender, RoutedEventArgs e) =>
-        Change(preferences with { Theme = Enum.Parse<Scheme>((string)((Button)sender).Tag) });
+    void ThemeClick(object sender, RoutedEventArgs e)
+    {
+        var choice = Enum.Parse<Scheme>((string)((Button)sender).Tag);
+        Change(p => p with { Theme = choice });
+    }
 
-    void LanguageClick(object sender, RoutedEventArgs e) =>
-        Change(preferences with { Language = Enum.Parse<UiLanguage>((string)((Button)sender).Tag) });
+    void LanguageClick(object sender, RoutedEventArgs e)
+    {
+        var choice = Enum.Parse<UiLanguage>((string)((Button)sender).Tag);
+        Change(p => p with { Language = choice });
+    }
 
     static void ShowChoice(string choice, params Button[] options)
     {
@@ -149,7 +156,7 @@ public partial class MainWindow
             }
             var id = Guid.NewGuid();
             using var ready = new EventWaitHandle(false, EventResetMode.ManualReset, SignalName(id));
-            command.ArgumentList.Add("--ready");
+            command.ArgumentList.Add(target.Length == 0 && ForceWindow ? "--ready-new" : target.Length == 0 && LastWindow ? "--ready-last" : "--ready");
             command.ArgumentList.Add(id.ToString("N"));
             Notify(T("AdminWaiting"));
             await Saving;

@@ -91,4 +91,14 @@
   <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} bytes)</value></data>
   <data name="RetryRemoval" xml:space="preserve"><value>Close this message and select the item again to retry.</value></data>
   <data name="CloseRemoval" xml:space="preserve"><value>Close</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>New window</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>These scans overlap</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>Another scan already covers part or all of this folder. A second scan uses more memory.</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>Show window</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>Scan separately</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick is busy</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>Another window is installing an update. Try again after installation.</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>Another window is not responding. Try again in a moment.</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>Close the other Platzblick windows and try again.</value></data>
 </root>

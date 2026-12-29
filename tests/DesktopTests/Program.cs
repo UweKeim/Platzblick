@@ -37,7 +37,11 @@ static partial class Program
                     await FeedbackTests(temp);
                     await PrivateFeedbackTests(temp);
                     await Updates(temp);
+                    await InstanceTests(temp);
                 }
+                else if (args is ["--measure", var exe, var runs]) Environment.ExitCode = await LaunchMetrics(temp, exe, int.Parse(runs));
+                else if (args is ["--processes", var appPath]) await ProcessStarts(temp, appPath);
+                else if (args is ["--windows"]) await InstanceTests(temp);
                 else if (args is ["--queue"]) await FrameQueue(temp);
                 else if (args is ["--live-tree"]) { await LiveTree(temp); await FrameQueue(temp); }
                 else if (args is ["--watched", var root, var leaf]) await WhileScanning(temp, leaf, long.MaxValue, root);
@@ -283,7 +287,7 @@ static partial class Program
         }
         window.Larger.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Check((string)window.Zoom.Content == "160 %", "Obergrenze");
-        window.Change(new(Scheme.Light, 130));
+        window.Change(_ => new(Scheme.Light, 130));
         using var previousWorker = Process.GetProcessById(window.WorkerId!.Value);
         window.Close();
         Check(await window.Saving && Preferences.Read(settings) == new Preferences(Scheme.Light, 130), "Sofortiger Abschluss nach Änderung");
