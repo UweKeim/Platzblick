@@ -171,7 +171,8 @@ public partial class MainWindow : Window
 
     void ClearRows()
     {
-        Largest.IsEnabled = false;
+        ClearComparison();
+        Compare.IsEnabled = Largest.IsEnabled = false;
         searchKind = SearchKind.All;
         previousList = null;
         if (fileFilter != null) SetFileMode(null);
@@ -225,6 +226,7 @@ public partial class MainWindow : Window
         elapsed.Stop();
         DismissRecycle();
         stopped = true;
+        Compare.IsEnabled = false;
         SetRunning(false);
         UpdateStatus();
         if (Current == null)
@@ -271,7 +273,9 @@ public partial class MainWindow : Window
     void SendRequest()
     {
         pending = false;
-        if (fileFilter != null)
+        if (comparison != null)
+            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Compare: comparison));
+        else if (fileFilter != null)
             scan?.Send(new(revision, target, [], Search.Text.Trim(), Order.Size, true, stopped, Filter: fileFilter));
         else
             scan?.Send(new(revision, target, [.. expanded], Search.Text.Trim(), sort, descending, stopped,
@@ -289,9 +293,21 @@ public partial class MainWindow : Window
         if ((loading ? "\uE71A" : "\uE72C") != RestartIcon.Text) SetRunning(loading);
         Location.Text = snapshot.Root.Name;
         Largest.IsEnabled = scan != null && snapshot.Error == null;
+        Compare.IsEnabled = CanCompare;
+        UpdateStatus();
+        if (comparison != null)
+        {
+            Skipped.Text = "";
+            if (frame.Comparison is { Issue: CompareIssue.None } page && page.Offset != comparison.Offset)
+            {
+                comparison = comparison with { Offset = page.Offset };
+                RequestView();
+            }
+            RenderComparison(frame.Comparison);
+            return;
+        }
         matches = frame.Table.Matches;
         UpdateSummary(snapshot, frame.Table.Rows.Length);
-        UpdateStatus();
         bool tree = fileFilter == null && Search.Text.Trim() == "";
         Rows.Tag = fileFilter != null ? "Largest" : tree ? "" : "Search";
         var rows = frame.Table.Rows;
@@ -328,7 +344,7 @@ public partial class MainWindow : Window
         refreshing = false;
         MeasureFirstRow();
         CheckSelection();
-        if (restore?.Selected != null && Largest.IsKeyboardFocused) Rows.Focus();
+        if (restore?.Selected != null && (Largest.IsKeyboardFocused || Compare.IsKeyboardFocused)) Rows.Focus();
         if (scroll != null && (replace || Math.Abs(scroll.VerticalOffset - offset) > .01)) scroll.ScrollToVerticalOffset(offset);
         if (opening && Rows.SelectedIndex >= 0 && Rows.Items[Rows.SelectedIndex] is Row { Expanded: true })
         {
@@ -406,7 +422,7 @@ public partial class MainWindow : Window
 
     void ShowLargest(string scope)
     {
-        if (scan == null || fileFilter != null || installing || moving || draft != null || resizing != null) return;
+        if (scan == null || comparison != null || fileFilter != null || installing || moving || draft != null || resizing != null) return;
         previousList ??= new(Search.Text, Rows.SelectedItem as Row, scroll?.VerticalOffset ?? 0);
         SetFileMode(new(scope));
         FileExtension.Focus();
@@ -578,6 +594,7 @@ public partial class MainWindow : Window
         if (row.IsFolder)
         {
             AddItem(menu, T("Largest"), () => ShowLargest(row.FullPath)).IsEnabled = !installing;
+            AddItem(menu, T("Compare"), () => ShowComparison(row.FullPath)).IsEnabled = CanCompare && !installing;
             AddItem(menu, T("ScanHere"), () => Start(row.FullPath)).IsEnabled = !installing;
         }
         AddItem(menu, T("Go"), () => OpenInExplorer(row));
@@ -687,15 +704,17 @@ public partial class MainWindow : Window
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.OemMinus or Key.Subtract) SetZoom(preferences.Zoom - 10);
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.D0 or Key.NumPad0) SetZoom(100);
         else if (Details.IsVisible) return;
+        else if (e.Key == Key.F5) Start(target);
+        else if (e.Key == Key.O && Keyboard.Modifiers == ModifierKeys.Control) Browse(this, e);
+        else if (comparison != null && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
+            CompareBackClick(this, e);
+        else if (comparison != null) return;
         else if (fileFilter != null && (e.Key == Key.Escape || e.SystemKey is Key.Left or Key.Up && Keyboard.Modifiers == ModifierKeys.Alt))
             FileBackClick(this, e);
         else if (e.SystemKey == Key.Up && Keyboard.Modifiers == ModifierKeys.Alt) ParentClick(this, e);
         else if (e.Key == Key.Escape && Search.Text != "") Search.Clear();
         else if (e.Key == Key.Escape && !stopped && Current?.Scanning != false) Stop();
-        else if (e.Key == Key.F5) Start(target);
-        else if (Keyboard.Modifiers != ModifierKeys.Control) return;
-        else if (e.Key == Key.F) { Search.Focus(); Search.SelectAll(); }
-        else if (e.Key == Key.O) Browse(this, e);
+        else if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control) { Search.Focus(); Search.SelectAll(); }
         else return;
         e.Handled = true;
     }
@@ -790,7 +809,11 @@ public partial class MainWindow : Window
         bool compact = ActualHeight / Scale.ScaleY < 430;
         bool icons = compact && width < 670;
         Hint.Text = T(width < 445 && compact ? "SearchShort" : fileFilter == null ? "SearchHint" : "FileHint");
-        LargestLabel.Visibility = width < 565 ? Visibility.Collapsed : Visibility.Visible;
+        LargestLabel.Visibility = CompareLabel.Visibility = width < 760 ? Visibility.Collapsed : Visibility.Visible;
+        bool stacked = width < 580;
+        Resources["CompareNameWidth"] = stacked ? new GridLength(0) : new GridLength(1.7, GridUnitType.Star);
+        Resources["CompareNameRow"] = stacked ? 0 : 1;
+        Resources["CompareNameSpan"] = stacked ? 4 : 1;
         bool stackFilters = width < 660;
         Grid.SetRow(FileFilters, stackFilters ? 1 : 0);
         Grid.SetColumn(FileFilters, stackFilters ? 0 : 1);

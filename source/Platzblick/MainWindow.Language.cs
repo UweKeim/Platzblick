@@ -34,7 +34,12 @@ public partial class MainWindow
         RenderUpdate();
         SetRunning(!stopped && Current?.Scanning != false);
         UpdateColumns();
-        if (Current != null) UpdateSummary(Current, Rows.Items.Count);
+        if (comparison != null)
+        {
+            RenderComparison(comparePage);
+            CompareRows.Items.Refresh();
+        }
+        else if (Current != null) UpdateSummary(Current, Rows.Items.Count);
         else EmptyMessage.Text = T(stopped ? "Incomplete" : "Loading");
         if (Free.Text != "")
         {

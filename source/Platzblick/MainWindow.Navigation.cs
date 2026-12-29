@@ -80,6 +80,7 @@ public partial class MainWindow
             SourceLink.ToolTip = SourceUrl;
         }
         Browser.Visibility = Visibility.Hidden;
+        Comparison.Visibility = Visibility.Collapsed;
         Details.Visibility = Visibility.Visible;
         PageScroll.ScrollToHome();
         (startup ? Continue : Back).Focus();
@@ -93,8 +94,9 @@ public partial class MainWindow
             return;
         }
         Details.Visibility = Visibility.Collapsed;
-        Browser.Visibility = Visibility.Visible;
-        if (previousFocus is not UIElement { IsVisible: true } element || !element.Focus()) Hamburger.Focus();
+        (comparison == null ? Browser : Comparison).Visibility = Visibility.Visible;
+        if (previousFocus is not UIElement { IsVisible: true } element || !element.Focus())
+            (comparison == null ? Hamburger : CompareBack).Focus();
         previousFocus = null;
     }
 

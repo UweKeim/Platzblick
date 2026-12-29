@@ -11,6 +11,9 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Globale Suche nach Namen, Ordnern und Anteilen", VerifySearch),
     ("Datei- und Ordnertreffer vor der Ergebnisbegrenzung filtern", VerifySearchKind),
     ("Größte Dateien je Zweig, Mindestgröße, Dateiendung und Name", VerifyFileFilter),
+    ("Vergleich nach Namen, Zuwachs, Bereinigung und Neustart", VerifyComparison),
+    ("Vergleich mit Unterbrechungen, fehlenden Rechten und unvollständigen Summen", VerifyComparisonIssues),
+    ("Vergleich mit Seiten, sehr breiten Ebenen und Abbruch", VerifyComparisonPages),
     ("Viele Geschwister, alle Treffer und die besten 1000 in jeder Sortierung", VerifyWide),
     ("Seitenwechsel, Grenzwerte und Summen", VerifyPages),
     ("Tiefer Baum und Windows-Pfade oberhalb von MAX_PATH", VerifyDeep),
@@ -231,6 +234,158 @@ static void VerifyFileFilter()
     }
 }
 
+static void VerifyComparison()
+{
+    const long gb = 1L << 30;
+    var request = new CompareRequest(1, Path.Join(RootPath, "Archiv"));
+    var comparison = new FolderComparison();
+    static Folder Branch(string name, long bytes) => MakeFolder(name, [], [new("Datei", bytes)]);
+    static Snapshot Sample(Folder[] children, params DiskFile[] files) =>
+        new(MakeFolder(RootPath, [Branch("Archiv-alt", 0), MakeFolder("Archiv", children, files)], []), false, true);
+
+    var initial = Sample([Branch("A", 0), Branch("a", 0), Branch("Alt", 6 * gb), MakeFolder("Build", [], [])]);
+    var start = comparison.Build(initial, request, default);
+    Check(start is { Issue: CompareIssue.None, Incomplete: false, Change: 0, Total: 4 } && start.Started != default &&
+        start.Rows.All(r => r.Change == 0 && !r.IsRemoved && !r.IsNew), "Ausgangswerte des ausgewählten Ordners.");
+    var changed = Sample([Branch("a", 0), Branch("A", 0), MakeFolder("Build", [Branch("Daten", 8 * gb)], [])]);
+    var result = comparison.Build(changed, request, default);
+    Check(result.Started == start.Started && result.Change == 2 * gb && result.Rows is
+        [{ Name: "Build", Before: 0, Now: 8 * gb, IsNew: false }, { Name: "A" }, { Name: "a" },
+         { Name: "Alt", Before: 6 * gb, Now: 0, IsRemoved: true }],
+        "Zuwachs um 8 GiB und Wegfall von 6 GiB einschließlich Unterordnern ergeben +2 GiB.");
+    var sorted = comparison.Build(changed, request with { Descending = false }, default);
+    Check(sorted.Rows.Select(r => r.Name).SequenceEqual(["Alt", "A", "a", "Build"]) &&
+        sorted.Rows.Sum(r => r.Change) == result.Change, "Vorzeichen und stabile Reihenfolge bei Gleichstand.");
+
+    var renamed = Sample([Branch("alt", 6 * gb), Branch("a", 0), Branch("A", 0), Branch("Build", 0)], new DiskFile("leer", 0));
+    var rows = comparison.Build(renamed, request, default).Rows;
+    Check(rows is [{ Name: "alt", IsNew: true }, { IsFiles: true, IsNew: true, Change: 0 },
+        { Name: "A" }, { Name: "a" }, { Name: "Build" }, { Name: "Alt", IsRemoved: true }],
+        "Geänderte Großschreibung zählt als Umbenennung. Nullbyte-Dateien sind sichtbar.");
+    var restored = comparison.Build(Sample([Branch("Alt", gb)]), request, default);
+    Check(restored.Rows[^1] is { Name: "Alt", IsNew: false, IsRemoved: false, Change: -5 * gb },
+        "Ein erneut angelegter Ordner wird mit dem ursprünglichen Namen verglichen.");
+
+    request = request with { Id = 2 };
+    Check(comparison.Build(renamed, request, default).Change == 0, "Neuer Start setzt den Vergleich zurück.");
+    Check(comparison.Build(initial, request, default).Rows.Single(r => r.IsFiles) is { IsRemoved: true, Change: 0 },
+        "Die letzte Nullbyte-Datei ist verschwunden.");
+    var full = Sample([], new DiskFile("eins", long.MaxValue - 1), new DiskFile("zwei", 1));
+    Check(comparison.Build(full, request, default).Rows[0] is { IsFiles: true, Change: long.MaxValue },
+        "Die Dateizeile fasst auch sehr große Werte zusammen.");
+    var other = new FolderComparison();
+    Check(other.Build(full, request, default) is { Change: 0, Total: 1 } &&
+        other.Build(Sample([]), request, default).Change == -long.MaxValue, "Unabhängiger Vergleich im zweiten Fenster.");
+    request = request with { Scope = RootPath };
+    Check(comparison.Build(initial, request, default) is { Total: 2, Change: 0 }, "Zielwechsel mit derselben ID.");
+}
+
+static void VerifyComparisonIssues()
+{
+    var model = new FolderComparison();
+    var request = new CompareRequest(1, Path.Join(RootPath, "Ziel"));
+    static Snapshot Sample(Folder[] folders, DiskFile[] files, int skipped = 0) =>
+        new(MakeFolder(RootPath, [MakeFolder("Ziel", folders, files, skipped)], [], skipped), false, true);
+    var empty = Sample([], []);
+    var absent = new Snapshot(MakeFolder(RootPath, [], []), false, true);
+    var start = default(DateTimeOffset);
+    for (int attempt = 0; attempt < 2; attempt++)
+    {
+        foreach (var (snapshot, issue) in new[]
+        {
+            (empty with { Scanning = true }, CompareIssue.Scanning),
+            (empty with { Watching = false }, CompareIssue.Offline),
+            (empty with { Error = "ScanOverflow" }, CompareIssue.Offline),
+            (empty with { Error = "ScanDenied" }, CompareIssue.Offline),
+            (empty with { Error = "PathMissing", Watching = false }, CompareIssue.Missing),
+            (absent, CompareIssue.Missing)
+        })
+        {
+            var page = model.Build(snapshot, request, default);
+            Check(page.Issue == issue && page.Started == start && page is { Rows.Length: 0, Change: null, Incomplete: true },
+                "Während Scan, Ausfall oder fehlendem Ziel keinen Ausgangswert und keine Löschungen vortäuschen.");
+        }
+        var valid = model.Build(Sample([], [new("Beispiel", 7 + attempt)]), request, default);
+        Check(valid.Started != default && valid.Change == attempt && (attempt == 0 || valid.Started == start),
+            "Der erste gültige Stand gilt auch nach einer Unterbrechung.");
+        start = valid.Started;
+    }
+
+    var denied = MakeFolder("Lücke", [], [], 1);
+    var folder = MakeFolder("Vollständig", [], [new("Datei", 9)]);
+    var partial = Sample([denied, folder], [new("Datei", 5)], 1);
+    var complete = Sample([folder, MakeFolder("Lücke", [], [])], [new("Datei", 3)]);
+    foreach (var descending in new[] { false, true })
+    {
+        var result = model.Build(partial, request with { Descending = descending }, default);
+        Check(result is { Change: null, Incomplete: true } && result.Rows[^1] is { Name: "Lücke", Now: null, Change: null } &&
+            result.Rows.Single(r => r.IsFiles).Change == -2 && result.Rows.Single(r => r.Name == folder.Name).Change == 9,
+            "Ein unvollständiger Zweig beeinflusst weder direkte Dateien noch bekannte Nachbarordner.");
+    }
+    request = request with { Id = 2 };
+    model.Build(partial, request, default);
+    Check(model.Build(complete, request, default).Rows[^1] is { Before: null, Now: 0, Change: null },
+        "Auch ein unvollständiger Ausgangswert bleibt unbekannt.");
+    var unreadable = Sample([], [], 1);
+    Check(model.Build(unreadable, request, default).Rows.All(r => !r.IsRemoved && r.Now == null),
+        "Bei fehlender Leseberechtigung keine Löschungen annehmen.");
+    request = request with { Id = 3 };
+    model.Build(unreadable, request, default);
+    Check(model.Build(complete, request, default).Rows.All(r => !r.IsNew && r.Before == null),
+        "Bei ursprünglich fehlender Leseberechtigung keine Zugänge annehmen.");
+    Check(model.Build(Sample([], [new("sichtbar", 1)], 1), request, default).Rows is [{ IsFiles: true, Now: null }],
+        "Bei direkten Lücken ist auch die Dateisumme unbekannt.");
+    Check(model.Build(empty, request with { Id = 4, Offset = int.MaxValue }, default) is
+        { Change: 0, Offset: 0, Total: 0, Rows.Length: 0, Incomplete: false }, "Leerer Ordner ohne künstliche Dateizeile.");
+}
+
+static void VerifyComparisonPages()
+{
+    var model = new FolderComparison();
+    var request = new CompareRequest(1, RootPath);
+    var empty = new Snapshot(MakeFolder(RootPath, [], []), false, true);
+    var children = Enumerable.Range(1, 100_001)
+        .Select(i => new Folder($"Ordner {i:D6}", [], [new("Datei", i)], i, 1, 0)).ToArray();
+    var tooLarge = new Snapshot(MakeFolder(RootPath, children, []), false, true);
+    var limit = new Snapshot(MakeFolder(RootPath, children[..100_000], []), false, true);
+    var smaller = new Snapshot(MakeFolder(RootPath, children[..201], []), false, true);
+    Check(model.Build(tooLarge, request, default) is { Issue: CompareIssue.TooLarge, Rows.Length: 0 },
+        "Zu breite Ebene bereits vor der Erfassung erkennen.");
+    var first = model.Build(empty, request, default);
+    foreach (var descending in new[] { false, true })
+    {
+        foreach (int offset in new[] { -1, 100, int.MaxValue })
+        {
+            var result = model.Build(smaller, request with { Offset = offset, Descending = descending }, default);
+            int expected = Math.Clamp(offset, 0, 200);
+            var sizes = Enumerable.Range(1, 201).Select(i => descending ? 202L - i : i);
+            Check(result.Offset == expected && result.Total == 201 && result.Started == first.Started &&
+                result.Rows.Select(r => r.Change!.Value).SequenceEqual(sizes.Skip(expected).Take(PageInfo.Limit)),
+                "Vergleichsseite und Sortierung über alle Seiten hinweg.");
+        }
+    }
+
+    var baseline = model.Build(limit, request with { Id = 2 }, default);
+    Check(baseline is { Total: 100_000, Rows.Length: 100, Change: 0 }, "Grenze vollständig nutzbar.");
+    request = request with { Id = 2, Offset = int.MaxValue };
+    Check(model.Build(tooLarge, request, default).Issue == CompareIssue.TooLarge, "Überlastung nach Vergleichsstart.");
+    using var canceled = new CancellationTokenSource();
+    using var started = new ManualResetEventSlim();
+    var work = Task.Factory.StartNew(() =>
+    {
+        started.Set();
+        return model.Build(limit, request, canceled.Token);
+    }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+    Check(started.Wait(TimeSpan.FromSeconds(5)), "Großer Vergleich startet.");
+    canceled.Cancel();
+    ExpectCanceled(() => work.WaitAsync(TimeSpan.FromSeconds(5)).GetAwaiter().GetResult(), canceled.Token);
+    ExpectCanceled(() => model.Build(empty, request, canceled.Token), canceled.Token);
+    var last = model.Build(empty, request, default);
+    Check(last.Started == baseline.Started && last.Change == -limit.Root.Bytes && last.Offset == 99_900 &&
+        last.Rows.Length == 100 && last.Rows[^1] is { Change: -100_000, IsRemoved: true },
+        "Abbruch und Überlastung verändern den Ausgangswert nicht.");
+}
+
 static void VerifyWide()
 {
     const int width = 30000;
@@ -342,6 +497,8 @@ static void VerifyDeep()
         path = Path.Join(path, "Ebene");
         expanded.Add(path);
     }
+    var comparison = new FolderComparison().Build(new(root, false, true), new(1, path), default);
+    Check(comparison.Rows is [{ IsFiles: true, Now: 27 }], "Vergleich am tiefsten Pfad.");
     var expected = Path.Join(path, "Katze.dat");
     Check(expected.Length > 260, "Testpfad überschreitet MAX_PATH.");
     var tree = Read(root, expanded: expanded);

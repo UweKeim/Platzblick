@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.12.0",
+    "date": "2026-12-29",
+    "status": "release",
+    "title": {
+      "de": "Welche Ordner wachsen?",
+      "en": "Which folders are growing?"
+    },
+    "summary": {
+      "de": "Mit „Vergleich ab jetzt“ sehen Sie, welche Ordner seit dem Start des Vergleichs mehr oder weniger Platz belegen.",
+      "en": "Use Compare from now to see which folders are taking up more or less space."
+    },
+    "changes": [
+      {
+        "id": "compare-live-folders",
+        "category": "view",
+        "de": "Starten Sie den Vergleich nach dem Scan für das gesamte Ziel oder per Rechtsklick für einen Ordner. Sortieren Sie nach „Änderung“, um die größten Zu- oder Abnahmen zuerst zu sehen.",
+        "en": "Once the scan finishes, start a comparison for the entire scan or right-click a folder to compare just that folder. Sort by Change to see the largest increases or decreases first."
+      },
+      {
+        "id": "compare-session",
+        "category": "view",
+        "de": "Neue und entfernte Ordner sind gekennzeichnet. Die Dateien direkt im Ordner erscheinen als gemeinsame Summe. Mit Esc beenden Sie den Vergleich und kehren zur Liste zurück.",
+        "en": "New and removed folders are marked. Files directly in the folder are grouped into a single total. Press Esc to end the comparison and return to the list."
+      }
+    ],
+    "reviewed": "8bbf7016aa6aab20fd2fbe4bf3614e615c97567da6b3b5057edc036f6afcc7e3"
+  },
+  {
     "version": "0.11.0",
     "date": "2026-12-29",
     "status": "release",

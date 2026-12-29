@@ -8,6 +8,24 @@
   <data name="Refresh" xml:space="preserve"><value>Aktualisieren</value></data>
   <data name="Largest" xml:space="preserve"><value>Größte Dateien</value></data>
   <data name="LargestHint" xml:space="preserve"><value>Größte Dateien in diesem Ordner und allen Unterordnern anzeigen</value></data>
+  <data name="Compare" xml:space="preserve"><value>Vergleich ab jetzt</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Größenänderungen im untersuchten Ordner ab jetzt vergleichen. Der Scan muss abgeschlossen und die Überwachung aktiv sein.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Größenvergleich</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>Vergleich seit {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>Vergleich beenden und zurück zur Liste (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Gesamtänderung</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Der Vergleich richtet sich nach dem Ordnernamen. Beim Umbenennen gilt der alte Name als entfernt und der neue als hinzugefügt.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Vorher</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Jetzt</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Änderung</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>Dateien in diesem Ordner</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>Neu</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Entfernt</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Einträge wurden übersprungen. Unbekannte Werte sind mit — markiert.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>Ordner werden erneut eingelesen. Der Vergleich wartet auf den Abschluss.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Überwachung beendet. Mit F5 erneut scannen.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>Der Vergleichsordner ist nicht erreichbar.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>Zu viele Einträge für den Vergleich. Bitte einen kleineren Ordner wählen.</value></data>
   <data name="BackToList" xml:space="preserve"><value>Zurück zur vorherigen Ansicht (Esc)</value></data>
   <data name="FileSearch" xml:space="preserve"><value>Nach Dateinamen suchen</value></data>
   <data name="FileHint" xml:space="preserve"><value>Dateiname (Strg+F)</value></data>

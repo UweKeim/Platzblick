@@ -10,8 +10,9 @@ using Platzblick.Core;
 namespace Platzblick;
 
 internal record Request(long Revision, string Path, string[] Expanded, string Search, Order Sort, bool Descending, bool Stop,
-    Dictionary<string, int>? Pages = null, FileFilter? Filter = null, SearchKind Kind = SearchKind.All);
-internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes);
+    Dictionary<string, int>? Pages = null, FileFilter? Filter = null, SearchKind Kind = SearchKind.All,
+    CompareRequest? Compare = null);
+internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes, ComparePage? Comparison = null);
 
 // Der vollständige Baum bleibt im Scanprozess. Über die
 // lokalen Standardstreams gehen nur Ansichtsanforderungen und die angezeigten Zeilen.
@@ -151,6 +152,7 @@ internal sealed class ScanSession : IDisposable
 
         void Render()
         {
+            FolderComparison? comparison = null;
             while (true)
             {
                 changed.WaitOne();
@@ -168,11 +170,23 @@ internal sealed class ScanSession : IDisposable
                 }
                 try
                 {
-                    var table = Views.Build(snapshot.Root, new(command.Expanded, StringComparer.OrdinalIgnoreCase),
-                        command.Search, command.Sort, command.Descending, token, command.Pages, command.Filter, command.Kind);
+                    View table;
+                    ComparePage? page = null;
+                    if (command.Compare is { } compare)
+                    {
+                        comparison ??= new();
+                        page = comparison.Build(command.Stop ? snapshot with { Watching = false } : snapshot, compare, token);
+                        table = new([], 0);
+                    }
+                    else
+                    {
+                        comparison = null;
+                        table = Views.Build(snapshot.Root, new(command.Expanded, StringComparer.OrdinalIgnoreCase),
+                            command.Search, command.Sort, command.Descending, token, command.Pages, command.Filter, command.Kind);
+                    }
                     var state = snapshot with { Root = snapshot.Root with { Files = [], Folders = [] } };
                     process.Refresh();
-                    var line = JsonSerializer.Serialize(new Frame(command.Revision, state, table, process.PeakWorkingSet64));
+                    var line = JsonSerializer.Serialize(new Frame(command.Revision, state, table, process.PeakWorkingSet64, page));
                     if (!token.IsCancellationRequested) output.WriteLine(line);
                     // Häufige Änderungen dürfen keine ununterbrochene Volltextsuche auslösen.
                     if (command.Search.Length > 0 || command.Filter != null) token.WaitHandle.WaitOne(450);

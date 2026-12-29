@@ -124,7 +124,7 @@ public static class Views
         return entries;
     }
 
-    private static Folder? FindScope(Folder root, string scope, CancellationToken token)
+    internal static Folder? FindScope(Folder root, string scope, CancellationToken token)
     {
         if (scope == root.Name) return root;
         var prefix = Path.EndsInDirectorySeparator(root.Name) ? root.Name : root.Name + Path.DirectorySeparatorChar;

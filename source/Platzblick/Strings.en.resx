@@ -8,6 +8,24 @@
   <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
   <data name="Largest" xml:space="preserve"><value>Largest files</value></data>
   <data name="LargestHint" xml:space="preserve"><value>Show the largest files in this folder and its subfolders</value></data>
+  <data name="Compare" xml:space="preserve"><value>Compare from now</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Track size changes in the scanned folder from now on. Requires a completed scan with live updates.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Size comparison</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>Changes since {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>End comparison and return to the list (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Net change</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Folders are compared by name. Renaming a folder counts as removing the old name and adding the new one.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Before</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Now</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Change</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>Files in this folder</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>New</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Removed</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Some entries were skipped. A dash (—) indicates an unknown value.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>Rescanning folders. The comparison will resume when the scan finishes.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Live updates stopped. Press F5 to rescan.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>The folder being compared is unavailable.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>Too many entries to compare. Choose a smaller folder.</value></data>
   <data name="BackToList" xml:space="preserve"><value>Back to the previous view (Esc)</value></data>
   <data name="FileSearch" xml:space="preserve"><value>Search by file name</value></data>
   <data name="FileHint" xml:space="preserve"><value>File name (Ctrl+F)</value></data>
