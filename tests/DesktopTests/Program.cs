@@ -53,6 +53,7 @@ static partial class Program
                     await PrivateFeedbackTests(temp);
                     await Updates(temp);
                     await InstanceTests(temp);
+                    await WindowPlacementTests(temp);
                     await ColumnTests(temp);
                     await LargestFiles(temp);
                     await SearchKinds(temp);
@@ -95,6 +96,7 @@ static partial class Program
                 else if (args is ["--changes"]) await ComparisonTests(temp);
                 else if (args is ["--kinds"]) await SearchKinds(temp);
                 else if (args is ["--windows"]) await InstanceTests(temp);
+                else if (args is ["--window-placement"]) await WindowPlacementTests(temp);
                 else if (args is ["--bookmark-during", var bRoot, var bName]) await ResultJumpDuringScan(temp, bRoot, bName, true);
                 else if (args is ["--jump-during", var scanRoot, var scanName]) await ResultJumpDuringScan(temp, scanRoot, scanName);
                 else if (args is ["--jump-shots"]) await ResultJumpScreenshots(temp);

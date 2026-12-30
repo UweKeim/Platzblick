@@ -1,5 +1,84 @@
 ﻿[
   {
+    "version": "0.34.1",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Fensterposition merken",
+      "en": "Remember the window position",
+      "fr": "Mémoriser la position de la fenêtre",
+      "es": "Recordar la posición de la ventana",
+      "pt": "Lembrar a posição da janela",
+      "it": "Memorizzare la posizione della finestra",
+      "nl": "Vensterpositie onthouden",
+      "pl": "Zapamiętywanie położenia okna",
+      "uk": "Запам’ятовування розташування вікна",
+      "tr": "Pencere konumunu hatırlama",
+      "ru": "Запоминание положения окна"
+    },
+    "summary": {
+      "de": "Platzblick speichert Größe und Position des Fensters für den nächsten Start.",
+      "en": "Platzblick saves the window size and position for the next launch.",
+      "fr": "Platzblick mémorise la taille et la position de la fenêtre pour le prochain démarrage.",
+      "es": "Platzblick guarda el tamaño y la posición de la ventana para el próximo inicio.",
+      "pt": "O Platzblick salva o tamanho e a posição da janela para a próxima vez que você abrir o aplicativo.",
+      "it": "Platzblick salva le dimensioni e la posizione della finestra per il prossimo avvio.",
+      "nl": "Platzblick slaat de grootte en positie van het venster op voor de volgende start.",
+      "pl": "Platzblick zapisuje rozmiar i położenie okna na potrzeby następnego uruchomienia.",
+      "uk": "Platzblick зберігає розмір і розташування вікна для наступного запуску.",
+      "tr": "Platzblick pencerenin boyutunu ve konumunu bir sonraki açılış için kaydeder.",
+      "ru": "Platzblick сохраняет размер и положение окна для следующего запуска."
+    },
+    "changes": [
+      {
+        "id": "window-position",
+        "category": "view",
+        "de": "Bei unverändertem Desktop öffnet sich das Fenster auf demselben Monitor in derselben Größe und Position, auch wenn es links oder rechts angedockt war.",
+        "en": "With the same desktop setup, the window reopens at the same size and position on the same monitor, even if it was snapped to the left or right.",
+        "fr": "Si la configuration du bureau reste la même, la fenêtre se rouvre sur le même écran, avec la même taille et au même endroit, même si elle était ancrée à gauche ou à droite.",
+        "es": "Si la configuración del escritorio sigue igual, la ventana vuelve a abrirse con el mismo tamaño y en la misma posición del mismo monitor, aunque estuviera acoplada a la izquierda o a la derecha.",
+        "pt": "Com a mesma configuração da área de trabalho, a janela reabre no mesmo monitor, com o mesmo tamanho e na mesma posição, mesmo que estivesse encaixada à esquerda ou à direita.",
+        "it": "Se la configurazione del desktop è la stessa, la finestra si riapre sullo stesso monitor con le stesse dimensioni e nella stessa posizione, anche se era ancorata a sinistra o a destra.",
+        "nl": "Bij dezelfde bureaubladconfiguratie opent het venster opnieuw op dezelfde monitor, met dezelfde grootte en positie, ook als het links of rechts was vastgemaakt.",
+        "pl": "Jeśli konfiguracja pulpitu się nie zmieniła, okno otwiera się na tym samym monitorze, w tym samym rozmiarze i położeniu, nawet jeśli było przyciągnięte do lewej lub prawej krawędzi.",
+        "uk": "Якщо конфігурація робочого стола не змінилася, вікно відкривається на тому самому моніторі з тим самим розміром і в тому самому місці, навіть якщо воно було закріплене ліворуч чи праворуч.",
+        "tr": "Masaüstü düzeni değişmediyse pencere aynı monitörde, aynı boyutta ve konumda yeniden açılır. Bu, sola veya sağa yaslanan pencereler için de geçerlidir.",
+        "ru": "При той же конфигурации рабочего стола окно снова открывается на том же мониторе, с теми же размерами и в том же положении, даже если оно было закреплено слева или справа."
+      },
+      {
+        "id": "window-maximized",
+        "category": "view",
+        "de": "Ein maximiertes Fenster öffnet sich wieder maximiert. Wenn Sie die Maximierung aufheben, nimmt es wieder seine vorherige Größe und Position an.",
+        "en": "A maximized window reopens maximized. When you exit maximized mode, it returns to its previous size and position.",
+        "fr": "Une fenêtre agrandie se rouvre agrandie. Lorsque vous quittez le mode agrandi, elle retrouve sa taille et sa position précédentes.",
+        "es": "Una ventana maximizada vuelve a abrirse maximizada. Al restaurarla, recupera su tamaño y su posición anteriores.",
+        "pt": "Uma janela maximizada reabre maximizada. Ao sair desse modo, ela volta ao tamanho e à posição anteriores.",
+        "it": "Una finestra ingrandita si riapre ingrandita. Quando esci da questa modalità, ritrova le dimensioni e la posizione precedenti.",
+        "nl": "Een gemaximaliseerd venster opent opnieuw gemaximaliseerd. Als u de maximalisatie opheft, krijgt het venster zijn vorige grootte en positie terug.",
+        "pl": "Zmaksymalizowane okno ponownie otwiera się w tym trybie. Po wyłączeniu maksymalizacji wraca do poprzedniego rozmiaru i położenia.",
+        "uk": "Розгорнуте вікно знову відкривається розгорнутим. Після виходу з цього режиму воно повертається до попереднього розміру й розташування.",
+        "tr": "Ekranı kaplayan bir pencere yine ekranı kaplayacak şekilde açılır. Pencereyi bu moddan çıkardığınızda önceki boyutuna ve konumuna döner.",
+        "ru": "Развёрнутое окно снова открывается развёрнутым. При выходе из этого режима окно возвращается к прежним размерам и положению."
+      },
+      {
+        "id": "window-visible",
+        "category": "view",
+        "de": "Auch ein minimiert geschlossenes Fenster ist beim nächsten Start sichtbar. Fehlt der bisherige Monitor, erscheint es auf einem verfügbaren Bildschirm.",
+        "en": "A window closed while minimized is visible the next time it opens. If its previous monitor is unavailable, it opens on an available display.",
+        "fr": "Une fenêtre fermée alors qu’elle était réduite réapparaît à l’écran. Si son écran précédent n’est plus disponible, elle s’ouvre sur un écran disponible.",
+        "es": "Si cierra la ventana mientras está minimizada, volverá a abrirse de forma visible. Si el monitor anterior ya no está disponible, se abre en una pantalla disponible.",
+        "pt": "Se você fechar a janela minimizada, ela volta a aparecer na tela. Se o monitor anterior não estiver mais disponível, ela abre em uma tela disponível.",
+        "it": "Se chiudi la finestra mentre è ridotta a icona, alla riapertura sarà visibile. Se il monitor precedente non è più disponibile, la finestra si apre su uno schermo disponibile.",
+        "nl": "Een venster dat u geminimaliseerd sluit, opent daarna weer zichtbaar. Als de vorige monitor ontbreekt, opent het venster op een beschikbaar scherm.",
+        "pl": "Okno zamknięte w stanie zminimalizowanym po ponownym otwarciu jest widoczne. Jeśli poprzedni monitor jest niedostępny, okno otwiera się na dostępnym ekranie.",
+        "uk": "Вікно, закрите в згорнутому стані, під час наступного запуску буде видимим. Якщо попередній монітор недоступний, вікно відкриється на доступному екрані.",
+        "tr": "Pencereyi simge durumundayken kapatırsanız bir sonraki açılışta görünür. Önceki monitör kullanılamıyorsa pencere kullanılabilir bir ekranda açılır.",
+        "ru": "Если закрыть свёрнутое окно, при следующем запуске оно сразу появится на экране. Если прежний монитор недоступен, окно откроется на доступном экране."
+      }
+    ],
+    "reviewed": "5f8529c5bd5555807f1318eae8f33157976fc6bd238b0eef25288645287ef197"
+  },
+  {
     "version": "0.34.0",
     "date": "2026-12-30",
     "status": "release",

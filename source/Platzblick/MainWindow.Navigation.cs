@@ -158,6 +158,7 @@ public partial class MainWindow
         RenderUpdate();
         try
         {
+            if (elevating || command.ArgumentList.Contains("--new-window")) SaveWindow();
             if (command.ArgumentList.Contains("--new-window"))
             {
                 await Saving;

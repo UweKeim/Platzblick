@@ -231,6 +231,7 @@ public partial class MainWindow
         });
         try
         {
+            SaveWindow();
             await Saving;
             request.Token.ThrowIfCancellationRequested();
             if (Elevated) await InstallAsUser(available, target, progress, request.Token);

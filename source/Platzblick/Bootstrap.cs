@@ -44,6 +44,7 @@ internal static class Bootstrap
         profile ??= Preferences.DefaultFile(client != null);
         var instances = new WindowInstances(profile, MainWindow.IsAdministrator());
         if ((args.Length <= 1 || benchmark) && instances.TryReuse(start, args.Length == 0, profile)) return 0;
+        var placement = Task.Run(() => WindowPlace.Read(profile + ".window.json"));
         var app = new Application();
         var window = new MainWindow(start, client, profile)
         {
@@ -55,6 +56,7 @@ internal static class Bootstrap
         if (args is [_, "--ready" or "--ready-last" or "--ready-new" or "--updated" or "--updated-admin", var id]
             && Guid.TryParseExact(id, "N", out var signal))
             window.ConfirmStartup(signal, args[1] is "--updated" or "--updated-admin", args[1] == "--updated-admin");
+        window.RememberWindow(placement);
         var code = app.Run(window);
         window.Saving.GetAwaiter().GetResult();
         return code;
