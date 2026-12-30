@@ -772,10 +772,12 @@ public partial class MainWindow : Window
         return true;
     }
 
+    internal Action<string> SetClipboardText { get; init; } = Clipboard.SetText;
+
     void CopyPath(Row row)
     {
         if (row.FullPath.Length == 0) return;
-        try { Clipboard.SetText(row.FullPath); Notify(T("Copied")); }
+        try { SetClipboardText(row.FullPath); Notify(T("Copied")); }
         catch (System.Runtime.InteropServices.ExternalException) { Notify(T("CopyError")); }
     }
 

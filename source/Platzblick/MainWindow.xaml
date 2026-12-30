@@ -445,7 +445,7 @@
                             </DataTrigger>
                             <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=Tag}" Value="Largest">
                                 <Setter Property="ContentTemplate" Value="{StaticResource LargeFile}"/>
-                                <Setter Property="AutomationProperties.Name" Value="{Binding FullPath}"/>
+                                <Setter Property="AutomationProperties.Name" Value="{Binding Converter={StaticResource Display}, ConverterParameter=path}"/>
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
@@ -460,8 +460,10 @@
                 <Border x:Name="ActionCard" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10"
                         Padding="24" MaxWidth="530" VerticalAlignment="Center" Background="{DynamicResource Surface}">
                     <Grid>
-                        <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                        <ScrollViewer x:Name="RecycleInfo" IsTabStop="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <TextBlock x:Name="HiddenPathHint" Visibility="Collapsed" Foreground="{DynamicResource Caution}"
+                                   TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,8" AutomationProperties.LiveSetting="Polite"/>
+                        <ScrollViewer x:Name="RecycleInfo" Grid.Row="1" IsTabStop="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                                       KeyboardNavigation.TabNavigation="None" KeyboardNavigation.ControlTabNavigation="None">
                             <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource Scroll}"/></ScrollViewer.Resources>
                             <StackPanel>
@@ -475,9 +477,11 @@
                                 </Border>
                             </StackPanel>
                         </ScrollViewer>
-                        <WrapPanel Grid.Row="1" HorizontalAlignment="Right" Margin="0,14,0,0">
-                            <Button x:Name="ConfirmRecycle" Click="ConfirmRecycleClick" Foreground="White" IsEnabled="False" Margin="0,0,6,0"/>
-                            <Button x:Name="CancelRecycle" Click="CancelRecycleClick" Content="{DynamicResource Text.Cancel}"
+                        <WrapPanel Grid.Row="2" HorizontalAlignment="Right" Margin="0,14,0,0">
+                            <Button x:Name="ConfirmRecycle" AutomationProperties.HelpText="{Binding Text, ElementName=HiddenPathHint}"
+                                    Click="ConfirmRecycleClick" Foreground="White" IsEnabled="False" Margin="0,0,6,0"/>
+                            <Button x:Name="CancelRecycle" AutomationProperties.HelpText="{Binding Text, ElementName=HiddenPathHint}"
+                                    Click="CancelRecycleClick" Content="{DynamicResource Text.Cancel}"
                                     IsDefault="True" BorderBrush="{DynamicResource Line}"/>
                         </WrapPanel>
                     </Grid>

@@ -85,7 +85,9 @@ public partial class MainWindow
         ConfirmRecycle.Content = T(permanent ? "Permanent" : "Recycle");
         ConfirmRecycle.SetResourceReference(BackgroundProperty, permanent ? "Danger" : "Primary");
         ConfirmRecycle.Visibility = Visibility.Visible;
-        RecyclePath.Text = Display.FileLabel(row.FullPath);
+        RecyclePath.Text = Display.FileLabel(row.FullPath, out bool hasHidden);
+        HiddenPathHint.Text = hasHidden ? T("HiddenPath") : "";
+        HiddenPathHint.Visibility = hasHidden ? Visibility.Visible : Visibility.Collapsed;
         RecyclePanel.Visibility = Visibility.Visible;
         RenderUpdate();
         RecycleInfo.ScrollToHome();

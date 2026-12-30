@@ -118,4 +118,5 @@
   <data name="ColumnLeft" xml:space="preserve"><value>Move {0} left</value></data>
   <data name="ColumnRight" xml:space="preserve"><value>Move {0} right</value></data>
   <data name="SortedBy" xml:space="preserve"><value>Sorted by {0}</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>Hidden characters are marked with &lt;U+…&gt;.</value></data>
 </root>

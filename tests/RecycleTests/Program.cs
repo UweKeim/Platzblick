@@ -47,6 +47,49 @@ static async Task RoundTrip(string root, string path, bool folder)
     Console.WriteLine(folder ? "Ordner mit Inhalt wiederhergestellt." : "Datei wiederhergestellt.");
 }
 
+static async Task SimilarNames(string root, bool folder, bool permanent, bool marked)
+{
+    var scenario = $"{(folder ? "Ordner" : "Datei")} {(permanent ? "endgültig" : "Papierkorb")} {(marked ? "mit" : "ohne")} U+200E";
+    var parent = Directory.CreateDirectory(Path.Join(root, scenario)).FullName;
+    var plain = Path.Join(parent, "Bericht.pdf");
+    var withMark = Path.Join(parent, "Bericht\u200E.pdf");
+    var selected = marked ? withMark : plain;
+    var other = marked ? plain : withMark;
+    string FileIn(string path) => folder ? Path.Join(path, "Inhalt") : path;
+    foreach (var path in new[] { plain, withMark })
+    {
+        if (folder) Directory.CreateDirectory(path);
+        File.WriteAllText(FileIn(path), path == plain ? "ABC" : "XYZ");
+    }
+
+    void CheckOriginal(string path)
+    {
+        Check(File.ReadAllText(FileIn(path)) == (path == plain ? "ABC" : "XYZ"), scenario);
+        if (folder) Check(Directory.GetFileSystemEntries(path).Single() == FileIn(path), scenario);
+    }
+
+    var target = permanent ? await RecycleTarget.PreparePermanentAsync(root, selected, folder)
+                           : await RecycleTarget.PrepareAsync(root, selected, folder);
+    if (permanent) Check(target.FileCount == 1 && target.Bytes == 3, scenario);
+    try
+    {
+        await (permanent ? target.DeletePermanentlyAsync() : target.MoveAsync()).WaitAsync(TimeSpan.FromSeconds(15));
+        Check(Directory.GetFileSystemEntries(parent).Single() == other, scenario);
+        CheckOriginal(other);
+    }
+    finally
+    {
+        if (!permanent && !Path.Exists(selected)) await RecycleRestore.RestoreAsync(selected);
+    }
+    if (!permanent)
+    {
+        Check(Directory.GetFileSystemEntries(parent).Length == 2, scenario);
+        CheckOriginal(selected);
+        CheckOriginal(other);
+    }
+    Console.WriteLine(scenario + " geprüft.");
+}
+
 static async Task Boundaries(string root)
 {
     var volume = Path.GetPathRoot(root)!;
@@ -118,6 +161,10 @@ static async Task Boundaries(string root)
 var root = Directory.CreateTempSubdirectory($"Platzblick Papierkorb {Guid.NewGuid():N} ").FullName;
 try
 {
+    foreach (bool folder in new[] { false, true })
+    foreach (bool permanent in new[] { false, true })
+    foreach (bool marked in new[] { false, true })
+        await SimilarNames(root, folder, permanent, marked);
     await PermanentTests.Run(root);
     await Boundaries(root);
     var file = Path.Join(root, "Prüfung 你好.txt");

@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.IO;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using Platzblick;
@@ -8,8 +9,117 @@ using static Platzblick.TextExtension;
 
 static partial class Program
 {
+    static void HiddenLabels()
+    {
+        foreach (var name in new[] { "Foto ÄÖÜß.jpg", "Cafe\u0301", "👩🏽‍💻", "👩‍❤️‍👩", "می\u200Cروم", "תמונות (21)", "تقرير.pdf", "Bericht[U+200E].pdf" })
+        {
+            string label = Display.FileLabel(name, out bool hidden);
+            Check(!hidden && label.Replace("\u200E", "") == name, "Keine Warnung für " + name);
+        }
+        foreach (char c in "\u00AD\u061C\u180E\u200B\u200C\u200D\u200E\u200F\u2028\u2029\u202A\u202B\u202C\u202D\u202E" +
+            "\u2060\u2061\u2062\u2063\u2064\u2066\u2067\u2068\u2069\u206A\u206B\u206C\u206D\u206E\u206F\uFEFF")
+        {
+            string token = $"<U+{(int)c:X4}>";
+            string name = $"{c}Bericht{c}.pdf{c}";
+            string label = Display.FileLabel(name, out bool hidden);
+            Check(hidden && label.Replace("\u200E", "") == $"{token}Bericht{token}.pdf{token}",
+                "Markierung am Anfang, vor der Endung und am Ende " + token);
+        }
+        Check(Display.FileLabel("a\u202Eb\u202C.pdf") == "a<U+202E>b<U+202C>.pdf", "Endung sichtbar");
+        Check(Display.FileLabel(@"\\host\صور" + "\u200F" + @"\Büro\Datei").Replace("\u200E", "") ==
+            @"\\host\صور<U+200F>\Büro\Datei", "Richtungszeichen im UNC-Ordner");
+    }
+
+    static async Task HiddenNames(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Berichte")).FullName;
+        var plain = Path.Join(root, "Bericht.pdf");
+        var marked = Path.Join(root, "Bericht\u200E.pdf");
+        const string shown = "Bericht<U+200E>.pdf";
+        File.WriteAllBytes(plain, [1, 2, 3]);
+        File.WriteAllBytes(marked, [4, 5, 6]);
+        string? copied = null;
+        var launched = new TaskCompletionSource<ProcessStartInfo>();
+        var profile = Path.Join(temp, "hidden.txt");
+        var w = new MainWindow(root, Prepared(profile), profile)
+        {
+            ShowActivated = false,
+            SetClipboardText = path => copied = path,
+            Launch = info => launched.TrySetResult(info)
+        };
+        w.Show();
+        var rows = w.Rows;
+        Row Entry(string path) => rows.Items.Cast<Row>().Single(r => r.FullPath == path);
+        MenuItem Command(string path, string key)
+        {
+            rows.SelectedItem = Entry(path);
+            Check(w.PrepareRowMenu(), "Kontextmenü");
+            return rows.ContextMenu!.Items.OfType<MenuItem>().Single(i => Equals(i.Header, T(key)));
+        }
+        try
+        {
+            await Until(() => w.Current?.Watching == true && rows.Items.Count == 2, "Zwei gleich große Originale");
+            string? Title(string path) => Child<TextBlock>(rows.ItemContainerGenerator.ContainerFromItem(Entry(path)), "FileName")?.Text;
+            Check(Title(plain) == "Bericht.pdf" && Title(marked) == shown, "Eindeutige Zeilen");
+            Snapshot(w, "HiddenNames");
+            Choose(Command(marked, "Copy"));
+            Check(copied == marked && w.Status.Text == T("Copied"), "Originalpfad mit U+200E kopiert");
+            Choose(Command(marked, "Go"));
+            Check((await launched.Task.WaitAsync(Limit)).Arguments == $"/select,\"{marked}\"", "Explorer erhält U+200E");
+            Choose(Command(marked, "BookmarkAdd"));
+            Press(w.BookmarkButton);
+            await Until(() => w.BookmarkRows.Items.Count == 1, "Markiertes Ziel merken");
+            var bookmark = (BookmarkRow)w.BookmarkRows.Items[0];
+            Check(bookmark.Target.Path == marked && new BookmarkText().Convert(bookmark, typeof(string), "name", Display.Culture).Equals(shown),
+                "Originalziel und Anzeige in der Merkliste");
+            Press(w.BookmarkBack);
+            await Until(() => rows.IsVisible && rows.Items.Count == 2, "Zurück zu den Berichten");
+            Press(w.Largest);
+            await Until(() => rows.Tag is "Largest" && rows.Items.Count == 2, "Beide Dateien in größten Dateien");
+            var large = (ListBoxItem)rows.ItemContainerGenerator.ContainerFromItem(Entry(marked));
+            Check(AutomationProperties.GetName(large) == Path.Join(root, shown), "Zugänglicher Pfad mit Markierung");
+            Press(w.FileBack);
+            await Until(() => rows.Tag is "" && rows.Items.Count == 2, "Zurück zum Baum");
+            w.Search.Text = "Bericht";
+            await Until(() => rows.Tag is "Search" && rows.Items.Count == 2, "Suche nach beiden Originalen");
+            Check(Title(plain) != Title(marked) && Title(marked) == shown, "Unterscheidbare Suchergebnisse");
+            foreach (var key in new[] { "RecycleMenu", "PermanentMenu" })
+            {
+                foreach (var path in new[] { marked, plain })
+                {
+                    bool hidden = path == marked;
+                    Choose(Command(path, key));
+                    await Until(() => w.ConfirmRecycle.IsEnabled, "Vorschau " + key);
+                    Check(w.RecycleCaption.Text.Contains(hidden ? shown : "Bericht.pdf") &&
+                        w.RecyclePath.Text == (hidden ? Path.Join(root, shown) : plain), "Ziel in Titel und Pfad");
+                    Check(w.HiddenPathHint.IsVisible == hidden &&
+                        AutomationProperties.GetHelpText(w.CancelRecycle) == (hidden ? T("HiddenPath") : ""),
+                        "Warnung nur für das markierte Original");
+                    if (hidden) Snapshot(w.ActionCard, "Hidden-" + key, 1.5);
+                    CheckCancellation(w, key == "RecycleMenu" ? Key.Space : Key.Enter);
+                    Check(File.ReadAllBytes(plain).SequenceEqual(new byte[] { 1, 2, 3 }) &&
+                        File.ReadAllBytes(marked).SequenceEqual(new byte[] { 4, 5, 6 }), "Abbruch erhält beide Originale");
+                }
+            }
+            Choose(Command(marked, "PermanentMenu"));
+            await Until(() => w.ConfirmRecycle.IsEnabled, "Freigabe für markiertes Ziel");
+            rows.SelectedItem = Entry(plain);
+            Check(!w.RecyclePanel.IsVisible, "Wechsel zum unmarkierten Original verwirft Freigabe");
+            Choose(Command(marked, "PermanentMenu"));
+            await Until(() => w.ConfirmRecycle.IsEnabled, "Markiertes Ziel erneut gewählt");
+            Press(w.ConfirmRecycle);
+            await Until(() => !w.RecyclePanel.IsVisible && w.Status.Text == T("Deleted")  , "Bestätigung der endgültigen Löschung");
+            await Until(() => w.Current?.Root.Bytes == 3 && rows.Items.Count == 1, "Neue Summe nach Entfernen des markierten Ziels");
+            Check(!File.Exists(marked) && Entry(plain).Bytes == 3 && File.ReadAllBytes(plain).SequenceEqual(new byte[] { 1, 2, 3 }),
+                "Das unmarkierte Original bleibt erhalten");
+        }
+        finally { w.Close(); await w.Saving; }
+    }
+
     static async Task MixedPaths(string temp)
     {
+        HiddenLabels();
+        await HiddenNames(temp);
         const string plain = @"D:\Büro (2026)\案件\Foto-42.png";
         Check(ReferenceEquals(Display.FileLabel(plain), plain), "Unveränderte Pfade ohne Zusatzallokation");
         const string unc = @"\\host\ملفات\תמונות\דוח (21)\2026.pdf";
@@ -98,7 +208,7 @@ static partial class Program
             {
                 Choose(Command(key));
                 await Until(() => w.ConfirmRecycle.IsEnabled, "Bestätigung");
-                Check(w.RecycleCaption.Text.Contains(Display.FileLabel(name)) &&
+                Check(!w.HiddenPathHint.IsVisible && w.RecycleCaption.Text.Contains(Display.FileLabel(name)) &&
                     w.RecyclePath.Text == Display.FileLabel(file), "Anzeige der zu löschenden Originaldatei");
                 CheckCancellation(w, key == "RecycleMenu" ? Key.Space : Key.Enter);
                 Check(File.ReadAllBytes(file).SequenceEqual(new byte[] { 1, 2, 3 }), "Abbruch erhält Original");
@@ -110,8 +220,8 @@ static partial class Program
             Choose(Command("PermanentMenu"));
             await Until(() => w.ConfirmRecycle.IsEnabled, "Richtiges Ziel erneut prüfen");
             Press(w.ConfirmRecycle);
-            await Until(() => !w.RecyclePanel.IsVisible && w.Status.Text == T("Deleted") &&
-                w.Current?.Root.Bytes == 1 && rows.Items.Count == 1, "Löschung mit live aktualisierter Summe");
+            await Until(() => !w.RecyclePanel.IsVisible && w.Status.Text == T("Deleted")  , "Bestätigung der endgültigen Löschung");
+            await Until(() => w.Current?.Root.Bytes == 1 && rows.Items.Count == 1, "Löschung mit live aktualisierter Summe");
             Check(!File.Exists(file) && File.ReadAllBytes(other).SequenceEqual(new byte[] { 4 }) &&
                 ((Row)rows.Items[0]).FullPath == other, "Datei mit vorhandenen Richtungsmarken erhalten");
             Press(w.Up);

@@ -1,5 +1,45 @@
 [
   {
+    "version": "0.23.1",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Ähnlich aussehende Dateinamen unterscheiden",
+      "en": "Tell similar file names apart",
+      "fr": "Distinguer les noms de fichiers semblables",
+      "es": "Distinguir nombres de archivo similares",
+      "pt": "Distinguir nomes de arquivos parecidos"
+    },
+    "summary": {
+      "de": "Platzblick macht unsichtbare Richtungszeichen in Namen und Pfaden sichtbar.",
+      "en": "Platzblick reveals hidden text direction marks in names and paths.",
+      "fr": "Platzblick signale les marques de direction invisibles dans les noms et les chemins.",
+      "es": "Platzblick muestra las marcas de dirección invisibles en los nombres y las rutas.",
+      "pt": "O Platzblick mostra marcas de direção invisíveis nos nomes e caminhos."
+    },
+    "changes": [
+      {
+        "id": "visible-direction-marks",
+        "category": "view",
+        "de": "Im Baum und in der Suche stehen Codes wie U+200E an der Stelle eines unsichtbaren Zeichens. Beim Kopieren bleibt der Originalpfad erhalten.",
+        "en": "The tree and search results show codes like U+200E where a hidden character occurs. Copying a path preserves the original text.",
+        "fr": "Dans l’arborescence et les résultats de recherche, un code comme U+200E indique la position d’un caractère invisible. La copie conserve le chemin original.",
+        "es": "En el árbol y en los resultados de búsqueda, un código como U+200E indica dónde hay un carácter invisible. Al copiar la ruta se conserva el texto original.",
+        "pt": "Na árvore e nos resultados da pesquisa, um código como U+200E indica onde há um caractere invisível. Ao copiar o caminho, o texto original é mantido."
+      },
+      {
+        "id": "hidden-path-preview",
+        "category": "files",
+        "de": "Beim Verschieben in den Papierkorb und beim endgültigen Löschen weist Platzblick auf solche Zeichen im gesamten Pfad hin.",
+        "en": "Before moving an item to the Recycle Bin or deleting it permanently, Platzblick warns about these characters anywhere in the path.",
+        "fr": "Avant la mise à la Corbeille ou la suppression définitive, Platzblick vous avertit si le chemin contient de tels caractères.",
+        "es": "Antes de mover un elemento a la Papelera o de eliminarlo definitivamente, Platzblick avisa si la ruta contiene estos caracteres.",
+        "pt": "Antes de mover um item para a Lixeira ou excluí-lo para sempre, o Platzblick avisa se o caminho contém esses caracteres."
+      }
+    ],
+    "reviewed": "7448dfac64829b7033d075f114badde04abc7fc81f6cdebfc696d4a3674e4dbb"
+  },
+  {
     "version": "0.23.0",
     "date": "2026-12-30",
     "status": "release",

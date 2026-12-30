@@ -65,25 +65,61 @@ public class Display : IValueConverter
         });
     }
 
-    // An neutralen Zeichen kann WPF benachbarte RTL-Ordner zusammenziehen.
-    // Richtungsmarken gehören nur in die Anzeige, nie in Pfade für Dateiaktionen.
-    internal static string FileLabel(string text)
+    // Nur Originalzeichen prüfen. Die für die Leserichtung ergänzten Marken sind kein Teil des Dateinamens.
+    static readonly System.Buffers.SearchValues<char> Hidden = System.Buffers.SearchValues.Create(
+        "\u00AD\u061C\u180E\u200B\u200C\u200D\u200E\u200F\u2028\u2029\u202A\u202B\u202C\u202D\u202E" +
+        "\u2060\u2061\u2062\u2063\u2064\u2066\u2067\u2068\u2069\u206A\u206B\u206C\u206D\u206E\u206F\uFEFF");
+
+    internal static string FileLabel(string text) => FileLabel(text, out _);
+
+    internal static string FileLabel(string text, out bool hasHidden)
     {
+        hasHidden = false;
         var chars = text.AsSpan();
-        if (!chars.ContainsAnyInRange('\u0590', '\u08FF') &&
-            !chars.ContainsAnyInRange('\uFB1D', '\uFEFC')) return text;
+        if (System.Text.Ascii.IsValid(chars)) return text;
+
+        bool rtl = HasRtl(chars);
+        if (!rtl && !chars.ContainsAny(Hidden)) return text;
 
         const char leftToRight = '\u200E';
         var label = new System.Text.StringBuilder(text.Length);
-        foreach (char c in text)
+        for (int i = 0; i < text.Length; i++)
         {
+            char c = text[i];
+            if (Hidden.Contains(c) && !IsJoining(text, i))
+            {
+                // In Windows-Dateinamen sind < und > nicht zulässig. Die Markierung ist damit eindeutig.
+                if (rtl) label.Append(leftToRight);
+                label.Append($"<U+{(int)c:X4}>");
+                if (rtl) label.Append(leftToRight);
+                hasHidden = true;
+                continue;
+            }
+
+            // An neutralen Zeichen kann WPF benachbarte RTL-Ordner zusammenziehen.
             bool separator = c is '\\' or '/' or '.' or '-';
-            if (separator || c is '(' or '[') label.Append(leftToRight);
+            if (rtl && (separator || c is '(' or '[')) label.Append(leftToRight);
             label.Append(c);
-            if (separator || c is ')' or ']') label.Append(leftToRight);
+            if (rtl && (separator || c is ')' or ']')) label.Append(leftToRight);
         }
         return label.ToString();
     }
+
+    static bool HasRtl(ReadOnlySpan<char> text)
+    {
+        foreach (char c in text)
+            if (c is >= '\u0590' and <= '\u08FF' or >= '\uFB1D' and <= '\uFEFC') return true;
+        return false;
+    }
+
+    // Verbindungszeichen innerhalb von Schriften wie Persisch und von Emoji-Folgen beibehalten.
+    static bool IsJoining(string text, int i) =>
+        text[i] is '\u200C' or '\u200D' && i > 0 && i + 1 < text.Length &&
+        CanJoin(text[i - 1]) && CanJoin(text[i + 1]);
+
+    static bool CanJoin(char c) =>
+        char.IsSurrogate(c) || c is '\uFE0F' or (>= '\u2300' and <= '\u27FF') ||
+        c >= '\u0590' && (char.IsLetter(c) || char.GetUnicodeCategory(c) == UnicodeCategory.NonSpacingMark);
 
     internal static string Files(long count) => count switch
     {
