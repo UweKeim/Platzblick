@@ -37,10 +37,14 @@ public partial class MainWindow
         menu.Resources[MenuItem.SeparatorStyleKey] = FindResource("MenuSeparator");
         menu.Placement = PlacementMode.Custom;
         menu.CustomPopupPlacementCallback = (popup, button, _) =>
-        [
-            new(new Point(button.Width - popup.Width, button.Height + 4), PopupPrimaryAxis.Horizontal),
-            new(new Point(button.Width - popup.Width, -popup.Height - 4), PopupPrimaryAxis.Horizontal)
-        ];
+        {
+            // Bei RTL liegt der Ursprung am rechten Rand der Schaltfläche.
+            double x = FlowDirection == FlowDirection.RightToLeft ? -button.Width : button.Width - popup.Width;
+            return [
+                new(new Point(x, button.Height + 4), PopupPrimaryAxis.Horizontal),
+                new(new Point(x, -popup.Height - 4), PopupPrimaryAxis.Horizontal)
+            ];
+        };
         AddItem(menu, T("NewWindow"), NewWindow, icon: "\uE78B", shortcut: T("NewWindowKey")).IsEnabled = !launching && !installing;
         AddItem(menu, T(Elevated ? "Elevated" : "OpenAdmin"), OpenElevated, icon: "\uEA18").IsEnabled = !Elevated && !launching && !installing;
         menu.Items.Add(new Separator());
@@ -214,7 +218,7 @@ public partial class MainWindow
         {
             RequestView();
             if (inspecting) RenderSkipped(frame.Skipped);
-            if (current) Notify(T("FolderMissing", Path.GetFileName(path)), true);
+            if (current) Notify(T("FolderMissing", Display.FileLabel(Path.GetFileName(path))), true);
             return;
         }
         ClearMap();

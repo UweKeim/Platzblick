@@ -7,6 +7,14 @@
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
     </Style>
+    <Style x:Key="DirectionGlyph" TargetType="TextBlock" BasedOn="{StaticResource Glyph}">
+        <Style.Triggers>
+            <Trigger Property="FlowDirection" Value="RightToLeft">
+                <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                <Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="-1"/></Setter.Value></Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
     <Style TargetType="Button">
         <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
         <Setter Property="Background" Value="Transparent"/>
@@ -108,7 +116,7 @@
                     <Border x:Name="B" Background="Transparent" Padding="13,8" CornerRadius="4">
                         <DockPanel>
                             <ContentPresenter DockPanel.Dock="Left" ContentSource="Icon" VerticalAlignment="Center"/>
-                            <TextBlock DockPanel.Dock="Right" Text="{TemplateBinding InputGestureText}" Margin="20,0,0,0"
+                            <TextBlock DockPanel.Dock="Right" FlowDirection="LeftToRight" Text="{TemplateBinding InputGestureText}" Margin="20,0,0,0"
                                        HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
                             <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
                         </DockPanel>

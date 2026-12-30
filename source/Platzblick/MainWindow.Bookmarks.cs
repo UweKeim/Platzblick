@@ -32,7 +32,7 @@ public partial class MainWindow
         if (add) bookmarks.Add(item);
         else bookmarks.Remove(item);
         RefreshBookmarkButton();
-        Notify(T(add ? "BookmarkAdded" : "BookmarkRemoved", row.Name));
+        Notify(T(add ? "BookmarkAdded" : "BookmarkRemoved", Display.FileLabel(row.Name)));
     }
 
     void RefreshBookmarkButton()
@@ -122,7 +122,7 @@ public partial class MainWindow
         BookmarkTotal.Text = "…";
         BookmarkInfo.Text = T("Busy");
         UpdateBookmarkActions();
-        Notify(T("BookmarkRemoved", Path.GetFileName(row.Target.Path)));
+        Notify(T("BookmarkRemoved", Display.FileLabel(Path.GetFileName(row.Target.Path))));
         if (bookmarks.Count == 0) BookmarkBack.Focus();
         else BookmarkRows.Focus();
         RequestView();
@@ -153,14 +153,14 @@ public sealed class BookmarkText : IValueConverter
     {
         if (value is not BookmarkRow row) return DependencyProperty.UnsetValue;
         var path = row.Target.Path;
-        if (parameter is "name") return Path.GetFileName(path);
-        if (parameter is "parent") return Path.GetDirectoryName(path) ?? "";
+        if (parameter is "name") return Display.FileLabel(Path.GetFileName(path));
+        if (parameter is "parent") return Display.FileLabel(Path.GetDirectoryName(path) ?? "");
         var size = row.Bytes is long bytes ? Display.Size(bytes) : "—";
         if (parameter is "size") return size;
         string state = row.Bytes == null ? T("BookmarkMissing") :
             row.Incomplete ? T("BookmarkIncomplete") : row.IncludedInParent ? T("BookmarkIncluded") : "";
         if (row.Incomplete && row.IncludedInParent) state += " · " + T("BookmarkIncluded");
-        return parameter is "state" ? state : $"{path}\n{size} {state}".TrimEnd();
+        return parameter is "state" ? state : $"{Display.FileLabel(path)}\n{size} {state}".TrimEnd();
     }
 
     public object ConvertBack(object value, Type type, object parameter, CultureInfo culture) => throw new NotSupportedException();

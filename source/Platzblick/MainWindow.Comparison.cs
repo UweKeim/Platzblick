@@ -24,7 +24,7 @@ public partial class MainWindow
             draft != null || resizing != null || RecyclePanel.IsVisible) return;
         previousList ??= new(Search.Text, Rows.SelectedItem as Row, scroll?.VerticalOffset ?? 0);
         comparison = new(++nextComparison, scope);
-        ComparePath.Text = scope;
+        ComparePath.Text = Display.FileLabel(scope);
         Browser.Visibility = Visibility.Hidden;
         Comparison.Visibility = Visibility.Visible;
         selection = null;
@@ -120,7 +120,7 @@ public sealed class ChangeText : IValueConverter
     public object Convert(object value, Type type, object parameter, CultureInfo culture)
     {
         if (value is not ChangeRow row) return DependencyProperty.UnsetValue;
-        string name = row.IsFiles ? T("CompareFiles") : row.Name;
+        string name = row.IsFiles ? T("CompareFiles") : Display.FileLabel(row.Name);
         return parameter switch
         {
             "name" => name,

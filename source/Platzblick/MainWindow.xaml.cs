@@ -51,11 +51,11 @@ public partial class MainWindow : Window
     SearchKind searchKind;
     string? filterError;
 
-    internal MainWindow(string start, IUpdateClient? client, string? settings = null)
+    internal MainWindow(string start, IUpdateClient? client, string? settings = null, Task<Preferences>? profile = null)
     {
         updateClient = client;
         settingsFile = settings ?? Preferences.DefaultFile(client != null);
-        var loading = Task.Run(() => Preferences.Read(settingsFile));
+        var loading = profile ?? Task.Run(() => Preferences.Read(settingsFile));
         var startup = Task.Run(ReadStartupSettings);
         InitializeComponent();
         AddLanguageOptions();
@@ -158,7 +158,7 @@ public partial class MainWindow : Window
         Search.IsEnabled = true;
         Up.Visibility = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(path)) is { Length: > 0 }
             ? Visibility.Visible : Visibility.Collapsed;
-        Location.Text = path;
+        Location.Text = Display.FileLabel(path);
         Free.Text = "";
         nextDriveCheck = 0;
         Bytes.Text = "…";
@@ -282,7 +282,7 @@ public partial class MainWindow : Window
         bool showNotice = noticeUntil > Environment.TickCount64;
         string text = jump != null || reveal != null ? T("Locating") :
             updating != null ? T(updating) : showNotice ? notice :
-            folderRefresh != null ? T("RefreshingFolder", Path.GetFileName(folderRefresh.Scope)) : T(message);
+            folderRefresh != null ? T("RefreshingFolder", Display.FileLabel(Path.GetFileName(folderRefresh.Scope))) : T(message);
         if (Status.Text != text)
         {
             Status.Text = text;
@@ -347,7 +347,7 @@ public partial class MainWindow : Window
         else if (!elapsed.IsRunning) elapsed.Start();
         bool loading = snapshot.Scanning && !stopped;
         if ((loading ? "\uE71A" : "\uE72C") != RestartIcon.Text) SetRunning(loading);
-        Location.Text = snapshot.Root.Name;
+        Location.Text = Display.FileLabel(snapshot.Root.Name);
         Largest.IsEnabled = scan != null && snapshot.Error == null;
         Map.IsEnabled = Types.IsEnabled = Largest.IsEnabled && !installing;
         if (folderRefresh is { } active)
@@ -357,7 +357,7 @@ public partial class MainWindow : Window
             else if (snapshot.Refresh is { } result && result.Id == active.Id)
             {
                 folderRefresh = null;
-                Notify(T("Folder" + result.Status, Path.GetFileName(active.Scope)), result.Status != RefreshStatus.Complete);
+                Notify(T("Folder" + result.Status, Display.FileLabel(Path.GetFileName(active.Scope))), result.Status != RefreshStatus.Complete);
             }
         }
         Compare.IsEnabled = LiveReady;
@@ -463,7 +463,7 @@ public partial class MainWindow : Window
                         Rows.ScrollIntoView(Rows.SelectedItem);
                 });
             }
-            else Notify(T("FolderMissing", Path.GetFileName(path)), true);
+            else Notify(T("FolderMissing", Display.FileLabel(Path.GetFileName(path))), true);
         }
         else if (opening && Rows.SelectedIndex >= 0 && Rows.Items[Rows.SelectedIndex] is Row { Expanded: true })
         {
@@ -566,7 +566,7 @@ public partial class MainWindow : Window
         fileFilter = filter;
         filterError = null;
         bool files = filter != null;
-        FileScope.Text = filter?.Scope ?? "";
+        FileScope.Text = Display.FileLabel(filter?.Scope ?? "");
         FileExtensionLabel.Visibility = FileExtension.Visibility = filter?.ExactExtension == null ? Visibility.Visible : Visibility.Collapsed;
         UpdateFileHeading();
         Summary.Visibility = ColumnHeader.Visibility = files ? Visibility.Collapsed : Visibility.Visible;
@@ -817,11 +817,13 @@ public partial class MainWindow : Window
             e.Handled = true;
             return;
         }
+        var (back, forward) = Rows.FlowDirection == FlowDirection.RightToLeft
+            ? (Key.Right, Key.Left) : (Key.Left, Key.Right);
         if (row.Page is { } page)
         {
             if (e.OriginalSource is Button) return;
-            if (e.Key == Key.Left) ChangePage(page, "1");
-            else if (e.Key is Key.Right or Key.Enter or Key.Space) ChangePage(page, "2");
+            if (e.Key == back) ChangePage(page, "1");
+            else if (e.Key == forward || e.Key is Key.Enter or Key.Space) ChangePage(page, "2");
             else return;
             e.Handled = true;
             return;
@@ -835,8 +837,8 @@ public partial class MainWindow : Window
             else if (row.IsFolder && Search.Text.Trim() != "") Start(row.FullPath);
             else OpenInExplorer(row);
         }
-        else if (e.Key == Key.Left && row.Expanded || e.Key == Key.Right && !row.Expanded) Toggle(row);
-        else if (e.Key == Key.Left && row.Depth > 0)
+        else if (e.Key == (row.Expanded ? back : forward)) Toggle(row);
+        else if (e.Key == back && row.Depth > 0)
         {
             for (int i = Rows.SelectedIndex - 1; i >= 0; i--)
             {
@@ -932,7 +934,7 @@ public partial class MainWindow : Window
 
     void ParentClick(object sender, RoutedEventArgs e)
     {
-        if (Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(Location.Text)) is { Length: > 0 } parent)
+        if (Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(Current?.Root.Name ?? target)) is { Length: > 0 } parent)
             Start(parent);
     }
 

@@ -43,6 +43,7 @@ static partial class Program
                     await Navigation(temp);
                     await Recycling(temp);
                     await PermanentActions(temp);
+                    await MixedPaths(temp);
                     await Elevation(temp);
                     await StartupTests(temp);
                     await LanguageTests(temp);
@@ -64,6 +65,7 @@ static partial class Program
                 }
                 else if (args is ["--measure", var exe, var runs]) Environment.ExitCode = await LaunchMetrics(temp, exe, int.Parse(runs));
                 else if (args is ["--processes", var appPath]) await ProcessStarts(temp, appPath);
+                else if (args is ["--paths"]) await MixedPaths(temp);
                 else if (args is ["--menu"]) await MenuGroups(temp);
                 else if (args is ["--columns"]) await ColumnTests(temp);
                 else if (args is ["--largest-during", var reference]) await LargestDuringScan(temp, reference);

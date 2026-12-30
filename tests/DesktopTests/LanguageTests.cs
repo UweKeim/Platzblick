@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Resources;
 using System.Text.Json;
+using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -12,22 +13,55 @@ using Platzblick.Core;
 
 static partial class Program
 {
+    static void CheckButtonLabels(MainWindow w)
+    {
+        void Label(Button button, TextBlock label, string key, string? name = null)
+        {
+            string context = $"{Display.Language.Code} · {button.Name} · {w.ActualWidth:F0} · {w.Scale.ScaleX:P0}";
+            Check(button.IsVisible && button.ActualWidth > 0 && button.ActualHeight > 0 &&
+                AutomationProperties.GetName(button) == TextExtension.T(name ?? key),
+                "Schaltfläche mit zugänglichem Namen " + context);
+            if (!label.IsVisible)
+            {
+                Check(w.ActualWidth / w.Scale.ScaleX < 1050 && label.Visibility == Visibility.Collapsed,
+                    "Beschriftung trotz ausreichender Breite ausgeblendet " + context);
+                return;
+            }
+
+            // Bei englischem Erststart war der Text gesetzt, aber außerhalb der Schaltfläche angeordnet.
+            var origin = label.TranslatePoint(new(), button);
+            Check(label.Text == TextExtension.T(key) && label.ActualWidth > 0 && label.ActualHeight > 0 &&
+                origin.X >= -1 && origin.X + label.ActualWidth <= button.ActualWidth + 1 &&
+                origin.Y >= -1 && origin.Y + label.ActualHeight <= button.ActualHeight + 1,
+                "Unvollständige Beschriftung " + context);
+        }
+
+        Label(w.Drives, w.DriveLabel, "Drive", "DriveHint");
+        Label(w.Choose, w.FolderLabel, "Folder", "Choose");
+        Label(w.Largest, w.LargestLabel, "Largest");
+        Label(w.Types, w.TypesLabel, "Types");
+        Label(w.Map, w.MapLabel, "Map");
+        Label(w.Compare, w.CompareLabel, "Compare");
+        Label(w.ChooseColumns, w.ColumnLabel, "Columns", "ConfigureColumns");
+    }
+
     static async Task StartupTests(string temp)
     {
         var root = Directory.CreateDirectory(Path.Join(temp, "Fensterstart")).FullName;
         var settings = Path.Join(temp, "Fensterstart.txt");
         var client = Prepared(settings);
         Check(new Preferences(Scheme.Light, 90, UiLanguage.English).Save(settings), "Englisches Testprofil");
-        MainWindow w;
-        using (File.Open(settings + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
-        {
-            w = new MainWindow(root, client, settings) { ShowActivated = false };
-            w.Show();
-            await Until(() => w.IsLoaded, "Fenster trotz belegter Profildatei geladen");
-            Check(w.WorkerId == null && w.Current == null && w.Location.Text != root, "Kein vorzeitiger Scan beim Warten auf das Profil");
-        }
+        // Das Layout darf länger als die Wartefrist der Dateisperre dauern.
+        var delayed = new TaskCompletionSource<Preferences>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var w = new MainWindow(root, client, settings, delayed.Task) { ShowActivated = false };
+        w.Show();
+        await Until(() => w.IsLoaded, "Fenster trotz ausstehendem Profil geladen");
+        Check(!w.ReadMode.IsEnabled && w.WorkerId == null && w.Current == null && w.Location.Text != root,
+            "Kein vorzeitiger Scan beim Warten auf das Profil");
+        delayed.SetResult(Preferences.Read(settings));
         await Until(() => w.Current is { Scanning: false, Watching: true } && w.AutomaticUpdates.IsEnabled,
             "Leeres Ziel nach Freigabe des Profils");
+        CheckButtonLabels(w);
         Check(w.Rows.Items.Count == 0 && w.DriveLabel.Text == "Drive" && w.Scale.ScaleX == .9 &&
             w.EmptyMessage.Text == TextExtension.T("Empty"), "Erstes Ergebnis mit gespeichertem Profil");
         w.Close();
@@ -53,6 +87,7 @@ static partial class Program
             w.Apply(new(english ? Scheme.Light : Scheme.Dark, english ? 90 : 160,
                 english ? UiLanguage.English : UiLanguage.German));
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            CheckButtonLabels(w);
             Check(w.DriveLabel.Text == (english ? "Drive" : "Laufwerk") &&
                 AutomationProperties.GetName(w.Hamburger) == (english ? "Menu" : "Menü") &&
                 w.Resources.MergedDictionaries.Count == resources && w.WorkerId == worker &&
@@ -233,11 +268,15 @@ static partial class Program
         window.Height = 510;
         window.Apply(new(Scheme.Light, 160, UiLanguage.English));
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        CheckButtonLabels(window);
+        Check(!window.FolderLabel.IsVisible && !window.LargestLabel.IsVisible && !window.ColumnLabel.IsVisible,
+            "Schmales Fenster bei 160 % zeigt Symbole");
         Snapshot(window, "EnglishNarrow", 2);
         window.Close();
 
         window = Open(Path.Join(root, "Missing"), settings);
         await Until(() => window.Status.Text.StartsWith("Folder unavailable") && window.EmptyMessage.Text == "Could not read the folder.", "Neustart Englisch");
+        CheckButtonLabels(window);
         Check(window.EmptyMessage.ToolTip?.ToString() == window.Status.Text, "Fehlerhinweis");
         window.Start(path);
         await Until(() => window.Status.Text == "Choose a folder or drive.", "Datei als Scanziel");
@@ -253,8 +292,9 @@ static partial class Program
         try
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-GB");
-            window = Open(root, settings);
+            window = Open(root, Path.Join(temp, "EnglishFirstRun.txt"));
             await Until(() => window.Count.Text == "1 file" && window.Current?.Watching == true, "Windows-Vorgabe Englisch");
+            CheckButtonLabels(window);
             Choose(MenuCommand(window, "Settings"));
             Press(LanguageButton(window, UiLanguage.German));
             Check(window.PageTitle.Text == "Einstellungen", "Deutsch auf englischem System");
@@ -297,6 +337,7 @@ static partial class Program
         var root = Directory.CreateDirectory(Path.Join(temp, "Empty")).FullName;
         var window = Open(root, settings);
         await Until(() => window.Current?.Watching == true, "Start ohne französische Sprachdatei");
+        CheckButtonLabels(window);
         Choose(MenuCommand(window, "Settings"));
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         var english = expected == "en";
@@ -320,6 +361,7 @@ static partial class Program
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("fr-CA");
             var window = Open(root, settings);
             await Until(() => window.Current?.Watching == true && window.Count.Text == "0 fichier", "Französisch, leerer Ordner");
+            CheckButtonLabels(window);
             Check(Display.Size(1) == "1 octet" && Display.Size(1024 * 1024) == "1,0 Mo" &&
                 Display.Files(1234) == 1234.ToString("N0", Display.Culture) + " fichiers", "Einheiten und Zahlen");
             File.WriteAllBytes(path, new byte[1536]);
@@ -365,6 +407,7 @@ static partial class Program
             window.Height = 510;
             window.Apply(new(Scheme.Dark, 160, UiLanguage.French));
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            CheckButtonLabels(window);
             Snapshot(window, "FrenchNarrow", 2);
             Choose(MenuCommand(window, "Settings"));
             Press(window.SystemLanguage);
@@ -504,8 +547,10 @@ static partial class Program
         {
             var other = Path.Join(temp, "AnderesProfil.txt");
             var waiting = Task.Run(() => dark.Save(file));
+            var blocked = Task.Run(() => Preferences.Read(file));
             Check(dark.Save(other) && Preferences.Read(other) == dark, "Unabhängiges Profil trotz Sperre speichern");
             Check(!await waiting, "Belegte Schreibsperre begrenzt abwarten");
+            Check(await blocked == new Preferences(ReadOnly: true), "Lesemodus nach Ablauf der Sperrfrist");
         }
         Check(Preferences.Read(file) == light && dark.Save(file) && Preferences.Read(file) == dark,
             "Nach Freigabe der Schreibsperre erneut speichern");

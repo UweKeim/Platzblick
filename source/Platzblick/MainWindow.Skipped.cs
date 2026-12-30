@@ -116,10 +116,11 @@ public sealed class SkippedText : IValueConverter
         var count = row.Count.ToString("N0", Display.Culture);
         return parameter switch
         {
-            "folder" => Path.GetFileName(row.Path) is { Length: > 0 } name ? name : row.Path,
+            "folder" => Display.FileLabel(Path.GetFileName(row.Path) is { Length: > 0 } name ? name : row.Path),
+            "path" => Display.FileLabel(row.Path),
             "reason" => reason,
             "count" => count,
-            _ => $"{row.Path}\n{reason} · {count}"
+            _ => $"{Display.FileLabel(row.Path)}\n{reason} · {count}"
         };
     }
 

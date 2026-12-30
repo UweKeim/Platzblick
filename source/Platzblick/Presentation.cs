@@ -65,6 +65,26 @@ public class Display : IValueConverter
         });
     }
 
+    // An neutralen Zeichen kann WPF benachbarte RTL-Ordner zusammenziehen.
+    // Richtungsmarken gehören nur in die Anzeige, nie in Pfade für Dateiaktionen.
+    internal static string FileLabel(string text)
+    {
+        var chars = text.AsSpan();
+        if (!chars.ContainsAnyInRange('\u0590', '\u08FF') &&
+            !chars.ContainsAnyInRange('\uFB1D', '\uFEFC')) return text;
+
+        const char leftToRight = '\u200E';
+        var label = new System.Text.StringBuilder(text.Length);
+        foreach (char c in text)
+        {
+            bool separator = c is '\\' or '/' or '.' or '-';
+            if (separator || c is '(' or '[') label.Append(leftToRight);
+            label.Append(c);
+            if (separator || c is ')' or ']') label.Append(leftToRight);
+        }
+        return label.ToString();
+    }
+
     internal static string Files(long count) => count switch
     {
         0 => TextExtension.T("ZeroFile"),
@@ -95,8 +115,8 @@ public class Display : IValueConverter
             "pageIndent" => new Thickness(6 + Math.Min(3, row.Depth) * 9, 0, 0, 0),
             "indent" => new Thickness(6 + Math.Min(8, row.Depth) * 18, 0, 0, 0),
             "toggle" => row.Expanded ? "\uE70D" : "\uE76C",
-            "pagePath" when row.Page is { } page => page.Parent.TrimStart('\0'),
-            "name" or "path" or "range" when row.IsGroup => $"{row.FileCount.ToString("N0", Culture)} {row.Name}",
+            "pagePath" when row.Page is { } page => FileLabel(page.Parent.TrimStart('\0')),
+            "name" or "path" or "range" when row.IsGroup => $"{row.FileCount.ToString("N0", Culture)} {FileLabel(row.Name)}",
             "range" when row.Page is { } p => TextExtension.T(p.FilesOnly ? "FileRange" : "EntryRange", p.Offset + 1, p.End, p.Total),
             "others" when row.Page is { } p => TextExtension.T("Others", p.Total - (p.End - p.Offset), Size(p.OtherBytes)),
             "band" => Band(row.Fraction),
@@ -104,9 +124,9 @@ public class Display : IValueConverter
             "files" => row.IsFolder || row.IsGroup ? row.FileCount.ToString("N0", Culture) : "—",
             "skipped" => row.IsFolder ? row.Skipped.ToString("N0", Culture) : "—",
             "share" => Share(row.Fraction),
-            "parent" => Path.GetDirectoryName(row.FullPath) ?? "",
-            "path" => row.FullPath + (row.Skipped > 0 ? "\n" + TextExtension.T("Ignored", row.Skipped) : ""),
-            _ => row.Name
+            "parent" => FileLabel(Path.GetDirectoryName(row.FullPath) ?? ""),
+            "path" => FileLabel(row.FullPath) + (row.Skipped > 0 ? "\n" + TextExtension.T("Ignored", row.Skipped) : ""),
+            _ => FileLabel(row.Name)
         };
     }
 

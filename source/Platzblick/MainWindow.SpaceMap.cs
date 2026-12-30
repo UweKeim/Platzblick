@@ -42,7 +42,8 @@ public partial class MainWindow
 
     void ChangeMapFolder(string path)
     {
-        mapScope = MapPath.Text = path;
+        mapScope = path;
+        MapPath.Text = Display.FileLabel(path);
         MapUp.IsEnabled = path != mapRoot;
         MapUp.Visibility = path == mapRoot ? Visibility.Collapsed : Visibility.Visible;
         RenderMap(null);
@@ -261,7 +262,7 @@ public sealed class MapText : IValueConverter
 
     internal SolidColorBrush Swatch(MapItem item) => item.IsOther ? Brushes.SlateGray :
         Colors[Math.Max(0, Array.IndexOf(Page!.Items, item)) % Colors.Length];
-    internal static string NameOf(MapItem item) => item.IsOther ? T("MapOther", item.Count) : item.Name;
+    internal static string NameOf(MapItem item) => item.IsOther ? T("MapOther", item.Count) : Display.FileLabel(item.Name);
     internal string Share(MapItem item) => Display.Share((double)item.Bytes / Page!.Bytes);
     static string Details(MapItem item) => item.IsOther ? Display.Size(item.Bytes) :
         T(item.IsFolder ? "Folder" : "MapFile") + " · " + Display.Size(item.Bytes);

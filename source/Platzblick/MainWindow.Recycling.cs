@@ -85,7 +85,7 @@ public partial class MainWindow
         ConfirmRecycle.Content = T(permanent ? "Permanent" : "Recycle");
         ConfirmRecycle.SetResourceReference(BackgroundProperty, permanent ? "Danger" : "Primary");
         ConfirmRecycle.Visibility = Visibility.Visible;
-        RecyclePath.Text = row.FullPath;
+        RecyclePath.Text = Display.FileLabel(row.FullPath);
         RecyclePanel.Visibility = Visibility.Visible;
         RenderUpdate();
         RecycleInfo.ScrollToHome();
@@ -110,7 +110,7 @@ public partial class MainWindow
             }
             var prompt = permanent ? (row.IsFolder ? "PermanentFolder" : "PermanentFile") :
                 (row.IsFolder ? "RecycleFolder" : "RecycleFile");
-            RecycleCaption.Text = T(prompt, row.Name);
+            RecycleCaption.Text = T(prompt, Display.FileLabel(row.Name));
             ConfirmRecycle.IsEnabled = true;
         }
         catch (OperationCanceledException) when (check.IsCancellationRequested) { }

@@ -68,18 +68,21 @@ static partial class Program
             List<string?> keys = ["NewWindow", admin, null, "Settings"];
             if (updates) keys.Add("CheckUpdates");
             keys.AddRange([null, "FeedbackMenu", "About", null, "Exit"]);
-            foreach (var (theme, language, zoom, screenshot) in new[]
+            foreach (var (theme, language, zoom, screenshot, rtl) in new[]
             {
-                (Scheme.Dark, UiLanguage.German, 100, "Menue-Dunkel"),
-                (Scheme.Light, UiLanguage.English, 100, "Menu-Light"),
-                (Scheme.Light, UiLanguage.French, 100, "Menu-Francais"),
-                (Scheme.Dark, UiLanguage.French, 160, "Menu-Francais-160"),
-                (Scheme.Dark, UiLanguage.German, 160, "Menue-160")
+                (Scheme.Dark, UiLanguage.German, 100, "Menue-Dunkel", false),
+                (Scheme.Light, UiLanguage.English, 100, "Menu-Light", false),
+                (Scheme.Light, UiLanguage.French, 100, "Menu-Francais", false),
+                (Scheme.Dark, UiLanguage.French, 160, "Menu-Francais-160", false),
+                (Scheme.Dark, UiLanguage.German, 160, "Menue-160", false),
+                (Scheme.Dark, UiLanguage.English, 100, "Menu-RTL", true),
+                (Scheme.Light, UiLanguage.English, 160, "Menu-RTL-160", true)
             })
             {
                 window.Width = zoom == 160 ? window.MinWidth : 1050;
                 window.Height = zoom == 160 ? window.MinHeight : 700;
                 window.Apply(new(theme, zoom, language));
+                window.FlowDirection = rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
                 await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
                 var menu = MainMenu(window);
                 await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
@@ -102,15 +105,16 @@ static partial class Program
                         brush.Color == ((SolidColorBrush)window.Resources["Line"]).Color,
                         $"Sichtbarer, themengerechter Menütrenner ({line?.ActualHeight}, {line?.Background}, {window.Resources["Line"]})");
                 }
-                Point origin = window.PointToScreen(new(0, 0));
-                Point corner = window.PointToScreen(new(window.ActualWidth, window.ActualHeight));
-                Point start = menu.PointToScreen(new(0, 0));
-                Point end = menu.PointToScreen(new(menu.ActualWidth, menu.ActualHeight));
-                Check(start.X >= origin.X - 1 && end.X <= corner.X + 1 && start.Y >= origin.Y - 1 && end.Y <= corner.Y + 1,
-                    $"Menü vollständig im Fenster bei {zoom} % ({start}–{end})");
+                static Rect ScreenBounds(FrameworkElement element) => new(element.PointToScreen(new(0, 0)),
+                    element.PointToScreen(new(element.ActualWidth, element.ActualHeight)));
+                var area = ScreenBounds(window.Body);
+                area.Inflate(2, 2);
+                Check(menu.FlowDirection == window.FlowDirection && area.Contains(ScreenBounds(menu)),
+                    $"Menü vollständig im Fenster bei {zoom} % ({window.FlowDirection}, {ScreenBounds(menu)})");
                 if (!elevated && updates) Snapshot(menu, screenshot, 1.5);
                 menu.IsOpen = false;
             }
+            window.FlowDirection = FlowDirection.LeftToRight;
             if (!elevated && updates)
             {
                 Choose(MenuCommand(window, "CheckUpdates"));
@@ -152,7 +156,27 @@ static partial class Program
         }
         Check(Display.Band(0) == "Fill" && Display.Band(.1999) == "Fill" && Display.Band(.2) == "Warm" &&
               Display.Band(.4999) == "Warm" && Display.Band(.5) == "Hot" && Display.Band(1) == "Hot", "Farbgrenzen");
+        window.FlowDirection = FlowDirection.RightToLeft;
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var arrow = (TextBlock)Find<Button>(0, "Toggle").Content;
+        Check(arrow.RenderTransform.Value.M11 < 0, "Geschlossener Winkel zeigt nach links");
+        window.Rows.SelectedIndex = 0;
+        Check(KeyDown(window.Rows, Key.Left), "RTL öffnen");
+        await Until(() => window.Rows.Items.Count == 104 && RowAt(1).Page?.Total == 201, "RTL erste Seite");
+        window.Rows.SelectedIndex = 1;
+        Check(KeyDown(window.Rows, Key.Left), "RTL weiter");
+        await Until(() => RowAt(1).Page?.Offset == 100, "RTL zweite Seite");
+        window.Rows.SelectedIndex = 1;
+        Check(KeyDown(window.Rows, Key.Right), "RTL zurück");
+        await Until(() => RowAt(1).Page?.Offset == 0, "RTL wieder am Anfang");
+        window.Rows.SelectedIndex = 2;
+        Check(KeyDown(window.Rows, Key.Right) && window.Rows.SelectedIndex == 0, "RTL zum übergeordneten Ordner");
+        Check(KeyDown(window.Rows, Key.Right), "RTL schließen");
+        await Until(() => window.Rows.Items.Count == 3 && !RowAt(0).Expanded, "RTL geschlossen");
+        window.FlowDirection = FlowDirection.LeftToRight;
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         var toggle = Find<Button>(0, "Toggle");
+        Check(((TextBlock)toggle.Content).RenderTransform.Value.M11 > 0, "Winkel wieder nach rechts");
         Check(toggle.ClickMode == ClickMode.Press, "Winkel muss beim Drücken reagieren");
         Press(toggle);
         Check(window.Status.Text.Contains("geöffnet"), "Keine Sofortantwort");

@@ -25,7 +25,7 @@ public partial class MainWindow
             draft != null || resizing != null || RecyclePanel.IsVisible) return;
         previousList ??= new(Search.Text, Rows.SelectedItem as Row, scroll?.VerticalOffset ?? 0);
         typeRequest = new(scope);
-        TypePath.Text = scope;
+        TypePath.Text = Display.FileLabel(scope);
         Browser.Visibility = Visibility.Hidden;
         TypeDetails.Visibility = Visibility.Visible;
         selection = null;
@@ -184,7 +184,7 @@ public partial class MainWindow
 
 public sealed class FileTypeText : IValueConverter
 {
-    internal static string Name(string extension) => extension == "" ? T("TypeNone") : extension;
+    internal static string Name(string extension) => extension == "" ? T("TypeNone") : Display.FileLabel(extension);
 
     public object Convert(object value, Type type, object parameter, CultureInfo culture)
     {

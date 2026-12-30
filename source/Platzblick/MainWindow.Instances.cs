@@ -66,7 +66,7 @@ public partial class MainWindow
                 StartChoice.Updating => "UpdatingHint",
                 _ => "BusyHint"
             });
-            StartupPath.Text = start;
+            StartupPath.Text = Display.FileLabel(start);
             StartupAction.Content = T(overlap ? "UseWindow" : "RetryUpdate");
             StartupSeparate.Visibility = overlap || choice == StartChoice.NoReply ? Visibility.Visible : Visibility.Collapsed;
             startDecision = new(TaskCreationOptions.RunContinuationsAsynchronously);

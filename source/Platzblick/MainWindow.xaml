@@ -1,4 +1,5 @@
-﻿<Window x:Class="Platzblick.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<!-- Die erste Übersetzung muss auch bei der WPF-Standardsprache en-US ein neues Layout auslösen. -->
+<Window x:Class="Platzblick.MainWindow" xml:lang="und" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Platzblick" Title="Platzblick" Width="1150" Height="760" MinWidth="580" MinHeight="510"
         FontFamily="Segoe UI" FontSize="15" Background="{DynamicResource Surface}" Foreground="{DynamicResource Ink}"
@@ -161,7 +162,7 @@
                 <DockPanel>
                     <Button x:Name="FileBack" Click="FileBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
                             ToolTip="{DynamicResource Text.BackToList}" AutomationProperties.Name="{DynamicResource Text.BackToList}">
-                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
+                        <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
                     </Button>
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock x:Name="FileHeading" FontWeight="SemiBold" FontSize="{Binding FontSize, ElementName=Location}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
@@ -287,19 +288,19 @@
                                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
                                     <Button x:Name="FirstPage" Padding="7,6" Tag="0" Click="PageClick" IsEnabled="{Binding Page.HasPrevious}"
                                             ToolTip="{DynamicResource Text.FirstPage}" AutomationProperties.Name="{DynamicResource Text.FirstPage}">
-                                        <TextBlock Style="{StaticResource Glyph}" FontSize="13" Text="&#xE892;"/>
+                                        <TextBlock Style="{StaticResource DirectionGlyph}" FontSize="13" Text="&#xE892;"/>
                                     </Button>
                                     <Button x:Name="PreviousPage" Padding="7,6" Tag="1" Click="PageClick" IsEnabled="{Binding Page.HasPrevious}"
                                             ToolTip="{DynamicResource Text.PreviousPage}" AutomationProperties.Name="{DynamicResource Text.PreviousPage}">
-                                        <TextBlock Style="{StaticResource Glyph}" FontSize="13" Text="&#xE76B;"/>
+                                        <TextBlock Style="{StaticResource DirectionGlyph}" FontSize="13" Text="&#xE76B;"/>
                                     </Button>
                                     <Button x:Name="NextPage" Padding="7,6" Tag="2" Click="PageClick" IsEnabled="{Binding Page.HasNext}"
                                             ToolTip="{DynamicResource Text.NextPage}" AutomationProperties.Name="{DynamicResource Text.NextPage}">
-                                        <TextBlock Style="{StaticResource Glyph}" FontSize="13" Text="&#xE76C;"/>
+                                        <TextBlock Style="{StaticResource DirectionGlyph}" FontSize="13" Text="&#xE76C;"/>
                                     </Button>
                                     <Button x:Name="LastPage" Padding="7,6" Tag="3" Click="PageClick" IsEnabled="{Binding Page.HasNext}"
                                             ToolTip="{DynamicResource Text.LastPage}" AutomationProperties.Name="{DynamicResource Text.LastPage}">
-                                        <TextBlock Style="{StaticResource Glyph}" FontSize="13" Text="&#xE893;"/>
+                                        <TextBlock Style="{StaticResource DirectionGlyph}" FontSize="13" Text="&#xE893;"/>
                                     </Button>
                                 </StackPanel>
                                 <WrapPanel VerticalAlignment="Center">
@@ -310,7 +311,7 @@
                         </Border>
                     </DataTemplate>
                     <DataTemplate x:Key="LargeFile">
-                        <DockPanel Margin="13,0,0,0" ToolTip="{Binding FullPath}">
+                        <DockPanel Margin="13,0,0,0" ToolTip="{Binding Converter={StaticResource Display}, ConverterParameter=path}">
                             <Button x:Name="ShowFile" DockPanel.Dock="Right" VerticalAlignment="Center" Focusable="False"
                                     Width="34" Padding="5,7" Click="ShowFileClick" Foreground="{DynamicResource Focus}"
                                     ToolTip="{DynamicResource Text.Go}" AutomationProperties.Name="{DynamicResource Text.Go}">
@@ -319,7 +320,7 @@
                             <TextBlock x:Name="RowSize" DockPanel.Dock="Right" Style="{StaticResource Numeric}" FontWeight="SemiBold"
                                        Text="{Binding Converter={StaticResource Display}, ConverterParameter=bytes}"/>
                             <StackPanel Margin="0,5,10,5">
-                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Converter={StaticResource Display}, ConverterParameter=name}" TextTrimming="CharacterEllipsis"/>
                                 <TextBlock x:Name="ParentName" FontSize="13" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis"
                                            Text="{Binding Converter={StaticResource Display}, ConverterParameter=parent}"/>
                             </StackPanel>
@@ -348,7 +349,7 @@
                                 <Button x:Name="Toggle" Width="29" Height="29" Padding="0" Visibility="Hidden" Focusable="False"
                                         AutomationProperties.Name="{DynamicResource Text.Expand}" ClickMode="Press" Click="ToggleClick">
                                     <TextBlock Text="{Binding Converter={StaticResource Display}, ConverterParameter=toggle}"
-                                               FontSize="13" Style="{StaticResource Glyph}"/>
+                                               FontSize="13" Style="{StaticResource DirectionGlyph}"/>
                                 </Button>
                                 <Grid Width="20" Height="20" VerticalAlignment="Center" Margin="2,0,10,0">
                                     <Viewbox x:Name="DirectoryIcon" Visibility="Collapsed">
@@ -492,7 +493,7 @@
             <DockPanel Margin="{Binding Margin, ElementName=Summary}">
                 <Button x:Name="MapBack" Click="MapBackClick" Padding="8,10" Margin="-9,0,4,0" VerticalAlignment="Center"
                         ToolTip="{DynamicResource Text.BackToList}" AutomationProperties.Name="{DynamicResource Text.BackToList}">
-                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
+                    <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
                 </Button>
                 <Button x:Name="MapUp" Click="MapUpClick" Padding="7,10" Margin="0,0,5,0" VerticalAlignment="Center"
                         ToolTip="{DynamicResource Text.Up}" AutomationProperties.Name="{DynamicResource Text.Up}">
@@ -577,7 +578,7 @@
             <DockPanel Margin="{Binding Margin, ElementName=Summary}">
                 <Button x:Name="TypeBack" Click="TypeBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
                         ToolTip="{DynamicResource Text.BackToList}" AutomationProperties.Name="{DynamicResource Text.BackToList}">
-                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
+                    <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
                 </Button>
                 <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0">
                     <TextBlock x:Name="TypeTotal" Foreground="{DynamicResource Focus}" FontSize="{Binding FontSize, ElementName=Bytes}"
@@ -671,18 +672,18 @@
                             Padding="12,6" AutomationProperties.Name="{DynamicResource Text.TypeOpen}" ToolTip="{DynamicResource Text.TypeOpen}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock x:Name="TypeOpenLabel" Text="{DynamicResource Text.TypeOpen}" Margin="0,0,9,0"/>
-                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE72A;"/>
+                            <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72A;"/>
                         </StackPanel>
                     </Button>
                     <StackPanel x:Name="TypePaging" Orientation="Horizontal" Visibility="Collapsed">
                         <Button x:Name="TypePrevious" Click="TypePageClick" Padding="9,6"
                                 ToolTip="{DynamicResource Text.PreviousPage}" AutomationProperties.Name="{DynamicResource Text.PreviousPage}">
-                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE76B;"/>
+                            <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE76B;"/>
                         </Button>
                         <TextBlock x:Name="TypeRange" Margin="4,0" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
                         <Button x:Name="TypeNext" Click="TypePageClick" Padding="9,6"
                                 ToolTip="{DynamicResource Text.NextPage}" AutomationProperties.Name="{DynamicResource Text.NextPage}">
-                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE76C;"/>
+                            <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE76C;"/>
                         </Button>
                     </StackPanel>
                 </DockPanel>
@@ -699,7 +700,7 @@
             <DockPanel Margin="{Binding Margin, ElementName=Summary}">
                 <Button x:Name="CompareBack" Click="CompareBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
                         ToolTip="{DynamicResource Text.CompareBack}" AutomationProperties.Name="{DynamicResource Text.CompareBack}">
-                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
+                    <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
                 </Button>
                 <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0" ToolTip="{DynamicResource Text.Details}">
                     <TextBlock x:Name="CompareTotal" Foreground="{DynamicResource Focus}" FontSize="{Binding FontSize, ElementName=Bytes}"
@@ -781,11 +782,11 @@
                 <DockPanel>
                     <Button x:Name="CompareNext" DockPanel.Dock="Right" Click="ChangeComparePage" Padding="9,6"
                             ToolTip="{DynamicResource Text.NextPage}" AutomationProperties.Name="{DynamicResource Text.NextPage}">
-                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE76C;"/>
+                        <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE76C;"/>
                     </Button>
                     <Button x:Name="ComparePrevious" DockPanel.Dock="Right" Click="ChangeComparePage" Padding="9,6"
                             ToolTip="{DynamicResource Text.PreviousPage}" AutomationProperties.Name="{DynamicResource Text.PreviousPage}">
-                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE76B;"/>
+                        <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE76B;"/>
                     </Button>
                     <TextBlock x:Name="CompareRange" Margin="7,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                AutomationProperties.LiveSetting="Polite" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
@@ -802,7 +803,7 @@
             <DockPanel Margin="{Binding Margin, ElementName=Summary}">
                 <Button x:Name="BookmarkBack" Click="BookmarkBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
                         ToolTip="{DynamicResource Text.SkipBack}" AutomationProperties.Name="{DynamicResource Text.SkipBack}">
-                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
+                    <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
                 </Button>
                 <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0">
                     <TextBlock x:Name="BookmarkTotal" Foreground="{DynamicResource Focus}" FontSize="{Binding FontSize, ElementName=Bytes}"
@@ -888,7 +889,7 @@
             <DockPanel Margin="{Binding Margin, ElementName=Summary}">
                 <Button x:Name="SkipBack" Click="SkipBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
                         ToolTip="{DynamicResource Text.SkipBack}" AutomationProperties.Name="{DynamicResource Text.SkipBack}">
-                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
+                    <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
                 </Button>
                 <TextBlock x:Name="SkipTotal" DockPanel.Dock="Right" FontWeight="SemiBold" Margin="9,0,0,0"
                            VerticalAlignment="Center" FontSize="{Binding FontSize, ElementName=Bytes}"
@@ -932,7 +933,7 @@
                             <StackPanel Margin="0,0,12,0">
                                 <TextBlock Text="{Binding Converter={StaticResource SkippedText}, ConverterParameter=folder}"
                                            TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
-                                <TextBlock Text="{Binding Path}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"
+                                <TextBlock Text="{Binding Converter={StaticResource SkippedText}, ConverterParameter=path}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"
                                            Foreground="{DynamicResource Muted}" FontSize="13"/>
                                 <TextBlock Visibility="{DynamicResource SkipStacked}" Margin="0,3,0,0" TextWrapping="Wrap"
                                            Text="{Binding Converter={StaticResource SkippedText}, ConverterParameter=reason}"/>
@@ -956,7 +957,7 @@
                 <DockPanel>
                     <Button x:Name="Back" Click="BackClick" ToolTip="{DynamicResource Text.EscapeKey}" AutomationProperties.Name="{DynamicResource Text.Back}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
+                            <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
                             <TextBlock Text="{DynamicResource Text.Back}" Margin="9,0,0,0"/>
                         </StackPanel>
                     </Button>
@@ -1244,7 +1245,7 @@
                     </Button.Style>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock x:Name="Skipped"/>
-                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE76C;" Margin="6,0,0,0" FontSize="11"/>
+                        <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE76C;" Margin="6,0,0,0" FontSize="11"/>
                     </StackPanel>
                 </Button>
                 <TextBlock x:Name="Status" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" TextTrimming="CharacterEllipsis"

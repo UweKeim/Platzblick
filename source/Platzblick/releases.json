@@ -1,5 +1,44 @@
 [
   {
+    "version": "0.21.1",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Lesbare Pfade und Schaltflächen",
+      "en": "Clearer paths and button labels",
+      "fr": "Chemins et boutons plus lisibles"
+    },
+    "summary": {
+      "de": "Auch bei unterschiedlichen Schriften zeigt Platzblick die Ordner im Pfad in der richtigen Reihenfolge. Auf Englisch sind die Schaltflächen schon beim Start beschriftet.",
+      "en": "Mixed Arabic, Hebrew and Latin folder names appear in the correct order. English button labels are visible as soon as the window opens.",
+      "fr": "Les noms de dossiers en caractères arabes, hébreux et latins apparaissent dans le bon ordre. Les libellés des boutons en anglais sont visibles dès l’ouverture."
+    },
+    "changes": [
+      {
+        "id": "mixed-path-order",
+        "category": "files",
+        "de": "Bei Pfaden mit arabischen oder hebräischen Ordnernamen sehen Sie auch vor dem Löschen die richtige Ordnerfolge. Beim Kopieren erhalten Sie den unveränderten Pfad.",
+        "en": "Paths containing Arabic or Hebrew folder names now show folders in the right order, including in deletion prompts. Copying a path preserves the original text.",
+        "fr": "Les dossiers portant un nom arabe ou hébreu apparaissent dans le bon ordre, même dans la demande de confirmation de suppression. La copie du chemin conserve le texte d’origine."
+      },
+      {
+        "id": "english-button-labels",
+        "category": "view",
+        "de": "Beim Start auf Englisch fehlten auf einigen Schaltflächen die Beschriftungen. Jetzt sehen Sie zum Beispiel direkt „Folder“ und „Largest files“.",
+        "en": "Some buttons used to show only an icon at startup, even when there was room for a label. You can now see “Folder” and “Largest files” right away.",
+        "fr": "Au démarrage en anglais, certains boutons n’affichaient qu’une icône malgré l’espace disponible. Les libellés « Folder » et « Largest files » apparaissent désormais immédiatement."
+      },
+      {
+        "id": "mixed-install-path",
+        "category": "setup",
+        "de": "Das Setup zeigt gemischte Pfade in der richtigen Reihenfolge. Die Deinstallation bricht ab, wenn der Zielpfad auch nur durch ein unsichtbares Richtungszeichen abweicht.",
+        "en": "Setup shows mixed paths in the correct order. The uninstaller stops if the target path differs from the installation path, even by a single invisible direction mark.",
+        "fr": "Le programme d’installation affiche les dossiers dans le bon ordre. La désinstallation s’arrête si le chemin cible diffère du chemin d’installation, même par une seule marque directionnelle invisible."
+      }
+    ],
+    "reviewed": "5c1f19d88580242975970982fd99a0c6c6cc93681412985c6e863bb7b0404cc0"
+  },
+  {
     "version": "0.21.0",
     "date": "2026-12-30",
     "status": "release",
