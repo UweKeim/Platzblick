@@ -268,6 +268,7 @@ static partial class Program
         foreach (var (name, theme, zoom, language) in new[] {
             ("Übersicht", Scheme.Dark, 100, UiLanguage.German),
             ("English", Scheme.Light, 100, UiLanguage.English),
+            ("Italiano", Scheme.Light, 160, UiLanguage.Italian),
             ("Schmal", Scheme.Dark, 160, UiLanguage.German) })
         {
             w.Width = zoom == 100 ? 1040 : w.MinWidth;

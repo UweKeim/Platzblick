@@ -1,0 +1,34 @@
+name: "Segnala un rallentamento · Italiano"
+description: "Un’operazione richiede troppo tempo o Platzblick smette di rispondere."
+body:
+  - type: markdown
+    attributes:
+      value: "**La segnalazione sarà pubblica.** Rimuovi i dati personali, i nomi dei file e i percorsi, anche dalle immagini. [Vedi le segnalazioni esistenti](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Quale operazione è lenta?"
+      description: "Ad esempio, espandere una cartella o cercare un file."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Quanto tempo richiede, all’incirca?"
+      description: "Se Platzblick ha smesso di rispondere, indica quanto tempo hai aspettato."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "Quando si ripresenta il problema?"
+      description: "Ad esempio, solo alla prima scansione o a ogni tentativo."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Dati tecnici (facoltativi)"
+      description: "Controlla questi dati prima di inviare la segnalazione. Indicare le versioni di Platzblick e Windows può essere utile."
+    validations:
+      required: false

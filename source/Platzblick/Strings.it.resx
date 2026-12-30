@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Drive" xml:space="preserve"><value>Unità</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Scegli un’unità</value></data>
+  <data name="Folder" xml:space="preserve"><value>Cartella</value></data>
+  <data name="Choose" xml:space="preserve"><value>Scegli una cartella</value></data>
+  <data name="Stop" xml:space="preserve"><value>Interrompi</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Aggiorna</value></data>
+  <data name="Largest" xml:space="preserve"><value>File più grandi</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>Mostra i file più grandi di questa cartella e delle sottocartelle</value></data>
+  <data name="Compare" xml:space="preserve"><value>Confronta da ora</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Segui da ora le variazioni di dimensione nella cartella analizzata. La scansione deve essere conclusa e il monitoraggio attivo.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Confronto delle dimensioni</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>Variazioni dal {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>Termina il confronto e torna all’elenco (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Variazione netta</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Le cartelle vengono confrontate per nome. Quando rinomini una cartella, il vecchio nome risulta rimosso e quello nuovo aggiunto.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Prima</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Ora</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Variazione</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>File in questa cartella</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>Nuova</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Rimossa</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Alcuni elementi sono stati ignorati. Il trattino lungo (—) indica un valore sconosciuto.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>Nuova scansione delle cartelle in corso. Il confronto riprenderà al termine della scansione.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Monitoraggio interrotto. Premi F5 per avviare una nuova scansione.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>La cartella del confronto non è disponibile.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>Troppi elementi da confrontare. Scegli una cartella più piccola.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Torna alla vista precedente (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>Cerca per nome del file</value></data>
+  <data name="FileHint" xml:space="preserve"><value>Nome del file (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>Estensione</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>Estensione del file, ad esempio .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Min.</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>Dimensione minima in MB (1 MB = 1.024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>Inserisci una dimensione valida a partire da 0 MB.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>Inserisci una sola estensione, ad esempio .zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Nessun file trovato</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>Dimensione ↓</value></data>
+  <data name="All" xml:space="preserve"><value>Tutti</value></data>
+  <data name="Folders" xml:space="preserve"><value>Cartelle</value></data>
+  <data name="KindHint" xml:space="preserve"><value>Filtra per tipo di risultato</value></data>
+  <data name="Search" xml:space="preserve"><value>Cerca file e cartelle</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Cerca (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>Cancella la ricerca</value></data>
+  <data name="Smaller" xml:space="preserve"><value>Riduci la dimensione del testo (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>Aumenta la dimensione del testo (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>Dimensione predefinita del testo (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>Aspetto</value></data>
+  <data name="Auto" xml:space="preserve"><value>Sistema</value></data>
+  <data name="Dark" xml:space="preserve"><value>Scuro</value></data>
+  <data name="Light" xml:space="preserve"><value>Chiaro</value></data>
+  <data name="Name" xml:space="preserve"><value>Nome</value></data>
+  <data name="Size" xml:space="preserve"><value>Dimensione</value></data>
+  <data name="Share" xml:space="preserve"><value>Percentuale</value></data>
+  <data name="Files" xml:space="preserve"><value>File</value></data>
+  <data name="Total" xml:space="preserve"><value>Dimensione totale dei file</value></data>
+  <data name="Details" xml:space="preserve"><value>Somma delle dimensioni dei file (1 KB = 1.024 byte). Lo spazio occupato su disco può variare. I collegamenti fisici vengono conteggiati una volta per percorso.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Percentuale rispetto alla cartella superiore o al gruppo. Arancione dal 20%, rosso dal 50%.</value></data>
+  <data name="Go" xml:space="preserve"><value>Mostra in Esplora file</value></data>
+  <data name="Copy" xml:space="preserve"><value>Copia percorso</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>Scansiona questa cartella</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>Aggiorna cartella</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Maiusc+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>Ripete la scansione di questa cartella e delle sottocartelle. Disponibile dopo la scansione, quando il monitoraggio è attivo.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>Aggiornamento di «{0}»…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>«{0}» aggiornata</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>Alcuni elementi sono stati ignorati durante l’aggiornamento di «{0}».</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>«{0}» non fa più parte della scansione.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>Impossibile leggere la cartella «{0}»</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>Impossibile aggiornare «{0}»</value></data>
+  <data name="Expand" xml:space="preserve"><value>Espandi o comprimi la cartella</value></data>
+  <data name="Searching" xml:space="preserve"><value>Ricerca in corso…</value></data>
+  <data name="Loading" xml:space="preserve"><value>Scansione in corso…</value></data>
+  <data name="Live" xml:space="preserve"><value>Monitoraggio delle modifiche</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Scansione interrotta · Risultati parziali</value></data>
+  <data name="Offline" xml:space="preserve"><value>Aggiornamenti automatici disattivati</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Elementi ignorati</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>Mostra le cartelle interessate e i motivi</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Torna all’elenco (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>Nessun altro dettaglio disponibile.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>Le dimensioni riportate escludono questi elementi.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>L’elenco mostra un campione di {0:N0} righe. Il totale include tutti gli elementi ignorati.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>Al momento non ci sono elementi ignorati.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Numero</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Motivo</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Disponibile solo online o contrassegnato come offline</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Collegamento o punto di giunzione</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Accesso negato</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>Non più disponibile</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Errore di lettura</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>Mostra nell’albero</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Invio</value></data>
+  <data name="Locating" xml:space="preserve"><value>Ricerca dell’elemento nell’albero…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Vai alla cartella nell’albero (Invio)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Ripeti la scansione completa</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>Ripeti la scansione dell’intero percorso (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>Ignorati · {0:N0}</value></data>
+  <data name="Why" xml:space="preserve"><value>Gli elementi illeggibili, i collegamenti e i segnaposto cloud vengono ignorati.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Nessun risultato</value></data>
+  <data name="Empty" xml:space="preserve"><value>Questa cartella è vuota.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>Nessun elemento leggibile</value></data>
+  <data name="Failed" xml:space="preserve"><value>Impossibile leggere la cartella.</value></data>
+  <data name="Matches" xml:space="preserve"><value>{0:N0} risultati</value></data>
+  <data name="Limited" xml:space="preserve"><value>{0:N0} risultati su {1:N0}</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Scegli una cartella valida.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Percorso copiato</value></data>
+  <data name="ShellError" xml:space="preserve"><value>Impossibile aprire Esplora file.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>Gli Appunti sono in uso.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Impossibile salvare l’impostazione.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} file</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 file</value></data>
+  <data name="Root" xml:space="preserve"><value>Cartella analizzata</value></data>
+  <data name="Busy" xml:space="preserve"><value>Aggiornamento in corso…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Ancora nessun elemento</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>byte|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>Risultati parziali</value></data>
+  <data name="List" xml:space="preserve"><value>Cartelle e file</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>Nessuna unità disponibile</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>Cartella non disponibile. Scegli un altro percorso.</value></data>
+  <data name="Free" xml:space="preserve"><value>{0} disponibili su {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>Scansione interrotta per memoria insufficiente. Scegli una cartella più piccola.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Scansione interrotta. Avviala di nuovo.</value></data>
+  <data name="Up" xml:space="preserve"><value>Apri la cartella superiore (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Settings" xml:space="preserve"><value>Impostazioni</value></data>
+  <data name="About" xml:space="preserve"><value>Informazioni su Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>Indietro</value></data>
+  <data name="Exit" xml:space="preserve"><value>Esci</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Esegui come amministratore…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>In esecuzione come amministratore</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>Impossibile avviare Platzblick come amministratore.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Avvio come amministratore annullato.</value></data>
+  <data name="Version" xml:space="preserve"><value>Versione {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>Apri il sito del progetto</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>Impossibile aprire il sito del progetto.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick mostra quali cartelle e file occupano più spazio.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>Dimensione del testo</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + Più o Meno  ·  Ctrl + 0 per il 100%</value></data>
+  <data name="FileRange" xml:space="preserve"><value>{0:N0}–{1:N0} di {2:N0} file</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>{0:N0}–{1:N0} di {2:N0} elementi</value></data>
+  <data name="Others" xml:space="preserve"><value>Rimanenti · {0:N0} · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>Prima pagina</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Pagina precedente</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Pagina successiva</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Ultima pagina</value></data>
+  <data name="Opening" xml:space="preserve"><value>Apertura della cartella…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>Sposta nel Cestino</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>Sposta nel Cestino…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>Sposta «{0}»</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>Sposta «{0}» e tutto il suo contenuto</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="Moving" xml:space="preserve"><value>Spostamento nel Cestino…</value></data>
+  <data name="Moved" xml:space="preserve"><value>Spostamento nel Cestino completato</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>Impossibile spostare l’elemento. Aggiorna la vista.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>Prima aggiorna la vista con F5.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Verifica dell’elemento…</value></data>
+  <data name="Selected" xml:space="preserve"><value>Selezionato</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>Cerca</value></data>
+  <data name="Language" xml:space="preserve"><value>Lingua</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Canc</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Maiusc+Canc</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>1 risultato</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 byte</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>Troppe modifiche per un monitoraggio affidabile. Ripeti la scansione.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>Scegli una cartella o un’unità.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>I collegamenti e i segnaposto cloud vengono ignorati.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>Monitoraggio interrotto. Riapri la cartella.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>Aggiornamento automatico non disponibile. Premi F5 per aggiornare.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>Non hai le autorizzazioni per leggere questa cartella.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>Scegli un elemento su un’unità locale.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>Scegli un file o una sottocartella nel percorso analizzato.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>Il Cestino e il suo contenuto sono protetti.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>L’elemento è stato sostituito. Selezionalo di nuovo.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>Il Cestino è disponibile solo sulle unità fisse locali.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>Il percorso passa per un collegamento o un segnaposto cloud.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>Non è possibile spostare collegamenti e segnaposto cloud.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>Il tipo di elemento è cambiato. Selezionalo di nuovo.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows non ha potuto verificare il percorso selezionato.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows non ha potuto verificare l’identità dell’elemento.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>L’elemento è già stato spostato o rimosso.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>Non hai le autorizzazioni per spostare questo elemento.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>Un file o una cartella è in uso. Chiudi l’elemento prima di riprovare.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>Lo spazio disponibile sull’unità non è sufficiente per il Cestino.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>Il Cestino non è disponibile su questa unità.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>L’elemento è troppo grande per il Cestino.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>Il percorso è troppo lungo per il Cestino.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows non può spostare questo elemento nel Cestino.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows ha indicato un percorso diverso da quello selezionato.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows non ha confermato lo spostamento nel Cestino.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>Non hai le autorizzazioni per eliminare questo elemento.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>Gli elementi di sola lettura non possono essere eliminati definitivamente.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>I collegamenti e i segnaposto cloud non possono essere eliminati definitivamente.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows non ha potuto eliminare definitivamente l’elemento.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>La cartella è stata eliminata solo in parte. Controlla il contenuto rimanente.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>Accesso negato.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>Operazione non riuscita. Aggiorna la vista.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>Novità di questa versione</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Più voci si riferiscono allo stesso file. Eliminale singolarmente.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Registra gli errori in locale</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>Questa finestra conserva in memoria gli ultimi otto errori senza i nomi di file o cartelle. Il registro viene cancellato quando disattivi l’opzione o chiudi la finestra. Puoi controllarlo in «Invia feedback» prima di inviarlo in privato.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Registro degli errori (facoltativo)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Includi queste voci nel messaggio privato</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Avvio</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Scansione</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Aggiornamento</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Eliminazione</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Cestino</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Immagine</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Raggruppa i file piccoli</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>In ogni cartella con almeno due file più piccoli della dimensione scelta, i file appaiono in un gruppo espandibile. La ricerca continua a mostrare ogni file separatamente.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>File più piccoli di {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Disattivato</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>Tipi di file</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Dimensione e numero di file per estensione, incluse le sottocartelle</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Mostra i file</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>Senza estensione</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>Questa cartella non è più disponibile.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>Scansione in corso. I dati sono provvisori.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Elementi ignorati · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Altri file senza riga dedicata · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} di {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>File · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Modalità di sola lettura</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Disattiva l’eliminazione in questa finestra e nelle nuove finestre di Platzblick. Le altre finestre già aperte ed Esplora file non sono interessati.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>La modalità di sola lettura è attiva. Per eliminare i file, disattivala nelle Impostazioni.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Impossibile salvare l’impostazione. Vale solo per questa finestra.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Preferiti</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Copia come tabella</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Copia tutti i preferiti con i percorsi e le dimensioni (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Preferiti copiati come tabella.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Percorso</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Tipo</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Dimensione (byte)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Nel totale (byte)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Nota</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Apri i preferiti (Ctrl+Maiusc+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Aggiungi ai preferiti</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Rimuovi dall’elenco</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>«{0}» aggiunto ai preferiti.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>«{0}» rimosso dai preferiti.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>L’elenco dei preferiti è pieno. Rimuovi prima uno dei {0} elementi.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Dimensione totale</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>I file nelle cartelle aggiunte ai preferiti vengono conteggiati una sola volta.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} di {1} · Risultati parziali</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>Preferiti · {0} di {1}</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>Ancora nessun preferito</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Seleziona un file o una cartella e premi Ctrl+M. I preferiti restano in questa finestra finché non avvii la scansione di un altro percorso.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>Mostra nell’albero (Invio)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Rimuovi il preferito (Canc). Il file o la cartella resta sul disco.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Non trovato nella scansione</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>Parte del contenuto è stata ignorata</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>Incluso in una cartella nei preferiti</value></data>
+  <data name="Map" xml:space="preserve"><value>Mappa dello spazio</value></data>
+  <data name="MapHint" xml:space="preserve"><value>Confronta le dimensioni di cartelle e file in base all’area</value></data>
+  <data name="MapOther" xml:space="preserve"><value>Altri elementi ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>Quest’area raggruppa gli elementi rimanenti più grandi di 0 byte.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>Nessun elemento più grande di 0 byte</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>Apri cartella</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>Mostra nell’albero (Ctrl+Invio)</value></data>
+  <data name="MapList" xml:space="preserve"><value>Elenco</value></data>
+  <data name="MapChart" xml:space="preserve"><value>Grafico</value></data>
+  <data name="MapFile" xml:space="preserve"><value>File</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 file</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 risultati</value></data>
+</root>

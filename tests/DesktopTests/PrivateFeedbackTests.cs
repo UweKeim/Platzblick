@@ -217,6 +217,9 @@ static partial class Program
         PublicIssue[] pt = [new(1, "Esta opção para comparar", "open", null), new(2, "Análise lenta", "open", null)];
         Check(FeedbackClient.Similar(pt, "Para esta função de análise", "pt").Single().Number == 2,
             "Portugiesische Füllwörter erzeugen keine Vorschläge");
+        PublicIssue[] it = [new(1, "Questa opzione nella ricerca", "open", null), new(2, "Analisi lenta", "open", null)];
+        Check(FeedbackClient.Similar(it, "Questa modifica nella funzione di analisi", "it").Single().Number == 2,
+            "Italienische Füllwörter erzeugen keine Vorschläge");
         var root = Directory.CreateDirectory(Path.Join(temp, "Eigene Daten")).FullName;
         var path = Path.Join(root, "Lokales Bild.png");
         File.WriteAllText(path, "kein Bild");
@@ -258,13 +261,31 @@ static partial class Program
                 Press(w.SendFeedback);
                 Check(w.FeedbackStatus.Text == TextExtension.T("FeedbackLength"), "Nachrichtenlänge");
             }
+            async Task CheckTranslation(string key, string argument = "")
+            {
+                if (lang != UiLanguage.German) return;
+                int sent = handler.Posts.Count;
+                Press(w.Back);
+                w.Apply(new(Scheme.Light, 100, UiLanguage.Italian));
+                Choose(MenuCommand(w, "FeedbackMenu"));
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                Check(w.FeedbackStatus.IsVisible && w.FeedbackStatus.Text == TextExtension.T(key, argument),
+                    "Italienische Rückmeldung nach Rückkehr · " + key + " · " + w.FeedbackStatus.Text);
+                w.Apply(new(Scheme.Light, 100, lang));
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                Check(w.FeedbackStatus.Text == TextExtension.T(key, argument) && handler.Posts.Count == sent,
+                    "Rückmeldung neu übersetzt, kein neuer Versand · " + key);
+            }
+            w.FeedbackMessage.Clear();
+            Press(w.SendFeedback);
+            await CheckTranslation("FeedbackLength");
             w.FeedbackMessage.Text = "  Suchfilter search filter – приват  ";
             w.FeedbackEmail.Text = "ungültig";
             Press(w.SendFeedback);
             Check(handler.Posts.Count == 0 && w.FeedbackStatus.Text == TextExtension.T("FeedbackBadEmail"), "Keine ungültigen Daten senden");
             w.FeedbackEmail.Text = email;
             await Until(() => w.IssueMatches.Children.Count == 4, "Lokale Vorschläge und gültige Version");
-            if (lang is UiLanguage.French or UiLanguage.Spanish or UiLanguage.PortugueseBR)
+            if (lang is not (UiLanguage.German or UiLanguage.English))
             {
                 var draft = w.FeedbackMessage.Text;
                 w.Apply(new(Scheme.Light, 100, UiLanguage.German));
@@ -361,11 +382,19 @@ static partial class Program
                 w.Preview.Source == null && w.FeedbackEmail.Text == "" && w.FeedbackMessage.Text == "" &&
                 !w.FeedbackMessage.CanUndo && !w.FeedbackEmail.CanUndo && !handler.BadRequest, "Eingang und Löschung");
             Snapshot(w, "Receipt-" + lang, 1.5);
+            await CheckTranslation("FeedbackSent", "PB-012345ABCDEF");
             Press(w.NewFeedback);
+            Check(!w.FeedbackStatus.IsVisible && w.FeedbackStatus.Text == "" && w.FeedbackMessage.Text == "",
+                "Neue Nachricht enthält keinen alten Beleg");
             foreach (var kind in w.PrivateKinds.Children.Cast<RadioButton>())
             {
                 kind.IsChecked = true;
                 w.FeedbackMessage.Text = string.Concat(Enumerable.Repeat("😀", kind.Tag.ToString() == "bug" ? 4000 : 10));
+                if (lang == UiLanguage.German && kind.Tag.ToString() == "bug")
+                {
+                    await Submit(429, "FeedbackWait");
+                    await CheckTranslation("FeedbackWait", "27");
+                }
                 await Submit(200, "FeedbackSent");
                 using var minimal = JsonDocument.Parse(handler.Posts.Last());
                 Check(minimal.RootElement.EnumerateObject().Count() == 4 &&

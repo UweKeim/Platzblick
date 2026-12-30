@@ -192,10 +192,16 @@ static partial class Program
         foreach (var (language, theme, zoom, name) in new[] {
             (UiLanguage.German, Scheme.Dark, 100, "Deutsch"),
             (UiLanguage.English, Scheme.Light, 100, "English"),
+            (UiLanguage.Italian, Scheme.Light, 100, "Italiano"),
             (UiLanguage.German, Scheme.Dark, 160, "Schmal") })
         {
             bool de = language == UiLanguage.German;
-            string label = de ? "Lesemodus" : "Read-only mode";
+            string label = language switch
+            {
+                UiLanguage.German => "Lesemodus",
+                UiLanguage.Italian => "Modalità di sola lettura",
+                _ => "Read-only mode"
+            };
             w.Width = zoom == 100 ? 1050 : w.MinWidth;
             w.Height = zoom == 100 ? 700 : w.MinHeight;
             w.Apply(new(theme, zoom, language, ReadOnly: true));
@@ -209,7 +215,7 @@ static partial class Program
             page.ScrollToVerticalOffset(page.VerticalOffset + box.TranslatePoint(new Point(), page).Y - (zoom == 100 ? page.ViewportHeight / 4 : 14));
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             Check(box.IsChecked == true && w.Title.EndsWith(" · " + label) && AutomationProperties.GetName(box) == label &&
-                box.Content is TextBlock text && text.Text == label && hint.Text.Contains("Explorer") &&
+                box.Content is TextBlock text && text.Text == label && hint.Text.Contains(language == UiLanguage.Italian ? "Esplora file" : "Explorer") &&
                 hint.Text == AutomationProperties.GetHelpText(box), "Beschriftung und Erklärung " + name);
             Check(!w.Browser.IsVisible && w.Settings.IsVisible && box.IsVisible && hint.IsVisible &&
                 page.ScrollableWidth == 0 && box.TranslatePoint(new Point(), page).Y >= 0 &&

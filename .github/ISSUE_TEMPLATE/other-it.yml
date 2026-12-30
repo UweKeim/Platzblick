@@ -1,0 +1,25 @@
+name: "Altro feedback · Italiano"
+description: "Una domanda o un commento su Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**La segnalazione sarà pubblica.** Rimuovi i dati personali, i nomi dei file e i percorsi, anche dalle immagini. [Vedi le segnalazioni esistenti](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Che cosa vorresti dirci?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "In quale situazione l’hai notato?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Dati tecnici (facoltativi)"
+      description: "Controlla questi dati prima di inviare la segnalazione. Indicare le versioni di Platzblick e Windows può essere utile."
+    validations:
+      required: false

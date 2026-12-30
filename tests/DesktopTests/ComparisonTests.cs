@@ -225,6 +225,10 @@ static partial class Program
         await Capture("Vergleich", Scheme.Light, 100, UiLanguage.German, result);
         await Capture("Dunkel", Scheme.Dark, 100, UiLanguage.German, result);
         await Capture("English", Scheme.Light, 100, UiLanguage.English, result);
+        await Capture("Italiano", Scheme.Light, 100, UiLanguage.Italian, result);
+        var italian = System.Globalization.CultureInfo.GetCultureInfo("it-IT");
+        Check(w.CompareSince.Text == "Variazioni dal " + result.Started.LocalDateTime.ToString("G", italian),
+            "Datum und Uhrzeit des Vergleichs auf Italienisch");
         var partial = now with { Root = after with { Skipped = 1 } };
         var incomplete = model.Build(partial, request, default);
         await Capture("Schmal", Scheme.Dark, 160, UiLanguage.German, result);

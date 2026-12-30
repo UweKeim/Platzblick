@@ -1,4 +1,68 @@
-[
+﻿[
+  {
+    "version": "0.25.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Platzblick auf Italienisch",
+      "en": "Platzblick in Italian",
+      "fr": "Platzblick en italien",
+      "es": "Platzblick en italiano",
+      "pt": "Platzblick em italiano",
+      "it": "Platzblick in italiano"
+    },
+    "summary": {
+      "de": "Platzblick, das Setup und die Website sind jetzt auch auf Italienisch verfügbar.",
+      "en": "Platzblick, the installer and the website are now available in Italian.",
+      "fr": "Platzblick, le programme d’installation et le site sont désormais disponibles en italien.",
+      "es": "Platzblick, el instalador y el sitio web ya están disponibles en italiano.",
+      "pt": "O Platzblick, o instalador e o site agora estão disponíveis em italiano.",
+      "it": "Platzblick, il programma di installazione e il sito sono ora disponibili anche in italiano."
+    },
+    "changes": [
+      {
+        "id": "italian-language",
+        "category": "view",
+        "de": "Mit der Einstellung „System“ übernimmt Platzblick die italienische Sprache von Windows. Sie können „Italiano“ auch direkt auswählen.",
+        "en": "If your Windows language is Italian, choose System to use it in Platzblick. You can also select Italiano directly.",
+        "fr": "Avec l’option « Système », Platzblick s’affiche en italien si Windows utilise cette langue. Vous pouvez aussi choisir « Italiano » directement.",
+        "es": "Si Windows está en italiano, la opción «Sistema» muestra Platzblick en italiano. También puede elegir «Italiano» directamente.",
+        "pt": "Se o Windows estiver em italiano, a opção “Sistema” usa esse idioma no Platzblick. Você também pode escolher “Italiano” diretamente.",
+        "it": "Se Windows è in italiano, seleziona «Sistema» per usare la stessa lingua in Platzblick. Puoi anche scegliere direttamente «Italiano»."
+      },
+      {
+        "id": "italian-feedback",
+        "category": "feedback",
+        "de": "Für private Rückmeldungen und öffentliche Meldungen auf GitHub gibt es italienische Formulare.",
+        "en": "You can use Italian forms to send private feedback or open a public issue on GitHub.",
+        "fr": "Les formulaires de commentaires privés et de signalement public sur GitHub sont disponibles en italien.",
+        "es": "Los formularios para enviar comentarios privados y publicar incidencias en GitHub están disponibles en italiano.",
+        "pt": "Os formulários de feedback privado e de relatos públicos no GitHub estão disponíveis em italiano.",
+        "it": "Puoi usare i moduli in italiano per inviare un commento privato o aprire una segnalazione pubblica su GitHub."
+      },
+      {
+        "id": "italian-notes",
+        "category": "view",
+        "de": "Ab dieser Version gibt es die Versionshinweise auch auf Italienisch. Ältere Hinweise sind als englische Originale gekennzeichnet.",
+        "en": "Starting with this version, release notes are available in Italian. Earlier notes are marked as English originals.",
+        "fr": "Les notes de version sont désormais disponibles en italien. Les notes précédentes sont signalées comme étant en anglais.",
+        "es": "A partir de esta versión, las notas están disponibles en italiano. Las anteriores se identifican como originales en inglés.",
+        "pt": "A partir desta versão, as notas também estão disponíveis em italiano. As anteriores aparecem com a indicação “Original em inglês”.",
+        "it": "Da questa versione le note di rilascio sono disponibili anche in italiano. Le note precedenti sono contrassegnate come originali in inglese."
+      },
+      {
+        "id": "feedback-language",
+        "category": "feedback",
+        "de": "Wenn Sie die Sprache wechseln, erscheinen auch Fehlermeldungen und Empfangsbestätigungen im privaten Feedback in der gewählten Sprache. Die Referenznummer bleibt gleich.",
+        "en": "When you change languages, private feedback errors and receipts now use the selected language. The reference number stays the same.",
+        "fr": "Lorsque vous changez de langue, les messages d’erreur et les accusés de réception des commentaires privés s’affichent dans la langue choisie. Le numéro de référence reste le même.",
+        "es": "Al cambiar de idioma, los mensajes de error y los acuses de recibo de los comentarios privados se muestran en el idioma elegido. El número de referencia se mantiene.",
+        "pt": "Ao mudar de idioma, as mensagens de erro e as confirmações de recebimento do feedback privado aparecem no idioma escolhido. O número de referência continua o mesmo.",
+        "it": "Quando cambi lingua, anche i messaggi di errore e le ricevute dei commenti privati appaiono nella lingua scelta. Il numero di riferimento resta lo stesso."
+      }
+    ],
+    "reviewed": "b3c2bb0704e7907949c221c2275c1d56e611b304b2cb474ae8d785aef4c217a4"
+  },
   {
     "version": "0.24.0",
     "date": "2026-12-30",

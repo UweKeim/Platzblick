@@ -252,6 +252,11 @@ static partial class Program
         CheckHeadings(w, "pt", "Novidades desta versão");
         Check(MainWindow.NotesUrl == "https://platzblick.uwe.co/pt/versoes/#v" + MainWindow.CurrentVersion, "Versões em português");
         Snapshot(w, "WhatsNewPortuguese", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.Italian));
+        w.UpdateLayout();
+        CheckHeadings(w, "it", "Novità di questa versione");
+        Check(MainWindow.NotesUrl == "https://platzblick.uwe.co/it/versioni/#v" + MainWindow.CurrentVersion, "Versioni in italiano");
+        Snapshot(w, "WhatsNewItalian", 1.5);
         w.Apply(new(Scheme.Dark, 160, UiLanguage.English));
         Press(w.Continue);
         client.Check = _ => Task.FromResult<Version?>(next);
@@ -260,7 +265,7 @@ static partial class Program
         Check(w.InstallUpdate.IsVisible && client.Installs == 0 && standard.Installs == 0, "Angebot ohne Installation");
         Snapshot(w, "AdminUpdate", 1.5);
         var selectedLanguage = new Preferences(Scheme.Dark, 160, UiLanguage.English);
-        foreach (var language in new[] { UiLanguage.German, UiLanguage.English })
+        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.English })
         {
             w.Apply(selectedLanguage with { Language = language });
             w.Body.UpdateLayout();

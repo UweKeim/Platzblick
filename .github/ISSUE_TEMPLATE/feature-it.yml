@@ -1,0 +1,25 @@
+name: "Proponi un miglioramento · Italiano"
+description: "Manca una funzionalità o qualcosa potrebbe essere più semplice da usare."
+body:
+  - type: markdown
+    attributes:
+      value: "**La segnalazione sarà pubblica.** Rimuovi i dati personali, i nomi dei file e i percorsi, anche dalle immagini. [Vedi le segnalazioni esistenti](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Che cosa vorresti fare in Platzblick?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Che cosa ti aiuterebbe a farlo?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Dati tecnici (facoltativi)"
+      description: "Controlla questi dati prima di inviare la segnalazione. Indicare le versioni di Platzblick e Windows può essere utile."
+    validations:
+      required: false

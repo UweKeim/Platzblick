@@ -62,6 +62,7 @@ public partial class MainWindow
             else PageTitle.Text = T(Settings.Visibility == Visibility.Visible ? "Settings" :
                 About.Visibility == Visibility.Visible ? "About" : "Welcome");
         }
+        RenderFeedbackStatus();
         RenderUpdate();
         UpdateFileHeading();
         SetRunning(!stopped && Current?.Scanning != false);

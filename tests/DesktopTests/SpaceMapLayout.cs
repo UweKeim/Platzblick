@@ -20,6 +20,7 @@ static partial class Program
             (UiLanguage.English, Scheme.Light, 100, "English"),
             (UiLanguage.German, Scheme.Light, 160, "Schmal"),
             (UiLanguage.English, Scheme.Dark, 160, "Narrow"),
+            (UiLanguage.Italian, Scheme.Dark, 160, "Italiano"),
             (UiLanguage.German, Scheme.Dark, 90, "Klein")
         })
         {
@@ -38,7 +39,7 @@ static partial class Program
 
             if (narrow)
             {
-                var count = new TextBlock { Text = de ? "24.000.000 Dateien" : "24,000,000 files",
+                var count = new TextBlock { Text = Display.Files(24_000_000),
                     FontFamily = w.Count.FontFamily, FontSize = w.Count.FontSize };
                 count.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
                 foreach (double height in new[] { 760, w.MinHeight })

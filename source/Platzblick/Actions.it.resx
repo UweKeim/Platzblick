@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · Amministratore</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Esegui sempre come amministratore</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>All’avvio Windows chiederà l’autorizzazione. Se la neghi, Platzblick si aprirà con le autorizzazioni standard.</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>Aggiornamento non riuscito. Riprova con le autorizzazioni standard.</value></data>
+  <data name="AdminWaiting" xml:space="preserve"><value>Avvio di Platzblick come amministratore…</value></data>
+  <data name="AdminTimeout" xml:space="preserve"><value>La nuova finestra non ha risposto. Questa finestra resterà aperta.</value></data>
+  <data name="PermanentMenu" xml:space="preserve"><value>Elimina definitivamente…</value></data>
+  <data name="Permanent" xml:space="preserve"><value>Elimina definitivamente</value></data>
+  <data name="PermanentFile" xml:space="preserve"><value>Eliminare definitivamente «{0}»?</value></data>
+  <data name="PermanentFolder" xml:space="preserve"><value>Eliminare definitivamente «{0}» e tutto il suo contenuto?</value></data>
+  <data name="NoUndo" xml:space="preserve"><value>L’elemento non verrà spostato nel Cestino. L’operazione è irreversibile.</value></data>
+  <data name="RecycleHint" xml:space="preserve"><value>Puoi ripristinare questo elemento dal Cestino di Windows.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>Eliminazione definitiva completata</value></data>
+  <data name="Deleting" xml:space="preserve"><value>Eliminazione definitiva in corso…</value></data>
+  <data name="IncompleteFolder" xml:space="preserve"><value>Alcuni elementi di questa cartella sono stati ignorati. Controlla il contenuto in Esplora file prima di eliminare la cartella.</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>Codice sorgente su GitHub</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Note di rilascio</value></data>
+  <data name="PermanentFailure" xml:space="preserve"><value>Eliminazione non riuscita. Controlla il contenuto rimanente.</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Ti diamo il benvenuto</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Che cosa occupa spazio?</value></data>
+  <data name="WelcomeDrive" xml:space="preserve"><value>Scegli un’unità o una cartella. Platzblick mostra per primi gli elementi più grandi.</value></data>
+  <data name="WelcomeFolders" xml:space="preserve"><value>Usa la freccia per espandere una cartella. Ogni barra mostra la percentuale di spazio che l’elemento occupa nella cartella superiore.</value></data>
+  <data name="WelcomeSearch" xml:space="preserve"><value>Premi Ctrl+F per cercare in tutte le sottocartelle. Fai clic con il pulsante destro su un risultato per mostrarlo in Esplora file.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Mostra i risultati</value></data>
+  <data name="WhatsNew" xml:space="preserve"><value>Novità della versione {0}</value></data>
+  <data name="ReleaseDetails" xml:space="preserve"><value>Vedi tutte le modifiche di questa versione</value></data>
+  <data name="AutomaticUpdates" xml:space="preserve"><value>Controlla ogni giorno gli aggiornamenti</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Controlla gli aggiornamenti</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>Controllo degli aggiornamenti…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Platzblick è aggiornato.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>È disponibile la versione {0}.</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>Al riavvio Windows chiederà di nuovo le autorizzazioni di amministratore.</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Installa e riavvia</value></data>
+  <data name="DismissUpdate" xml:space="preserve"><value>Chiudi l’avviso</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Download dell’aggiornamento… {0}%</value></data>
+  <data name="Installing" xml:space="preserve"><value>Installazione dell’aggiornamento…</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>Annullamento del download…</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>Download annullato.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Impossibile controllare gli aggiornamenti. Riprova più tardi.</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Aggiornamento non riuscito.</value></data>
+  <data name="RetryUpdate" xml:space="preserve"><value>Riprova</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>Invia feedback…</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Invia feedback</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>Pubblico su GitHub</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>Per inviare una segnalazione serve un account GitHub. Una volta inviata, la segnalazione sarà pubblica. Evita di includere dati personali.</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>Vedi le segnalazioni esistenti</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>Dati tecnici (facoltativi)</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>Quando apri il modulo, GitHub riceve i dati selezionati tramite l’URL. I nomi di file e cartelle restano sul tuo dispositivo.</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>File analizzati · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>Durata della scansione · {0:N1} s</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>Unità · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Unità fissa</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>Unità rimovibile</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Unità di rete</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>Disco RAM</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>Apri un modulo su GitHub</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>Errore</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>Richiesta di funzionalità</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>Prestazioni</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>Altro</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>Privato</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>Non serve un account. Il server di Platzblick inoltra il messaggio via e-mail allo sviluppatore. Il messaggio resta privato.</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>Messaggio (da 10 a 4.000 caratteri)</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>Indirizzo e-mail per la risposta (facoltativo)</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>Segnalazioni simili su GitHub</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>Aperta</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>Chiusa</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>Risolto nella versione {0}</value></data>
+  <data name="AddImage" xml:space="preserve"><value>Aggiungi immagine…</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>Rimuovi immagine</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>Traccia con il mouse un rettangolo sui dati riservati. Controlla le aree oscurate prima di inviare.</value></data>
+  <data name="Preview" xml:space="preserve"><value>Anteprima dell’immagine</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>Caricamento dell’immagine…</value></data>
+  <data name="ImageError" xml:space="preserve"><value>Impossibile caricare l’immagine. Scegli un file PNG o JPEG che non superi 32 MB e 64 megapixel.</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>Invia in privato</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>Nuovo messaggio</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>Inserisci da 10 a 4.000 caratteri.</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>Controlla l’indirizzo e-mail o lascia il campo vuoto.</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>Invio del messaggio…</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>Grazie, abbiamo ricevuto il tuo messaggio. Il codice di riferimento è {0}.</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>Invio non accettato. Controlla i dati e l’immagine.</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>Il messaggio potrebbe essere già arrivato. Riprova più tardi senza modificare il messaggio per evitare duplicati.</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>Impossibile inviare il messaggio. Riprova più tardi.</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>Troppe richieste. Riprova più tardi.</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>Troppe richieste. Riprova tra {0} s.</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>Invio annullato. Il messaggio potrebbe essere già arrivato. Se riprovi, invialo senza modifiche.</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>Verifica della cartella e del suo contenuto…</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} byte)</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>Chiudi questo avviso e seleziona di nuovo l’elemento per riprovare.</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>Chiudi</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Nuova finestra</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>Le scansioni si sovrappongono</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>Un’altra scansione include questa cartella, in parte o per intero. Una seconda scansione usa più memoria.</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>Mostra la finestra</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>Avvia una scansione separata</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick è occupato</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>Un’altra finestra sta installando un aggiornamento. Riprova al termine dell’installazione.</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>Un’altra finestra non risponde. Riprova tra poco.</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>Chiudi le altre finestre di Platzblick e riprova.</value></data>
+  <data name="Columns" xml:space="preserve"><value>Colonne</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>Personalizza colonne</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>La colonna Nome resta a sinistra e occupa lo spazio rimanente.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Ignorati</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>Trascina a sinistra o a destra per cambiare la larghezza.</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>Colonna</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>Larghezza</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>Posizione</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>Allarga la finestra per visualizzare più colonne.</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>Applica</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>Predefinite</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>Ripristina la disposizione predefinita</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>Riduci la larghezza di {0}</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>Aumenta la larghezza di {0}</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>Sposta {0} a sinistra</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>Sposta {0} a destra</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>Ordinato per {0}</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>I caratteri invisibili sono contrassegnati con &lt;U+…&gt;.</value></data>
+</root>

@@ -1,0 +1,32 @@
+name: "Segnala un errore · Italiano"
+description: "Qualcosa non funziona come previsto."
+body:
+  - type: markdown
+    attributes:
+      value: "**La segnalazione sarà pubblica.** Rimuovi i dati personali, i nomi dei file e i percorsi, anche dalle immagini. [Vedi le segnalazioni esistenti](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Come possiamo riprodurre il problema?"
+      description: "Elenca i passaggi a partire dall’apertura di Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Che cosa è successo?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Che cosa ti aspettavi che succedesse?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Dati tecnici (facoltativi)"
+      description: "Controlla questi dati prima di inviare la segnalazione. Indicare le versioni di Platzblick e Windows può essere utile."
+    validations:
+      required: false

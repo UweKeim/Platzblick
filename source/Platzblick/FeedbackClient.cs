@@ -86,7 +86,9 @@ internal sealed class FeedbackClient
                 (language != "es" || w is not ("para" or "como" or "cuando" or "desde" or "esta" or "este" or
                     "esto" or "está" or "después" or "pero" or "sobre" or "tiene")) &&
                 (language != "pt" || w is not ("para" or "como" or "quando" or "desde" or "esta" or "este" or
-                    "isso" or "está" or "depois" or "sobre" or "mais" or "pelo" or "pela" or "também" or "você")));
+                    "isso" or "está" or "depois" or "sobre" or "mais" or "pelo" or "pela" or "também" or "você")) &&
+                (language != "it" || w is not ("anche" or "come" or "dalla" or "delle" or "della" or "dello" or "degli" or
+                    "dopo" or "mentre" or "nella" or "nelle" or "quando" or "questa" or "questo" or "sono" or "sulla")));
         var words = Words(text).ToHashSet();
         return issues.Select(i => (Issue: i, Score: Words(i.Title).Intersect(words).Count()))
             .Where(item => item.Score > 0).OrderByDescending(item => item.Score).Take(3).Select(item => item.Issue);

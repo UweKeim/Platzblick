@@ -117,11 +117,13 @@ static partial class Program
         await Until(() => Group(root) == null && Find(empty)?.Depth == 0 && Group(folder) is { Bytes: 5, FileCount: 2 },
             "Gruppierung nach Verschieben");
         w.Toggle(Group(folder)!);
-        await Until(() => Find(moved)?.Depth == 2, "Gruppe im Unterordner");
+        await Until(() => Group(folder)?.Depth == 1 && Find(moved)?.Depth == 2 && Find(single)?.Depth == 2,
+            "Gruppe im Unterordner");
         rows.SelectedItem = Find(folder);
         Check(w.PrepareRowMenu(), "Ordnermenü");
         Choose(rows.ContextMenu!.Items.OfType<MenuItem>().Single(i => Equals(i.Header, TextExtension.T("RefreshFolder"))));
-        await Until(() => w.Current?.Refresh?.Status == RefreshStatus.Complete && Find(moved)?.Depth == 2 && Ready(),
+        await Until(() => w.Current?.Refresh?.Status == RefreshStatus.Complete &&
+            Group(folder)?.Depth == 1 && Find(moved)?.Depth == 2 && Ready(),
             "Ordner neu einlesen mit geöffneter Gruppe");
         Check(w.WorkerId == worker, "Gleicher Scanprozess");
 
@@ -196,12 +198,32 @@ static partial class Program
                 new(de ? "Notizen.txt" : "Notes.txt", 24 * 1024)];
             var demo = new Folder(de ? @"D:\Ausstellung" : @"D:\Exhibition", [media], files,
                 media.Bytes + files.Sum(f => f.Bytes), files.Length + 1, 0);
+            double Left(Row row) => Child<TextBlock>(Container(row), "FileName")!.TranslatePoint(new(), rows).X;
+            var groupLabel = Group(many)!.Name;
+            var photoPath = Path.Join(demo.Name, media.Name);
+            var nested = new Folder(media.Name, [], [media.Files[0], .. files[2..]],
+                media.Bytes + files.Skip(2).Sum(f => f.Bytes), 5, 0);
+            var alternative = demo with { Folders = [nested], Files = files[..2] };
+            var nestedView = Views.Build(alternative, [photoPath, "\0" + photoPath], "", Order.Size, true, default,
+                groupBelow: mb, groupName: groupLabel);
+            w.ShowFrame(new(1, new(alternative, false, true), nestedView, 0));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            var parentX = Left(Find(photoPath)!);
+            var groupX = Left(Group(photoPath)!);
+            var childX = Left(Find(Path.Join(photoPath, "Logo.png"))!);
+            Check(Group(demo.Name) == null && groupX > parentX && childX > groupX &&
+                Math.Abs(groupX - Left(Find(Path.Join(photoPath, "Panorama.jpg"))!)) < 1 &&
+                Math.Abs((groupX - parentX) - (childX - groupX)) < 1, "Einrückung im Unterordner");
+            Snapshot(w.Body, de ? "Unterordner" : "Subfolder", 1, output);
             var view = Views.Build(demo, ["\0" + demo.Name], "", Order.Size, true, default,
-                groupBelow: mb, groupName: Group(many)!.Name);
+                groupBelow: mb, groupName: groupLabel);
             w.ShowFrame(new(1, new(demo, false, true), view, 0));
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             Check(w.Location.Text == demo.Name && Group(demo.Name)?.Expanded == true &&
                 Rows().All(r => r.IsGroup || r.FullPath.StartsWith(demo.Name, StringComparison.Ordinal)), "Nur Beispieldaten");
+            Check(Math.Abs(Left(Group(demo.Name)!) - Left(Find(photoPath)!)) < 1 &&
+                Math.Abs(Left(Find(Path.Join(demo.Name, "Logo.png"))!) - groupX) < 1,
+                "Gruppe neben dem Ordner, Dateien eine Ebene tiefer");
             Snapshot(w.Body, name, 1, output);
             if (de)
             {

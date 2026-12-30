@@ -12,6 +12,7 @@ public partial class MainWindow
 {
     internal FeedbackClient FeedbackApi { get; init; } = new();
     CancellationTokenSource? feedbackSend;
+    FeedbackResult? feedbackStatus;
     Task<PublicIssue[]>? catalog;
     bool imageLoading;
     Point maskStart;
@@ -90,7 +91,7 @@ public partial class MainWindow
         if (imageLoading || feedbackSend != null || Preview.Source != null) return;
         imageLoading = true;
         AddImage.IsEnabled = SendFeedback.IsEnabled = false;
-        ShowFeedbackStatus(T("ImageLoading"));
+        ShowFeedbackStatus(new("ImageLoading"));
         try
         {
             var image = await Task.Run(() => FeedbackImage.Load(path));
@@ -98,14 +99,14 @@ public partial class MainWindow
             Preview.Source = new WriteableBitmap(image);
             ImageEditor.Visibility = RemoveImage.Visibility = Visibility.Visible;
             AddImage.Visibility = Visibility.Collapsed;
-            ShowFeedbackStatus("");
+            ShowFeedbackStatus();
             RemoveImage.Focus();
             ImageEditor.BringIntoView();
         }
         catch (Exception ex)
         {
             RecordError(ErrorArea.Image, ex);
-            ShowFeedbackStatus(T("ImageError"));
+            ShowFeedbackStatus(new("ImageError"));
         }
         finally
         {
@@ -159,11 +160,19 @@ public partial class MainWindow
 
     void CancelMask(object sender, MouseEventArgs e) => Mask.Visibility = Visibility.Collapsed;
 
-    void ShowFeedbackStatus(string message)
+    void ShowFeedbackStatus(FeedbackResult? status = null)
     {
-        FeedbackStatus.Text = message;
-        FeedbackStatus.Visibility = message == "" ? Visibility.Collapsed : Visibility.Visible;
-        if (message != "") FeedbackStatus.BringIntoView();
+        feedbackStatus = status;
+        RenderFeedbackStatus();
+        if (status != null) FeedbackStatus.BringIntoView();
+    }
+
+    void RenderFeedbackStatus()
+    {
+        FeedbackStatus.Text = feedbackStatus is { } result
+            ? T(result.Status, result.Reference ?? result.RetrySeconds.ToString(Display.Culture))
+            : "";
+        FeedbackStatus.Visibility = feedbackStatus == null ? Visibility.Collapsed : Visibility.Visible;
     }
 
     async void SendFeedbackClick(object sender, RoutedEventArgs e)
@@ -174,12 +183,12 @@ public partial class MainWindow
         if (message.EnumerateRunes().Count() is < 10 or > 4000 ||
             message.Any(c => c < 32 && c is not ('\n' or '\r' or '\t') || c == 127))
         {
-            ShowFeedbackStatus(T("FeedbackLength"));
+            ShowFeedbackStatus(new("FeedbackLength"));
             return;
         }
         if (!FeedbackClient.ValidEmail(email))
         {
-            ShowFeedbackStatus(T("FeedbackBadEmail"));
+            ShowFeedbackStatus(new("FeedbackBadEmail"));
             return;
         }
         var kind = (string)PrivateKinds.Children.Cast<RadioButton>().First(b => b.IsChecked == true).Tag;
@@ -193,7 +202,7 @@ public partial class MainWindow
         FeedbackModes.IsEnabled = FeedbackFields.IsEnabled = false;
         SendFeedback.Visibility = Visibility.Collapsed;
         CancelFeedback.Visibility = Visibility.Visible;
-        ShowFeedbackStatus(T("FeedbackSending"));
+        ShowFeedbackStatus(new("FeedbackSending"));
         CancelFeedback.Focus();
         try
         {
@@ -213,12 +222,12 @@ public partial class MainWindow
                 NewFeedback.Focus();
             }
             else if (result.Status is "FeedbackFailed" or "FeedbackUncertain") RecordError(ErrorArea.Feedback);
-            ShowFeedbackStatus(T(result.Status, result.Reference ?? result.RetrySeconds.ToString(Display.Culture)));
+            ShowFeedbackStatus(result);
         }
         catch (Exception ex)
         {
             if (!request.IsCancellationRequested) RecordError(ErrorArea.Feedback, ex);
-            if (!closed) ShowFeedbackStatus(T(request.IsCancellationRequested ? "FeedbackCancelled" : "FeedbackUncertain"));
+            if (!closed) ShowFeedbackStatus(new(request.IsCancellationRequested ? "FeedbackCancelled" : "FeedbackUncertain"));
         }
         finally
         {
@@ -253,7 +262,7 @@ public partial class MainWindow
     {
         FeedbackFields.Visibility = SendFeedback.Visibility = Visibility.Visible;
         NewFeedback.Visibility = Visibility.Collapsed;
-        ShowFeedbackStatus("");
+        ShowFeedbackStatus();
         FeedbackMessage.Focus();
     }
 }

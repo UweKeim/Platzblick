@@ -32,7 +32,7 @@ static partial class Program
         {
             launched = null;
             Press(button);
-            await Until(() => launched != null, "Browserstart");
+            await Until(() => launched != null && !w.Launching, "Browserstart abgeschlossen");
             Check(launched!.UseShellExecute && launched.FileName == expected && launched.Arguments == "", "Feedbackadresse");
         }
 
@@ -54,7 +54,8 @@ static partial class Program
             (UiLanguage.English, "en", "Give feedback…", "Give feedback", "Drive", "GitHub account", "public"),
             (UiLanguage.French, "fr", "Donner votre avis…", "Donner votre avis", "Lecteur", "compte GitHub", "public"),
             (UiLanguage.Spanish, "es", "Enviar comentarios…", "Enviar comentarios", "Unidad", "cuenta de GitHub", "pública"),
-            (UiLanguage.PortugueseBR, "pt", "Enviar feedback…", "Enviar feedback", "Unidade", "conta do GitHub", "público")
+            (UiLanguage.PortugueseBR, "pt", "Enviar feedback…", "Enviar feedback", "Unidade", "conta do GitHub", "público"),
+            (UiLanguage.Italian, "it", "Invia feedback…", "Invia feedback", "Unità", "account GitHub", "pubblica")
         })
         foreach (bool narrow in new[] { false, true })
         {
@@ -118,6 +119,6 @@ static partial class Program
             "Feedback auch ohne Updateprüfung");
         local.Close();
         await local.Saving;
-        Console.WriteLine("Feedback DE/EN/FR/ES/PT, Formulare, Datenschutz, Browserfehler, Zoom, Tab und laufender Scan geprüft.");
+        Console.WriteLine("Feedback DE/EN/FR/ES/PT/IT, Formulare, Datenschutz, Browserfehler, Zoom, Tab und laufender Scan geprüft.");
     }
 }

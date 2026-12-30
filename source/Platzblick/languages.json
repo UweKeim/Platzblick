@@ -75,6 +75,21 @@
         "feedback": "/pt/opiniao/",
         "legal": "/pt/aviso-legal/"
       }
+    },
+    {
+      "code": "it",
+      "name": "Italiano",
+      "culture": "it-IT",
+      "profile": "Italian",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/it/",
+        "history": "/it/versioni/",
+        "feedback": "/it/feedback/",
+        "legal": "/it/note-legali/"
+      }
     }
   ]
 }

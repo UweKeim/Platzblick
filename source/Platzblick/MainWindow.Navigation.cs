@@ -23,6 +23,7 @@ public partial class MainWindow
     internal Action<ProcessStartInfo> Launch { get; init; } = info =>
         (Process.Start(info) ?? throw new InvalidOperationException()).Dispose();
     bool launching;
+    internal bool Launching => launching;
     IInputElement? previousFocus;
 
     internal static bool IsAdministrator()
