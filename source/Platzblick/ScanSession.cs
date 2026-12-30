@@ -16,14 +16,42 @@ internal record Request(long Revision, string Path, string[] Expanded, string Se
 internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes, ComparePage? Comparison = null,
     SkippedReport? Skipped = null, Dictionary<string, int>? Location = null, TypePage? Types = null, BookmarkReport? Bookmarks = null, SpaceMap? Map = null);
 
-// Der vollständige Baum bleibt im Scanprozess. Über die
-// lokalen Standardstreams gehen nur Ansichtsanforderungen und die angezeigten Zeilen.
+internal sealed record EntryTimes(DateTime? CreatedUtc, DateTime? ModifiedUtc, DateTime? AccessedUtc)
+{
+    internal static EntryTimes? Read(string path)
+    {
+        static DateTime? Known(DateTime time) => time > DateTime.FromFileTimeUtc(0) ? time : null;
+        try
+        {
+            // Refresh liefert die Attribute auch für Ordner, ohne Dateiinhalte zu öffnen.
+            var info = new FileInfo(path);
+            info.Refresh();
+            if (info.Attributes == (FileAttributes)(-1)) return null;
+            return new(Known(info.CreationTimeUtc), Known(info.LastWriteTimeUtc), Known(info.LastAccessTimeUtc));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            return null;
+        }
+    }
+}
+
+// Der vollständige Baum bleibt im Scanprozess. Nur der geöffnete Tooltip
+// fordert zusätzlich zu den angezeigten Zeilen die Zeiten eines Eintrags an.
 internal sealed class ScanSession : IDisposable
 {
-    readonly Channel<Request> requests = Channel.CreateBounded<Request>(new BoundedChannelOptions(1)
+    sealed record TimeQuery(long Id, string Path);
+    sealed record TimeReply(long Id, EntryTimes? Times);
+    sealed record Pending(TimeQuery Query, TaskCompletionSource<EntryTimes?> Result);
+
+    static Channel<T> Latest<T>() => Channel.CreateBounded<T>(new BoundedChannelOptions(1)
     {
         FullMode = BoundedChannelFullMode.DropOldest
     });
+    readonly Channel<bool> wake = Latest<bool>();
+    Request? view;
+    Pending? tooltip;
+    long nextTimeId;
     volatile bool disposed;
     internal int ProcessId { get; private set; }
 
@@ -39,12 +67,38 @@ internal sealed class ScanSession : IDisposable
         });
     }
 
-    internal void Send(Request request) => requests.Writer.TryWrite(request);
+    // Beide Auftragsarten wecken denselben Schreiber, verdrängen aber nur ihresgleichen.
+    internal void Send(Request request)
+    {
+        Interlocked.Exchange(ref view, request);
+        wake.Writer.TryWrite(true);
+    }
+
+    internal async Task<EntryTimes?> ReadTimesAsync(string path)
+    {
+        if (disposed || !Path.IsPathFullyQualified(path) || path.Contains('\0')) return null;
+        var current = new Pending(new(Interlocked.Increment(ref nextTimeId), path),
+            new(TaskCreationOptions.RunContinuationsAsynchronously));
+        Interlocked.Exchange(ref tooltip, current)?.Result.TrySetResult(null);
+        try
+        {
+            if (!wake.Writer.TryWrite(true)) return null;
+            return await current.Result.Task.WaitAsync(TimeSpan.FromSeconds(2)).ConfigureAwait(false);
+        }
+        catch (TimeoutException) { return null; }
+        finally { Interlocked.CompareExchange(ref tooltip, null, current); }
+    }
+
+    void CompleteRequests()
+    {
+        wake.Writer.TryComplete();
+        Interlocked.Exchange(ref tooltip, null)?.Result.TrySetResult(null);
+    }
 
     public void Dispose()
     {
         disposed = true;
-        requests.Writer.TryComplete();
+        CompleteRequests();
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -93,10 +147,17 @@ internal sealed class ScanSession : IDisposable
             var write = Task.Run(async () =>
             {
                 using var input = worker.StandardInput;
-                await foreach (var request in requests.Reader.ReadAllAsync())
+                long sent = 0;
+                await foreach (var _ in wake.Reader.ReadAllAsync())
                 {
                     if (disposed) break;
-                    input.WriteLine(JsonSerializer.Serialize(request));
+                    if (Interlocked.Exchange(ref view, null) is { } request)
+                        input.WriteLine(JsonSerializer.Serialize(request));
+                    if (Volatile.Read(ref tooltip) is { } current && current.Query.Id != sent)
+                    {
+                        sent = current.Query.Id;
+                        input.WriteLine("?" + JsonSerializer.Serialize(current.Query));
+                    }
                     input.Flush();
                 }
             });
@@ -118,25 +179,35 @@ internal sealed class ScanSession : IDisposable
                     }
                     if (!read.IsCompleted) continue;
                     if (await read is not { } line) break;
-                    receive(JsonSerializer.Deserialize<Frame>(line)!);
+                    if (line.StartsWith('?'))
+                    {
+                        var reply = JsonSerializer.Deserialize<TimeReply>(line.AsSpan(1))!;
+                        if (Volatile.Read(ref tooltip) is { } current && current.Query.Id == reply.Id)
+                            current.Result.TrySetResult(reply.Times);
+                    }
+                    else receive(JsonSerializer.Deserialize<Frame>(line)!);
                     read = worker.StandardOutput.ReadLineAsync();
                 }
             }
             finally
             {
-                requests.Writer.TryComplete();
+                CompleteRequests();
                 await write;
             }
         }
         catch (Exception ex) when (ex is IOException or JsonException or System.ComponentModel.Win32Exception or InvalidOperationException) { }
-        if (!disposed) failed(error);
+        if (!disposed)
+        {
+            CompleteRequests();
+            failed(error);
+        }
     }
 
     // EOF beendet den Prozess auch dann, wenn das Hauptfenster unerwartet verschwindet.
     internal static int Work()
     {
         using var input = new StreamReader(Console.OpenStandardInput(), Encoding.UTF8);
-        var output = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true };
+        var output = TextWriter.Synchronized(new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true });
         var process = Process.GetCurrentProcess();
         var scan = new CancellationTokenSource();
         var changed = new AutoResetEvent(false);
@@ -236,9 +307,32 @@ internal sealed class ScanSession : IDisposable
             }
         }
 
+        // Eine langsame Freigabe darf weder Render noch Eingabe anhalten. Nur eine
+        // Abfrage läuft, höchstens die neueste wartet. EOF wartet auf keine von beiden.
+        async Task ReadTimes(ChannelReader<TimeQuery> reader)
+        {
+            await foreach (var query in reader.ReadAllAsync())
+            {
+                var reply = new TimeReply(query.Id, EntryTimes.Read(query.Path));
+                try { output.WriteLine("?" + JsonSerializer.Serialize(reply)); }
+                catch (IOException) { return; }
+            }
+        }
+
+        Channel<TimeQuery>? times = null;
         new Thread(Render) { IsBackground = true, Name = "Ansicht" }.Start();
         while (input.ReadLine() is { } line)
         {
+            if (line.StartsWith('?'))
+            {
+                if (times == null)
+                {
+                    times = Latest<TimeQuery>();
+                    _ = Task.Run(() => ReadTimes(times.Reader));
+                }
+                times.Writer.TryWrite(JsonSerializer.Deserialize<TimeQuery>(line.AsSpan(1))!);
+                continue;
+            }
             var next = JsonSerializer.Deserialize<Request>(line)!;
             lock (gate)
             {

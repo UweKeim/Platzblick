@@ -286,4 +286,10 @@
   <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
   <data name="ZeroFile" xml:space="preserve"><value>0 files</value></data>
   <data name="ZeroMatch" xml:space="preserve"><value>0 matches</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>Created</value></data>
+  <data name="TipModified" xml:space="preserve"><value>Modified</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>Last accessed</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>Timestamps unavailable</value></data>
+  <data name="TipReading" xml:space="preserve"><value>Loading timestamps…</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>{0:N0} bytes</value></data>
 </root>

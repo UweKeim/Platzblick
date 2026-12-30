@@ -1,5 +1,69 @@
 ﻿[
   {
+    "version": "0.34.2",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Mehr Details zu Dateien und Ordnern",
+      "en": "More details about files and folders",
+      "fr": "Plus de détails sur les fichiers et dossiers",
+      "es": "Más detalles sobre archivos y carpetas",
+      "pt": "Mais detalhes sobre arquivos e pastas",
+      "it": "Più dettagli su file e cartelle",
+      "nl": "Meer details over bestanden en mappen",
+      "pl": "Więcej informacji o plikach i folderach",
+      "uk": "Більше відомостей про файли й папки",
+      "tr": "Dosyalar ve klasörler hakkında daha fazla bilgi",
+      "ru": "Больше сведений о файлах и папках"
+    },
+    "summary": {
+      "de": "Zeigen Sie mit der Maus auf eine Datei oder einen Ordner, um den vollständigen Pfad, die Größe und die Zeitangaben zu sehen.",
+      "en": "Hover over a file or folder to see its full path, size and timestamps.",
+      "fr": "Survolez un fichier ou un dossier pour voir son chemin complet, sa taille et ses dates.",
+      "es": "Pase el puntero sobre un archivo o una carpeta para ver la ruta completa, el tamaño y las fechas.",
+      "pt": "Passe o mouse sobre um arquivo ou uma pasta para ver o caminho completo, o tamanho e as datas.",
+      "it": "Passa il puntatore su un file o una cartella per vedere il percorso completo, le dimensioni e le date.",
+      "nl": "Wijs een bestand of map aan om het volledige pad, de grootte en de tijdstippen te zien.",
+      "pl": "Wskaż plik lub folder, aby zobaczyć pełną ścieżkę, rozmiar i daty.",
+      "uk": "Наведіть вказівник на файл або папку, щоб побачити повний шлях, розмір і дати.",
+      "tr": "Tam yolu, boyutu ve tarihleri görmek için fare işaretçisini bir dosya veya klasörün üzerine getirin.",
+      "ru": "Наведите указатель на файл или папку, чтобы увидеть полный путь, размер и даты."
+    },
+    "changes": [
+      {
+        "id": "entry-details",
+        "category": "view",
+        "de": "Im Ordnerbaum, in den Suchergebnissen und unter „Größte Dateien“ sehen Sie, wann ein Eintrag erstellt und zuletzt geändert wurde.",
+        "en": "In the folder tree, search results and “Largest files”, you can see when an item was created and last modified.",
+        "fr": "Dans l’arborescence, les résultats de recherche et la vue « Gros fichiers », vous pouvez consulter les dates de création et de dernière modification.",
+        "es": "En el árbol de carpetas, los resultados de búsqueda y «Archivos más grandes» puede consultar las fechas de creación y última modificación.",
+        "pt": "Na árvore de pastas, nos resultados da pesquisa e em “Maiores arquivos”, você pode consultar as datas de criação e da última modificação.",
+        "it": "Nell’albero delle cartelle, nei risultati di ricerca e in «File più grandi» puoi consultare le date di creazione e di ultima modifica.",
+        "nl": "In de mappenstructuur, de zoekresultaten en ‘Grootste bestanden’ ziet u wanneer een item is gemaakt en voor het laatst is gewijzigd.",
+        "pl": "W drzewie folderów, w wynikach wyszukiwania i w widoku „Największe pliki” możesz sprawdzić datę utworzenia i ostatniej modyfikacji.",
+        "uk": "У дереві папок, результатах пошуку й поданні «Найбільші файли» можна переглянути дати створення та останньої зміни.",
+        "tr": "Klasör ağacında, arama sonuçlarında ve “En büyük dosyalar” görünümünde oluşturulma ve son değiştirilme tarihlerini görebilirsiniz.",
+        "ru": "В дереве папок, результатах поиска и разделе «Самые большие файлы» можно посмотреть даты создания и последнего изменения."
+      },
+      {
+        "id": "entry-access",
+        "category": "view",
+        "de": "Der letzte Zugriff kann auch von einem Programm stammen. Der vom Dateisystem gemeldete Zeitpunkt ist nicht immer aktuell.",
+        "en": "A program may have been the last to access an item. The last access time reported by the file system may be out of date.",
+        "fr": "Le dernier accès peut aussi provenir d’un programme. La date indiquée par le système de fichiers n’est pas toujours à jour.",
+        "es": "El último acceso también puede deberse a un programa. La fecha que indica el sistema de archivos no siempre está actualizada.",
+        "pt": "O último acesso também pode ter sido feito por um programa. A data informada pelo sistema de arquivos nem sempre está atualizada.",
+        "it": "Anche un programma può aver effettuato l’ultimo accesso. La data indicata dal file system non è sempre aggiornata.",
+        "nl": "Ook een programma kan als laatste toegang hebben gehad tot een bestand of map. Het tijdstip dat het bestandssysteem doorgeeft, is niet altijd actueel.",
+        "pl": "Ostatni dostęp mógł uzyskać również program. Data podana przez system plików nie zawsze jest aktualna.",
+        "uk": "Останній доступ могла отримати й програма. Дата, яку повідомляє файлова система, не завжди актуальна.",
+        "tr": "Son erişimi bir program da gerçekleştirmiş olabilir. Dosya sisteminin bildirdiği son erişim tarihi her zaman güncel olmayabilir.",
+        "ru": "Последней к файлу или папке могла обратиться программа. Дата последнего доступа, которую сообщает файловая система, не всегда актуальна."
+      }
+    ],
+    "reviewed": "6a1f098322e2f8d44561b94843d1b65ee44af68403ee5e239cc61f3fd44bd137"
+  },
+  {
     "version": "0.34.1",
     "date": "2026-12-30",
     "status": "release",

@@ -288,4 +288,10 @@
   <data name="FeedbackMemory" xml:space="preserve"><value>ОЗУ · {0:0.#} ГиБ</value></data>
   <data name="ZeroFile" xml:space="preserve"><value>0 файлов</value></data>
   <data name="ZeroMatch" xml:space="preserve"><value>Найдено: 0</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>Создано</value></data>
+  <data name="TipModified" xml:space="preserve"><value>Изменено</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>Последний доступ</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>Даты недоступны</value></data>
+  <data name="TipReading" xml:space="preserve"><value>Загрузка дат…</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>{0:N0} Б</value></data>
 </root>

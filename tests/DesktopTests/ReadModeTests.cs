@@ -263,11 +263,13 @@ static partial class Program
                 var description = path + "\n" + hint;
                 Check(icon is { IsVisible: true, ActualWidth: > 0, ActualHeight: > 0, Data: not null } &&
                     icon.Data.ToString() == lockIcon.ToString(), "Schloss für " + path);
-                var tooltip = VisualTreeHelper.GetParent(icon!);
-                while (tooltip != null && tooltip != container && tooltip is not FrameworkElement { ToolTip: string })
-                    tooltip = VisualTreeHelper.GetParent(tooltip);
-                Check(tooltip is FrameworkElement element && Equals(element.ToolTip, description) &&
-                    AutomationProperties.GetName(container) == description, "Pfad und zugängliche Erklärung für " + path);
+                // Keine Abfrage auf dem simulierten Laufwerk auslösen.
+                var card = w.EntryCard(row, out var times);
+                w.ShowTimes(times, null);
+                var labels = ((StackPanel)card.Child).Children.OfType<TextBlock>().Select(t => t.Text);
+                Check(Child<FrameworkElement>(container, "EntryHost")?.ToolTip is ToolTip &&
+                    labels.Contains(path) && labels.Contains(hint) && AutomationProperties.GetName(container) == description,
+                    "Pfad und zugängliche Erklärung für " + path);
 
                 void Attempt(Action action)
                 {

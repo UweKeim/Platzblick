@@ -381,8 +381,23 @@
                             </DataTrigger>
                         </DataTemplate.Triggers>
                     </DataTemplate>
+                    <Style x:Key="EntryTip" TargetType="ToolTip">
+                        <Setter Property="FontFamily" Value="Segoe UI"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="HasDropShadow" Value="True"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ToolTip">
+                                    <ContentPresenter/>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
                     <DataTemplate x:Key="LargeFile">
-                        <DockPanel Margin="13,0,0,0" ToolTip="{Binding Converter={StaticResource Display}, ConverterParameter=path}">
+                        <DockPanel x:Name="EntryHost" Margin="13,0,0,0" Background="Transparent" ToolTipService.ShowDuration="30000">
+                            <DockPanel.ToolTip>
+                                <ToolTip Style="{StaticResource EntryTip}" Opened="EntryTipOpened"/>
+                            </DockPanel.ToolTip>
                             <Button x:Name="ShowFile" DockPanel.Dock="Right" VerticalAlignment="Center" Focusable="False"
                                     Width="34" Padding="5,7" Click="ShowFileClick" Foreground="{DynamicResource Focus}"
                                     ToolTip="{DynamicResource Text.Go}" AutomationProperties.Name="{DynamicResource Text.Go}">
@@ -405,7 +420,10 @@
                         </DataTemplate.Triggers>
                     </DataTemplate>
                     <DataTemplate x:Key="Entry">
-                        <Grid MinHeight="38" ToolTip="{Binding Converter={StaticResource Display}, ConverterParameter=path}">
+                        <Grid x:Name="EntryHost" MinHeight="38" Background="Transparent" ToolTipService.ShowDuration="30000">
+                            <Grid.ToolTip>
+                                <ToolTip Style="{StaticResource EntryTip}" Opened="EntryTipOpened"/>
+                            </Grid.ToolTip>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition/>
                                 <ColumnDefinition Width="{DynamicResource Slot1}"/>
