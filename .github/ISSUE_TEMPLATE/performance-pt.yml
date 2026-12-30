@@ -1,0 +1,34 @@
+name: "Relatar lentidão · Português (Brasil)"
+description: "Uma ação demora demais ou o Platzblick para de responder."
+body:
+  - type: markdown
+    attributes:
+      value: "**Esta mensagem será pública.** Remova os dados pessoais, os nomes de arquivos e os caminhos, inclusive das imagens. [Consulte os relatos em aberto](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Qual ação demora demais?"
+      description: "Por exemplo, expandir uma pasta ou procurar um arquivo."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Quanto tempo leva, aproximadamente?"
+      description: "Se o Platzblick parou de responder, informe quanto tempo você esperou."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "Quando o problema se repete?"
+      description: "Por exemplo, apenas na primeira análise ou em todas as tentativas."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Dados técnicos (opcionais)"
+      description: "Confira estes dados antes de enviar a mensagem. As versões do Platzblick e do Windows podem ajudar."
+    validations:
+      required: false

@@ -214,6 +214,9 @@ static partial class Program
         PublicIssue[] examples = [new(1, "Esta opción para comparar", "open", null), new(2, "Análisis lento", "open", null)];
         Check(FeedbackClient.Similar(examples, "Para esta función de análisis", "es").Single().Number == 2,
             "Spanische Füllwörter erzeugen keine Vorschläge");
+        PublicIssue[] pt = [new(1, "Esta opção para comparar", "open", null), new(2, "Análise lenta", "open", null)];
+        Check(FeedbackClient.Similar(pt, "Para esta função de análise", "pt").Single().Number == 2,
+            "Portugiesische Füllwörter erzeugen keine Vorschläge");
         var root = Directory.CreateDirectory(Path.Join(temp, "Eigene Daten")).FullName;
         var path = Path.Join(root, "Lokales Bild.png");
         File.WriteAllText(path, "kein Bild");
@@ -261,7 +264,7 @@ static partial class Program
             Check(handler.Posts.Count == 0 && w.FeedbackStatus.Text == TextExtension.T("FeedbackBadEmail"), "Keine ungültigen Daten senden");
             w.FeedbackEmail.Text = email;
             await Until(() => w.IssueMatches.Children.Count == 4, "Lokale Vorschläge und gültige Version");
-            if (lang is UiLanguage.French or UiLanguage.Spanish)
+            if (lang is UiLanguage.French or UiLanguage.Spanish or UiLanguage.PortugueseBR)
             {
                 var draft = w.FeedbackMessage.Text;
                 w.Apply(new(Scheme.Light, 100, UiLanguage.German));

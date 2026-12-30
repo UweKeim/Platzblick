@@ -1,0 +1,32 @@
+name: "Relatar um erro · Português (Brasil)"
+description: "Algo não funcionou como esperado."
+body:
+  - type: markdown
+    attributes:
+      value: "**Esta mensagem será pública.** Remova os dados pessoais, os nomes de arquivos e os caminhos, inclusive das imagens. [Consulte os relatos em aberto](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Como podemos reproduzir o problema?"
+      description: "Descreva os passos que você seguiu desde que abriu o Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "O que aconteceu?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "O que você esperava que acontecesse?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Dados técnicos (opcionais)"
+      description: "Confira estes dados antes de enviar a mensagem. As versões do Platzblick e do Windows podem ajudar."
+    validations:
+      required: false

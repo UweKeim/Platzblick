@@ -247,6 +247,11 @@ static partial class Program
         Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("es").GetString()!) &&
             MainWindow.NotesUrl == "https://platzblick.uwe.co/es/versiones/#v" + MainWindow.CurrentVersion, "Novedades en español");
         Snapshot(w, "WhatsNewSpanish", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.PortugueseBR));
+        w.UpdateLayout();
+        CheckHeadings(w, "pt", "Novidades desta versão");
+        Check(MainWindow.NotesUrl == "https://platzblick.uwe.co/pt/versoes/#v" + MainWindow.CurrentVersion, "Versões em português");
+        Snapshot(w, "WhatsNewPortuguese", 1.5);
         w.Apply(new(Scheme.Dark, 160, UiLanguage.English));
         Press(w.Continue);
         client.Check = _ => Task.FromResult<Version?>(next);

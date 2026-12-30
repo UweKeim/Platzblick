@@ -125,12 +125,12 @@ static partial class Program
     static void CheckLanguageCatalog()
     {
         var languages = LanguageCatalog.Current;
-        Check(languages.Options.Select(o => o.Code).SequenceEqual(["de", "en", "fr", "es"]), "Alle Sprachdateien geladen");
-        foreach (var culture in new[] { "de-DE", "de-AT", "de-CH", "en-GB", "en-US", "fr-FR", "fr-CA", "es-ES", "es-AR", "es-MX", "ja-JP", "" })
+        Check(languages.Options.Select(o => o.Code).SequenceEqual(["de", "en", "fr", "es", "pt"]), "Alle Sprachdateien geladen");
+        foreach (var culture in new[] { "de-DE", "de-AT", "de-CH", "en-GB", "en-US", "fr-FR", "fr-CA", "es-ES", "es-AR", "es-MX", "pt-BR", "pt-PT", "pt", "ja-JP", "" })
         {
             var system = CultureInfo.GetCultureInfo(culture);
             Check(languages.Resolve(UiLanguage.Auto, system).Culture.Name ==
-                (system.TwoLetterISOLanguageName switch { "de" => "de-DE", "fr" => "fr-FR", "es" => "es-ES", _ => "en-US" }), "Windows-Sprache " + culture);
+                (system.TwoLetterISOLanguageName switch { "de" => "de-DE", "fr" => "fr-FR", "es" => "es-ES", "pt" => "pt-BR", _ => "en-US" }), "Windows-Sprache " + culture);
             Check(languages.Resolve(UiLanguage.German, system).Code == "de" &&
                 languages.Resolve(UiLanguage.English, system).Code == "en", "Manuelle Wahl " + culture);
         }
@@ -168,7 +168,7 @@ static partial class Program
             }
         }
 
-        foreach (var language in LanguageCatalog.Current.Options.Where(o => o.Profile is UiLanguage.French or UiLanguage.Spanish))
+        foreach (var language in LanguageCatalog.Current.Options.Where(o => o.Profile is UiLanguage.French or UiLanguage.Spanish or UiLanguage.PortugueseBR))
             await LocalizedFolder(temp, language);
         await MissingLanguageTests(temp);
         await PreferencesStorage(temp);
@@ -192,7 +192,7 @@ static partial class Program
             Check(read.Language == UiLanguage.Auto && read.GroupBelow == 1 << 20 && read.ReadOnly,
                 "Unbekannte Sprache erhält Lesemodus und Gruppierung");
         }
-        foreach (var choice in new[] { UiLanguage.German, UiLanguage.English, UiLanguage.French, UiLanguage.Spanish, UiLanguage.Auto })
+        foreach (var choice in new[] { UiLanguage.German, UiLanguage.English, UiLanguage.French, UiLanguage.Spanish, UiLanguage.PortugueseBR, UiLanguage.Auto })
         {
             File.WriteAllLines(settings, ["Dark", "110", choice.ToString()]);
             var read = Preferences.Read(settings);
@@ -334,6 +334,7 @@ static partial class Program
     {
         await VerifyFallback(temp, expected, "fr-FR", "French");
         await VerifyFallback(temp, expected, "es-AR", "Spanish");
+        await VerifyFallback(temp, expected, "pt-BR", "PortugueseBR");
     }
 
     static async Task VerifyFallback(string temp, string expected, string culture, string profile)
@@ -354,7 +355,8 @@ static partial class Program
         Check(window.LanguageOptions.Children.OfType<Button>().All(button => (string)button.Tag != profile) &&
             window.ReadMode.IsChecked == true && window.Scale.ScaleX == 1.1, "Verfügbare Sprachen und Lesemodus");
         window.Close();
-        Check(await window.Saving && Preferences.Read(settings).ReadOnly, "Lesemodus blieb erhalten");
+        Check(await window.Saving && Preferences.Read(settings) is { ReadOnly: true, GroupBelow: 1 << 20 },
+            "Lesemodus und Gruppierung bleiben ohne Sprachdatei erhalten");
     }
 
     sealed record LanguageSample(string Region, string Empty, string One, string Files, string Byte, string MB, string KB,
@@ -372,6 +374,9 @@ static partial class Program
             UiLanguage.Spanish => new LanguageSample("es-MX", "0 archivos", "1 archivo", " archivos", "1 byte", "MB", "KB",
                 "0 resultados", "1 resultado", "Configuración", "Esc", "Seleccionado", "Cancelar",
                 "Mover a la Papelera", "Eliminar definitivamente", "/es/", "/es/versiones/"),
+            UiLanguage.PortugueseBR => new LanguageSample("pt-PT", "0 arquivos", "1 arquivo", " arquivos", "1 byte", "MB", "KB",
+                "0 resultados", "1 resultado", "Configurações", "Esc", "Selecionado", "Cancelar",
+                "Mover para a Lixeira", "Excluir para sempre", "/pt/", "/pt/versoes/"),
             _ => throw new ArgumentOutOfRangeException(nameof(language))
         };
         var settings = Path.Join(temp, language.Code + ".txt");
@@ -451,7 +456,24 @@ static partial class Program
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             CheckButtonLabels(window);
             Snapshot(window, profile + "Narrow", 2);
+            window.Width = window.MinWidth;
+            window.Height = window.MinHeight;
             Choose(MenuCommand(window, "Settings"));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            var previous = window.SystemLanguage;
+            Check(previous.Focus(), "Fokus auf System");
+            foreach (var button in window.LanguageOptions.Children.OfType<Button>().Skip(1))
+            {
+                Check(previous.MoveFocus(new(FocusNavigationDirection.Next)) && button.IsKeyboardFocused,
+                    "Tab zur Sprache " + button.Tag);
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                var position = button.TranslatePoint(new Point(), window.PageScroll);
+                Check(position.X >= 0 && position.Y >= 0 &&
+                    position.X + button.ActualWidth <= window.PageScroll.ViewportWidth + 1 &&
+                    position.Y + button.ActualHeight <= window.PageScroll.ViewportHeight + 1,
+                    "Sprachwahl im sichtbaren Bereich " + button.Tag);
+                previous = button;
+            }
             Press(window.SystemLanguage);
             Check(window.PageTitle.Text == "Settings", "Automatik wiederhergestellt");
             window.Close();

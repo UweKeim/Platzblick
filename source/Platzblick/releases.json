@@ -1,5 +1,54 @@
 [
   {
+    "version": "0.23.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Platzblick auf Portugiesisch",
+      "en": "Platzblick in Portuguese",
+      "fr": "Platzblick en portugais",
+      "es": "Platzblick en portugués",
+      "pt": "Platzblick em português"
+    },
+    "summary": {
+      "de": "Platzblick, das Setup und die Website sind jetzt auch auf brasilianischem Portugiesisch verfügbar.",
+      "en": "Platzblick, the installer and the website are now available in Brazilian Portuguese.",
+      "fr": "Platzblick, le programme d’installation et le site sont désormais disponibles en portugais du Brésil.",
+      "es": "Platzblick, el instalador y el sitio web ya están disponibles en portugués de Brasil.",
+      "pt": "O Platzblick, o instalador e o site agora estão disponíveis em português do Brasil."
+    },
+    "changes": [
+      {
+        "id": "portuguese-language",
+        "category": "view",
+        "de": "Mit der Einstellung „System“ übernimmt Platzblick die portugiesische Sprache von Windows. Sie können „Português (Brasil)“ auch direkt auswählen.",
+        "en": "If your Windows language is Portuguese, choose System to use it in Platzblick. You can also select Português (Brasil) directly.",
+        "fr": "Avec l’option « Système », Platzblick s’affiche en portugais si Windows utilise cette langue. Vous pouvez aussi choisir « Português (Brasil) » directement.",
+        "es": "Si Windows está en portugués, la opción «Sistema» muestra Platzblick en portugués. También puede elegir «Português (Brasil)» directamente.",
+        "pt": "Se o Windows estiver em português, a opção “Sistema” usa esse idioma no Platzblick. Você também pode escolher “Português (Brasil)” diretamente."
+      },
+      {
+        "id": "portuguese-feedback",
+        "category": "feedback",
+        "de": "Für private Rückmeldungen und öffentliche Meldungen auf GitHub gibt es portugiesische Formulare.",
+        "en": "You can use Portuguese forms to send private feedback or open a public issue on GitHub.",
+        "fr": "Les formulaires de contact privé et de signalement public sur GitHub sont disponibles en portugais.",
+        "es": "Hay formularios en portugués para enviar comentarios privados y para informar de problemas públicamente en GitHub.",
+        "pt": "Use os formulários em português para enviar uma mensagem particular ou relatar um problema publicamente no GitHub."
+      },
+      {
+        "id": "portuguese-history",
+        "category": "view",
+        "de": "Die portugiesische Versionshistorie kennzeichnet frühere Hinweise als englisches Original. Ab dieser Version lesen Sie die Hinweise auf Portugiesisch.",
+        "en": "The Portuguese website shows release notes in Portuguese starting with this version. Earlier notes are marked as English originals.",
+        "fr": "À partir de cette version, les notes de version sont aussi disponibles en portugais. Les précédentes sont signalées comme étant en anglais.",
+        "es": "A partir de esta versión, las notas también están disponibles en portugués. Las anteriores se identifican como originales en inglés.",
+        "pt": "A partir desta versão, as notas também estão disponíveis em português. As anteriores aparecem com a indicação “Original em inglês”."
+      }
+    ],
+    "reviewed": "100efe7a4ba8856123fa05769635957c31e5973be324dda74dec5fce488e67b9"
+  },
+  {
     "version": "0.22.0",
     "date": "2026-12-30",
     "status": "release",

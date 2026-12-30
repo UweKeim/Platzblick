@@ -1,0 +1,25 @@
+name: "Outros comentários · Português (Brasil)"
+description: "Uma dúvida ou um comentário sobre o Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**Esta mensagem será pública.** Remova os dados pessoais, os nomes de arquivos e os caminhos, inclusive das imagens. [Consulte os relatos em aberto](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "O que você gostaria de nos dizer?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Em que situação você percebeu isso?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Dados técnicos (opcionais)"
+      description: "Confira estes dados antes de enviar a mensagem. As versões do Platzblick e do Windows podem ajudar."
+    validations:
+      required: false

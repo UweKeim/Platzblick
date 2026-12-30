@@ -1,0 +1,25 @@
+name: "Sugerir uma melhoria · Português (Brasil)"
+description: "Falta um recurso ou algo poderia ser mais fácil de usar."
+body:
+  - type: markdown
+    attributes:
+      value: "**Esta mensagem será pública.** Remova os dados pessoais, os nomes de arquivos e os caminhos, inclusive das imagens. [Consulte os relatos em aberto](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "O que você quer fazer no Platzblick?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "O que facilitaria essa tarefa?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Dados técnicos (opcionais)"
+      description: "Confira estes dados antes de enviar a mensagem. As versões do Platzblick e do Windows podem ajudar."
+    validations:
+      required: false

@@ -60,6 +60,21 @@
         "feedback": "/es/opinion/",
         "legal": "/es/aviso-legal/"
       }
+    },
+    {
+      "code": "pt",
+      "name": "Português (Brasil)",
+      "culture": "pt-BR",
+      "profile": "PortugueseBR",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/pt/",
+        "history": "/pt/versoes/",
+        "feedback": "/pt/opiniao/",
+        "legal": "/pt/aviso-legal/"
+      }
     }
   ]
 }
