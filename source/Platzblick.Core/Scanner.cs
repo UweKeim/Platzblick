@@ -25,6 +25,8 @@ public static class Scanner
 
         var changes = new Changes();
         using var watcher = changes.Start(path);
+        // Pro Scan höchstens 4.096 Namen mit jeweils bis zu 96 UTF-16-Codeeinheiten behalten.
+        var names = new string?[4096];
         var root = new Node(path, null);
         var dirty = new HashSet<Node>();
         var nextUpdate = 0L;
@@ -69,7 +71,7 @@ public static class Scanner
                 var next = new List<Job>();
                 await Parallel.ForEachAsync(jobs, options, (job, ct) =>
                 {
-                    var listing = Read(job.Path, partials ? job.Path.Length : path.Length, ct);
+                    var listing = Read(job.Path, partials ? job.Path.Length : path.Length, names, ct);
                     lock (dirty)
                     {
                         ct.ThrowIfCancellationRequested();
@@ -249,15 +251,36 @@ public static class Scanner
         BufferSize = 64 * 1024
     };
 
-    private static Listing Read(string path, int rootLength, CancellationToken token)
+    // Die Leser teilen nur unveränderliche Namen innerhalb eines Scans. Bei Kollisionen
+    // und parallelem Ersetzen entscheidet immer der exakte Vergleich mit dem Original.
+    private static string Remember(string?[] names, ReadOnlySpan<char> name, ref int sinceHit)
+    {
+        // Nach acht erfolglosen Vergleichen nur jeden 32. Namen im Ordner prüfen, bis einer übereinstimmt.
+        if (name.Length > 96) return name.ToString();
+        sinceHit++;
+        if (sinceHit > 8 && sinceHit % 32 != 0) return name.ToString();
+        ref var slot = ref names[string.GetHashCode(name) & (names.Length - 1)];
+        var match = Volatile.Read(ref slot);
+        if (match != null && name.SequenceEqual(match))
+        {
+            sinceHit = 0;
+            return match;
+        }
+        var copy = name.ToString();
+        Volatile.Write(ref slot, copy);
+        return copy;
+    }
+
+    private static Listing Read(string path, int rootLength, string?[] names, CancellationToken token)
     {
         var result = new Listing();
         try
         {
             CheckPath(path, rootLength, token, out _);
+            int sinceHit = 0;
             var entries = new FileSystemEnumerable<(string? Name, long Bytes, FileAttributes Attributes)>(path,
-                static (ref FileSystemEntry e) => (e.Attributes & Skip) != 0
-                    ? (null, 0, e.Attributes) : (e.FileName.ToString(), e.Length, e.Attributes), Enumeration);
+                (ref FileSystemEntry e) => (e.Attributes & Skip) != 0
+                    ? (null, 0, e.Attributes) : (Remember(names, e.FileName, ref sinceHit), e.Length, e.Attributes), Enumeration);
             foreach (var entry in entries)
             {
                 token.ThrowIfCancellationRequested();

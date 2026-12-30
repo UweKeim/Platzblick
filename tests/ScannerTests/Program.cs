@@ -13,6 +13,7 @@ static class Program
         {
             await InvalidTargets(temp);
             await Contents(Directory.CreateDirectory(Path.Join(temp, "Inhalt")).FullName);
+            await RepeatedNames(Directory.CreateDirectory(Path.Join(temp, "Namen")).FullName);
             await SkippedLimit(Directory.CreateDirectory(Path.Join(temp, "Auslassungen")).FullName);
             await Changes(Directory.CreateDirectory(Path.Join(temp, "Live")).FullName);
             await RefreshBranch(Directory.CreateDirectory(Path.Join(temp, "Aktualisieren")).FullName);
@@ -38,6 +39,35 @@ static class Program
         var report = SkippedReport.Build(snapshot.Root, default);
         Check(!report.Truncated && report.Total == snapshot.Root.Skipped && report.Total == expected.Sum(r => r.Count)
             && report.Rows.SequenceEqual(expected), $"Auslassungen falsch: {string.Join(", ", report.Rows.AsEnumerable())}");
+    }
+
+    static async Task RepeatedNames(string root)
+    {
+        const string name = "Bericht.pdf";
+        var first = Directory.CreateDirectory(Path.Join(root, "Eingang")).FullName;
+        var second = Directory.CreateDirectory(Path.Join(root, "Archiv")).FullName;
+        File.WriteAllBytes(Path.Join(first, name), [1]);
+        File.WriteAllBytes(Path.Join(second, name), [2, 3]);
+        await using var scan = new Scan(root);
+        var original = (await scan.Match(root)).Root;
+        var refreshed = (await scan.Refresh(first, RefreshStatus.Complete)).Root;
+        var again = refreshed.Folders.Single(f => f.Name == "Eingang").Files.Single();
+        // Beim ersten parallelen Lesen können beide Ordner noch eigene Kopien angelegt haben.
+        Check(original.Folders.Any(f => ReferenceEquals(f.Files.Single().Name, again.Name)) &&
+            again.Bytes == 1 && refreshed.Bytes == 3 && Matches(refreshed, new(root)),
+            "Gleichen Namen erneut verwenden, Größen und Pfade getrennt halten.");
+
+        foreach (var value in new[] { "Bericht\u200E.pdf", "Café", "Cafe\u0301", new string('x', 96), new string('x', 97) })
+            File.WriteAllBytes(Path.Join(second, value), [4, 5]);
+        File.WriteAllBytes(Path.Join(first, name), [6, 7, 8]);
+        File.Move(Path.Join(second, name), Path.Join(second, "Kopie.pdf"));
+        File.Move(Path.Join(second, "Kopie.pdf"), Path.Join(second, "bericht.pdf"));
+        var changed = (await scan.Match(root)).Root;
+        Check(changed.Bytes == 15 && changed.FileCount == 7 &&
+            changed.Folders.Single(f => f.Name == "Archiv").Files.Any(f => f.Name == "bericht.pdf") &&
+            original.Bytes == 3 && original.Folders.All(f => f.Files.Single().Name == name),
+            "Großschreibung, Zeichen, Dateigrößen und frühere Ansicht.");
+        Console.WriteLine("Gleichnamige Dateien, erneutes Lesen, Schreibweise und unveränderte frühere Ansicht geprüft.");
     }
 
     static async Task SkippedLimit(string root)

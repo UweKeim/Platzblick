@@ -1,5 +1,36 @@
 [
   {
+    "version": "0.23.2",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Weniger Arbeitsspeicher bei gleichen Dateinamen",
+      "en": "Lower memory use for repeated file names",
+      "fr": "Moins de mémoire pour les noms de fichiers identiques",
+      "es": "Menos memoria para nombres de archivo repetidos",
+      "pt": "Menos memória para nomes de arquivos repetidos"
+    },
+    "summary": {
+      "de": "Wenn sich Dateinamen in vielen Ordnern wiederholen, kann Platzblick beim Einlesen Arbeitsspeicher sparen.",
+      "en": "Platzblick can use less memory when scanning folders that contain many of the same names.",
+      "fr": "Platzblick peut utiliser moins de mémoire lors de l’analyse de dossiers contenant les mêmes noms de fichiers.",
+      "es": "Platzblick puede usar menos memoria al analizar carpetas con muchos nombres de archivo en común.",
+      "pt": "O Platzblick pode usar menos memória ao analisar pastas com muitos nomes de arquivos em comum."
+    },
+    "changes": [
+      {
+        "id": "reuse-names",
+        "category": "scan",
+        "de": "Platzblick kann denselben Namen einmal speichern und für mehrere Einträge verwenden. Jede Datei behält ihren eigenen Pfad und ihre eigene Größe.",
+        "en": "Platzblick can reuse identical names in memory. Each file keeps its own path and size.",
+        "fr": "Platzblick peut réutiliser un même nom en mémoire. Chaque fichier conserve son chemin et sa taille.",
+        "es": "Platzblick puede reutilizar en memoria los nombres idénticos. Cada archivo conserva su ruta y su tamaño.",
+        "pt": "O Platzblick pode reutilizar nomes idênticos na memória. Cada arquivo mantém seu próprio caminho e tamanho."
+      }
+    ],
+    "reviewed": "02f10e82d2714412f49deb75f0142d6da712b224cdab0157f9193a012dc3b156"
+  },
+  {
     "version": "0.23.1",
     "date": "2026-12-30",
     "status": "release",

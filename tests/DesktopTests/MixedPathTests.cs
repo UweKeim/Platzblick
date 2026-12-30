@@ -116,10 +116,56 @@ static partial class Program
         finally { w.Close(); await w.Saving; }
     }
 
+    static async Task SameFileNames(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Reisen")).FullName;
+        var folders = new[] { "Hamburg", "München" }.Select(city => Directory.CreateDirectory(Path.Join(root, city)).FullName).ToArray();
+        var paths = folders.Select(p => Path.Join(p, "Urlaub.jpg")).ToArray();
+        File.WriteAllBytes(paths[0], [1]);
+        File.WriteAllBytes(paths[1], [2, 3]);
+        var profile = Path.Join(temp, "same.txt");
+        string? copied = null;
+        var w = new MainWindow(root, Prepared(profile), profile)
+        {
+            ShowActivated = false,
+            SetClipboardText = path => copied = path
+        };
+        w.Show();
+        var rows = w.Rows;
+        MenuItem Command(string path, string key)
+        {
+            rows.SelectedItem = rows.Items.Cast<Row>().Single(r => r.FullPath == path);
+            Check(w.PrepareRowMenu(), "Menü am Original");
+            return rows.ContextMenu!.Items.OfType<MenuItem>().Single(i => Equals(i.Header, T(key)));
+        }
+        try
+        {
+            await Until(() => w.Current is { Watching: true, Scanning: false, Root.Bytes: 3 }, "Beide Ordner");
+            foreach (var path in paths)
+            {
+                w.Search.Text = "Urlaub";
+                await Until(() => rows.Tag is "Search" && rows.Items.Count == 2, "Beide Treffer");
+                Choose(Command(path, "Copy"));
+                Check(copied == path, "Pfad des gewählten Treffers");
+                Choose(Command(path, "SkipJump"));
+                await Until(() => rows.Tag is "" && rows.SelectedItem is Row r && r.FullPath == path, "Treffer im richtigen Ordner");
+                Choose(Command(path, "PermanentMenu"));
+                await Until(() => w.ConfirmRecycle.IsEnabled, "Löschvorschau");
+                Check(w.RecyclePath.Text == path && !w.HiddenPathHint.IsVisible, "Eindeutiger Originalpfad");
+                CheckCancellation(w, Key.Enter);
+            }
+            Check(File.ReadAllBytes(paths[0]).SequenceEqual(new byte[] { 1 }) &&
+                File.ReadAllBytes(paths[1]).SequenceEqual(new byte[] { 2, 3 }) && w.Current?.Root.Bytes == 3,
+                "Gleichnamige Originale nach Abbruch unverändert");
+        }
+        finally { w.Close(); await w.Saving; }
+    }
+
     static async Task MixedPaths(string temp)
     {
         HiddenLabels();
         await HiddenNames(temp);
+        await SameFileNames(temp);
         const string plain = @"D:\Büro (2026)\案件\Foto-42.png";
         Check(ReferenceEquals(Display.FileLabel(plain), plain), "Unveränderte Pfade ohne Zusatzallokation");
         const string unc = @"\\host\ملفات\תמונות\דוח (21)\2026.pdf";
