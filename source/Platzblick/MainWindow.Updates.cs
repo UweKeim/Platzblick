@@ -131,6 +131,8 @@ public partial class MainWindow
     {
         SkipButton.IsEnabled = !installing;
         if (inspecting) UpdateSkipActions();
+        Types.IsEnabled = !installing && Largest.IsEnabled;
+        if (TypeOverview) UpdateTypeActions();
         UpdateBar.Visibility = updateMessage != null && !RecyclePanel.IsVisible ? Visibility.Visible : Visibility.Collapsed;
         if (updateMessage == null) return;
         UpdateText.Text = updateMessage switch

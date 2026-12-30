@@ -12,9 +12,9 @@ namespace Platzblick;
 internal record Request(long Revision, string Path, string[] Expanded, string Search, Order Sort, bool Descending, bool Stop,
     Dictionary<string, int>? Pages = null, FileFilter? Filter = null, SearchKind Kind = SearchKind.All,
     CompareRequest? Compare = null, RefreshRequest? Refresh = null, bool ShowSkipped = false, string? Locate = null,
-    long GroupBelow = 0, string GroupName = "");
+    long GroupBelow = 0, string GroupName = "", TypeRequest? Types = null);
 internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes, ComparePage? Comparison = null,
-    SkippedReport? Skipped = null, Dictionary<string, int>? Location = null);
+    SkippedReport? Skipped = null, Dictionary<string, int>? Location = null, TypePage? Types = null);
 
 // Der vollständige Baum bleibt im Scanprozess. Über die
 // lokalen Standardstreams gehen nur Ansichtsanforderungen und die angezeigten Zeilen.
@@ -187,6 +187,7 @@ internal sealed class ScanSession : IDisposable
                 {
                     View table;
                     ComparePage? page = null;
+                    TypePage? types = null;
                     SkippedReport? report = null;
                     Dictionary<string, int>? location = null;
                     if (command.ShowSkipped)
@@ -196,6 +197,12 @@ internal sealed class ScanSession : IDisposable
                         if (command.Locate is { } pathToShow)
                             location = Views.LocateFolder(snapshot.Root, pathToShow, command.Sort, command.Descending, token,
                                 command.GroupBelow, command.GroupName);
+                        table = new([], 0);
+                    }
+                    else if (command.Types is { } typeRequest)
+                    {
+                        comparison = null;
+                        types = FileTypes.Build(snapshot.Root, typeRequest, token);
                         table = new([], 0);
                     }
                     else if (command.Compare is { } compare)
@@ -213,10 +220,10 @@ internal sealed class ScanSession : IDisposable
                     }
                     var state = snapshot with { Root = snapshot.Root with { Files = [], Folders = [] } };
                     process.Refresh();
-                    var line = JsonSerializer.Serialize(new Frame(command.Revision, state, table, process.PeakWorkingSet64, page, report, location));
+                    var line = JsonSerializer.Serialize(new Frame(command.Revision, state, table, process.PeakWorkingSet64, page, report, location, types));
                     if (!token.IsCancellationRequested) output.WriteLine(line);
-                    // Häufige Änderungen dürfen keine ununterbrochene Volltextsuche auslösen.
-                    if (command.Search.Length > 0 || command.Filter != null) token.WaitHandle.WaitOne(450);
+                    // Häufige Änderungen dürfen keine ununterbrochene Suche oder Auswertung auslösen.
+                    if (command.Search.Length > 0 || command.Filter != null || command.Types != null) token.WaitHandle.WaitOne(450);
                 }
                 catch (OperationCanceledException) when (token.IsCancellationRequested) { }
                 catch (IOException) { return; }

@@ -25,7 +25,8 @@ public sealed record PageInfo(string Parent, int Offset, int Total, long OtherBy
 
 public sealed record View(Row[] Rows, long Matches);
 
-public sealed record FileFilter(string Scope, string Extension = "", long MinimumBytes = 0);
+public sealed record FileFilter(string Scope, string Extension = "", long MinimumBytes = 0,
+    string? ExactExtension = null);
 
 public static class Views
 {
@@ -299,7 +300,9 @@ public static class Views
                 {
                     token.ThrowIfCancellationRequested();
                     if (filter != null && (file.Bytes < filter.MinimumBytes ||
-                        (extension.Length != 0 && !file.Name.EndsWith(extension, StringComparison.OrdinalIgnoreCase))))
+                        (filter.ExactExtension is { } exact
+                            ? !FileTypes.Extension(file.Name).Equals(exact, StringComparison.OrdinalIgnoreCase)
+                            : extension.Length != 0 && !file.Name.EndsWith(extension, StringComparison.OrdinalIgnoreCase))))
                         continue;
                     if (search.Length == 0 || file.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
                         Keep(new(file, folder.Bytes), level);

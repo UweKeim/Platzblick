@@ -11,6 +11,9 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Globale Suche nach Namen, Ordnern und Anteilen", VerifySearch),
     ("Datei- und Ordnertreffer vor der Ergebnisbegrenzung filtern", VerifySearchKind),
     ("Größte Dateien je Zweig, Mindestgröße, Dateiendung und Name", VerifyFileFilter),
+    ("Dateitypen im Zweig, Unicode und exakte Einzeldateien", VerifyFileTypes),
+    ("Dateitypen mit Seiten, Sortierrichtungen und Gleichständen", VerifyTypePages),
+    ("Dateitypen mit Speichergrenzen, Restsumme und einer Million Dateien", VerifyTypeLimits),
     ("Vergleich nach Namen, Zuwachs, Bereinigung und Neustart", VerifyComparison),
     ("Vergleich mit Unterbrechungen, fehlenden Rechten und unvollständigen Summen", VerifyComparisonIssues),
     ("Vergleich mit Seiten, sehr breiten Ebenen und Abbruch", VerifyComparisonPages),
@@ -237,6 +240,105 @@ static void VerifyFileFilter()
         Check(result.Rows.Single().FullPath == Path.Join(path, branch.Name, "Paket.tar.gz"),
             "Laufwerks- und Freigabewurzeln behalten ihre Pfadtrenner.");
     }
+}
+
+static void VerifyFileTypes()
+{
+    var nested = MakeFolder("Unterordner", [], [new(".test.TXT", 12), new("Paket.tar.gz", 7), new(".gitignore", 1)]);
+    var branch = MakeFolder("Daten", [nested], [new("Text.txt", 8), new(".txt", 2), new("ohne", 3),
+        new("Ende.txt.", 4), new("A.Ä", 0), new("B.ä", 2), new("a.K", 3), new("b.k", 4), new("x. 🗃 ", 5)], 2);
+    var root = MakeFolder(RootPath, [MakeFolder("leer", [], [], 1), branch], [new("außen.txt", 101)], 3);
+    var scope = Path.Join(RootPath, branch.Name);
+    var all = FileTypes.Build(root, new(RootPath), default);
+    Check(all.Rows[0] is { Extension: ".txt", FileCount: 3, Bytes: 121 } && all.Bytes == root.Bytes &&
+        all.FileCount == root.FileCount && all.Skipped == 3, "Alle Zweige und der Stamm zählen zusammen.");
+    var page = FileTypes.Build(root, new(scope), default);
+    Check(page is { Total: 7, Skipped: 2, Missing: false, OtherBytes: 0, OtherFiles: 0 }
+        && page.Bytes == branch.Bytes && page.FileCount == branch.FileCount &&
+        page.Rows.Sum(r => r.Bytes) == page.Bytes && page.Rows.Sum(r => r.FileCount) == page.FileCount &&
+        page.Rows.All(r => r.Fraction == (double)r.Bytes / page.Bytes), "Vollständige Summen und Anteile im Zweig.");
+    Check(page.Rows[0] is { Extension: ".txt", FileCount: 2, Bytes: 20 } &&
+        page.Rows[1] is { Extension: "", FileCount: 4, Bytes: 10 } &&
+        page.Rows.Any(r => r is { Extension: ".ä", FileCount: 2, Bytes: 2 }), "Letzter Punkt und Großschreibung.");
+    foreach (var row in page.Rows)
+    {
+        var result = Views.Build(root, [], "", Order.Size, true, default, filter: new(scope, ExactExtension: row.Extension),
+            groupBelow: 100, groupName: "Klein");
+        Check(result.Matches == row.FileCount && result.Rows.Sum(r => r.Bytes) == row.Bytes &&
+            result.Rows.All(r => !r.IsFolder && !r.IsGroup), $"Passende Einzeldateien für „{row.Extension}“.");
+    }
+    Names(Read(root, search: "TEST", filter: new(scope, "gz", 12, ".tXt")), ".test.TXT");
+    Names(Read(root, filter: new(scope, MinimumBytes: 4, ExactExtension: "")), "Ende.txt.");
+    Names(Read(root, filter: new(scope, ExactExtension: ".tar.gz")));
+    Names(Read(root, filter: new(scope, "tar.gz")), "Paket.tar.gz");
+    Check(Read(root, filter: new(scope, "txt")).Matches == 3, "Freier Suffixfilter findet auch .txt selbst.");
+    Check(FileTypes.Build(root, new(Path.Join(RootPath, "leer"), Offset: 100), default) is
+        { Rows.Length: 0, Total: 0, Skipped: 1, Missing: false, Offset: 0 }, "Leerer Ordner mit Auslassung.");
+    var changed = MakeFolder(RootPath, [], [new("neu.bin", 0)]);
+    Check(FileTypes.Build(changed, new(scope), default) is { Rows.Length: 0, Missing: true, FileCount: 0 },
+        "Ein verschwundener Ordner liefert keine Ersatzdaten aus dem Stamm.");
+    Check(FileTypes.Build(changed, new(RootPath), default).Rows is [{ Extension: ".bin", Fraction: 0, FileCount: 1 }],
+        "Neuer Scanstand ohne Übernahme alter Gruppen und ohne Division durch null.");
+}
+
+static void VerifyTypePages()
+{
+    var types = Enumerable.Range(0, 201).Select(i => (Name: $".t{i:D3}", Count: i % 3 + 1, Bytes: i % 13)).ToArray();
+    var root = MakeFolder(RootPath, [], types.Reverse().SelectMany(t => Enumerable.Range(0, t.Count)
+        .Select(j => new DiskFile(j + t.Name, j == 0 ? t.Bytes : 0))).ToArray());
+    foreach (var order in new[] { Order.Size, Order.Files, Order.Share, Order.Name })
+    foreach (var desc in new[] { false, true })
+    {
+        var expected = order switch
+        {
+            Order.Name => desc ? types.Reverse() : types,
+            Order.Files => types.OrderBy(t => desc ? -t.Count : t.Count),
+            _ => types.OrderBy(t => desc ? -t.Bytes : t.Bytes)
+        };
+        foreach (var (requested, offset) in new[] { (-1, 0), (199, 100), (int.MaxValue, 200) })
+        {
+            var page = FileTypes.Build(root, new(RootPath, order, desc, requested), default);
+            Check(page is { Total: 201, OtherFiles: 0, OtherBytes: 0 } && page.Offset == offset &&
+                page.FileCount == root.FileCount && page.Bytes == root.Bytes &&
+                page.Rows.Select(r => r.Extension).SequenceEqual(expected.Skip(offset).Take(PageInfo.Limit).Select(t => t.Name)),
+                $"Stabile Dateitypseiten für {order}, absteigend {desc}, Position {requested}.");
+        }
+    }
+}
+
+static void VerifyTypeLimits()
+{
+    foreach (var (limit, length) in new[] { (4096, 6), (1024, 128) })
+    {
+        string Key(int i) => $".t{i:D4}".PadRight(length, 'x');
+        var files = Enumerable.Range(0, limit + 1).Select(i => new DiskFile("a" + Key(i), 1));
+        var root = MakeFolder(RootPath, [], [.. files, new("b" + Key(0).ToUpperInvariant(), 10),
+            new("c" + Key(limit), 5), new("d.neu", 0)]);
+        var page = FileTypes.Build(root, new(RootPath), default);
+        Check(page.Total == limit && page is { OtherFiles: 3, OtherBytes: 6, Rows.Length: 100 } &&
+            page.Rows[0] is { FileCount: 2, Bytes: 11 } && page.Rows[0].Extension == Key(0) &&
+            page.Rows[0].Fraction == 11.0 / root.Bytes && page.FileCount == root.FileCount && page.Bytes == root.Bytes,
+            "An der Gruppen- oder Zeichengrenze bleiben bekannte Typen exakt und neue Dateien in der Restsumme.");
+    }
+    var key = "." + new string('x', 254);
+    var longNames = MakeFolder(RootPath, [], [new("a" + key, 5), new("b" + key + "x", 6), new("c", 1)]);
+    var result = FileTypes.Build(longNames, new(RootPath), default);
+    Check(result is { Total: 2, OtherFiles: 1, OtherBytes: 6 } && result.Rows[0].Extension == key &&
+        result.Rows.Sum(r => r.Bytes) + result.OtherBytes == result.Bytes, "Überlange Endungen nicht abschneiden.");
+    var invalid = MakeFolder(RootPath, [], [new("a.\ud800", 4), new("b.\udc00", 3), new("c.\ufffd", 2)]);
+    var transfer = FileTypes.Build(invalid, new(RootPath), default);
+    Check(transfer is { Rows: [{ Extension: ".\ufffd", FileCount: 1 }], OtherFiles: 2, OtherBytes: 7 },
+        "Einzelne Surrogate würden bei der Übertragung mit dem Ersatzzeichen zusammenfallen.");
+    var filesOfOneType = new DiskFile[1_000_000];
+    Array.Fill(filesOfOneType, new("a.DAT", 10_000));
+    var large = MakeFolder(RootPath, [], filesOfOneType);
+    var before = GC.GetAllocatedBytesForCurrentThread();
+    var full = FileTypes.Build(large, new(RootPath), default);
+    Check(GC.GetAllocatedBytesForCurrentThread() - before < 100_000 &&
+        full.Rows is [{ Extension: ".dat", FileCount: 1_000_000, Bytes: 10_000_000_000, Fraction: 1 }],
+        "Eine Million Dateien ohne Speicherbedarf pro Treffer.");
+    var matches = Read(large, filter: new(RootPath, ExactExtension: ".dat"));
+    Check(matches.Matches == full.FileCount && matches.Rows.Length == 1000, "Exakte Trefferzahl vor der Anzeigegrenze.");
 }
 
 static void VerifyComparison()
@@ -699,8 +801,14 @@ static void VerifyDeep()
     Check(search.Rows is [{ Depth: 0, Bytes: 27, Fraction: 1 }] && search.Rows[0].FullPath == expected,
         "Globale Suche findet die Datei auch im geschlossenen tiefen Baum.");
     foreach (var scope in new[] { RootPath, path })
+    {
         Check(Read(root, filter: new(scope)).Rows.Single().FullPath == expected,
             "Auch bei tiefem Startordner bleibt der vollständige Pfad erhalten.");
+        var page = FileTypes.Build(root, new(scope), default);
+        Check(page.Rows is [{ Extension: ".dat", Bytes: 27 }] &&
+            Read(root, filter: new(scope, ExactExtension: ".dat")).Rows.Single().FullPath == expected,
+            "Dateityp und Einzeldatei im tiefen Baum.");
+    }
 }
 
 static void VerifyCancellation()
@@ -715,6 +823,9 @@ static void VerifyCancellation()
     Array.Fill(files, new DiskFile("finde", 1));
     ExpectCanceled(() => Views.LocateFolder(empty, RootPath, Order.Name, false, canceled.Token), canceled.Token);
     var busy = MakeFolder(RootPath, [MakeFolder("Ziel", [], [])], files);
+    ExpectCanceled(() => FileTypes.Build(empty, new(RootPath), canceled.Token), canceled.Token);
+    AbortQuery(token => FileTypes.Build(busy, new(RootPath), token));
+    AbortQuery(token => Read(busy, token: token, filter: new(RootPath, ExactExtension: "")));
     AbortQuery(token => Views.Build(busy, ["\0" + RootPath], "", Order.Size, true, token, groupBelow: 2, groupName: "Alle"));
     AbortQuery(token => Views.LocateFolder(busy, Path.Join(RootPath, "Ziel"), Order.Name, false, token, 2, "Alle"));
     AbortQuery(token => Views.LocateFolder(busy, Path.Join(RootPath, "Ziel"), Order.Name, false, token));

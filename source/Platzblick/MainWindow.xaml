@@ -85,15 +85,16 @@
                 </Grid>
             </Border>
             <Grid x:Name="Summary" Grid.Row="1" Margin="22,16,24,16">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Button x:Name="Up" Click="ParentClick" ToolTip="{DynamicResource Text.Up}" AutomationProperties.Name="{DynamicResource Text.Up}"
+                <Button x:Name="Up" Grid.RowSpan="2" Click="ParentClick" ToolTip="{DynamicResource Text.Up}" AutomationProperties.Name="{DynamicResource Text.Up}"
                         VerticalAlignment="Center" Margin="-9,0,5,0" Padding="8,10">
                     <TextBlock Text="&#xE74A;" Style="{StaticResource Glyph}"/>
                 </Button>
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                <StackPanel Grid.Column="1" Grid.RowSpan="2" VerticalAlignment="Center" Margin="0,0,12,0">
                     <TextBlock x:Name="Location" FontSize="24" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
                                ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" AutomationProperties.Name="{DynamicResource Text.Root}"/>
                     <DockPanel Margin="0,2,0,0" TextElement.Foreground="{DynamicResource Muted}">
@@ -110,7 +111,16 @@
                         <TextBlock x:Name="LargestLabel" Text="{DynamicResource Text.Largest}" FontWeight="SemiBold" Margin="8,0,0,0"/>
                     </StackPanel>
                 </Button>
-                <Button x:Name="Compare" Grid.Column="3" VerticalAlignment="Center" Click="CompareClick" IsEnabled="False"
+                <Button x:Name="Types" Grid.Column="3" VerticalAlignment="Center" Click="TypesClick" IsEnabled="False"
+                        Margin="0,0,6,0" Padding="9,7" Foreground="{DynamicResource Focus}" BorderBrush="{DynamicResource Line}"
+                        ToolTip="{DynamicResource Text.TypesHint}" AutomationProperties.Name="{DynamicResource Text.Types}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Width="16" Height="16" Stroke="{DynamicResource Focus}" StrokeThickness="1.5" StrokeLineJoin="Round"
+                              Data="M1,1 H7 V7 H1 Z M10,1 H15 V7 H10 Z M1,10 H7 V15 H1 Z M10,10 H15 V15 H10 Z"/>
+                        <TextBlock x:Name="TypesLabel" Text="{DynamicResource Text.Types}" FontWeight="SemiBold" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="Compare" Grid.Column="4" VerticalAlignment="Center" Click="CompareClick" IsEnabled="False"
                         Margin="0,0,12,0" Padding="9,7" Foreground="{DynamicResource Focus}" BorderBrush="{DynamicResource Line}"
                         ToolTip="{DynamicResource Text.CompareHint}" ToolTipService.ShowOnDisabled="True" AutomationProperties.Name="{DynamicResource Text.Compare}">
                     <StackPanel Orientation="Horizontal">
@@ -119,9 +129,9 @@
                         <TextBlock x:Name="CompareLabel" Text="{DynamicResource Text.Compare}" FontWeight="SemiBold" Margin="8,0,0,0"/>
                     </StackPanel>
                 </Button>
-                <StackPanel Grid.Column="4" VerticalAlignment="Center" ToolTip="{DynamicResource Text.Details}">
+                <StackPanel x:Name="SummarySize" Grid.Column="5" VerticalAlignment="Center" ToolTip="{DynamicResource Text.Details}">
                     <TextBlock x:Name="Bytes" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Right" Foreground="{DynamicResource Focus}"/>
-                    <TextBlock Text="{DynamicResource Text.Total}" Foreground="{DynamicResource Muted}" HorizontalAlignment="Right" Margin="0,2,0,0"/>
+                    <TextBlock x:Name="SizeLabel" Text="{DynamicResource Text.Total}" Foreground="{DynamicResource Muted}" HorizontalAlignment="Right" Margin="0,2,0,0"/>
                 </StackPanel>
             </Grid>
             <Grid x:Name="FileSummary" Grid.Row="1" Visibility="Collapsed" Margin="{Binding Margin, ElementName=Summary}">
@@ -133,7 +143,7 @@
                         <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
                     </Button>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Text.Largest}" FontWeight="SemiBold" FontSize="{Binding FontSize, ElementName=Location}"/>
+                        <TextBlock x:Name="FileHeading" FontWeight="SemiBold" FontSize="{Binding FontSize, ElementName=Location}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                         <TextBlock x:Name="FileScope" Foreground="{DynamicResource Muted}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
                                    ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                     </StackPanel>
@@ -155,7 +165,7 @@
                             </Style.Triggers>
                         </Style>
                     </StackPanel.Resources>
-                    <TextBlock Text="{DynamicResource Text.Extension}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="FileExtensionLabel" Text="{DynamicResource Text.Extension}" VerticalAlignment="Center"/>
                     <TextBox x:Name="FileExtension" TextChanged="FilterChanged" ToolTip="{DynamicResource Text.ExtensionHint}"
                              AutomationProperties.Name="{DynamicResource Text.Extension}" MaxLength="255"/>
                     <TextBlock Text="{DynamicResource Text.Minimum}" Margin="15,0,0,0" VerticalAlignment="Center"/>
@@ -439,6 +449,128 @@
                         </WrapPanel>
                     </Grid>
                 </Border>
+            </Border>
+        </Grid>
+        <Grid x:Name="TypeDetails" Visibility="Collapsed" IsEnabled="{Binding IsEnabled, ElementName=Browser}">
+            <Grid.Resources>
+                <local:FileTypeText x:Key="FileTypeText"/>
+            </Grid.Resources>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                <RowDefinition/><RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DockPanel Margin="{Binding Margin, ElementName=Summary}">
+                <Button x:Name="TypeBack" Click="TypeBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
+                        ToolTip="{DynamicResource Text.BackToList}" AutomationProperties.Name="{DynamicResource Text.BackToList}">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
+                </Button>
+                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0">
+                    <TextBlock x:Name="TypeTotal" Foreground="{DynamicResource Focus}" FontSize="{Binding FontSize, ElementName=Bytes}"
+                               HorizontalAlignment="Right" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular"/>
+                    <TextBlock x:Name="TypeCount" Foreground="{DynamicResource Muted}" HorizontalAlignment="Right" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource Text.Types}" FontWeight="SemiBold" FontSize="{Binding FontSize, ElementName=Location}"
+                               ToolTip="{DynamicResource Text.TypesHint}" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="TypePath" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"
+                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                </StackPanel>
+            </DockPanel>
+            <TextBlock x:Name="TypeMessage" Grid.Row="1" Visibility="Collapsed" Margin="15,3,15,7" TextWrapping="Wrap" MaxHeight="62"
+                       AutomationProperties.LiveSetting="Polite" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+            <Border Grid.Row="2" BorderBrush="{DynamicResource Line}" BorderThickness="0,1" Background="{DynamicResource Bar}">
+                <DockPanel Margin="3,0,0,0">
+                    <Border DockPanel.Dock="Right" Width="{x:Static SystemParameters.VerticalScrollBarWidth}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="{DynamicResource TypeSizeWidth}"/>
+                            <ColumnDefinition Width="{DynamicResource TypeShareWidth}"/>
+                            <ColumnDefinition Width="{DynamicResource TypeFilesWidth}"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="TypeByName" Style="{StaticResource Column}" Padding="10,7,0,7" HorizontalContentAlignment="Left" Click="TypeSortClick"/>
+                        <Button x:Name="TypeBySize" Grid.Column="1" Style="{StaticResource Column}" Click="TypeSortClick"/>
+                        <Button x:Name="TypeByShare" Grid.Column="2" Style="{StaticResource Column}" Click="TypeSortClick"/>
+                        <Button x:Name="TypeByFiles" Grid.Column="3" Style="{StaticResource Column}" Click="TypeSortClick"/>
+                    </Grid>
+                </DockPanel>
+            </Border>
+            <ListBox x:Name="TypeRows" Grid.Row="3" Background="{DynamicResource Surface}" BorderThickness="0" Padding="0"
+                     ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     VirtualizingPanel.ScrollUnit="Pixel" AutomationProperties.Name="{DynamicResource Text.Types}"
+                     SelectionChanged="TypeSelected" PreviewKeyDown="TypeKey" MouseDoubleClick="TypeDoubleClick">
+                <ListBox.Resources>
+                    <Style TargetType="ScrollBar" BasedOn="{StaticResource Scroll}"/>
+                </ListBox.Resources>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Converter={StaticResource FileTypeText}}"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid MinHeight="42" ToolTip="{Binding Converter={StaticResource FileTypeText}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="{DynamicResource TypeSizeWidth}"/>
+                                <ColumnDefinition Width="{DynamicResource TypeShareWidth}"/>
+                                <ColumnDefinition Width="{DynamicResource TypeFilesWidth}"/>
+                            </Grid.ColumnDefinitions>
+                            <DockPanel Margin="11,5,4,5" VerticalAlignment="Center">
+                                <Path Stroke="{DynamicResource Page}" StrokeThickness="1.25" StrokeLineJoin="Round"
+                                      Visibility="{DynamicResource TypeIcons}" Margin="0,0,10,0" VerticalAlignment="Center"
+                                      Data="M1,0 H9 L14,5 V17 H1 Z M9,0 V5 H14 M4,9 H11 M4,12 H9"/>
+                                <TextBlock Text="{Binding Converter={StaticResource FileTypeText}, ConverterParameter=name}"
+                                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </DockPanel>
+                            <TextBlock Grid.Column="1" Style="{StaticResource Numeric}" FontWeight="SemiBold"
+                                       Text="{Binding Converter={StaticResource FileTypeText}, ConverterParameter=size}"/>
+                            <Grid Grid.Column="2" ClipToBounds="True">
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="76"/></Grid.ColumnDefinitions>
+                                <Grid Visibility="{DynamicResource TypeGraph}" Height="8" Margin="15,0,0,0">
+                                    <Border Background="{DynamicResource Track}" CornerRadius="3"/>
+                                    <Border x:Name="TypeBar" Background="{DynamicResource Fill}" CornerRadius="3">
+                                        <Border.RenderTransform><ScaleTransform ScaleX="{Binding Fraction}"/></Border.RenderTransform>
+                                    </Border>
+                                </Grid>
+                                <TextBlock Grid.Column="1" Style="{StaticResource Numeric}" Foreground="{DynamicResource Muted}"
+                                           Text="{Binding Converter={StaticResource FileTypeText}, ConverterParameter=share}"/>
+                            </Grid>
+                            <TextBlock Grid.Column="3" Style="{StaticResource Numeric}" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis"
+                                       Text="{Binding Converter={StaticResource FileTypeText}, ConverterParameter=count}"/>
+                        </Grid>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Converter={StaticResource FileTypeText}, ConverterParameter=band}" Value="Hot">
+                                <Setter TargetName="TypeBar" Property="Background" Value="{DynamicResource Hot}"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Converter={StaticResource FileTypeText}, ConverterParameter=band}" Value="Warm">
+                                <Setter TargetName="TypeBar" Property="Background" Value="{DynamicResource Warm}"/>
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <Border Grid.Row="4" Background="{DynamicResource Bar}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="12,7">
+                <DockPanel>
+                    <Button x:Name="TypeOpen" DockPanel.Dock="Right" Click="TypeOpenClick" Background="{DynamicResource Primary}" Foreground="{DynamicResource OnPrimary}" FontWeight="SemiBold"
+                            Padding="12,6" AutomationProperties.Name="{DynamicResource Text.TypeOpen}" ToolTip="{DynamicResource Text.TypeOpen}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="TypeOpenLabel" Text="{DynamicResource Text.TypeOpen}" Margin="0,0,9,0"/>
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE72A;"/>
+                        </StackPanel>
+                    </Button>
+                    <StackPanel x:Name="TypePaging" Orientation="Horizontal" Visibility="Collapsed">
+                        <Button x:Name="TypePrevious" Click="TypePageClick" Padding="9,6"
+                                ToolTip="{DynamicResource Text.PreviousPage}" AutomationProperties.Name="{DynamicResource Text.PreviousPage}">
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE76B;"/>
+                        </Button>
+                        <TextBlock x:Name="TypeRange" Margin="4,0" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+                        <Button x:Name="TypeNext" Click="TypePageClick" Padding="9,6"
+                                ToolTip="{DynamicResource Text.NextPage}" AutomationProperties.Name="{DynamicResource Text.NextPage}">
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE76C;"/>
+                        </Button>
+                    </StackPanel>
+                </DockPanel>
             </Border>
         </Grid>
         <Grid x:Name="Comparison" Visibility="Collapsed" IsEnabled="{Binding IsEnabled, ElementName=Browser}">

@@ -191,7 +191,8 @@ public partial class MainWindow : Window
     {
         ClearSkipped();
         ClearComparison();
-        Compare.IsEnabled = Largest.IsEnabled = false;
+        ClearTypes();
+        Compare.IsEnabled = Types.IsEnabled = Largest.IsEnabled = false;
         searchKind = SearchKind.All;
         previousList = null;
         if (fileFilter != null) SetFileMode(null);
@@ -303,6 +304,8 @@ public partial class MainWindow : Window
         if (inspecting)
             scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, ShowSkipped: true,
                 Locate: jumpPath, GroupBelow: preferences.GroupBelow, GroupName: groupName));
+        else if (TypeOverview)
+            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, Types: typeRequest));
         else if (comparison != null)
             scan?.Send(new(revision, target, [], "", sort, descending, stopped, Compare: comparison, Refresh: folderRefresh));
         else if (fileFilter != null)
@@ -324,6 +327,7 @@ public partial class MainWindow : Window
         if ((loading ? "\uE71A" : "\uE72C") != RestartIcon.Text) SetRunning(loading);
         Location.Text = snapshot.Root.Name;
         Largest.IsEnabled = scan != null && snapshot.Error == null;
+        Types.IsEnabled = Largest.IsEnabled && !installing;
         if (folderRefresh is { } active)
         {
             if (!snapshot.Watching || snapshot.Error != null)
@@ -340,6 +344,12 @@ public partial class MainWindow : Window
         {
             RenderSkipped(frame.Skipped);
             if (jumpPath != null) RevealFolder(jumpPath, frame.Location);
+            return;
+        }
+        if (TypeOverview)
+        {
+            Skipped.Text = "";
+            RenderTypes(frame.Types);
             return;
         }
         if (comparison != null)
@@ -391,7 +401,7 @@ public partial class MainWindow : Window
         refreshing = false;
         MeasureFirstRow();
         CheckSelection();
-        if (restore?.Selected != null && (Largest.IsKeyboardFocused || Compare.IsKeyboardFocused)) Rows.Focus();
+        if (restore?.Selected != null && (Largest.IsKeyboardFocused || Types.IsKeyboardFocused || Compare.IsKeyboardFocused)) Rows.Focus();
         if (scroll != null && (replace || Math.Abs(scroll.VerticalOffset - offset) > .01)) scroll.ScrollToVerticalOffset(offset);
         if (revealPath != null)
         {
@@ -495,7 +505,13 @@ public partial class MainWindow : Window
     {
         if (fileFilter == null) return;
         SetFileMode(null);
-        Largest.Focus();
+        if (TypeOverview)
+        {
+            Browser.Visibility = Visibility.Hidden;
+            TypeDetails.Visibility = Visibility.Visible;
+            TypeRows.Focus();
+        }
+        else Largest.Focus();
     }
 
     void SetFileMode(FileFilter? filter)
@@ -505,6 +521,8 @@ public partial class MainWindow : Window
         filterError = null;
         bool files = filter != null;
         FileScope.Text = filter?.Scope ?? "";
+        FileExtensionLabel.Visibility = FileExtension.Visibility = filter?.ExactExtension == null ? Visibility.Visible : Visibility.Collapsed;
+        UpdateFileHeading();
         Summary.Visibility = ColumnHeader.Visibility = files ? Visibility.Collapsed : Visibility.Visible;
         FileSummary.Visibility = FileHeader.Visibility = files ? Visibility.Visible : Visibility.Collapsed;
         Search.SetResourceReference(AutomationProperties.NameProperty, files ? "Text.FileSearch" : "Text.Search");
@@ -544,7 +562,7 @@ public partial class MainWindow : Window
             extension.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ? "InvalidExtension" :
             size.Length > 0 && (!decimal.TryParse(size, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out value)
                 || value > long.MaxValue / mb) ? "InvalidSize" : null;
-        fileFilter = new(fileFilter.Scope, extension, filterError == null ? (long)decimal.Ceiling(value * mb) : -1);
+        fileFilter = fileFilter with { Extension = extension, MinimumBytes = filterError == null ? (long)decimal.Ceiling(value * mb) : -1 };
         SearchChanged(sender, e);
     }
 
@@ -676,6 +694,7 @@ public partial class MainWindow : Window
         if (row.IsFolder)
         {
             AddItem(menu, T("Largest"), () => ShowLargest(row.FullPath)).IsEnabled = !installing;
+            AddItem(menu, T("Types"), () => ShowTypes(row.FullPath)).IsEnabled = !installing;
             AddItem(menu, T("Compare"), () => ShowComparison(row.FullPath)).IsEnabled = LiveReady && !installing;
             menu.Items.Add(new Separator());
             var refresh = AddItem(menu, T("RefreshFolder"), () => RefreshFolder(row), shortcut: T("RefreshFolderKey"));
@@ -809,6 +828,9 @@ public partial class MainWindow : Window
         else if (e.Key == Key.F5) Start(target);
         else if (e.Key == Key.O && Keyboard.Modifiers == ModifierKeys.Control) Browse(this, e);
         else if (inspecting) return;
+        else if (TypeOverview && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
+            TypeBackClick(this, e);
+        else if (TypeOverview) return;
         else if (comparison != null && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
             CompareBackClick(this, e);
         else if (comparison != null) return;
@@ -895,7 +917,7 @@ public partial class MainWindow : Window
             selectingPage = false;
             selection = null;
         }
-        if (scan != null && (regroup || relabel) && !inspecting && comparison == null &&
+        if (scan != null && (regroup || relabel) && !inspecting && !TypeOverview && comparison == null &&
             fileFilter == null && !ShowKinds) RequestView();
         Scale.ScaleX = Scale.ScaleY = p.Zoom / 100.0;
         Zoom.Content = (p.Zoom / 100.0).ToString("P0", Display.Culture);
@@ -933,7 +955,17 @@ public partial class MainWindow : Window
         bool compact = ActualHeight / Scale.ScaleY < 430;
         bool icons = compact && width < 670;
         Hint.Text = T(width < 445 && compact ? "SearchShort" : fileFilter == null ? "SearchHint" : "FileHint");
-        LargestLabel.Visibility = CompareLabel.Visibility = width < 760 ? Visibility.Collapsed : Visibility.Visible;
+        LargestLabel.Visibility = TypesLabel.Visibility = CompareLabel.Visibility = width < 920 ? Visibility.Collapsed : Visibility.Visible;
+        bool narrow = width < 500;
+        Grid.SetRow(Largest, narrow ? 1 : 0);
+        Grid.SetRow(Types, narrow ? 1 : 0);
+        Grid.SetRow(Compare, narrow ? 1 : 0);
+        Grid.SetColumn(SummarySize, narrow ? 2 : 5);
+        Grid.SetColumnSpan(SummarySize, narrow ? 3 : 1);
+        SizeLabel.Visibility = narrow ? Visibility.Collapsed : Visibility.Visible;
+        Compare.Margin = narrow ? new Thickness(0) : new Thickness(0, 0, 12, 0);
+        Largest.Padding = Types.Padding = Compare.Padding = narrow ? new Thickness(7, 4, 7, 4) : new Thickness(9, 7, 9, 7);
+        FitTypes(width);
         bool stacked = width < 580;
         Resources["SkipReasonWidth"] = stacked ? 0d : 245d;
         Resources["SkipStacked"] = stacked ? Visibility.Visible : Visibility.Collapsed;

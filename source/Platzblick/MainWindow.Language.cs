@@ -40,12 +40,18 @@ public partial class MainWindow
                 About.Visibility == Visibility.Visible ? "About" : "Welcome");
         }
         RenderUpdate();
+        UpdateFileHeading();
         SetRunning(!stopped && Current?.Scanning != false);
         UpdateColumns();
         if (inspecting)
         {
             RenderSkipped(skippedReport);
             SkipRows.Items.Refresh();
+        }
+        else if (TypeOverview)
+        {
+            RenderTypes(typePage);
+            TypeRows.Items.Refresh();
         }
         else if (comparison != null)
         {
@@ -88,7 +94,7 @@ public partial class MainWindow
         else Count.Text = root.FileCount == 1 ? T("OneFile") : T("FileCount", root.FileCount);
         EmptyMessage.Text = count > 0 ? "" : stopped ? T("Incomplete") :
             snapshot.Scanning ? T("Loading") : snapshot.Error != null ? T("Failed") :
-            fileFilter is { Extension: "", MinimumBytes: 0 } && Search.Text.Trim() == "" ? T("NoFiles") :
+            fileFilter is { Extension: "", MinimumBytes: 0, ExactExtension: null } && Search.Text.Trim() == "" ? T("NoFiles") :
             searching ? T("NoMatches") : root.Skipped > 0 ? T("NoItems") : T("Empty");
         EmptyMessage.ToolTip = snapshot.Error == null ? null : T(snapshot.Error);
     }

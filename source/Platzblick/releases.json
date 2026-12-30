@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.16.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Speicher nach Dateityp",
+      "en": "Space by file type"
+    },
+    "summary": {
+      "de": "Welche Dateien brauchen am meisten Platz? „Dateitypen“ zeigt für jede Endung die Gesamtgröße, den Anteil am Speicher und die Anzahl der Dateien.",
+      "en": "Which files take up the most space? File types shows the total size, share of space and file count for each extension."
+    },
+    "changes": [
+      {
+        "id": "types-overview",
+        "category": "view",
+        "de": "Öffnen Sie „Dateitypen“ für das gesamte Scanziel oder per Rechtsklick für einen Ordner. Platzblick zählt die Dateien in Unterordnern mit und zeigt Dateien ohne Endung in einer eigenen Zeile.",
+        "en": "Open File types for the entire scan or right-click a folder to see just that folder and its subfolders. Files without an extension have their own row."
+      },
+      {
+        "id": "types-open",
+        "category": "view",
+        "de": "Doppelklicken Sie auf eine Endung, um die größten zugehörigen Dateien zu sehen. Sie können nach Namen suchen und eine Mindestgröße angeben. Mit Esc gelangen Sie zurück zur Übersicht.",
+        "en": "Double-click an extension to see its largest files. You can search by name and set a minimum size. Press Esc to return to the overview."
+      }
+    ],
+    "reviewed": "0fa062d9bc09698e1e4bbfff9c5430e51bdc196503bccb11e40c0e46eeee6a90"
+  },
+  {
     "version": "0.15.0",
     "date": "2026-12-30",
     "status": "release",

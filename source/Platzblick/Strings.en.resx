@@ -217,4 +217,14 @@
   <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
   <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
   <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>File types</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Size and count by file extension, including subfolders</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Show files</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>No extension</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>This folder is no longer available.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>Scanning. Figures are preliminary.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Skipped items · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Additional files without a separate row · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} of {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>Files · {0}</value></data>
 </root>

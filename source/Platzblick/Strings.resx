@@ -217,4 +217,14 @@
   <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
   <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
   <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>Dateitypen</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Größe und Anzahl nach Dateiendung, einschließlich Unterordnern</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Dateien anzeigen</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>Ohne Endung</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>Dieser Ordner ist nicht mehr verfügbar.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>Der Scan läuft. Die Zahlen sind vorläufig.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Einträge übersprungen · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Weitere Dateien ohne eigene Typzeile · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} von {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>Dateien · {0}</value></data>
 </root>

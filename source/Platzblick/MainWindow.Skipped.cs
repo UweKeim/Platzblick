@@ -120,6 +120,7 @@ public partial class MainWindow
         }
         ClearSkipped();
         previousList = null;
+        ClearTypes();
         if (fileFilter != null) SetFileMode(null);
         Search.Clear();
         foreach (var (parent, offset) in location)
