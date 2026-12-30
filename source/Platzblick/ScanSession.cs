@@ -9,9 +9,10 @@ using Platzblick.Core;
 
 namespace Platzblick;
 
+internal record TreeTarget(string Path, bool IsFolder);
 internal record Request(long Revision, string Path, string[] Expanded, string Search, Order Sort, bool Descending, bool Stop,
     Dictionary<string, int>? Pages = null, FileFilter? Filter = null, SearchKind Kind = SearchKind.All,
-    CompareRequest? Compare = null, RefreshRequest? Refresh = null, bool ShowSkipped = false, string? Locate = null,
+    CompareRequest? Compare = null, RefreshRequest? Refresh = null, bool ShowSkipped = false, TreeTarget? Locate = null,
     long GroupBelow = 0, string GroupName = "", TypeRequest? Types = null);
 internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes, ComparePage? Comparison = null,
     SkippedReport? Skipped = null, Dictionary<string, int>? Location = null, TypePage? Types = null);
@@ -190,13 +191,13 @@ internal sealed class ScanSession : IDisposable
                     TypePage? types = null;
                     SkippedReport? report = null;
                     Dictionary<string, int>? location = null;
-                    if (command.ShowSkipped)
+                    if (command.ShowSkipped || command.Locate != null)
                     {
                         comparison = null;
-                        report = SkippedReport.Build(snapshot.Root, token);
-                        if (command.Locate is { } pathToShow)
-                            location = Views.LocateFolder(snapshot.Root, pathToShow, command.Sort, command.Descending, token,
-                                command.GroupBelow, command.GroupName);
+                        if (command.ShowSkipped) report = SkippedReport.Build(snapshot.Root, token);
+                        if (command.Locate is { } target)
+                            location = Views.LocateEntry(snapshot.Root, target.Path, target.IsFolder, command.Sort,
+                                command.Descending, token, command.GroupBelow, command.GroupName);
                         table = new([], 0);
                     }
                     else if (command.Types is { } typeRequest)

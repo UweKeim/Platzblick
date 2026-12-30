@@ -195,40 +195,73 @@ public static class Views
     }
 
     public static Dictionary<string, int>? LocateFolder(Folder root, string scope, Order order,
-        bool descending, CancellationToken token, long groupBelow = 0, string groupName = "")
+        bool descending, CancellationToken token, long groupBelow = 0, string groupName = "") =>
+        LocateEntry(root, scope, true, order, descending, token, groupBelow, groupName);
+
+    public static Dictionary<string, int>? LocateEntry(Folder root, string fullPath, bool isFolder,
+        Order order, bool descending, CancellationToken token, long groupBelow = 0, string groupName = "")
     {
         token.ThrowIfCancellationRequested();
+        var scope = fullPath;
+        int nameStart = 0;
+        if (!isFolder)
+        {
+            var last = fullPath.LastIndexOf(Path.DirectorySeparatorChar);
+            if (last <= 0 || last == fullPath.Length - 1 || fullPath[last - 1] == Path.DirectorySeparatorChar) return null;
+            nameStart = last + 1;
+            scope = last == root.Name.Length - 1 && Path.EndsInDirectorySeparator(root.Name)
+                ? root.Name : fullPath[..last];
+        }
+
         var pages = new Dictionary<string, int>(StringComparer.Ordinal);
         var path = root.Name;
         var target = FindScope(root, scope, token, (parent, child) =>
         {
-            pages.Add(path, PageOffset(parent, child, order, descending, token, groupBelow, groupName));
+            pages.Add(path, PageOffset(parent, new(child, parent.Bytes)));
             path = Path.Join(path, child.Name);
         });
-        return target == null ? null : pages;
-    }
+        if (target == null) return null;
+        if (isFolder) return pages;
 
-    private static int PageOffset(Folder parent, Folder child, Order order, bool descending,
-        CancellationToken token, long groupBelow, string groupName)
-    {
-        if (parent.Folders.Length + parent.Files.Length <= PageInfo.Limit) return 0;
-
-        // Für die Seite genügt die Zahl der Einträge vor dem Ziel.
-        var target = new Entry(child, parent.Bytes);
-        var group = SmallFiles(parent, groupBelow, groupName, token);
-        int rank = group is { } small && Compare(small, target, order, descending) < 0 ? 1 : 0;
-        foreach (var folder in parent.Folders)
+        var name = fullPath.AsSpan(nameStart);
+        foreach (var file in target.Files)
         {
             token.ThrowIfCancellationRequested();
-            if (Compare(new(folder, parent.Bytes), target, order, descending) < 0) rank++;
+            if (!name.SequenceEqual(file.Name)) continue;
+            pages.Add(path, PageOffset(target, new(file, target.Bytes)));
+            return pages;
         }
-        foreach (var file in parent.Files)
+        return null;
+
+        int PageOffset(Folder parent, Entry entry)
         {
-            token.ThrowIfCancellationRequested();
-            if (group != null && file.Bytes < groupBelow) continue;
-            if (Compare(new(file, parent.Bytes), target, order, descending) < 0) rank++;
+            bool smallFile = entry.Folder == null && entry.Bytes < groupBelow;
+            if (!smallFile && parent.Folders.Length + parent.Files.Length <= PageInfo.Limit) return 0;
+
+            // Die Gruppe und die Datei darin können auf unterschiedlichen Seiten liegen.
+            var group = SmallFiles(parent, groupBelow, groupName, token);
+            int innerRank = 0;
+            var outer = smallFile ? group ?? entry : entry;
+            bool inside = outer.IsGroup;
+            var inner = inside ? entry with { Fraction = Entry.Share(entry.Bytes, outer.Bytes) } : entry;
+            int rank = group is { } small && Compare(small, outer, order, descending) < 0 ? 1 : 0;
+            foreach (var folder in parent.Folders)
+            {
+                token.ThrowIfCancellationRequested();
+                if (Compare(new(folder, parent.Bytes), outer, order, descending) < 0) rank++;
+            }
+            foreach (var file in parent.Files)
+            {
+                token.ThrowIfCancellationRequested();
+                if (group is { } grouped && file.Bytes < groupBelow)
+                {
+                    if (inside && Compare(new(file, grouped.Bytes), inner, order, descending) < 0) innerRank++;
+                }
+                else if (Compare(new(file, parent.Bytes), outer, order, descending) < 0) rank++;
+            }
+            if (inside) pages.Add(Row.GroupKey(path), innerRank / PageInfo.Limit * PageInfo.Limit);
+            return rank / PageInfo.Limit * PageInfo.Limit;
         }
-        return rank / PageInfo.Limit * PageInfo.Limit;
     }
 
     internal static Folder? FindScope(Folder root, string scope, CancellationToken token,

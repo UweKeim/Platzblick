@@ -11,7 +11,6 @@ public partial class MainWindow
 {
     bool inspecting;
     SkippedReport? skippedReport;
-    string? jumpPath, revealPath;
 
     void SkipClick(object sender, RoutedEventArgs e)
     {
@@ -27,7 +26,6 @@ public partial class MainWindow
 
     void ClearSkipped()
     {
-        jumpPath = revealPath = null;
         if (!inspecting) return;
         inspecting = false;
         skippedReport = null;
@@ -75,7 +73,7 @@ public partial class MainWindow
     {
         var row = SkipRows.SelectedItem as SkippedRow;
         bool root = row != null && row.Path == Current?.Root.Name;
-        bool ready = inspecting && row != null && jumpPath == null && !installing;
+        bool ready = inspecting && row != null && jump == null && !installing;
         SkipJump.IsEnabled = ready;
         SkipRetry.IsEnabled = ready && LiveReady && !moving;
         SkipRetry.Content = T(root ? "SkipRestart" : "RefreshFolder");
@@ -104,36 +102,8 @@ public partial class MainWindow
     void SkipJumpClick(object sender, RoutedEventArgs e)
     {
         if (!SkipDetails.IsVisible || !SkipJump.IsEnabled || installing || SkipRows.SelectedItem is not SkippedRow row) return;
-        jumpPath = row.Path;
+        RequestView(locate: new(row.Path, true));
         UpdateSkipActions();
-        RequestView();
-    }
-
-    void RevealFolder(string path, Dictionary<string, int>? location)
-    {
-        jumpPath = null;
-        if (location == null)
-        {
-            UpdateSkipActions();
-            Notify(T("FolderMissing", Path.GetFileName(path)), true);
-            return;
-        }
-        ClearSkipped();
-        previousList = null;
-        ClearTypes();
-        if (fileFilter != null) SetFileMode(null);
-        Search.Clear();
-        foreach (var (parent, offset) in location)
-        {
-            if (parent != Current!.Root.Name) expanded.Add(parent);
-            if (offset > 0) pages[parent] = offset;
-            else pages.Remove(parent);
-        }
-        if (path == Current!.Root.Name) pages.Remove(path);
-        selection = revealPath = path;
-        selectingPage = false;
-        resetScroll = false;
-        RequestView();
     }
 }
 

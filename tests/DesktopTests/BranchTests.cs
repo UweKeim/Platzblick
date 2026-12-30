@@ -19,6 +19,61 @@ static partial class Program
 
     static void Press(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
+    static async Task LocateInWorker(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, nameof(LocateInWorker))).FullName;
+        var folder = Directory.CreateDirectory(Path.Join(root, "Fotos")).FullName;
+        await Task.Run(() =>
+        {
+            for (int i = 0; i < 205; i++)
+            {
+                File.WriteAllBytes(Path.Join(root, $"A{i:D3}"), [1]);
+                File.WriteAllBytes(Path.Join(folder, $"A{i:D3}"), [1]);
+                File.WriteAllBytes(Path.Join(folder, $"Bild {i:D3}"), []);
+            }
+        });
+        var file = Path.Join(folder, "Bild 204");
+        using var session = new ScanSession();
+        Platzblick.Frame? latest = null;
+        string? failure = null;
+        var running = Task.Run(() => session.Run(f => Volatile.Write(ref latest, f),
+            error => Volatile.Write(ref failure, error), _ => false));
+        Request Jump(int revision, bool isFolder = false) => new(revision, root, [], "", Order.Name, false, false,
+            Locate: new(file, isFolder), GroupBelow: 1, GroupName: "Gruppe");
+        try
+        {
+            session.Send(Jump(1));
+            await Until(() => Volatile.Read(ref latest) is { State: { Scanning: false, Watching: true } }, "Sprung beim Start");
+            var first = latest!;
+            var pages = first.Location!;
+            Check(first.Table.Rows.Length == 0 && first.Skipped == null && pages.Count == 3 &&
+                pages[root] == 200 && pages[folder] == 200 && pages["\0" + folder] == 200,
+                "Der Scanprozess liefert nur die drei gesuchten Seiten.");
+            session.Send(Jump(2) with { Expanded = [.. pages.Keys], Pages = pages, Locate = null });
+            await Until(() => Volatile.Read(ref latest)?.Revision == 2, "Baum mit Gruppenseite");
+            Check(latest!.Table.Rows.Single(r => r.FullPath == file) is { Depth: 2, Bytes: 0, IsFolder: false },
+                "Exakte Datei nach Übertragung der Gruppenkennung.");
+            for (int i = 3; i <= 152; i++) session.Send(Jump(i, isFolder: i % 2 == 0));
+            await Until(() => Volatile.Read(ref latest)?.Revision == 152, "Letzter von 150 Sprüngen");
+            Check(latest!.Location == null, "Datei ist kein Ordner.");
+            File.Move(file, Path.Join(folder, "Verschoben"));
+            Directory.CreateDirectory(file);
+            await Until(() => Volatile.Read(ref latest)?.Location is { Count: 2 }, "Datei durch Ordner ersetzt");
+            session.Send(Jump(153));
+            await Until(() => Volatile.Read(ref latest)?.Revision == 153, "Dateisuche nach Typwechsel");
+            Check(latest!.Location == null, "Keine Auswahl eines gleichnamigen Ordners.");
+            session.Send(Jump(154, true) with { Stop = true });
+            await Until(() => Volatile.Read(ref latest) is { Revision: 154, Location.Count: 2 }, "Sprung mit gestopptem Scan");
+        }
+        finally
+        {
+            session.Dispose();
+            await running.WaitAsync(Limit);
+        }
+        Check(failure == null, "Scanprozess für Seitensprung");
+        Console.WriteLine("Drei Seitengrenzen, 150 Folgeanfragen, Live-Typwechsel und Stopp geprüft.");
+    }
+
     static async Task FrameQueue(string temp)
     {
         var dispatcher = System.Windows.Threading.Dispatcher.CurrentDispatcher;

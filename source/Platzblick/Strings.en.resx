@@ -90,6 +90,8 @@
   <data name="SkipMissing" xml:space="preserve"><value>No longer available</value></data>
   <data name="SkipOther" xml:space="preserve"><value>Read error</value></data>
   <data name="SkipJump" xml:space="preserve"><value>Show in tree</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>Locating item in tree…</value></data>
   <data name="SkipJumpHint" xml:space="preserve"><value>Go to the folder in the tree (Enter)</value></data>
   <data name="SkipRestart" xml:space="preserve"><value>Rescan all</value></data>
   <data name="SkipRestartHint" xml:space="preserve"><value>Rescan the entire location (F5)</value></data>

@@ -59,6 +59,7 @@ public partial class MainWindow
     void ShowPage(StackPanel page)
     {
         if (feedbackSend != null) return;
+        if (jump != null || reveal != null) RequestView();
         DismissRecycle();
         if (Details.Visibility != Visibility.Visible) previousFocus = Keyboard.FocusedElement;
         PageTitle.Text = T(page.Name);
@@ -191,6 +192,53 @@ public partial class MainWindow
     readonly Dictionary<string, int> pages = new(StringComparer.OrdinalIgnoreCase);
     bool selectingPage;
     string? updating;
+
+    bool InResults => fileFilter != null ? Rows.Tag is "Largest" : ShowKinds && Rows.Tag is "Search";
+    bool CanJump => InResults && scan != null && Browser.IsVisible && Browser.IsEnabled && !pending &&
+        !installing && !moving && draft == null && resizing == null && !RecyclePanel.IsVisible;
+
+    void JumpToResult(Row row)
+    {
+        if (!CanJump || !Selected(row)) return;
+        RequestView(locate: new(row.FullPath, row.IsFolder));
+    }
+
+    void RevealEntry(TreeTarget wanted, Frame frame)
+    {
+        var path = wanted.Path;
+        bool current = inspecting
+            ? SkipDetails.IsVisible && !installing && SkipRows.SelectedItem is SkippedRow skip && skip.Path == path
+            : CanJump && Rows.SelectedItem is Row row && row.FullPath == path && row.IsFolder == wanted.IsFolder;
+        if (!current || frame.Location == null)
+        {
+            RequestView();
+            if (inspecting) RenderSkipped(frame.Skipped);
+            if (current) Notify(T("FolderMissing", Path.GetFileName(path)), true);
+            return;
+        }
+        ClearSkipped();
+        previousList = null;
+        ClearTypes();
+        // Das Leeren der Filter löst TextChanged aus. Erst mit den Zielseiten neu anfordern.
+        resettingFilters = true;
+        try
+        {
+            if (fileFilter != null) SetFileMode(null);
+            else Search.Clear();
+        }
+        finally { resettingFilters = false; }
+        foreach (var (parent, offset) in frame.Location)
+        {
+            if (parent != Current!.Root.Name) expanded.Add(parent);
+            if (offset > 0) pages[parent] = offset;
+            else pages.Remove(parent);
+        }
+        if (path == Current!.Root.Name) pages.Remove(path);
+        selection = null;
+        selectingPage = false;
+        resetScroll = false;
+        RequestView(show: wanted);
+    }
 
     void PageClick(object sender, RoutedEventArgs e)
     {

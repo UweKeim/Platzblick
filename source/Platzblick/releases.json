@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.18.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Treffer im Baum anzeigen",
+      "en": "Show results in the tree"
+    },
+    "summary": {
+      "de": "Wo liegt die gefundene Datei? Mit „Im Baum anzeigen“ gelangen Sie direkt zu ihr und sehen die anderen Einträge im selben Ordner.",
+      "en": "Where is that file? Choose “Show in tree” to jump to it and see what else is in the same folder."
+    },
+    "changes": [
+      {
+        "id": "tree-result",
+        "category": "view",
+        "de": "Klicken Sie mit der rechten Maustaste auf einen Treffer und wählen Sie „Im Baum anzeigen“. Das geht auch mit Strg+Eingabe. Beides funktioniert in der Suche, unter „Größte Dateien“ und in der Liste der Dateien mit derselben Endung.",
+        "en": "Right-click a result and choose “Show in tree”, or press Ctrl+Enter. Both options work in search results, in Largest files and in the list of files with a specific extension."
+      },
+      {
+        "id": "tree-result-position",
+        "category": "view",
+        "de": "Platzblick öffnet die passenden Ordner und markiert den Treffer. Auch bei mehreren Seiten oder einer Gruppe kleiner Dateien gelangen Sie direkt zur richtigen Stelle. Der laufende Scan bleibt erhalten.",
+        "en": "Platzblick expands the folders and selects the item, even if it is on another page or in a group of small files. The current scan continues."
+      }
+    ],
+    "reviewed": "6d14938cede007dac8fafb7f75e04cc6778ef27805ce7e413723f1a3a3a84d91"
+  },
+  {
     "version": "0.17.0",
     "date": "2026-12-30",
     "status": "release",

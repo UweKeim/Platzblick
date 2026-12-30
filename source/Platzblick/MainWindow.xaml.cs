@@ -40,6 +40,8 @@ public partial class MainWindow : Window
     long after, noticeUntil, nextDriveCheck;
     string notice = "";
     string? selection;
+    TreeTarget? jump, reveal;
+    bool resettingFilters;
     string groupName = "";
     ScrollViewer? scroll;
     bool resetScroll, refreshing;
@@ -232,6 +234,7 @@ public partial class MainWindow : Window
     {
         scan?.Dispose();
         scan = null;
+        jump = reveal = null;
         folderRefresh = null;
         updating = null;
         pending = false;
@@ -270,7 +273,8 @@ public partial class MainWindow : Window
         string message = stopped ? "Incomplete" : loading ? "Loading" :
             Current?.Error ?? (Current?.Watching == true ? "Live" : "Offline");
         bool showNotice = noticeUntil > Environment.TickCount64;
-        string text = updating != null ? T(updating) : showNotice ? notice :
+        string text = jump != null || reveal != null ? T("Locating") :
+            updating != null ? T(updating) : showNotice ? notice :
             folderRefresh != null ? T("RefreshingFolder", Path.GetFileName(folderRefresh.Scope)) : T(message);
         if (Status.Text != text)
         {
@@ -293,8 +297,13 @@ public partial class MainWindow : Window
         UpdateStatus();
     }
 
-    void RequestView(bool delay = false)
+    void RequestView(bool delay = false, TreeTarget? locate = null, TreeTarget? show = null)
     {
+        if (resettingFilters) return;
+        bool navigating = jump != null || reveal != null || locate != null || show != null;
+        jump = locate;
+        reveal = show;
+        if (navigating) UpdateStatus();
         pending = scan != null;
         revision++;
         after = delay ? Environment.TickCount64 + 160 : 0;
@@ -304,9 +313,9 @@ public partial class MainWindow : Window
     void SendRequest()
     {
         pending = false;
-        if (inspecting)
-            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, ShowSkipped: true,
-                Locate: jumpPath, GroupBelow: preferences.GroupBelow, GroupName: groupName));
+        if (inspecting || jump != null)
+            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, ShowSkipped: inspecting,
+                Locate: jump, GroupBelow: preferences.GroupBelow, GroupName: groupName));
         else if (TypeOverview)
             scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, Types: typeRequest));
         else if (comparison != null)
@@ -342,11 +351,17 @@ public partial class MainWindow : Window
             }
         }
         Compare.IsEnabled = LiveReady;
+        var destination = reveal;
+        reveal = null;
         UpdateStatus();
+        if (jump is { } wanted)
+        {
+            RevealEntry(wanted, frame);
+            return;
+        }
         if (inspecting)
         {
             RenderSkipped(frame.Skipped);
-            if (jumpPath != null) RevealFolder(jumpPath, frame.Location);
             return;
         }
         if (TypeOverview)
@@ -388,8 +403,9 @@ public partial class MainWindow : Window
         bool resetPosition = resetScroll || restore != null;
         var offset = restore?.Offset ?? (resetScroll ? 0 : scroll?.VerticalOffset ?? 0);
         var current = restore?.Selected ?? (resetScroll ? null : Rows.SelectedItem as Row);
-        bool selectPage = selection == null ? current?.Page != null : selectingPage;
-        var selected = resetScroll && restore == null ? null : selection ?? current?.Page?.Parent ?? current?.Key;
+        bool selectPage = destination == null && (selection == null ? current?.Page != null : selectingPage);
+        var selected = destination?.Path ?? (resetScroll && restore == null ? null : selection ?? current?.Page?.Parent ?? current?.Key);
+        bool? folder = destination?.IsFolder ?? (selection == null ? current?.IsFolder : null);
         bool opening = selection != null && !selectPage && expanded.Contains(selection);
         selection = null;
         selectingPage = false;
@@ -398,18 +414,19 @@ public partial class MainWindow : Window
         bool replace = UpdateRows(rows) || resetPosition;
         if (selected != null)
         {
-            Rows.SelectedIndex = Array.FindIndex(rows, r => string.Equals(
-                selectPage ? r.Page?.Parent : r.Key, selected, StringComparison.Ordinal));
+            Rows.SelectedIndex = Array.FindIndex(rows, r => selectPage ? r.Page?.Parent == selected :
+                r.Key == selected && (folder == null || r.IsFolder == folder));
         }
         refreshing = false;
         MeasureFirstRow();
         CheckSelection();
         if (restore?.Selected != null && (Largest.IsKeyboardFocused || Types.IsKeyboardFocused || Compare.IsKeyboardFocused)) Rows.Focus();
-        if (scroll != null && (replace || Math.Abs(scroll.VerticalOffset - offset) > .01)) scroll.ScrollToVerticalOffset(offset);
-        if (revealPath != null)
+        // Ein verzögertes Zurückscrollen zur alten Liste würde den Sprung wieder verdecken.
+        if (destination == null && scroll != null && (replace || Math.Abs(scroll.VerticalOffset - offset) > .01))
+            scroll.ScrollToVerticalOffset(offset);
+        if (destination != null)
         {
-            var path = revealPath;
-            revealPath = null;
+            var path = destination.Path;
             if (path == Current.Root.Name)
             {
                 scroll?.ScrollToHome();
@@ -417,8 +434,14 @@ public partial class MainWindow : Window
             }
             else if (Rows.SelectedItem is Row selectedRow && selectedRow.FullPath == path)
             {
-                Rows.ScrollIntoView(selectedRow);
                 Rows.Focus();
+                // Erst nach dem Layout kennt die virtualisierte Liste die neuen Zeilenhöhen.
+                var request = revision;
+                Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
+                {
+                    if (revision == request && Rows.IsVisible && Selected(selectedRow))
+                        Rows.ScrollIntoView(Rows.SelectedItem);
+                });
             }
             else Notify(T("FolderMissing", Path.GetFileName(path)), true);
         }
@@ -694,6 +717,8 @@ public partial class MainWindow : Window
         menu.Resources[MenuItem.SeparatorStyleKey] = FindResource("MenuSeparator");
         menu.Items.Clear();
         menu.FontSize = 15 * Scale.ScaleX;
+        if (InResults)
+            AddItem(menu, T("SkipJump"), () => JumpToResult(row), shortcut: T("JumpKey")).IsEnabled = CanJump;
         if (row.IsFolder)
         {
             AddItem(menu, T("Largest"), () => ShowLargest(row.FullPath)).IsEnabled = !installing;
@@ -754,6 +779,13 @@ public partial class MainWindow : Window
     void RowKey(object sender, KeyEventArgs e)
     {
         if (Rows.SelectedItem is not Row row) return;
+        // Beim Gedrückthalten darf nach dem Ansichtswechsel kein Explorer-Fenster aufgehen.
+        if (e.Key == Key.Enter && Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            if (!e.IsRepeat) JumpToResult(row);
+            e.Handled = true;
+            return;
+        }
         if (row.Page is { } page)
         {
             if (e.OriginalSource is Button) return;
@@ -819,6 +851,7 @@ public partial class MainWindow : Window
             else if (e.Key == Key.Escape && !moving) CancelRecycleClick(this, e);
             else if (e.Key is Key.Tab or Key.Up or Key.Down or Key.PageUp or Key.PageDown) return;
         }
+        else if (e.Key == Key.Escape && (jump != null || reveal != null)) RequestView();
         else if (e.Key == Key.F1) ShowPage(About);
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.OemComma) ShowPage(Settings);
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.OemPlus or Key.Add) SetZoom(preferences.Zoom + 10);

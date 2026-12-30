@@ -31,6 +31,9 @@ static partial class Program
                     await Pages(temp);
                     await LiveTree(temp);
                     await FrameQueue(temp);
+                    await LocateInWorker(temp);
+                    await ResultJumpTests(temp);
+                    await ResultJumpScreenshots(temp);
                     await MenuGroups(temp);
                     await Navigation(temp);
                     await Recycling(temp);
@@ -70,6 +73,10 @@ static partial class Program
                 else if (args is ["--changes"]) await ComparisonTests(temp);
                 else if (args is ["--kinds"]) await SearchKinds(temp);
                 else if (args is ["--windows"]) await InstanceTests(temp);
+                else if (args is ["--jump-during", var scanRoot, var scanName]) await ResultJumpDuringScan(temp, scanRoot, scanName);
+                else if (args is ["--jump-shots"]) await ResultJumpScreenshots(temp);
+                else if (args is ["--jump"]) await ResultJumpTests(temp);
+                else if (args is ["--locate"]) await LocateInWorker(temp);
                 else if (args is ["--queue"]) await FrameQueue(temp);
                 else if (args is ["--live-tree"]) { await LiveTree(temp); await FrameQueue(temp); }
                 else if (args is ["--watched", var root, var leaf]) await WhileScanning(temp, leaf, long.MaxValue, root);
@@ -240,6 +247,20 @@ static partial class Program
         using var file = File.Create(Path.Combine(output, name + ".png"));
         encoder.Save(file);
     }
+    static void SnapshotPopup(MainWindow w, ContextMenu menu, string name, string output)
+    {
+        // Das Kontextmenü hat ein eigenes Fenster. Beide WPF-Flächen ohne Desktop aufnehmen.
+        var origin = w.Body.PointFromScreen(menu.PointToScreen(new Point()));
+        var scene = new Canvas { Background = new VisualBrush(w.Body) };
+        var popup = new Border { Width = menu.ActualWidth, Height = menu.ActualHeight, Background = new VisualBrush(menu) };
+        scene.Children.Add(popup);
+        Canvas.SetLeft(popup, origin.X);
+        Canvas.SetTop(popup, origin.Y);
+        scene.Measure(w.Body.RenderSize);
+        scene.Arrange(new Rect(w.Body.RenderSize));
+        Snapshot(scene, name, 1, output);
+    }
+
     static async Task SearchKinds(string temp)
     {
         var root = Directory.CreateDirectory(Path.Join(temp, "Sucharten")).FullName;

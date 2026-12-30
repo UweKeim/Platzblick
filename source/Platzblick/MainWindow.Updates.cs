@@ -187,6 +187,7 @@ public partial class MainWindow
         }
         using var request = updateRequest = new CancellationTokenSource();
         installing = true;
+        if (jump != null || reveal != null) RequestView();
         Drives.IsEnabled = Choose.IsEnabled = Up.IsEnabled = Restart.IsEnabled = Hamburger.IsEnabled = Settings.IsEnabled = false;
         updateMessage = "Downloading";
         download = 0;

@@ -47,17 +47,22 @@ static partial class Program
     [DllImport("user32.dll")] static extern bool GetKeyboardState(byte[] state);
     [DllImport("user32.dll")] static extern bool SetKeyboardState(byte[] state);
 
-    static void ShiftDelete(MainWindow window)
+    static void ShiftDelete(MainWindow window) => ModifiedKey(window, ModifierKeys.Shift, Key.Delete);
+
+    static void ControlEnter(MainWindow window) => ModifiedKey(window, ModifierKeys.Control, Key.Enter);
+
+    static void ModifiedKey(MainWindow window, ModifierKeys modifier, Key key)
     {
         // Nur den Tastaturzustand des eigenen Testthreads setzen. Keine Eingaben an den Desktop senden.
         var original = new byte[256];
         Check(GetKeyboardState(original), "Tastaturzustand");
-        var shifted = (byte[])original.Clone();
-        shifted[0x10] = shifted[0xA0] = 128;
+        var state = (byte[])original.Clone();
+        if (modifier == ModifierKeys.Shift) state[0x10] = state[0xA0] = 128;
+        else state[0x11] = state[0xA2] = 128;
         try
         {
-            Check(SetKeyboardState(shifted) && Keyboard.Modifiers == ModifierKeys.Shift, "Umschalt");
-            Check(KeyDown(window.Rows, Key.Delete), "Umschalt+Entf");
+            Check(SetKeyboardState(state) && Keyboard.Modifiers == modifier, modifier.ToString());
+            Check(KeyDown(window.Rows, key), $"{modifier}+{key}");
         }
         finally { Check(SetKeyboardState(original), "Tastaturzustand wiederherstellen"); }
     }

@@ -90,6 +90,8 @@
   <data name="SkipMissing" xml:space="preserve"><value>Nicht mehr vorhanden</value></data>
   <data name="SkipOther" xml:space="preserve"><value>Lesefehler</value></data>
   <data name="SkipJump" xml:space="preserve"><value>Im Baum anzeigen</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Strg+Eingabe</value></data>
+  <data name="Locating" xml:space="preserve"><value>Eintrag wird im Baum gesucht …</value></data>
   <data name="SkipJumpHint" xml:space="preserve"><value>Zum Ordner im Baum springen (Eingabe)</value></data>
   <data name="SkipRestart" xml:space="preserve"><value>Alles neu scannen</value></data>
   <data name="SkipRestartHint" xml:space="preserve"><value>Das gesamte Scanziel erneut einlesen (F5)</value></data>

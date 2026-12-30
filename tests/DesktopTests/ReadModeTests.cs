@@ -4,7 +4,6 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Threading;
 using Platzblick;
 using Platzblick.Core;
@@ -237,16 +236,7 @@ static partial class Program
                 w.Rows.Items.Cast<Row>().All(r => r.FullPath.StartsWith(demo.Name, StringComparison.Ordinal)) &&
                 menu.Items.OfType<MenuItem>().Count(i => !i.IsEnabled && Equals(i.ToolTip, w.Status.Text)) == 2,
                 "Nur Beispieldaten und beide Sperrhinweise");
-            // Das Kontextmenü hat ein eigenes Fenster. Beide WPF-Flächen ohne Desktop aufnehmen.
-            var origin = w.Body.PointFromScreen(menu.PointToScreen(new Point()));
-            var scene = new Canvas { Background = new VisualBrush(w.Body) };
-            var popup = new Border { Width = menu.ActualWidth, Height = menu.ActualHeight, Background = new VisualBrush(menu) };
-            scene.Children.Add(popup);
-            Canvas.SetLeft(popup, origin.X);
-            Canvas.SetTop(popup, origin.Y);
-            scene.Measure(w.Body.RenderSize);
-            scene.Arrange(new Rect(w.Body.RenderSize));
-            Snapshot(scene, name + "-Menu", 1, output);
+            SnapshotPopup(w, menu, name + "-Menu", output);
             menu.IsOpen = false;
         }
     }

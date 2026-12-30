@@ -20,6 +20,7 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Viele Geschwister, alle Treffer und die besten 1000 in jeder Sortierung", VerifyWide),
     ("Seitenwechsel, Grenzwerte und Summen", VerifyPages),
     ("Gezielter Ordnersprung über mehrere Seiten und Ebenen", VerifyLocateFolder),
+    ("Dateisprung mit unabhängigen Seiten im Baum und innerhalb einer Gruppe", VerifyLocateFile),
     ("Direkte kleine Dateien, Schwellenwert, Pfade und Anteile", VerifyGroups),
     ("Unabhängige Gruppenseiten, Sortieren und Schrumpfen", VerifyGroupPages),
     ("Ordnersprung bei gleichnamiger Gruppe an der Seitengrenze", VerifyGroupLocation),
@@ -625,6 +626,56 @@ static void VerifyLocateFolder()
     }
 }
 
+static void VerifyLocateFile()
+{
+    const string label = "Dateien";
+    foreach (var path in new[] { RootPath, RootPath + "\\", @"C:\", @"\\Server\Freigabe", @"\\Server\Freigabe\" })
+    {
+        var root = MakeFolder(path, [MakeFolder("Ordner", [], [])], [new("leer", 0)]);
+        var file = Path.Join(path, "leer");
+        var pages = Views.LocateEntry(root, file, false, Order.Size, true, default, 1, label)!;
+        Check(pages.Count == 1 && pages[path] == 0 &&
+            Views.Build(root, [.. pages.Keys], "", Order.Size, true, default, pages, groupBelow: 1, groupName: label)
+                .Rows.Single(r => r.FullPath == file) is { IsFolder: false, Depth: 0 },
+            "Ein kleiner Treffer direkt im Stamm bleibt sichtbar.");
+        foreach (var invalid in new[] { "", path, "leer", Path.Join(path, "Ordner"), Path.Join(path, "LEER"),
+            Path.Join(path, "fehlt"), file + "\\", Path.Join(path, @"..\leer"), Path.Join(path, "falsch/leer"),
+            Path.Join(path, "Ordner", "leer"), path + @"-alt\leer", Path.TrimEndingDirectorySeparator(path) + @"\\leer" })
+            Check(Views.LocateEntry(root, invalid, false, Order.Size, true, default) == null,
+                "Falsche Pfade, Schreibweisen und geänderte Eintragsarten ablehnen.");
+        Check(Views.LocateEntry(root, file, true, Order.Size, true, default) == null, "Kein Dateitreffer für Ordner.");
+    }
+
+    var others = Enumerable.Range(1, 202).Select(i => new DiskFile($"{i:D3}.bin", 10 + i % 2)).ToArray();
+    foreach (var count in new[] { 0, 1, 2, 99, 100, 101, 305 })
+    {
+        var files = Enumerable.Range(0, count).Select(i => new DiskFile($"Ä{i:D3}", i % 7)).ToArray();
+        var branch = MakeFolder("Zweig", [MakeFolder(label, [], [])], [.. others, .. files]);
+        var parent = MakeFolder("Archiv", [branch, branch with { Name = "Nachbar" }], others);
+        var root = MakeFolder(RootPath, [parent], others);
+        var path = Path.Join(RootPath, parent.Name, branch.Name);
+        foreach (var order in Enum.GetValues<Order>())
+        foreach (var desc in new[] { false, true })
+        foreach (var below in new[] { 0, 10 })
+        {
+            foreach (var file in files.Take(1).Concat(files.Skip(98).Take(3)).Concat(files.TakeLast(1))
+                .Append(others[100]).Distinct())
+            {
+                var full = Path.Join(path, file.Name);
+                var pages = Views.LocateEntry(root, full, false, order, desc, default, below, label)!;
+                var tree = Views.Build(root, [.. pages.Keys], "", order, desc, default, pages,
+                    groupBelow: below, groupName: label);
+                bool grouped = file.Bytes < below && files.Length >= 2;
+                var target = tree.Rows.Single(r => r.FullPath == full);
+                Check(!target.IsFolder && target.Bytes == file.Bytes && target.Depth == (grouped ? 3 : 2) &&
+                    pages.Count == target.Depth + 1 && pages.ContainsKey("\0" + path) == grouped &&
+                    tree.Rows.All(r => r.Name != "Nachbar" || !r.Expanded),
+                    $"Falscher Dateisprung bei {count}, {order}, {desc}, {below}.");
+            }
+        }
+    }
+}
+
 static void VerifyGroups()
 {
     const string label = "Kleine Dateien";
@@ -761,6 +812,9 @@ static void VerifyLargeGroup()
         Check(rows.Length == 102 && rows[2].Bytes == 999_999 - offset && rows[^1].Bytes == 999_900 - offset,
             "Erste und letzte Seite einer Million Dateien.");
     }
+    var pages = Views.LocateEntry(root, Path.Join(RootPath, files[^1].Name), false, Order.Size, false, default,
+        files.Length, "Alle")!;
+    Check(pages[RootPath] == 0 && pages[key] == 999_900, "Direkter Sprung zur letzten Gruppenseite.");
     Check(GC.GetAllocatedBytesForCurrentThread() - before < 1_000_000, "Keine zweite vollständige Dateiliste.");
 }
 
@@ -797,6 +851,9 @@ static void VerifyDeep()
         Order.Name, false, default, groupBelow: 28, groupName: "Gruppe");
     Check(groupedTree.Rows[^3].GroupParent == path && groupedTree.Rows[^2].FullPath == expected &&
         groupedTree.Rows[^2].Depth == depth + 1, "Geöffnete Gruppe am Ende eines tiefen Baums.");
+    var deepPages = Views.LocateEntry(MakeFolder(RootPath, [grouped], []), expected, false,
+        Order.Name, false, default, 28, "Gruppe")!;
+    Check(deepPages.Count == depth + 2 && deepPages.ContainsKey("\0" + path), "Gruppierte Datei in Ebene 1200.");
     var search = Read(root, search: "Katze");
     Check(search.Rows is [{ Depth: 0, Bytes: 27, Fraction: 1 }] && search.Rows[0].FullPath == expected,
         "Globale Suche findet die Datei auch im geschlossenen tiefen Baum.");
@@ -824,6 +881,9 @@ static void VerifyCancellation()
     ExpectCanceled(() => Views.LocateFolder(empty, RootPath, Order.Name, false, canceled.Token), canceled.Token);
     var busy = MakeFolder(RootPath, [MakeFolder("Ziel", [], [])], files);
     ExpectCanceled(() => FileTypes.Build(empty, new(RootPath), canceled.Token), canceled.Token);
+    ExpectCanceled(() => Views.LocateEntry(empty, "", false, Order.Name, true, canceled.Token), canceled.Token);
+    foreach (var file in new[] { "fehlt", "finde" })
+        AbortQuery(token => Views.LocateEntry(busy, Path.Join(RootPath, file), false, Order.Name, false, token, 2, "Alle"));
     AbortQuery(token => FileTypes.Build(busy, new(RootPath), token));
     AbortQuery(token => Read(busy, token: token, filter: new(RootPath, ExactExtension: "")));
     AbortQuery(token => Views.Build(busy, ["\0" + RootPath], "", Order.Size, true, token, groupBelow: 2, groupName: "Alle"));
