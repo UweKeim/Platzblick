@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.17.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Lesemodus",
+      "en": "Read-only mode"
+    },
+    "summary": {
+      "de": "Sie möchten sich auf der Festplatte umsehen, ohne versehentlich etwas zu löschen? Schalten Sie in den Einstellungen den Lesemodus ein.",
+      "en": "Want to explore your drive without accidentally deleting anything? Turn on read-only mode in Settings."
+    },
+    "changes": [
+      {
+        "id": "read-mode",
+        "category": "files",
+        "de": "Im Lesemodus sperrt Platzblick das Verschieben in den Papierkorb und das endgültige Löschen, auch per Tastatur. Suchen, Vergleichen und das Öffnen im Explorer bleiben möglich.",
+        "en": "Read-only mode disables both moving items to the Recycle Bin and deleting them permanently, including keyboard shortcuts. You can still search, compare and show items in File Explorer."
+      },
+      {
+        "id": "read-mode-windows",
+        "category": "view",
+        "de": "Die Titelleiste zeigt den Lesemodus an. Ihre Wahl gilt für dieses Fenster und neue Fenster. Andere bereits geöffnete Fenster und der Windows-Explorer bleiben unverändert.",
+        "en": "The title bar shows when read-only mode is on. Your choice applies to this window and new windows. Other open windows and File Explorer are unaffected."
+      }
+    ],
+    "reviewed": "a9936a3ea16df38e795d627e01d7ba3ee9f1bee2e267b255e050f9380fd53e1d"
+  },
+  {
     "version": "0.16.0",
     "date": "2026-12-30",
     "status": "release",

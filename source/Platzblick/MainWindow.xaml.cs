@@ -69,7 +69,10 @@ public partial class MainWindow : Window
             started = profileReady && startup.IsCompletedSuccessfully &&
                 TryStartBeforeLayout(start, startup.Result);
             var saved = await loading;
-            if (!closed && !preferencesChanged && saved != preferences) Apply(saved);
+            if (closed) return;
+            if (preferencesChanged) saved = preferences with { ReadOnly = saved.ReadOnly };
+            if (saved != preferences) Apply(saved);
+            ReadMode.IsEnabled = true;
         };
         pulse.Tick += (_, _) =>
         {
@@ -706,8 +709,17 @@ public partial class MainWindow : Window
         AddItem(menu, T("Go"), () => OpenInExplorer(row));
         AddItem(menu, T("Copy"), () => CopyPath(row));
         menu.Items.Add(new Separator());
-        AddItem(menu, T("RecycleMenu"), () => BeginRecycle(row), shortcut: T("DeleteKey")).IsEnabled = !moving && !installing;
-        AddItem(menu, T("PermanentMenu"), () => BeginRecycle(row, true), shortcut: T("PermanentKey")).IsEnabled = !moving && !installing;
+        AddRemoval("RecycleMenu", "DeleteKey", false);
+        AddRemoval("PermanentMenu", "PermanentKey", true);
+
+        void AddRemoval(string label, string key, bool permanent)
+        {
+            var item = AddItem(menu, T(label), () => BeginRecycle(row, permanent), shortcut: T(key));
+            item.IsEnabled = !moving && !installing && !preferences.ReadOnly;
+            if (!preferences.ReadOnly) return;
+            item.ToolTip = T("ReadModeBlocked");
+            ToolTipService.SetShowOnDisabled(item, true);
+        }
         return true;
     }
 
@@ -899,10 +911,23 @@ public partial class MainWindow : Window
     internal void Apply(Preferences p)
     {
         bool regroup = p.GroupBelow != preferences.GroupBelow;
+        bool protect = p.ReadOnly && !preferences.ReadOnly;
         preferences = p;
+        if (protect)
+        {
+            DismissRecycle();
+            if (Rows.ContextMenu is { } menu)
+            {
+                menu.IsOpen = false;
+                menu.Items.Clear();
+                menu.Tag = null;
+            }
+        }
+        ReadMode.IsChecked = p.ReadOnly;
         columns = ColumnSpec.Decode(p.Columns);
         Palette.Apply(this, Palette.IsDark(p.Theme));
         ApplyLanguage(p.Language);
+        UpdateTitle();
         ShowChoice(p.Theme.ToString(), AutoMode, LightMode, DarkMode);
         ShowChoice(p.Language.ToString(), SystemLanguage, GermanLanguage, EnglishLanguage);
         var option = p.GroupOption;
@@ -933,6 +958,23 @@ public partial class MainWindow : Window
         var previous = Saving;
         Saving = Task.Run(async () => { await previous; return Preferences.Edit(settingsFile, edit); });
         if (!await Saving && !closed) Notify(T("SaveError"));
+    }
+
+    int readModeRevision;
+
+    async void ReadModeClick(object sender, RoutedEventArgs e)
+    {
+        if (moving || !ReadMode.IsEnabled)
+        {
+            ReadMode.IsChecked = preferences.ReadOnly;
+            return;
+        }
+        int revision = ++readModeRevision;
+        bool enabled = ReadMode.IsChecked == true;
+        Change(p => p with { ReadOnly = enabled });
+        bool saved = await Saving;
+        if (!closed && revision == readModeRevision)
+            ReadModeWarning.Visibility = saved ? Visibility.Collapsed : Visibility.Visible;
     }
 
     void GroupClick(object sender, RoutedEventArgs e)

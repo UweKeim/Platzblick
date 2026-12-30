@@ -12,7 +12,8 @@ public partial class MainWindow
     bool adminChild;
     Action? confirmExisting;
 
-    void UpdateTitle() => Title = Elevated ? T("AdminTitle", CurrentVersion) : $"Platzblick {CurrentVersion}";
+    void UpdateTitle() => Title = (Elevated ? T("AdminTitle", CurrentVersion) : $"Platzblick {CurrentVersion}") +
+        (preferences.ReadOnly ? " · " + T("ReadMode") : "");
 
     async void AlwaysAdminClick(object sender, RoutedEventArgs e)
     {

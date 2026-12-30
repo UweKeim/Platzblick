@@ -52,6 +52,12 @@ public partial class MainWindow
 
     bool CheckRemoval()
     {
+        if (preferences.ReadOnly)
+        {
+            DismissRecycle();
+            Notify(T("ReadModeBlocked"));
+            return false;
+        }
         if (stopped || Current?.Watching != true) ShowRecycleError(T("RefreshFirst"));
         else if (permanent && Rows.SelectedItem is Row { Skipped: > 0 }) ShowRecycleError(T("IncompleteFolder"));
         return recycleRow != null;
@@ -61,6 +67,11 @@ public partial class MainWindow
     {
         if (row.Page != null || moving || row.FullPath == "" || !Browser.IsVisible || !Selected(row)) return;
         if (launching || installing) return;
+        if (preferences.ReadOnly)
+        {
+            Notify(T("ReadModeBlocked"));
+            return;
+        }
         row = (Row)Rows.SelectedItem;
         permanent = permanently;
         DismissRecycle();
@@ -141,6 +152,7 @@ public partial class MainWindow
         if (!CheckRemoval()) return;
         var session = scan;
         moving = true;
+        ReadMode.IsEnabled = false;
         ConfirmRecycle.IsEnabled = CancelRecycle.IsEnabled = false;
         RecycleCaption.Text = T(permanent ? "Deleting" : "Moving");
         ActionHint.Visibility = Visibility.Collapsed;
@@ -150,6 +162,7 @@ public partial class MainWindow
         finally
         {
             moving = false;
+            ReadMode.IsEnabled = true;
             CancelRecycle.IsEnabled = true;
         }
         if (closed) return;

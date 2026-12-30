@@ -227,4 +227,8 @@
   <data name="TypeOther" xml:space="preserve"><value>Weitere Dateien ohne eigene Typzeile · {0:N0} ({1})</value></data>
   <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} von {2:N0}</value></data>
   <data name="TypeFiles" xml:space="preserve"><value>Dateien · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Lesemodus</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Sperrt das Löschen in diesem und in neuen Platzblick-Fenstern. Andere offene Fenster und der Explorer bleiben unverändert.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>Löschen ist gesperrt. Sie können den Lesemodus in den Einstellungen ausschalten.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Die Einstellung konnte nicht gespeichert werden. Sie gilt nur in diesem Fenster.</value></data>
 </root>

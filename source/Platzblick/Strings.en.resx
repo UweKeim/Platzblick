@@ -227,4 +227,8 @@
   <data name="TypeOther" xml:space="preserve"><value>Additional files without a separate row · {0:N0} ({1})</value></data>
   <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} of {2:N0}</value></data>
   <data name="TypeFiles" xml:space="preserve"><value>Files · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Read-only mode</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Disable deletion in this and all new Platzblick windows. Other open windows and File Explorer are unaffected.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>Read-only mode is on. To delete files, turn it off in Settings.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Could not save your choice. It applies only to this window.</value></data>
 </root>

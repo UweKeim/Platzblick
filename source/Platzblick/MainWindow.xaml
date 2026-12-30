@@ -839,6 +839,15 @@
                             <Button x:Name="Group100M" Content="{DynamicResource Text.Group100M}" Tag="Group100M" Click="GroupClick" Margin="0,0,6,6" BorderBrush="{DynamicResource Line}"/>
                         </WrapPanel>
                         <TextBlock Text="{DynamicResource Text.GroupHint}" Foreground="{DynamicResource Muted}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                        <CheckBox x:Name="ReadMode" IsEnabled="False" Click="ReadModeClick" Foreground="{DynamicResource Ink}"
+                                  Margin="0,22,0,0" VerticalContentAlignment="Center" AutomationProperties.Name="{DynamicResource Text.ReadMode}"
+                                  AutomationProperties.HelpText="{DynamicResource Text.ReadModeHint}">
+                            <TextBlock Text="{DynamicResource Text.ReadMode}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="5,0,0,0"/>
+                        </CheckBox>
+                        <TextBlock x:Name="ReadModeHint" Text="{DynamicResource Text.ReadModeHint}" Foreground="{DynamicResource Muted}"
+                                   Margin="21,4,0,0" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="ReadModeWarning" Text="{DynamicResource Text.ReadModeSaveError}" Foreground="{DynamicResource Caution}"
+                                   Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" Margin="21,4,0,0" TextWrapping="Wrap"/>
                         <CheckBox x:Name="AutomaticUpdates" IsEnabled="False" Foreground="{DynamicResource Ink}" Margin="0,22,0,0" VerticalContentAlignment="Center"
                                   Click="AutomaticUpdatesClick" AutomationProperties.Name="{DynamicResource Text.AutomaticUpdates}">
                             <TextBlock Text="{DynamicResource Text.AutomaticUpdates}" TextWrapping="Wrap" Margin="5,0,0,0"/>

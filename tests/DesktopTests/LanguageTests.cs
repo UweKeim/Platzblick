@@ -203,6 +203,102 @@ static partial class Program
         Console.WriteLine("Sprachen, Einstellungen, Neustart, Suche, Auswahl, Zahlen und Fehlermeldungen geprüft.");
     }
 
+    static async Task ReadModeStorage(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Schutz")).FullName;
+        var file = Path.Join(root, "Probe.txt");
+        File.WriteAllText(file, "Test");
+        var profile = Path.Join(temp, "Schutz.txt");
+        Check(!Preferences.Read(profile).ReadOnly, "Ohne Profil normal starten");
+        File.WriteAllLines(profile, ["Dark", "110", "German", "", "Group1M"]);
+        Check(Preferences.Read(profile) == new Preferences(Scheme.Dark, 110, UiLanguage.German, GroupBelow: 1 << 20),
+            "Altprofil ohne Sperre lesen");
+        File.WriteAllLines(profile, ["Dark", "110", "German", "", "Group1M", "Unknown"]);
+        Check(Preferences.Read(profile).ReadOnly, "Unbekannte Sperre nicht übergehen");
+        File.WriteAllLines(profile, ["?", "-10", "", "", "", "ReadOnly"]);
+        Check(Preferences.Read(profile) == new Preferences(ReadOnly: true), "Defekte Anzeigeeinstellungen heben Lesemodus nicht auf");
+        foreach (var size in Preferences.GroupSizes.Values)
+        {
+            var saved = new Preferences(Scheme.Light, 120, UiLanguage.English, GroupBelow: size, ReadOnly: true);
+            Check(saved.Save(profile) && Preferences.Read(profile) == saved, "Lesemodus mit jeder Gruppierungsgröße");
+            var edits = await Task.WhenAll(Task.Run(() => Preferences.Edit(profile, p => p with { Zoom = 130 })),
+                Task.Run(() => Preferences.Edit(profile, p => p with { ReadOnly = false })));
+            Check(edits.All(ok => ok) && Preferences.Read(profile) == (saved with { Zoom = 130, ReadOnly = false }),
+                "Paralleler Zoom und Entsperrung");
+        }
+
+        static void SetMode(MainWindow window, bool enabled)
+        {
+            window.ReadMode.IsChecked = enabled;
+            window.ReadMode.RaiseEvent(new System.Windows.RoutedEventArgs(CheckBox.ClickEvent));
+        }
+
+        Check(new Preferences().Save(profile), "Entsperrtes Profil");
+        using (File.Open(profile, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            var guarded = Open(root, profile);
+            await Until(() => guarded.AutomaticUpdates.IsEnabled && guarded.Rows.Items.Count == 1, "Gesperrtes Profil beim Start");
+            guarded.Rows.SelectedIndex = 0;
+            Check(guarded.ReadMode.IsChecked == true && guarded.Title.EndsWith(" · Lesemodus") &&
+                KeyDown(guarded.Rows, System.Windows.Input.Key.Delete) && !guarded.RecyclePanel.IsVisible && File.Exists(file),
+                "Bei Lesefehler keine Löschung anbieten");
+            guarded.Close();
+            await guarded.Saving;
+        }
+        Check(!Preferences.Read(profile).ReadOnly, "Lesefehler verändert kein Profil");
+        var launch = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var w = new MainWindow(root, Prepared(profile), profile)
+        {
+            ShowActivated = false,
+            Launch = info =>
+            {
+                if (info.ArgumentList.Contains("--new-window"))
+                    launch.TrySetResult(Preferences.Read(profile).ReadOnly);
+            }
+        };
+        w.Show();
+        await Until(() => w.AutomaticUpdates.IsEnabled && w.Rows.Items.Count == 1, "Speichertest bereit");
+        Choose(MenuCommand(w, "Settings"));
+        await Until(() => w.ReadMode.IsVisible, "Lesemodus in Einstellungen");
+        using (File.Open(profile, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            SetMode(w, true);
+            Check(!await w.Saving && !Preferences.Read(profile).ReadOnly, "Gesperrter Austausch erhält das alte Profil");
+            await Until(() => w.ReadModeWarning.IsVisible && w.Status.Text == TextExtension.T("SaveError"), "Nur lokal wirksame Sperre melden");
+            Check(w.ReadMode.IsChecked == true && w.Title.EndsWith(" · Lesemodus"), "Schutz im aktuellen Fenster bleibt aktiv");
+            Press(w.Back);
+            w.Rows.SelectedIndex = 0;
+            ShiftDelete(w);
+            Check(!w.RecyclePanel.IsVisible && File.ReadAllText(file) == "Test", "Schutz auch nach Speicherfehler");
+        }
+        Choose(MenuCommand(w, "Settings"));
+        await Until(() => w.ReadModeWarning.IsVisible, "Speicherhinweis beim Wiederöffnen");
+        SetMode(w, false);
+        Check(await w.Saving, "Nach Freigabe speichern");
+        await Until(() => !w.ReadModeWarning.IsVisible, "Warnung zurückgesetzt");
+        using (File.Open(profile + ".lock", FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            SetMode(w, true);
+            SetMode(w, false);
+            SetMode(w, true);
+            Press(w.Back);
+            Choose(MenuCommand(w, "NewWindow"));
+            await Task.Delay(150);
+            Check(!launch.Task.IsCompleted && !w.Saving.IsCompleted, "Neues Fenster wartet auf das Profil");
+        }
+        await Until(() => launch.Task.IsCompleted, "Neues Fenster nach Speicherung");
+        Check(await launch.Task && await w.Saving && Preferences.Read(profile).ReadOnly && w.ReadMode.IsChecked == true,
+            "Neues Fenster liest die letzte Wahl");
+        w.Close();
+        var reopened = Open(root, profile);
+        await Until(() => reopened.AutomaticUpdates.IsEnabled && reopened.Rows.Items.Count == 1, "Erneuter Start nach Speicherung");
+        Check(reopened.ReadMode.IsChecked == true && reopened.Title.EndsWith(" · Lesemodus") &&
+            File.ReadAllText(file) == "Test", "Gespeicherte Wahl und Daten nach Neustart");
+        reopened.Close();
+        await reopened.Saving;
+        Console.WriteLine("Lesemodus mit Altprofil, Sperre, Schreibfehler, konkurrierenden Einstellungen und Neustart geprüft.");
+    }
+
     static async Task PreferencesStorage(string temp)
     {
         temp = Path.Join(temp, "Profile");

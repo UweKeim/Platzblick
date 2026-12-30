@@ -106,7 +106,7 @@ internal enum Scheme { Auto, Light, Dark }
 internal enum UiLanguage { Auto, German, English }
 
 internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLanguage Language = UiLanguage.Auto, string? Columns = null,
-    long GroupBelow = 0)
+    long GroupBelow = 0, bool ReadOnly = false)
 {
     internal static readonly Dictionary<string, long> GroupSizes = new()
     {
@@ -126,7 +126,8 @@ internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLangua
             using var profileLock = LockProfile(file + ".lock", allowReadWithoutLock: true);
             return ReadProfile(file);
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return new(); }
+        catch (DirectoryNotFoundException) { return new(); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return new(ReadOnly: true); }
     }
 
     static Preferences ReadProfile(string file)
@@ -134,11 +135,16 @@ internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLangua
         try
         {
             using var reader = File.OpenText(file);
-            if (Enum.TryParse<Scheme>(reader.ReadLine(), out var mode) && Enum.IsDefined(mode) &&
-                int.TryParse(reader.ReadLine(), out var zoom) && zoom is >= 90 and <= 160)
-                return new(mode, zoom, Enum.TryParse<UiLanguage>(reader.ReadLine(), out var language)
-                    && Enum.IsDefined(language) ? language : UiLanguage.Auto, ColumnSpec.Encode(ColumnSpec.Decode(reader.ReadLine())),
-                    GroupSizes.GetValueOrDefault(reader.ReadLine() ?? ""));
+            bool themeValid = Enum.TryParse<Scheme>(reader.ReadLine(), out var mode) && Enum.IsDefined(mode);
+            bool zoomValid = int.TryParse(reader.ReadLine(), out var zoom) && zoom is >= 90 and <= 160;
+            bool languageValid = Enum.TryParse<UiLanguage>(reader.ReadLine(), out var language) && Enum.IsDefined(language);
+            string? columns = reader.ReadLine();
+            long group = GroupSizes.GetValueOrDefault(reader.ReadLine() ?? "");
+            // Alte Profile enden vor Zeile sechs. Auch bei defekten Anzeigewerten die Sperre beachten.
+            bool readOnly = !string.IsNullOrEmpty(reader.ReadLine());
+            if (!themeValid || !zoomValid) return new(ReadOnly: readOnly);
+            return new(mode, zoom, languageValid ? language : UiLanguage.Auto,
+                ColumnSpec.Encode(ColumnSpec.Decode(columns)), group, readOnly);
         }
         catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException) { }
         return new();
@@ -158,8 +164,9 @@ internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLangua
             try
             {
                 var lines = new List<string> { next.Theme.ToString(), next.Zoom.ToString(CultureInfo.InvariantCulture), next.Language.ToString() };
-                if (next.Columns != null || next.GroupBelow > 0) lines.Add(next.Columns ?? "");
-                if (next.GroupBelow > 0) lines.Add(next.GroupOption);
+                if (next.Columns != null || next.GroupBelow > 0 || next.ReadOnly) lines.Add(next.Columns ?? "");
+                if (next.GroupBelow > 0 || next.ReadOnly) lines.Add(next.GroupOption);
+                if (next.ReadOnly) lines.Add("ReadOnly");
                 File.WriteAllLines(temp, lines);
                 File.Move(temp, file, overwrite: true);
                 return true;

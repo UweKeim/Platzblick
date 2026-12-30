@@ -27,7 +27,6 @@ public partial class MainWindow
         else merged[merged.IndexOf(translations)] = next;
         translations = next;
         Language = XmlLanguage.GetLanguage(culture.Name);
-        UpdateTitle();
         if (Details.Visibility == Visibility.Visible)
         {
             if (WhatsNew.Visibility == Visibility.Visible) LoadNotes();

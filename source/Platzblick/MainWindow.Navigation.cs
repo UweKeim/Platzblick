@@ -150,6 +150,11 @@ public partial class MainWindow
         RenderUpdate();
         try
         {
+            if (command.ArgumentList.Contains("--new-window"))
+            {
+                await Saving;
+                if (closed) return;
+            }
             if (command.Verb != "runas")
             {
                 await Task.Run(() => Launch(command));

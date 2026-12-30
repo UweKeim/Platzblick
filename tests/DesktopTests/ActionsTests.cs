@@ -229,10 +229,22 @@ static partial class Program
         window.Search.Text = "Notiz";
         await Until(() => window.Rows.Items.Count == 1 && window.Current!.Root.Bytes == 6, "Suchansicht");
         await Preview(file);
+        bool changingDuringDelete = false;
+        void TryChangingMode(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (window.ReadMode.IsEnabled) return;
+            window.ReadMode.IsChecked = true;
+            window.ReadMode.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
+            changingDuringDelete = window.ReadMode.IsChecked == false;
+        }
+        window.ReadMode.IsEnabledChanged += TryChangingMode;
         Press(window.ConfirmRecycle);
         Press(window.ConfirmRecycle);
         await Until(() => !File.Exists(file) && window.Rows.Items.Count == 0 && window.Current!.Root.Bytes == 4 &&
             window.Status.Text.Contains("Endgültig gelöscht"), "Endgültige Löschung in der Suche");
+        window.ReadMode.IsEnabledChanged -= TryChangingMode;
+        Check(changingDuringDelete && window.ReadMode.IsEnabled && window.ReadMode.IsChecked == false,
+            "Lesemodus erst nach Ende der bestätigten Dateioperation umschaltbar");
         window.Search.Clear();
         await Until(() => window.Rows.Items.Count == 2, "Verbleibende Dateien");
         await Preview(folder);
