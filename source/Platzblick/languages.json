@@ -45,6 +45,21 @@
         "feedback": "/fr/avis/",
         "legal": "/fr/mentions-legales/"
       }
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "culture": "es-ES",
+      "profile": "Spanish",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/es/",
+        "history": "/es/versiones/",
+        "feedback": "/es/opinion/",
+        "legal": "/es/aviso-legal/"
+      }
     }
   ]
 }

@@ -1,5 +1,57 @@
 [
   {
+    "version": "0.22.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Platzblick auf Spanisch",
+      "en": "Platzblick in Spanish",
+      "fr": "Platzblick en espagnol",
+      "es": "Platzblick en español"
+    },
+    "summary": {
+      "de": "Sie können Platzblick jetzt auf Spanisch nutzen. Auch die Installation, die Website und die Feedbackformulare sind übersetzt.",
+      "en": "Platzblick is now available in Spanish, including the installer, website and feedback forms.",
+      "fr": "Platzblick est désormais disponible en espagnol, y compris le programme d’installation, le site et les formulaires de contact.",
+      "es": "Platzblick ya está disponible en español, incluidos el instalador, el sitio web y los formularios de contacto."
+    },
+    "changes": [
+      {
+        "id": "spanish-language",
+        "category": "view",
+        "de": "Wenn Sie Windows auf Spanisch verwenden, übernimmt Platzblick mit der Einstellung „System“ diese Sprache. Sie können Spanisch auch direkt auswählen.",
+        "en": "If your Windows language is Spanish, Platzblick now uses it when you choose System. You can also select Spanish in Settings.",
+        "fr": "Avec l’option « Système », Platzblick s’affiche en espagnol si Windows utilise cette langue. Vous pouvez aussi choisir l’espagnol dans les paramètres.",
+        "es": "Si Windows está en español, la opción «Sistema» muestra Platzblick en español. También puede elegir «Español» en Configuración."
+      },
+      {
+        "id": "confirm-keyboard-scroll",
+        "category": "view",
+        "de": "Vor dem Löschen können Sie lange Pfade mit den Pfeiltasten oder Bild auf und Bild ab lesen. Mit Tab wechseln Sie direkt zwischen der Aktion und „Abbrechen“.",
+        "en": "Before deleting an item, use the Up and Down arrows or Page Up and Page Down to read long paths. Tab moves directly between the action and Cancel.",
+        "fr": "Avant de supprimer un élément, utilisez les flèches haut et bas ou les touches Page précédente et Page suivante pour lire les chemins longs. La touche Tab passe directement de l’action à « Annuler » et inversement.",
+        "es": "Antes de eliminar un elemento, use las flechas arriba y abajo o las teclas Re Pág y Av Pág para leer las rutas largas. Con Tab puede pasar directamente de la acción a «Cancelar» y viceversa."
+      },
+      {
+        "id": "spanish-feedback",
+        "category": "feedback",
+        "de": "Sie können auf Spanisch eine private Nachricht senden oder ein Problem öffentlich auf GitHub melden.",
+        "en": "You can send private feedback or report an issue publicly on GitHub using the Spanish forms.",
+        "fr": "Vous pouvez envoyer un message privé ou signaler un problème publiquement sur GitHub en espagnol.",
+        "es": "Los formularios en español permiten enviar un mensaje privado o notificar un problema públicamente en GitHub."
+      },
+      {
+        "id": "spanish-history",
+        "category": "view",
+        "de": "Die spanische Website zeigt neue Versionshinweise auf Spanisch. Ältere Hinweise sind als englisches Original gekennzeichnet.",
+        "en": "The Spanish website now shows release notes in Spanish. Earlier notes are marked as English originals.",
+        "fr": "Sur le site espagnol, les nouvelles notes de version sont en espagnol. Les précédentes sont signalées comme étant en anglais.",
+        "es": "Las nuevas notas de la versión se publican en español. Las anteriores se identifican como originales en inglés."
+      }
+    ],
+    "reviewed": "9e7f461120f3fe9d8e8844837c4bde11089bd4dede545117cbc9496df6e8d22b"
+  },
+  {
     "version": "0.21.1",
     "date": "2026-12-30",
     "status": "release",

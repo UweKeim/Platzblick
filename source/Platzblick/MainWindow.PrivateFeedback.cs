@@ -56,7 +56,7 @@ public partial class MainWindow
     {
         if (catalog?.IsCompletedSuccessfully != true) return;
         IssueMatches.Children.Clear();
-        foreach (var issue in FeedbackClient.Similar(catalog.Result, FeedbackMessage.Text))
+        foreach (var issue in FeedbackClient.Similar(catalog.Result, FeedbackMessage.Text, Display.Language.Code))
         {
             var state = T(issue.State == "open" ? "IssueOpen" : "IssueClosed");
             IssueLink($"#{issue.Number} · {state} · {issue.Title}", $"{IssuesUrl}/{issue.Number}");

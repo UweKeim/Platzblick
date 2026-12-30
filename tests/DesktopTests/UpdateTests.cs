@@ -165,6 +165,10 @@ static partial class Program
                 Top(window.NewsHeading) + window.NewsHeading.ActualHeight <= Top(window.NewsTitle) &&
                 Top(window.NewsTitle) + window.NewsTitle.ActualHeight <= Top(window.NewsChanges),
                 "Hauptüberschrift, Versionstitel und Inhalt");
+            string[] changes = release.GetProperty("changes").EnumerateArray()
+                .Select(change => change.GetProperty(lang).GetString()!).ToArray();
+            Check(window.NewsChanges.Text == string.Join("\n\n", changes.Take(3)) && window.NewsLink.IsVisible,
+                "Kurzansicht mit bis zu drei Änderungen und Link auf alle Hinweise");
         }
         ProcessStartInfo? launched = null;
         var standard = new FakeUpdates();
@@ -237,6 +241,12 @@ static partial class Program
         Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("fr").GetString()!) &&
             MainWindow.NotesUrl == "https://platzblick.uwe.co/fr/versions/#v" + MainWindow.CurrentVersion, "Nouveautés en français");
         Snapshot(w, "WhatsNewFrench", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.Spanish));
+        w.UpdateLayout();
+        CheckHeadings(w, "es", "Novedades de esta versión");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("es").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/es/versiones/#v" + MainWindow.CurrentVersion, "Novedades en español");
+        Snapshot(w, "WhatsNewSpanish", 1.5);
         w.Apply(new(Scheme.Dark, 160, UiLanguage.English));
         Press(w.Continue);
         client.Check = _ => Task.FromResult<Version?>(next);

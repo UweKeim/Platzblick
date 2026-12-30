@@ -125,12 +125,12 @@ static partial class Program
     static void CheckLanguageCatalog()
     {
         var languages = LanguageCatalog.Current;
-        Check(languages.Options.Select(o => o.Code).SequenceEqual(["de", "en", "fr"]), "Alle Sprachdateien geladen");
-        foreach (var culture in new[] { "de-DE", "de-AT", "de-CH", "en-GB", "en-US", "fr-FR", "fr-CA", "ja-JP", "" })
+        Check(languages.Options.Select(o => o.Code).SequenceEqual(["de", "en", "fr", "es"]), "Alle Sprachdateien geladen");
+        foreach (var culture in new[] { "de-DE", "de-AT", "de-CH", "en-GB", "en-US", "fr-FR", "fr-CA", "es-ES", "es-AR", "es-MX", "ja-JP", "" })
         {
             var system = CultureInfo.GetCultureInfo(culture);
             Check(languages.Resolve(UiLanguage.Auto, system).Culture.Name ==
-                (system.TwoLetterISOLanguageName switch { "de" => "de-DE", "fr" => "fr-FR", _ => "en-US" }), "Windows-Sprache " + culture);
+                (system.TwoLetterISOLanguageName switch { "de" => "de-DE", "fr" => "fr-FR", "es" => "es-ES", _ => "en-US" }), "Windows-Sprache " + culture);
             Check(languages.Resolve(UiLanguage.German, system).Code == "de" &&
                 languages.Resolve(UiLanguage.English, system).Code == "en", "Manuelle Wahl " + culture);
         }
@@ -168,7 +168,8 @@ static partial class Program
             }
         }
 
-        await FrenchLanguage(temp);
+        foreach (var language in LanguageCatalog.Current.Options.Where(o => o.Profile is UiLanguage.French or UiLanguage.Spanish))
+            await LocalizedFolder(temp, language);
         await MissingLanguageTests(temp);
         await PreferencesStorage(temp);
         var settings = Path.Join(temp, "Language.txt");
@@ -191,7 +192,7 @@ static partial class Program
             Check(read.Language == UiLanguage.Auto && read.GroupBelow == 1 << 20 && read.ReadOnly,
                 "Unbekannte Sprache erhält Lesemodus und Gruppierung");
         }
-        foreach (var choice in new[] { UiLanguage.German, UiLanguage.English, UiLanguage.Auto })
+        foreach (var choice in new[] { UiLanguage.German, UiLanguage.English, UiLanguage.French, UiLanguage.Spanish, UiLanguage.Auto })
         {
             File.WriteAllLines(settings, ["Dark", "110", choice.ToString()]);
             var read = Preferences.Read(settings);
@@ -331,12 +332,18 @@ static partial class Program
 
     static async Task MissingLanguage(string temp, string expected)
     {
-        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("fr-FR");
-        var settings = Path.Join(temp, "Language.txt");
-        File.WriteAllLines(settings, ["Dark", "110", "French", "", "Group1M", "1"]);
+        await VerifyFallback(temp, expected, "fr-FR", "French");
+        await VerifyFallback(temp, expected, "es-AR", "Spanish");
+    }
+
+    static async Task VerifyFallback(string temp, string expected, string culture, string profile)
+    {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+        var settings = Path.Join(temp, profile + ".txt");
+        File.WriteAllLines(settings, ["Dark", "110", profile, "", "Group1M", "1"]);
         var root = Directory.CreateDirectory(Path.Join(temp, "Empty")).FullName;
         var window = Open(root, settings);
-        await Until(() => window.Current?.Watching == true, "Start ohne französische Sprachdatei");
+        await Until(() => window.Current?.Watching == true, "Start ohne Sprachdatei " + profile);
         CheckButtonLabels(window);
         Choose(MenuCommand(window, "Settings"));
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
@@ -344,71 +351,106 @@ static partial class Program
         Check(Display.Language.Code == expected && window.PageTitle.Text == (english ? "Settings" : "Einstellungen") &&
             window.DriveLabel.Text == (english ? "Drive" : "Laufwerk") && MainWindow.ProjectUrl.EndsWith($"/{expected}/"),
             $"Einheitliche Ersatzsprache erwartet {expected} · {Display.Language.Code} · {window.PageTitle.Text} · {MainWindow.ProjectUrl}");
-        Check(window.LanguageOptions.Children.OfType<Button>().All(button => (string)button.Tag != "French") &&
+        Check(window.LanguageOptions.Children.OfType<Button>().All(button => (string)button.Tag != profile) &&
             window.ReadMode.IsChecked == true && window.Scale.ScaleX == 1.1, "Verfügbare Sprachen und Lesemodus");
         window.Close();
         Check(await window.Saving && Preferences.Read(settings).ReadOnly, "Lesemodus blieb erhalten");
     }
 
-    static async Task FrenchLanguage(string temp)
+    sealed record LanguageSample(string Region, string Empty, string One, string Files, string Byte, string MB, string KB,
+        string NoMatch, string Match, string Settings, string Escape, string Selected, string Cancel, string Recycle,
+        string Delete, string Home, string History);
+
+    static async Task LocalizedFolder(string temp, AppLanguage language)
     {
-        var settings = Path.Join(temp, "fr.txt");
-        var root = Directory.CreateDirectory(Path.Join(temp, "Données")).FullName;
-        var path = Path.Join(root, "Essai 2026 – été 資料.dat");
+        var profile = language.Profile;
+        var sample = profile switch
+        {
+            UiLanguage.French => new LanguageSample("fr-CA", "0 fichier", "1 fichier", " fichiers", "1 octet", "Mo", "Ko",
+                "0 résultat", "1 résultat", "Paramètres", "Échap", "Sélectionné", "Annuler",
+                "Mettre à la Corbeille", "Supprimer définitivement", "/fr/", "/fr/versions/"),
+            UiLanguage.Spanish => new LanguageSample("es-MX", "0 archivos", "1 archivo", " archivos", "1 byte", "MB", "KB",
+                "0 resultados", "1 resultado", "Configuración", "Esc", "Seleccionado", "Cancelar",
+                "Mover a la Papelera", "Eliminar definitivamente", "/es/", "/es/versiones/"),
+            _ => throw new ArgumentOutOfRangeException(nameof(language))
+        };
+        var settings = Path.Join(temp, language.Code + ".txt");
+        var root = Directory.CreateDirectory(Path.Join(temp, language.Code + "-Änderungen")).FullName;
+        var path = Path.Join(root, "Essai 2026 – été 資料 " + new string('W', 112) + ".dat");
         var original = CultureInfo.CurrentUICulture;
         try
         {
-            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("fr-CA");
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(sample.Region);
             var window = Open(root, settings);
-            await Until(() => window.Current?.Watching == true && window.Count.Text == "0 fichier", "Französisch, leerer Ordner");
+            await Until(() => window.Current?.Watching == true && window.Count.Text == sample.Empty, "Leerer Ordner " + profile);
             CheckButtonLabels(window);
-            Check(Display.Size(1) == "1 octet" && Display.Size(1024 * 1024) == "1,0 Mo" &&
-                Display.Files(1234) == 1234.ToString("N0", Display.Culture) + " fichiers", "Einheiten und Zahlen");
+            Check(Display.Size(1) == sample.Byte && Display.Size(1024 * 1024) == "1,0 " + sample.MB &&
+                Display.Files(12345) == 12345.ToString("N0", Display.Culture) + sample.Files, "Einheiten und Zahlen");
             File.WriteAllBytes(path, new byte[1536]);
-            await Until(() => window.Rows.Items.Count == 1 && window.Count.Text == "1 fichier", "Neue Datei nach dem Start");
+            await Until(() => window.Rows.Items.Count == 1 && window.Count.Text == sample.One, "Neue Datei nach dem Start");
             window.Search.Text = "absent";
-            await Until(() => window.Count.Text == "0 résultat", "Suche ohne Treffer");
+            await Until(() => window.Count.Text == sample.NoMatch, "Suche ohne Treffer");
             window.Search.Text = "été";
-            await Until(() => window.Count.Text == "1 résultat" && window.Rows.Items.Count == 1, "Akzente in der Suche");
+            await Until(() => window.Count.Text == sample.Match && window.Rows.Items.Count == 1, "Akzente in der Suche");
             window.Rows.SelectedIndex = 0;
             var worker = window.WorkerId;
             Choose(MenuCommand(window, "Settings"));
             Press(LanguageButton(window, UiLanguage.German));
-            Check(window.PageTitle.Text == "Einstellungen", "Deutsch auf französischem System");
-            Press(LanguageButton(window, UiLanguage.French));
+            Check(window.PageTitle.Text == "Einstellungen", "Manuell Deutsch wählen");
+            Press(LanguageButton(window, profile));
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
-            Check(window.PageTitle.Text == "Paramètres" && (string)window.Back.ToolTip == "Échap" &&
-                AutomationProperties.GetItemStatus(LanguageButton(window, UiLanguage.French)) == "Sélectionné" &&
-                await window.Saving && Preferences.Read(settings).Language == UiLanguage.French, "Profil Französisch");
-            Snapshot(window, "SettingsFrench");
+            Check(window.PageTitle.Text == sample.Settings &&
+                (string)window.Back.ToolTip == sample.Escape &&
+                AutomationProperties.GetItemStatus(LanguageButton(window, profile)) == sample.Selected &&
+                await window.Saving && Preferences.Read(settings).Language == profile, "Sprachprofil " + profile);
+            Snapshot(window, "Settings" + profile);
             Press(window.Back);
-            Check(window.WorkerId == worker && window.Bytes.Text == "1,5 Ko" &&
+            Check(window.WorkerId == worker && window.Bytes.Text == "1,5 " + sample.KB &&
                 (window.Rows.SelectedItem as Row)?.FullPath == path, "Aktive Ansicht beibehalten");
+            // Auch am schmalsten Rand müssen Aktion und Abbrechen nebeneinander passen.
+            window.Width = window.MinWidth;
+            window.Height = window.MinHeight;
+            window.Apply(new(Scheme.Dark, 160, profile));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             foreach (var permanent in new[] { false, true })
             {
-                Check(window.PrepareRowMenu(), "Französisches Kontextmenü");
+                Check(window.PrepareRowMenu(), "Kontextmenü " + profile);
                 var items = window.Rows.ContextMenu!.Items.OfType<MenuItem>().ToArray();
                 Choose(items[permanent ? ^1 : ^2]);
-                await Until(() => window.ConfirmRecycle.IsEnabled, "Französische Löschvorschau");
-                Check(window.RecyclePath.Text == path && (string)window.CancelRecycle.Content == "Annuler" &&
-                    (string)window.ConfirmRecycle.Content == (permanent ? "Supprimer définitivement" : "Mettre à la Corbeille"),
-                    "Französische Bestätigung und vollständiges Ziel");
+                await Until(() => window.ConfirmRecycle.IsEnabled, "Löschvorschau " + profile);
+                Check(window.RecyclePath.Text == path && (string)window.CancelRecycle.Content == sample.Cancel &&
+                    (string)window.ConfirmRecycle.Content == (permanent ? sample.Delete : sample.Recycle),
+                    "Bestätigung und vollständiges Ziel " + profile);
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                var cancel = window.CancelRecycle;
+                var confirm = window.ConfirmRecycle;
+                Check(cancel.IsFocused && cancel.MoveFocus(new(FocusNavigationDirection.Previous)) && confirm.IsFocused &&
+                    confirm.MoveFocus(new(FocusNavigationDirection.Previous)) && cancel.IsFocused, "Rückwärts zwischen beiden Schaltflächen");
+                var info = window.RecycleInfo;
+                Check(info.ScrollableHeight > 0 && info.VerticalOffset == 0, "Langer Zielpfad beginnt oben");
+                Check(KeyDown(cancel, Key.PageDown), "Bild ab im Dialog");
+                await Until(() => info.VerticalOffset > 0, "Pfad lesen");
+                Check(KeyDown(cancel, Key.Home), "Anfang im Dialog");
+                await Until(() => info.VerticalOffset == 0, "Zurück zum Dateinamen");
+                Check(KeyDown(cancel, Key.End), "Ende im Dialog");
+                await Until(() => info.VerticalOffset >= info.ScrollableHeight - 1, "Pfadende sichtbar");
+                Check(cancel.IsFocused, "Blättern erhält den Fokus");
                 CheckCancellation(window, permanent ? Key.Enter : Key.Space);
                 Check(File.ReadAllBytes(path).SequenceEqual(new byte[1536]), "Testdatei unverändert");
             }
             window.Close();
-            Check(await window.Saving, "Französisches Profil gespeichert");
+            Check(await window.Saving, "Profil gespeichert " + profile);
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-GB");
             window = Open(root, settings);
-            await Until(() => window.Current?.Watching == true && window.Count.Text == "1 fichier", "Neustart mit manueller Sprache");
-            Check(MainWindow.ProjectUrl.EndsWith("/fr/") && MainWindow.NotesUrl.Contains("/fr/versions/#v"),
-                "Französische Links");
+            await Until(() => window.Current?.Watching == true && window.Count.Text == sample.One, "Neustart mit manueller Sprache");
+            Check(MainWindow.ProjectUrl.EndsWith(sample.Home) &&
+                MainWindow.NotesUrl.Contains(sample.History + "#v"), "Links " + profile);
             window.Width = 580;
             window.Height = 510;
-            window.Apply(new(Scheme.Dark, 160, UiLanguage.French));
+            window.Apply(new(Scheme.Dark, 160, profile));
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             CheckButtonLabels(window);
-            Snapshot(window, "FrenchNarrow", 2);
+            Snapshot(window, profile + "Narrow", 2);
             Choose(MenuCommand(window, "Settings"));
             Press(window.SystemLanguage);
             Check(window.PageTitle.Text == "Settings", "Automatik wiederhergestellt");
@@ -416,7 +458,7 @@ static partial class Program
             Check(await window.Saving && Preferences.Read(settings).Language == UiLanguage.Auto, "Automatik gespeichert");
         }
         finally { CultureInfo.CurrentUICulture = original; }
-        Console.WriteLine("Französisch, Profile, Zahlen, Suche, Links und beide Löschabbrüche geprüft.");
+        Console.WriteLine($"{profile}, Zahlen, Suche, Links und beide Löschabbrüche geprüft.");
     }
 
     static async Task ReadModeStorage(string temp)

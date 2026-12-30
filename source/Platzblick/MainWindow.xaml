@@ -461,7 +461,8 @@
                         Padding="24" MaxWidth="530" VerticalAlignment="Center" Background="{DynamicResource Surface}">
                     <Grid>
                         <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                        <ScrollViewer x:Name="RecycleInfo" IsTabStop="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ScrollViewer x:Name="RecycleInfo" IsTabStop="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                      KeyboardNavigation.TabNavigation="None" KeyboardNavigation.ControlTabNavigation="None">
                             <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource Scroll}"/></ScrollViewer.Resources>
                             <StackPanel>
                                 <DockPanel>

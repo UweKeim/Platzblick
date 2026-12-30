@@ -78,11 +78,13 @@ internal sealed class FeedbackClient
             && !i.Title.Any(char.IsControl)).Take(500).ToArray();
     }
 
-    internal static IEnumerable<PublicIssue> Similar(PublicIssue[] issues, string text)
+    internal static IEnumerable<PublicIssue> Similar(PublicIssue[] issues, string text, string language)
     {
-        static IEnumerable<string> Words(string value) =>
+        IEnumerable<string> Words(string value) =>
             Regex.Split(value.ToLowerInvariant(), @"[^\p{L}\d]+").Where(w => w.Length >= 4 &&
-                w is not ("platzblick" or "nicht" or "einen" or "eine" or "einer" or "wird" or "with" or "that" or "when" or "this" or "from"));
+                w is not ("platzblick" or "nicht" or "einen" or "eine" or "einer" or "wird" or "with" or "that" or "when" or "this" or "from") &&
+                (language != "es" || w is not ("para" or "como" or "cuando" or "desde" or "esta" or "este" or
+                    "esto" or "está" or "después" or "pero" or "sobre" or "tiene")));
         var words = Words(text).ToHashSet();
         return issues.Select(i => (Issue: i, Score: Words(i.Title).Intersect(words).Count()))
             .Where(item => item.Score > 0).OrderByDescending(item => item.Score).Take(3).Select(item => item.Issue);

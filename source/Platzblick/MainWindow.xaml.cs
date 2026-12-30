@@ -882,7 +882,13 @@ public partial class MainWindow : Window
                 CancelRecycleClick(this, e);
             }
             else if (e.Key == Key.Escape && !moving) CancelRecycleClick(this, e);
-            else if (e.Key is Key.Tab or Key.Up or Key.Down or Key.PageUp or Key.PageDown) return;
+            else if (e.Key == Key.Tab) return;
+            else if (e.Key == Key.Up) RecycleInfo.LineUp();
+            else if (e.Key == Key.Down) RecycleInfo.LineDown();
+            else if (e.Key == Key.PageUp) RecycleInfo.PageUp();
+            else if (e.Key == Key.PageDown) RecycleInfo.PageDown();
+            else if (e.Key == Key.Home) RecycleInfo.ScrollToTop();
+            else if (e.Key == Key.End) RecycleInfo.ScrollToBottom();
         }
         else if (e.Key == Key.Escape && (jump != null || reveal != null)) RequestView();
         else if (e.Key == Key.F1) ShowPage(About);

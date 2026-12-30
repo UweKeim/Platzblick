@@ -88,7 +88,6 @@ static partial class Program
     static async Task DiagnosticTests(string temp, string root, string image, UiLanguage language)
     {
         bool de = language == UiLanguage.German;
-        string deletion = language switch { UiLanguage.French => "Suppression", UiLanguage.English => "Delete", _ => "Löschen" };
         var settings = Path.Join(temp, "Diagnostics-" + language);
         var file = settings + ".updates.json";
         File.WriteAllText(file, JsonSerializer.Serialize(new { Seen = MainWindow.CurrentVersion, Automatic = false }));
@@ -109,6 +108,7 @@ static partial class Program
             return window;
         }
         var w = await Start();
+        var deletion = TextExtension.T("LogDelete");
         async Task Toggle(bool enabled, bool saved = true)
         {
             w.Diagnostics.IsChecked = enabled;
@@ -143,7 +143,7 @@ static partial class Program
         await w.LoadImage(Path.Join(temp, "Geheim.png"));
         Check(w.ShowLog.IsVisible && !w.LogOptions.IsVisible, "Bildfehler protokolliert");
         Press(w.ShowLog);
-        Check(w.LogPreview.Text.Contains(de ? "Bild" : "Image") && w.LogPreview.Text.Contains(deletion) &&
+        Check(w.LogPreview.Text.Contains(TextExtension.T("LogImage")) && w.LogPreview.Text.Contains(deletion) &&
             !w.LogPreview.Text.Contains("Geheim") && !w.LogPreview.Text.Contains(row.Name), "Keine Dateinamen");
         w.AttachLog.IsChecked = true;
         Press(w.ShowLog);
@@ -167,7 +167,7 @@ static partial class Program
         Check(!link!.Contains("environment") && !w.AttachLog.IsVisible, "Keine Diagnose in GitHub");
         Press(w.PrivateMode);
         Press(w.ShowLog);
-        Check(w.AttachLog.IsChecked == false && w.LogPreview.Text.EndsWith(language == UiLanguage.French ? "Avis" : "Feedback"), "Wechsel und Fehlversuch");
+        Check(w.AttachLog.IsChecked == false && w.LogPreview.Text.EndsWith(TextExtension.T("LogFeedback")), "Wechsel und Fehlversuch");
         await w.LoadImage(image);
         Press(w.MoreDetails);
         foreach (CheckBox item in w.PrivateOptions.Children) item.IsChecked = true;
@@ -211,6 +211,9 @@ static partial class Program
 
     static async Task PrivateFeedbackTests(string temp)
     {
+        PublicIssue[] examples = [new(1, "Esta opción para comparar", "open", null), new(2, "Análisis lento", "open", null)];
+        Check(FeedbackClient.Similar(examples, "Para esta función de análisis", "es").Single().Number == 2,
+            "Spanische Füllwörter erzeugen keine Vorschläge");
         var root = Directory.CreateDirectory(Path.Join(temp, "Eigene Daten")).FullName;
         var path = Path.Join(root, "Lokales Bild.png");
         File.WriteAllText(path, "kein Bild");
@@ -224,13 +227,11 @@ static partial class Program
         Check(FeedbackClient.ValidEmail(email) && !FeedbackClient.ValidEmail("Name <" + email + ">") &&
             !FeedbackClient.ValidEmail(email + "\n") && !FeedbackClient.ValidEmail("ä" + email) &&
             !FeedbackClient.ValidEmail(new string('a', 255) + email), "Kontaktadresse");
-        foreach (var (lang, languageCode, history) in new[]
+        foreach (var language in LanguageCatalog.Current.Options)
         {
-            (UiLanguage.German, "de", "/de/versionen/"),
-            (UiLanguage.English, "en", "/en/releases/"),
-            (UiLanguage.French, "fr", "/fr/versions/")
-        })
-        {
+            var lang = language.Profile;
+            var languageCode = language.Code;
+            var history = language.History;
             var handler = new FeedbackHandler();
             using var http = new HttpClient(handler);
             var api = new FeedbackClient { Http = http };
@@ -260,7 +261,7 @@ static partial class Program
             Check(handler.Posts.Count == 0 && w.FeedbackStatus.Text == TextExtension.T("FeedbackBadEmail"), "Keine ungültigen Daten senden");
             w.FeedbackEmail.Text = email;
             await Until(() => w.IssueMatches.Children.Count == 4, "Lokale Vorschläge und gültige Version");
-            if (lang == UiLanguage.French)
+            if (lang is UiLanguage.French or UiLanguage.Spanish)
             {
                 var draft = w.FeedbackMessage.Text;
                 w.Apply(new(Scheme.Light, 100, UiLanguage.German));

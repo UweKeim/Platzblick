@@ -74,6 +74,8 @@ static partial class Program
                 (Scheme.Light, UiLanguage.English, 100, "Menu-Light", false),
                 (Scheme.Light, UiLanguage.French, 100, "Menu-Francais", false),
                 (Scheme.Dark, UiLanguage.French, 160, "Menu-Francais-160", false),
+                (Scheme.Light, UiLanguage.Spanish, 100, "Menu-Espanol", false),
+                (Scheme.Dark, UiLanguage.Spanish, 160, "Menu-Espanol-160", false),
                 (Scheme.Dark, UiLanguage.German, 160, "Menue-160", false),
                 (Scheme.Dark, UiLanguage.English, 100, "Menu-RTL", true),
                 (Scheme.Light, UiLanguage.English, 160, "Menu-RTL-160", true)
@@ -126,7 +128,7 @@ static partial class Program
             window.Close();
             await window.Saving;
         }
-        Console.WriteLine("Menügruppen für alle drei Sprachen, Farben, Zoomstufen, Rechte und Updatequellen geprüft.");
+        Console.WriteLine("Menügruppen für alle vier Sprachen, Farben, Zoomstufen, Rechte und Updatequellen geprüft.");
     }
 
     static void Choose(MenuItem item) => item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
