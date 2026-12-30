@@ -626,8 +626,8 @@
                         </Grid.ColumnDefinitions>
                         <Button x:Name="TypeByName" Style="{StaticResource Column}" Padding="10,7,0,7" HorizontalContentAlignment="Left" Click="TypeSortClick"/>
                         <Button x:Name="TypeBySize" Grid.Column="1" Style="{StaticResource Column}" Click="TypeSortClick"/>
-                        <Button x:Name="TypeByShare" Grid.Column="2" Style="{StaticResource Column}" Click="TypeSortClick"/>
-                        <Button x:Name="TypeByFiles" Grid.Column="3" Style="{StaticResource Column}" Click="TypeSortClick"/>
+                        <Button x:Name="TypeByShare" Grid.Column="2" Style="{StaticResource Column}" Padding="0,7,6,7" Click="TypeSortClick"/>
+                        <Button x:Name="TypeByFiles" Grid.Column="3" Style="{StaticResource Column}" Padding="0,7,6,7" Click="TypeSortClick"/>
                     </Grid>
                 </DockPanel>
             </Border>

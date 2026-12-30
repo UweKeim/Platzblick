@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · Administrator</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Altijd als administrator uitvoeren</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>Windows vraagt bij de volgende start om toestemming. Als u weigert, start Platzblick met standaardrechten.</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>De update is mislukt. Probeer het opnieuw zonder administratorrechten.</value></data>
+  <data name="AdminWaiting" xml:space="preserve"><value>Platzblick wordt als administrator gestart…</value></data>
+  <data name="AdminTimeout" xml:space="preserve"><value>Het nieuwe venster heeft niet gereageerd. Dit venster blijft geopend.</value></data>
+  <data name="PermanentMenu" xml:space="preserve"><value>Definitief verwijderen…</value></data>
+  <data name="Permanent" xml:space="preserve"><value>Definitief verwijderen</value></data>
+  <data name="PermanentFile" xml:space="preserve"><value>‘{0}’ definitief verwijderen?</value></data>
+  <data name="PermanentFolder" xml:space="preserve"><value>‘{0}’ met alle inhoud definitief verwijderen?</value></data>
+  <data name="NoUndo" xml:space="preserve"><value>Het item gaat niet naar de Prullenbak. U kunt dit niet ongedaan maken.</value></data>
+  <data name="RecycleHint" xml:space="preserve"><value>U kunt dit item terugzetten vanuit de Prullenbak van Windows.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>Definitief verwijderd</value></data>
+  <data name="Deleting" xml:space="preserve"><value>Definitief verwijderen…</value></data>
+  <data name="IncompleteFolder" xml:space="preserve"><value>Sommige items in deze map zijn overgeslagen. Controleer de inhoud in Verkenner voordat u de map verwijdert.</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>Broncode op GitHub</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Versiegeschiedenis</value></data>
+  <data name="PermanentFailure" xml:space="preserve"><value>Verwijderen is mislukt. Controleer de resterende inhoud.</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Welkom</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Wat neemt zoveel ruimte in?</value></data>
+  <data name="WelcomeDrive" xml:space="preserve"><value>Kies een station of map. Platzblick toont de grootste items bovenaan.</value></data>
+  <data name="WelcomeFolders" xml:space="preserve"><value>Klik op de pijl om een map uit te vouwen. De balk geeft aan hoeveel ruimte het item inneemt in de bovenliggende map.</value></data>
+  <data name="WelcomeSearch" xml:space="preserve"><value>Druk op Ctrl+F om in alle submappen te zoeken. Klik met de rechtermuisknop op een resultaat om het in Verkenner weer te geven.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Naar het overzicht</value></data>
+  <data name="WhatsNew" xml:space="preserve"><value>Nieuw in {0}</value></data>
+  <data name="ReleaseDetails" xml:space="preserve"><value>Alle wijzigingen in deze versie</value></data>
+  <data name="AutomaticUpdates" xml:space="preserve"><value>Dagelijks naar updates zoeken</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Naar updates zoeken</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>Zoeken naar updates…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Platzblick is up-to-date.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Versie {0} is beschikbaar.</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>Bij de herstart vraagt Windows weer om administratorrechten.</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Installeren en opnieuw starten</value></data>
+  <data name="DismissUpdate" xml:space="preserve"><value>Melding sluiten</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Update downloaden… {0}%</value></data>
+  <data name="Installing" xml:space="preserve"><value>Update installeren…</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>Download annuleren…</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>Download geannuleerd.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Kan niet controleren of er updates zijn. Probeer het later opnieuw.</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>De update is mislukt.</value></data>
+  <data name="RetryUpdate" xml:space="preserve"><value>Opnieuw proberen</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>Feedback geven…</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Feedback geven</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>Openbaar op GitHub</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>U hebt een GitHub-account nodig om een melding te maken. Na verzending is uw melding openbaar. Vermeld geen persoonsgegevens.</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>Bestaande meldingen bekijken</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>Technische gegevens (optioneel)</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>Als u het formulier opent, ontvangt GitHub de geselecteerde gegevens via het webadres. Bestands- en mapnamen worden niet meegestuurd.</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>Gescande bestanden · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>Scanduur · {0:N1} s</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>Station · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Lokale schijf</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>Verwisselbare schijf</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Netwerkstation</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>RAM-schijf</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>Formulier op GitHub openen</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>Fout</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>Functieverzoek</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>Prestaties</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>Overig</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>Privé</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>U hebt geen account nodig. De server van Platzblick stuurt uw bericht per e-mail door naar de ontwikkelaar. Uw bericht blijft privé.</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>Bericht (10 tot 4.000 tekens)</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>E-mailadres voor eventuele vragen (optioneel)</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>Vergelijkbare meldingen op GitHub</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>Gesloten</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>Opgelost in versie {0}</value></data>
+  <data name="AddImage" xml:space="preserve"><value>Afbeelding toevoegen…</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>Afbeelding verwijderen</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>Sleep met de muis een rechthoek over vertrouwelijke gegevens. Controleer de zwartgemaakte delen voordat u het bericht verstuurt.</value></data>
+  <data name="Preview" xml:space="preserve"><value>Voorbeeld van de afbeelding</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>Afbeelding laden…</value></data>
+  <data name="ImageError" xml:space="preserve"><value>Kan de afbeelding niet laden. Kies een PNG- of JPEG-bestand van maximaal 32 MB en maximaal 64 megapixels.</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>Privé versturen</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>Nieuw bericht</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>Voer 10 tot 4.000 tekens in.</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>Controleer het e-mailadres of laat het veld leeg.</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>Bericht versturen…</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>Dank u wel. Uw bericht is ontvangen. Uw referentienummer is {0}.</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>De gegevens zijn niet geaccepteerd. Controleer uw invoer en de afbeelding.</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>Het is onduidelijk of uw bericht is ontvangen. Verstuur het later ongewijzigd opnieuw om een dubbele melding te voorkomen.</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>Kan uw bericht niet versturen. Probeer het later opnieuw.</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>Te veel verzoeken. Probeer het later opnieuw.</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>Te veel verzoeken. Wacht {0} s.</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>Verzending geannuleerd. Uw bericht is mogelijk al ontvangen. Laat de inhoud ongewijzigd als u het opnieuw probeert.</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>Map en inhoud controleren…</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} bytes)</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>Sluit deze melding en selecteer het item opnieuw om het nogmaals te proberen.</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Nieuw venster</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>De scans overlappen elkaar</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>Een andere scan omvat deze map al geheel of gedeeltelijk. Een tweede scan kost extra geheugen.</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>Venster tonen</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>Apart scannen</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick is bezig</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>Een ander venster installeert een update. Probeer het na de installatie opnieuw.</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>Een ander venster reageert momenteel niet. Probeer het zo opnieuw.</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>Sluit de andere vensters van Platzblick en probeer het opnieuw.</value></data>
+  <data name="Columns" xml:space="preserve"><value>Kolommen</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>Kolommen aanpassen</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>De kolom Naam blijft links staan en vult de resterende ruimte.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Overgeslagen</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>Sleep naar links of rechts om de breedte te wijzigen.</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>Kolom</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>Breedte</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>Positie</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>Maak het venster breder om alle kolommen te zien.</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>Toepassen</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>Standaard</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>Standaardindeling herstellen</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>{0} smaller maken</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>{0} breder maken</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>{0} naar links verplaatsen</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>{0} naar rechts verplaatsen</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>Gesorteerd op {0}</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>Onzichtbare tekens zijn gemarkeerd met &lt;U+…&gt;.</value></data>
+</root>

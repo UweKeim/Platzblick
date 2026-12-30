@@ -90,6 +90,21 @@
         "feedback": "/it/feedback/",
         "legal": "/it/note-legali/"
       }
+    },
+    {
+      "code": "nl",
+      "name": "Nederlands",
+      "culture": "nl-NL",
+      "profile": "Dutch",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/nl/",
+        "history": "/nl/versies/",
+        "feedback": "/nl/feedback/",
+        "legal": "/nl/colofon/"
+      }
     }
   ]
 }

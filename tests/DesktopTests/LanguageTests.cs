@@ -127,7 +127,7 @@ static partial class Program
         w.Height = 650;
         foreach (var (language, theme, name) in new[] {
             (UiLanguage.German, Scheme.Dark, "Start"), (UiLanguage.English, Scheme.Light, "English"),
-            (UiLanguage.Italian, Scheme.Light, "Italiano") })
+            (UiLanguage.Italian, Scheme.Light, "Italiano"), (UiLanguage.Dutch, Scheme.Light, "Nederlands") })
         {
             w.Apply(new(theme, 100, language));
             w.ShowFrame(new(1, new(demo, false, true), Views.Build(demo, [], "", Order.Size, true, default), 0));
@@ -148,15 +148,16 @@ static partial class Program
     static void CheckLanguageCatalog()
     {
         var languages = LanguageCatalog.Current;
-        Check(languages.Options.Select(o => o.Code).SequenceEqual(["de", "en", "fr", "es", "pt", "it"]), "Alle Sprachdateien geladen");
-        foreach (var culture in new[] { "de-DE", "de-AT", "de-CH", "en-GB", "en-US", "fr-FR", "fr-CA", "es-ES", "es-AR", "es-MX", "pt-BR", "pt-PT", "pt", "it-IT", "it-CH", "it", "ja-JP", "" })
+        Check(languages.Options.Select(o => o.Code).SequenceEqual(["de", "en", "fr", "es", "pt", "it", "nl"]), "Alle Sprachdateien geladen");
+        foreach (var culture in new[] { "de-DE", "de-AT", "de-CH", "en-GB", "en-US", "fr-FR", "fr-CA", "es-ES", "es-AR", "es-MX", "pt-BR", "pt-PT", "pt", "it-IT", "it-CH", "it", "nl-NL", "nl-BE", "nl", "ja-JP", "" })
         {
             var system = CultureInfo.GetCultureInfo(culture);
             Check(languages.Resolve(UiLanguage.Auto, system).Culture.Name ==
-                (system.TwoLetterISOLanguageName switch { "de" => "de-DE", "fr" => "fr-FR", "es" => "es-ES", "pt" => "pt-BR", "it" => "it-IT", _ => "en-US" }), "Windows-Sprache " + culture);
+                (system.TwoLetterISOLanguageName switch { "de" => "de-DE", "fr" => "fr-FR", "es" => "es-ES", "pt" => "pt-BR", "it" => "it-IT", "nl" => "nl-NL", _ => "en-US" }), "Windows-Sprache " + culture);
             Check(languages.Resolve(UiLanguage.German, system).Code == "de" &&
                 languages.Resolve(UiLanguage.English, system).Code == "en" &&
-                languages.Resolve(UiLanguage.Italian, system).Code == "it", "Manuelle Wahl " + culture);
+                languages.Resolve(UiLanguage.Italian, system).Code == "it" &&
+                languages.Resolve(UiLanguage.Dutch, system).Code == "nl", "Manuelle Wahl " + culture);
         }
 
         using var sample = JsonDocument.Parse("""{"en":"Fallback","de":"Übersetzung"}""");
@@ -165,6 +166,9 @@ static partial class Program
         var italian = languages.Resolve(UiLanguage.Italian, CultureInfo.InvariantCulture);
         Check(italian.Name == "Italiano" && italian.Direction == FlowDirection.LeftToRight &&
             languages.ReleaseText(old.RootElement, italian) == "Fallback", "Italienisch und englische ältere Hinweise");
+        var dutch = languages.Resolve(UiLanguage.Dutch, CultureInfo.InvariantCulture);
+        Check(dutch.Name == "Nederlands" && dutch.Direction == FlowDirection.LeftToRight &&
+            languages.ReleaseText(old.RootElement, dutch) == "Fallback", "Niederländisch und englische ältere Hinweise");
         Check(languages.ReleaseText(sample.RootElement, german) == "Übersetzung" &&
             languages.ReleaseText(old.RootElement, german) == "Fallback", "Ersatzsprache bei älterem Versionshinweis");
 
@@ -363,6 +367,7 @@ static partial class Program
         await VerifyFallback(temp, expected, "es-AR", "Spanish");
         await VerifyFallback(temp, expected, "pt-BR", "PortugueseBR");
         await VerifyFallback(temp, expected, "it-IT", "Italian");
+        await VerifyFallback(temp, expected, "nl-BE", "Dutch");
     }
 
     static async Task VerifyFallback(string temp, string expected, string culture, string profile)
@@ -408,6 +413,9 @@ static partial class Program
             UiLanguage.Italian => new LanguageSample("it-CH", "0 file", "1 file", " file", "1 byte", "MB", "KB",
                 "0 risultati", "1 risultato", "Impostazioni", "Esc", "Selezionato", "Annulla",
                 "Sposta nel Cestino", "Elimina definitivamente", "/it/", "/it/versioni/"),
+            UiLanguage.Dutch => new LanguageSample("nl-BE", "0 bestanden", "1 bestand", " bestanden", "1 byte", "MB", "KB",
+                "0 resultaten", "1 resultaat", "Instellingen", "Esc", "Geselecteerd", "Annuleren",
+                "Naar de Prullenbak", "Definitief verwijderen", "/nl/", "/nl/versies/"),
             _ => throw new ArgumentOutOfRangeException(nameof(language))
         };
         var settings = Path.Join(temp, language.Code + ".txt");
@@ -441,6 +449,8 @@ static partial class Program
                 await window.Saving && Preferences.Read(settings).Language == profile, "Sprachprofil " + profile);
             if (profile == UiLanguage.Italian)
                 Check((string)window.SystemLanguage.Content == "Sistema", "Italienische Windows-Vorgabe");
+            if (profile == UiLanguage.Dutch)
+                Check((string)window.SystemLanguage.Content == "Systeem", "Niederländische Windows-Vorgabe");
             Snapshot(window, "Settings" + profile);
             Press(window.Back);
             Check(window.WorkerId == worker && window.Bytes.Text == "1,5 " + sample.KB &&
@@ -464,8 +474,8 @@ static partial class Program
                 var confirm = window.ConfirmRecycle;
                 Check(cancel.IsFocused && cancel.MoveFocus(new(FocusNavigationDirection.Previous)) && confirm.IsFocused &&
                     confirm.MoveFocus(new(FocusNavigationDirection.Previous)) && cancel.IsFocused, "Rückwärts zwischen beiden Schaltflächen");
-                if (profile == UiLanguage.Italian)
-                    Snapshot(window.ActionCard, permanent ? "DeleteItalian" : "RecycleItalian", 1.5);
+                if (profile is UiLanguage.Italian or UiLanguage.Dutch)
+                    Snapshot(window.ActionCard, (permanent ? "Delete" : "Recycle") + profile, 1.5);
                 var info = window.RecycleInfo;
                 Check(info.ScrollableHeight > 0 && info.VerticalOffset == 0, "Langer Zielpfad beginnt oben");
                 Check(KeyDown(cancel, Key.PageDown), "Bild ab im Dialog");

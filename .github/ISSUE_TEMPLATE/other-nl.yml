@@ -1,0 +1,25 @@
+name: "Overige feedback · Nederlands"
+description: "Een vraag of opmerking over Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**Deze melding is openbaar.** Verwijder persoonsgegevens, bestandsnamen en paden, ook uit afbeeldingen. [Bestaande meldingen bekijken](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Wat wilt u ons laten weten?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "In welke situatie viel dit u op?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technische gegevens (optioneel)"
+      description: "Controleer deze gegevens voor het versturen. Het helpt als u de versies van Platzblick en Windows vermeldt."
+    validations:
+      required: false

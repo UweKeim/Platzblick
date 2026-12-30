@@ -1,0 +1,34 @@
+name: "Vertraging melden · Nederlands"
+description: "Een bewerking duurt te lang of Platzblick reageert niet meer."
+body:
+  - type: markdown
+    attributes:
+      value: "**Deze melding is openbaar.** Verwijder persoonsgegevens, bestandsnamen en paden, ook uit afbeeldingen. [Bestaande meldingen bekijken](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Bij welke handeling treedt de vertraging op?"
+      description: "Bijvoorbeeld bij het uitvouwen van een map of tijdens het zoeken."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Hoelang duurt de bewerking ongeveer?"
+      description: "Als Platzblick niet meer reageert, vermeld dan hoelang u hebt gewacht."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "Wanneer treedt de vertraging opnieuw op?"
+      description: "Bijvoorbeeld alleen bij de eerste scan of bij elke poging."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technische gegevens (optioneel)"
+      description: "Controleer deze gegevens voor het versturen. Het helpt als u de versies van Platzblick en Windows vermeldt."
+    validations:
+      required: false

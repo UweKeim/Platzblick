@@ -1,0 +1,25 @@
+name: "Functie voorstellen · Nederlands"
+description: "Er ontbreekt een functie of iets kan eenvoudiger."
+body:
+  - type: markdown
+    attributes:
+      value: "**Deze melding is openbaar.** Verwijder persoonsgegevens, bestandsnamen en paden, ook uit afbeeldingen. [Bestaande meldingen bekijken](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Wat wilt u met Platzblick doen?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Wat zou u daarbij helpen?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technische gegevens (optioneel)"
+      description: "Controleer deze gegevens voor het versturen. Het helpt als u de versies van Platzblick en Windows vermeldt."
+    validations:
+      required: false

@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Drive" xml:space="preserve"><value>Station</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Station kiezen</value></data>
+  <data name="Folder" xml:space="preserve"><value>Map</value></data>
+  <data name="Choose" xml:space="preserve"><value>Map kiezen</value></data>
+  <data name="Stop" xml:space="preserve"><value>Stoppen</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Vernieuwen</value></data>
+  <data name="Largest" xml:space="preserve"><value>Grootste bestanden</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>De grootste bestanden in deze map en alle submappen weergeven</value></data>
+  <data name="Compare" xml:space="preserve"><value>Vanaf nu vergelijken</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Houd vanaf nu bij hoe de grootte van de gescande map verandert. De scan moet klaar zijn en wijzigingen moeten automatisch worden bijgehouden.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Grootte vergelijken</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>Wijzigingen sinds {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>Vergelijking beëindigen en terug naar de lijst (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Nettoverschil</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Mappen worden op naam vergeleken. Als u een map hernoemt, ziet u de oude naam als verwijderd en de nieuwe als toegevoegd.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Voorheen</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Nu</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Wijziging</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>Bestanden in deze map</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>Nieuw</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Verwijderd</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Sommige items zijn overgeslagen. Een streepje (—) geeft een onbekende waarde aan.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>De mappen worden opnieuw gescand. De vergelijking gaat verder zodra de scan klaar is.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Wijzigingen worden niet meer bijgehouden. Druk op F5 om opnieuw te scannen.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>De map die u vergelijkt, is niet beschikbaar.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>Er zijn te veel items om te vergelijken. Kies een kleinere map.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Terug naar de vorige weergave (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>Zoeken op bestandsnaam</value></data>
+  <data name="FileHint" xml:space="preserve"><value>Bestandsnaam (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>Extensie</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>Bestandsextensie, bijvoorbeeld .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Min.</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>Minimale grootte in MB (1 MB = 1.024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>Voer een geldige grootte van 0 MB of meer in.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>Voer één bestandsextensie in, bijvoorbeeld .zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Geen bestanden gevonden</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>Grootte ↓</value></data>
+  <data name="All" xml:space="preserve"><value>Alles</value></data>
+  <data name="Folders" xml:space="preserve"><value>Mappen</value></data>
+  <data name="KindHint" xml:space="preserve"><value>Filteren op type zoekresultaat</value></data>
+  <data name="Search" xml:space="preserve"><value>Bestanden en mappen zoeken</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Zoeken (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>Zoekopdracht wissen</value></data>
+  <data name="Smaller" xml:space="preserve"><value>Tekst verkleinen (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>Tekst vergroten (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>Standaardtekstgrootte (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>Vormgeving</value></data>
+  <data name="Auto" xml:space="preserve"><value>Systeem</value></data>
+  <data name="Dark" xml:space="preserve"><value>Donker</value></data>
+  <data name="Light" xml:space="preserve"><value>Licht</value></data>
+  <data name="Name" xml:space="preserve"><value>Naam</value></data>
+  <data name="Size" xml:space="preserve"><value>Grootte</value></data>
+  <data name="Share" xml:space="preserve"><value>Aandeel</value></data>
+  <data name="Files" xml:space="preserve"><value>Bestanden</value></data>
+  <data name="Total" xml:space="preserve"><value>Bestandsgrootte</value></data>
+  <data name="Details" xml:space="preserve"><value>Som van de bestandsgroottes (1 KB = 1.024 bytes). De gebruikte schijfruimte kan afwijken. Bestanden met meerdere harde koppelingen tellen voor elk pad mee.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Aandeel in de bovenliggende map of groep. Oranje vanaf 20%, rood vanaf 50%.</value></data>
+  <data name="Go" xml:space="preserve"><value>Weergeven in Verkenner</value></data>
+  <data name="Copy" xml:space="preserve"><value>Pad kopiëren</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>Deze map scannen</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>Map vernieuwen</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>Scan deze map en de submappen opnieuw. Dit kan na de scan zolang wijzigingen automatisch worden bijgehouden.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>‘{0}’ wordt vernieuwd…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>‘{0}’ vernieuwd</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>‘{0}’ deels vernieuwd · Items overgeslagen</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>‘{0}’ maakt geen deel meer uit van de scan.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>Kan de map ‘{0}’ niet lezen</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>Kan ‘{0}’ niet vernieuwen</value></data>
+  <data name="Expand" xml:space="preserve"><value>Map uitvouwen of samenvouwen</value></data>
+  <data name="Searching" xml:space="preserve"><value>Zoeken…</value></data>
+  <data name="Loading" xml:space="preserve"><value>Scannen…</value></data>
+  <data name="Live" xml:space="preserve"><value>Wijzigingen worden bijgehouden</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Gestopt · Gedeeltelijk resultaat</value></data>
+  <data name="Offline" xml:space="preserve"><value>Automatisch vernieuwen uit</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Overgeslagen items</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>Betrokken mappen en redenen weergeven</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Terug naar de lijst (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>Er zijn geen verdere gegevens beschikbaar.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>Deze items tellen niet mee bij het berekenen van de grootte.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>De lijst is ingekort. Het aantal zichtbare rijen is {0:N0}. Het totaal omvat alle overgeslagen items.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>Er worden geen items meer overgeslagen.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Aantal</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Reden</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Alleen online of als offline gemarkeerd</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Koppeling of verbindingspunt</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Toegang geweigerd</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>Niet meer aanwezig</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Leesfout</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>In de mapstructuur tonen</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>Item zoeken in de mapstructuur…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Naar deze map in de mapstructuur gaan (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Alles opnieuw scannen</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>De hele locatie opnieuw scannen (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>{0:N0} overgeslagen</value></data>
+  <data name="Why" xml:space="preserve"><value>Onleesbare items, koppelingen en tijdelijke aanduidingen voor cloudbestanden worden overgeslagen.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Geen resultaten</value></data>
+  <data name="Empty" xml:space="preserve"><value>Deze map is leeg.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>Geen leesbare items</value></data>
+  <data name="Failed" xml:space="preserve"><value>Kan de map niet lezen.</value></data>
+  <data name="Matches" xml:space="preserve"><value>{0:N0} resultaten</value></data>
+  <data name="Limited" xml:space="preserve"><value>{0:N0} van {1:N0} resultaten</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Kies een geldige map.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Pad gekopieerd</value></data>
+  <data name="ShellError" xml:space="preserve"><value>Kan Verkenner niet openen.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>Het klembord is in gebruik.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Kan de instelling niet opslaan.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} bestanden</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 bestand</value></data>
+  <data name="Root" xml:space="preserve"><value>Gescande map</value></data>
+  <data name="Busy" xml:space="preserve"><value>Bijwerken…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Nog geen items</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>bytes|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>Gedeeltelijk resultaat</value></data>
+  <data name="List" xml:space="preserve"><value>Mappen en bestanden</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>Geen stations beschikbaar</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>De map is niet beschikbaar. Kies een andere locatie.</value></data>
+  <data name="Free" xml:space="preserve"><value>{0} van {1} beschikbaar</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>Scan gestopt wegens onvoldoende geheugen. Kies een kleinere map.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Scan onderbroken. Start de scan opnieuw.</value></data>
+  <data name="Up" xml:space="preserve"><value>Bovenliggende map openen (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Settings" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="About" xml:space="preserve"><value>Over Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>Terug</value></data>
+  <data name="Exit" xml:space="preserve"><value>Afsluiten</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Als administrator uitvoeren…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>Uitgevoerd als administrator</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>Kan Platzblick niet als administrator uitvoeren.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Starten als administrator geannuleerd.</value></data>
+  <data name="Version" xml:space="preserve"><value>Versie {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>Projectwebsite openen</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>Kan de projectwebsite niet openen.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick laat zien welke mappen en bestanden de meeste ruimte innemen.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>Tekstgrootte</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + plus of min  ·  Ctrl + 0 voor 100%</value></data>
+  <data name="FileRange" xml:space="preserve"><value>{0:N0}–{1:N0} van {2:N0} bestanden</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>{0:N0}–{1:N0} van {2:N0} items</value></data>
+  <data name="Others" xml:space="preserve"><value>Nog {0:N0} · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>Eerste pagina</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Vorige pagina</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Volgende pagina</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Laatste pagina</value></data>
+  <data name="Opening" xml:space="preserve"><value>Map openen…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>Naar de Prullenbak</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>Naar de Prullenbak…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>‘{0}’ verplaatsen</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>‘{0}’ met alle inhoud verplaatsen</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="Moving" xml:space="preserve"><value>Verplaatsen naar de Prullenbak…</value></data>
+  <data name="Moved" xml:space="preserve"><value>Verplaatst naar de Prullenbak</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>Verplaatsen is mislukt. Vernieuw de weergave.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>Druk eerst op F5 om de weergave te vernieuwen.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Item controleren…</value></data>
+  <data name="Selected" xml:space="preserve"><value>Geselecteerd</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>Zoeken</value></data>
+  <data name="Language" xml:space="preserve"><value>Taal</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>1 resultaat</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 byte</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>Er zijn te veel wijzigingen om ze betrouwbaar bij te houden. Scan opnieuw.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>Kies een map of station.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>Koppelingen en tijdelijke aanduidingen voor cloudbestanden worden overgeslagen.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>Wijzigingen worden niet meer bijgehouden. Open de map opnieuw.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>Automatisch vernieuwen is niet beschikbaar. Druk op F5 om te vernieuwen.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>U bent niet gemachtigd om deze map te lezen.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>Kies een item op een lokaal station.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>Kies een bestand of submap binnen de gescande locatie.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>De Prullenbak en de inhoud ervan zijn beveiligd.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>Het item is inmiddels vervangen. Selecteer het opnieuw.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>De Prullenbak is hier alleen beschikbaar op lokale vaste schijven.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>Het pad loopt via een koppeling of een tijdelijke aanduiding voor een cloudbestand.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>U kunt koppelingen en tijdelijke aanduidingen voor cloudbestanden niet verplaatsen.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>Het type van het item is gewijzigd. Selecteer het opnieuw.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows kon het geselecteerde pad niet eenduidig vaststellen.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows kon de identiteit van het item niet bevestigen.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>Het item is al verplaatst of verwijderd.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>U bent niet gemachtigd om dit item te verplaatsen.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>Een bestand of map is vergrendeld. Sluit het bestand of de map eerst.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>Er is te weinig ruimte op het station voor de Prullenbak.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>Op dit station is geen Prullenbak beschikbaar.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>Het item is te groot voor de Prullenbak.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>Het pad is te lang voor de Prullenbak.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows kan dit item niet naar de Prullenbak verplaatsen.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows heeft een ander pad gemeld dan het pad dat u hebt geselecteerd.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows heeft de verplaatsing naar de Prullenbak niet bevestigd.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>U bent niet gemachtigd om dit item te verwijderen.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>U kunt items met het kenmerk ‘Alleen-lezen’ niet definitief verwijderen.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>U kunt koppelingen en tijdelijke aanduidingen voor cloudbestanden niet definitief verwijderen.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows kon het item niet definitief verwijderen.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>De map is slechts gedeeltelijk verwijderd. Controleer de resterende inhoud.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>Toegang geweigerd.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>De bewerking is mislukt. Vernieuw de weergave.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>Nieuw in deze versie</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Meerdere items verwijzen naar hetzelfde bestand. Verwijder ze één voor één.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Fouten lokaal vastleggen</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>Platzblick bewaart in dit venster de laatste acht fouten zonder bestands- of mapnamen. Als u deze optie uitschakelt of het venster sluit, wordt het logboek gewist. Onder ‘Feedback geven’ kunt u het logboek controleren voordat u het privé verstuurt.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Foutenlogboek (optioneel)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Deze gegevens meesturen met het privébericht</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Opstarten</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Scan</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Update</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Prullenbak</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Afbeelding</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Kleine bestanden groeperen</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Bevat een map minstens twee bestanden die kleiner zijn dan de gekozen grootte? Dan ziet u ze in een groep die u kunt uitvouwen. In de zoekresultaten ziet u elk bestand apart.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>bestanden kleiner dan {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Uit</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>Bestandstypen</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Grootte en aantal per bestandsextensie, inclusief submappen</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Bestanden weergeven</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>Zonder extensie</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>Deze map is niet meer beschikbaar.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>De scan loopt nog. De cijfers zijn voorlopig.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Overgeslagen items · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Overige bestanden zonder eigen rij · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} van {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>Bestanden · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Alleen-lezen</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Blokkeert het verwijderen van items in dit venster en in nieuwe Platzblick-vensters. Dit heeft geen invloed op andere geopende vensters of op Verkenner.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>Verwijderen is geblokkeerd. U kunt ‘Alleen-lezen’ uitschakelen in de instellingen.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Kan de instelling niet opslaan. Deze geldt alleen voor dit venster.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Favorieten</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Als tabel kopiëren</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Alle favorieten met paden en groottes kopiëren (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Favorieten als tabel gekopieerd.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Pad</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Type</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Grootte (bytes)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Meegeteld in totaal (bytes)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Opmerking</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Favorieten openen (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Aan favorieten toevoegen</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Uit favorieten verwijderen</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>‘{0}’ is aan uw favorieten toegevoegd.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>‘{0}’ is uit uw favorieten verwijderd.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>De lijst met favorieten is vol. Verwijder eerst een van de {0} items uit de lijst.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Totale grootte</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>Bestanden in mappen die u als favoriet hebt gemarkeerd, tellen maar één keer mee.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} van {1} · Gedeeltelijk resultaat</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>{0} van {1} plaatsen bezet</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>Nog geen favorieten</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Selecteer een bestand of een map en druk op Ctrl+M. Uw favorieten blijven in dit venster staan totdat u een andere locatie scant.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>In de mapstructuur tonen (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Alleen uit uw favorieten verwijderen (Del). Het bestand of de map blijft op de schijf staan.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Niet gevonden in de scan</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>Inhoud deels overgeslagen</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>Valt onder een map in uw favorieten</value></data>
+  <data name="Map" xml:space="preserve"><value>Ruimteverdeling</value></data>
+  <data name="MapHint" xml:space="preserve"><value>Vergelijk de grootte van mappen en bestanden aan de hand van de vlakken.</value></data>
+  <data name="MapOther" xml:space="preserve"><value>Overig ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>Dit vlak bevat de overige items die groter zijn dan 0 bytes.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>Geen items groter dan 0 bytes</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>Map openen</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>In de mapstructuur tonen (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>Lijst</value></data>
+  <data name="MapChart" xml:space="preserve"><value>Vlakken</value></data>
+  <data name="MapFile" xml:space="preserve"><value>Bestand</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 bestanden</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 resultaten</value></data>
+</root>

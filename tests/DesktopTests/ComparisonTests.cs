@@ -229,6 +229,10 @@ static partial class Program
         var italian = System.Globalization.CultureInfo.GetCultureInfo("it-IT");
         Check(w.CompareSince.Text == "Variazioni dal " + result.Started.LocalDateTime.ToString("G", italian),
             "Datum und Uhrzeit des Vergleichs auf Italienisch");
+        await Capture("Nederlands", Scheme.Light, 100, UiLanguage.Dutch, result);
+        var dutch = System.Globalization.CultureInfo.GetCultureInfo("nl-NL");
+        Check(w.CompareSince.Text == "Wijzigingen sinds " + result.Started.LocalDateTime.ToString("G", dutch),
+            "Datum und Uhrzeit des Vergleichs auf Niederländisch");
         var partial = now with { Root = after with { Skipped = 1 } };
         var incomplete = model.Build(partial, request, default);
         await Capture("Schmal", Scheme.Dark, 160, UiLanguage.German, result);

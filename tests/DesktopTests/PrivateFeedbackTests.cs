@@ -220,6 +220,9 @@ static partial class Program
         PublicIssue[] it = [new(1, "Questa opzione nella ricerca", "open", null), new(2, "Analisi lenta", "open", null)];
         Check(FeedbackClient.Similar(it, "Questa modifica nella funzione di analisi", "it").Single().Number == 2,
             "Italienische Füllwörter erzeugen keine Vorschläge");
+        PublicIssue[] nl = [new(1, "Deze optie wordt niet getoond", "open", null), new(2, "De scan is traag", "open", null)];
+        Check(FeedbackClient.Similar(nl, "Deze scan wordt niet gestart", "nl").Single().Number == 2,
+            "Niederländische Füllwörter erzeugen keine Vorschläge");
         var root = Directory.CreateDirectory(Path.Join(temp, "Eigene Daten")).FullName;
         var path = Path.Join(root, "Lokales Bild.png");
         File.WriteAllText(path, "kein Bild");
@@ -265,12 +268,15 @@ static partial class Program
             {
                 if (lang != UiLanguage.German) return;
                 int sent = handler.Posts.Count;
-                Press(w.Back);
-                w.Apply(new(Scheme.Light, 100, UiLanguage.Italian));
-                Choose(MenuCommand(w, "FeedbackMenu"));
-                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
-                Check(w.FeedbackStatus.IsVisible && w.FeedbackStatus.Text == TextExtension.T(key, argument),
-                    "Italienische Rückmeldung nach Rückkehr · " + key + " · " + w.FeedbackStatus.Text);
+                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch })
+                {
+                    Press(w.Back);
+                    w.Apply(new(Scheme.Light, 100, target));
+                    Choose(MenuCommand(w, "FeedbackMenu"));
+                    await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                    Check(w.FeedbackStatus.IsVisible && w.FeedbackStatus.Text == TextExtension.T(key, argument),
+                        $"Rückmeldung nach Rückkehr · {target} · {key} · {w.FeedbackStatus.Text}");
+                }
                 w.Apply(new(Scheme.Light, 100, lang));
                 await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
                 Check(w.FeedbackStatus.Text == TextExtension.T(key, argument) && handler.Posts.Count == sent,

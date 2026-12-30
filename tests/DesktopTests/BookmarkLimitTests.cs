@@ -113,7 +113,8 @@ static partial class Program
             (UiLanguage.French, Scheme.Light, 160, "Français"),
             (UiLanguage.Spanish, Scheme.Dark, 160, "Español"),
             (UiLanguage.PortugueseBR, Scheme.Light, 160, "Português"),
-            (UiLanguage.Italian, Scheme.Dark, 160, "Italiano")
+            (UiLanguage.Italian, Scheme.Dark, 160, "Italiano"),
+            (UiLanguage.Dutch, Scheme.Dark, 160, "Nederlands")
         })
         {
             bool de = language == UiLanguage.German;

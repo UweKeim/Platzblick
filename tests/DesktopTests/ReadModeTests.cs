@@ -193,14 +193,16 @@ static partial class Program
             (UiLanguage.German, Scheme.Dark, 100, "Deutsch"),
             (UiLanguage.English, Scheme.Light, 100, "English"),
             (UiLanguage.Italian, Scheme.Light, 100, "Italiano"),
+            (UiLanguage.Dutch, Scheme.Light, 100, "Nederlands"),
             (UiLanguage.German, Scheme.Dark, 160, "Schmal") })
         {
             bool de = language == UiLanguage.German;
-            string label = language switch
+            var (label, explorer) = language switch
             {
-                UiLanguage.German => "Lesemodus",
-                UiLanguage.Italian => "Modalità di sola lettura",
-                _ => "Read-only mode"
+                UiLanguage.German => ("Lesemodus", "Explorer"),
+                UiLanguage.Italian => ("Modalità di sola lettura", "Esplora file"),
+                UiLanguage.Dutch => ("Alleen-lezen", "Verkenner"),
+                _ => ("Read-only mode", "Explorer")
             };
             w.Width = zoom == 100 ? 1050 : w.MinWidth;
             w.Height = zoom == 100 ? 700 : w.MinHeight;
@@ -215,7 +217,7 @@ static partial class Program
             page.ScrollToVerticalOffset(page.VerticalOffset + box.TranslatePoint(new Point(), page).Y - (zoom == 100 ? page.ViewportHeight / 4 : 14));
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             Check(box.IsChecked == true && w.Title.EndsWith(" · " + label) && AutomationProperties.GetName(box) == label &&
-                box.Content is TextBlock text && text.Text == label && hint.Text.Contains(language == UiLanguage.Italian ? "Esplora file" : "Explorer") &&
+                box.Content is TextBlock text && text.Text == label && hint.Text.Contains(explorer) &&
                 hint.Text == AutomationProperties.GetHelpText(box), "Beschriftung und Erklärung " + name);
             Check(!w.Browser.IsVisible && w.Settings.IsVisible && box.IsVisible && hint.IsVisible &&
                 page.ScrollableWidth == 0 && box.TranslatePoint(new Point(), page).Y >= 0 &&

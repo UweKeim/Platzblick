@@ -1,5 +1,64 @@
 ﻿[
   {
+    "version": "0.26.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Platzblick auf Niederländisch",
+      "en": "Platzblick in Dutch",
+      "fr": "Platzblick en néerlandais",
+      "es": "Platzblick en neerlandés",
+      "pt": "Platzblick em holandês",
+      "it": "Platzblick in olandese",
+      "nl": "Platzblick in het Nederlands"
+    },
+    "summary": {
+      "de": "Platzblick, das Setup und die Website sind jetzt auch auf Niederländisch verfügbar.",
+      "en": "Platzblick, the installer and the website are now available in Dutch.",
+      "fr": "Platzblick, le programme d’installation et le site sont désormais disponibles en néerlandais.",
+      "es": "Platzblick, el instalador y el sitio web ya están disponibles en neerlandés.",
+      "pt": "O Platzblick, o instalador e o site agora estão disponíveis em holandês.",
+      "it": "Platzblick, il programma di installazione e il sito sono ora disponibili anche in olandese.",
+      "nl": "Platzblick, het installatieprogramma en de website zijn nu ook in het Nederlands beschikbaar."
+    },
+    "changes": [
+      {
+        "id": "dutch-language",
+        "category": "view",
+        "de": "Mit „System“ übernimmt Platzblick die niederländische Sprache von Windows. Sie können „Nederlands“ auch direkt auswählen.",
+        "en": "If your Windows language is Dutch, choose System to use it in Platzblick. You can also select Nederlands directly.",
+        "fr": "Si Windows est en néerlandais, choisissez « Système » pour utiliser cette langue dans Platzblick. Vous pouvez aussi sélectionner « Nederlands ».",
+        "es": "Si Windows está en neerlandés, elija «Sistema» para usar ese idioma en Platzblick. También puede elegir «Nederlands» directamente.",
+        "pt": "Se o Windows estiver em holandês, escolha “Sistema” para usar esse idioma no Platzblick. Você também pode selecionar “Nederlands” diretamente.",
+        "it": "Se Windows è in olandese, seleziona «Sistema» per usare la stessa lingua in Platzblick. Puoi anche scegliere direttamente «Nederlands».",
+        "nl": "Is de taal van Windows Nederlands? Kies dan ‘Systeem’ om die taal in Platzblick te gebruiken. U kunt ook rechtstreeks ‘Nederlands’ kiezen."
+      },
+      {
+        "id": "dutch-feedback",
+        "category": "feedback",
+        "de": "Die Formulare für private Rückmeldungen und öffentliche Meldungen auf GitHub gibt es auf Niederländisch.",
+        "en": "The forms for private feedback and public GitHub issues are available in Dutch.",
+        "fr": "Les formulaires de commentaires privés et de signalement public sur GitHub sont disponibles en néerlandais.",
+        "es": "Los formularios para enviar comentarios privados y publicar incidencias en GitHub están disponibles en neerlandés.",
+        "pt": "Os formulários de feedback privado e de relatos públicos no GitHub estão disponíveis em holandês.",
+        "it": "Puoi usare i moduli in olandese per inviare un commento privato o aprire una segnalazione pubblica su GitHub.",
+        "nl": "U kunt de formulieren voor privéfeedback en openbare meldingen op GitHub nu in het Nederlands invullen."
+      },
+      {
+        "id": "dutch-notes",
+        "category": "view",
+        "de": "Ab dieser Version erscheinen die Versionshinweise auch auf Niederländisch. Ältere Hinweise sind als englische Originale gekennzeichnet.",
+        "en": "Starting with this version, release notes are available in Dutch. Earlier notes are marked as English originals.",
+        "fr": "Les notes de version sont désormais disponibles en néerlandais. Les notes précédentes sont signalées comme étant en anglais.",
+        "es": "A partir de esta versión, las notas están disponibles en neerlandés. Las anteriores se identifican como originales en inglés.",
+        "pt": "A partir desta versão, as notas também estão disponíveis em holandês. As anteriores aparecem com a indicação “Original em inglês”.",
+        "it": "Da questa versione le note di rilascio sono disponibili anche in olandese. Le note precedenti sono contrassegnate come originali in inglese.",
+        "nl": "Vanaf deze versie zijn de versienotities ook in het Nederlands beschikbaar. Eerdere versies hebben de vermelding ‘Engels origineel’."
+      }
+    ],
+    "reviewed": "76986b4baf697fd7acd7ac7a9f61ecc86a2cc7dfdf8db240d71ec77f91d343dd"
+  },
+  {
     "version": "0.25.0",
     "date": "2026-12-30",
     "status": "release",

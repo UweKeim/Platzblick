@@ -83,11 +83,11 @@ public partial class MainWindow
             RequestView();
         }
         string Heading(string key, Order order) => T(key) +
-            (typeRequest.Sort != order ? "" : typeRequest.Descending ? "  ↓" : "  ↑");
+            (typeRequest.Sort != order ? "" : typeRequest.Descending ? " ↓" : " ↑");
         TypeByName.Content = Heading("Extension", Order.Name);
         TypeBySize.Content = Heading("Size", Order.Size);
         TypeByShare.Content = Heading("Share", Order.Share);
-        TypeByFiles.Content = Heading("Files", Order.Files);
+        TypeByFiles.Content = Heading(Display.Language.Profile == UiLanguage.Dutch ? "SkipCount" : "Files", Order.Files);
         TypeTotal.Text = page is { Missing: false } ? Display.Size(page.Bytes) : "—";
         TypeCount.Text = page is not { Missing: false } ? "" : Display.Files(page.FileCount);
         var hints = new List<string>();

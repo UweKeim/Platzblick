@@ -291,6 +291,7 @@ static partial class Program
         await Capture("Schmal", Scheme.Dark, 160, UiLanguage.German);
         await Capture("English", Scheme.Light, 100, UiLanguage.English);
         await Capture("Italiano", Scheme.Light, 160, UiLanguage.Italian);
+        await Capture("Nederlands", Scheme.Light, 160, UiLanguage.Dutch);
         await Capture("Narrow", Scheme.Dark, 160, UiLanguage.English);
         Sample(limited: true);
         w.Body.UpdateLayout();

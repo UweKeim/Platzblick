@@ -1,0 +1,32 @@
+name: "Fout melden · Nederlands"
+description: "Iets werkt anders dan verwacht."
+body:
+  - type: markdown
+    attributes:
+      value: "**Deze melding is openbaar.** Verwijder persoonsgegevens, bestandsnamen en paden, ook uit afbeeldingen. [Bestaande meldingen bekijken](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Hoe kunnen we de fout reproduceren?"
+      description: "Beschrijf de stappen vanaf het moment dat u Platzblick opent."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Wat is er gebeurd?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Wat had u verwacht?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technische gegevens (optioneel)"
+      description: "Controleer deze gegevens voor het versturen. Het helpt als u de versies van Platzblick en Windows vermeldt."
+    validations:
+      required: false
