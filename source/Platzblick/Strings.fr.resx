@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <data name="Drive" xml:space="preserve"><value>Lecteur</value></data>
   <data name="DriveHint" xml:space="preserve"><value>Choisir un lecteur</value></data>
@@ -161,6 +161,7 @@
   <data name="Checking" xml:space="preserve"><value>Vérification de l’élément…</value></data>
   <data name="Selected" xml:space="preserve"><value>Sélectionné</value></data>
   <data name="SearchShort" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>Rechercher une langue</value></data>
   <data name="Language" xml:space="preserve"><value>Langue</value></data>
   <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
   <data name="DeleteKey" xml:space="preserve"><value>Suppr</value></data>

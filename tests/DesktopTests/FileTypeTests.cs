@@ -166,7 +166,7 @@ static partial class Program
         Check(w.FileMinimum.Text == "" && w.Search.Text == "", "Ohne Endung einschließlich einzelner führender Punkte");
         Choose(MenuCommand(w, "Settings"));
         await Until(() => w.Settings.IsVisible, "Einstellungen aus der Dateiliste");
-        Press(LanguageButton(w, UiLanguage.English));
+        SelectLanguage(w, UiLanguage.English);
         Press(w.Back);
         await Files(readme, hidden);
         Check(w.FileHeading.Text == "Files · No extension", "Englischer Titel für Dateien ohne Endung");
@@ -177,7 +177,7 @@ static partial class Program
         Check(SelectedType().StartsWith("No extension"), "Sprachwechsel in ausgeblendeter Typübersicht");
         Choose(MenuCommand(w, "Settings"));
         await Until(() => w.Settings.IsVisible, "Einstellungen aus englischer Übersicht");
-        Press(LanguageButton(w, UiLanguage.German));
+        SelectLanguage(w, UiLanguage.German);
         Press(w.Back);
         await Until(() => Selected("") && w.TypeCount.Text == "5 Dateien", "Deutsche Übersicht");
         list.UpdateLayout();

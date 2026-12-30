@@ -145,6 +145,83 @@ static partial class Program
     static Button LanguageButton(MainWindow window, UiLanguage choice) =>
         window.LanguageOptions.Children.OfType<Button>().Single(button => (string)button.Tag == choice.ToString());
 
+    static void SelectLanguage(MainWindow window, UiLanguage choice)
+    {
+        window.UpdateLayout();
+        if (!window.LanguageList.IsVisible) Press(window.ChooseLanguage);
+        var button = LanguageButton(window, choice);
+        Check(button.IsVisible, $"Sprache sichtbar · {choice}");
+        Press(button);
+        Check(!window.LanguageList.IsVisible && window.LanguageFilter.Text == "", "Auswahl schließt und setzt die Suche zurück");
+    }
+
+    static async Task LanguagePickerTest(MainWindow w, string settings)
+    {
+        var before = File.ReadAllText(settings);
+        var width = w.Width;
+        var height = w.Height;
+        w.Width = w.MinWidth;
+        w.Height = w.MinHeight;
+        foreach (bool rtl in new[] { false, true })
+        {
+            w.Apply(new(rtl ? Scheme.Dark : Scheme.Light, 160, UiLanguage.PortugueseBR));
+            w.PageContent.FlowDirection = rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Check(w.ChooseLanguage.Focus() && KeyDown(w.ChooseLanguage, Key.Down), "Öffnen bei Mindestbreite");
+            w.LanguageFilter.Text = "portugues";
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            var match = LanguageButton(w, UiLanguage.PortugueseBR);
+            Check(match.IsVisible && match.FlowDirection == FlowDirection.LeftToRight &&
+                w.LanguagePicker.FlowDirection == w.PageContent.FlowDirection &&
+                w.LanguageLabel.FlowDirection == match.FlowDirection && w.LanguagePicker.ActualWidth <= w.PageScroll.ViewportWidth &&
+                w.LanguageLabel.ActualWidth + 32 <= w.ChooseLanguage.ActualWidth, "Schmale Ansicht und Leserichtung");
+            var bottom = match.TranslatePoint(new Point(0, match.ActualHeight), w.PageScroll);
+            Snapshot(w, rtl ? "LanguageRTL" : "LanguageNarrow", 2);
+            Check(bottom.Y <= w.PageScroll.ViewportHeight + 1 &&
+                w.LanguageFilter.TranslatePoint(new Point(), w.PageScroll).Y >= -1,
+                $"Suchfeld und Treffer vor der ersten Pfeiltaste sichtbar · {bottom.Y}/{w.PageScroll.ViewportHeight}");
+            Check(KeyDown(w.LanguageFilter, Key.Down) && match.IsKeyboardFocused, "Pfeil zum Treffer");
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            var point = match.TranslatePoint(new Point(), w.PageScroll);
+            Check(point.Y >= -1 && point.Y + match.ActualHeight <= w.PageScroll.ViewportHeight + 1 &&
+                KeyDown(match, Key.Escape) && w.ChooseLanguage.IsKeyboardFocused, "Treffer erreichbar und Abbruch per Esc");
+        }
+        w.PageContent.ClearValue(FrameworkElement.FlowDirectionProperty);
+        w.Width = width;
+        w.Height = height;
+        w.Apply(new(Scheme.Dark, 110));
+        w.PageScroll.ScrollToHome();
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Check(!w.LanguageList.IsVisible && w.LanguageLabel.Text == "System · Deutsch" &&
+            AutomationProperties.GetName(w.ChooseLanguage) == "Sprache · System · Deutsch", "Windows-Vorgabe in einer Zeile");
+        Snapshot(w, "LanguageClosed");
+        Press(w.ChooseLanguage);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var filter = w.LanguageFilter;
+        Check(w.LanguageList.IsVisible && filter.IsKeyboardFocused, "Suchfeld beim Aufklappen fokussiert");
+        Snapshot(w, "LanguageOpen");
+        filter.Text = " xyz ";
+        Check(w.NoLanguage.IsVisible && !w.LanguageOptions.Children.OfType<Button>().Any(b => b.IsVisible) &&
+            KeyDown(filter, Key.Enter) && KeyDown(filter, Key.Down) && filter.IsKeyboardFocused, "Kein Treffer, kein Wechsel");
+        filter.Text = "  frANc  ";
+        var french = LanguageButton(w, UiLanguage.French);
+        Check(!w.NoLanguage.IsVisible && w.LanguageOptions.Children.OfType<Button>().Single(b => b.IsVisible) == french &&
+            KeyDown(filter, Key.Down) && french.IsKeyboardFocused && KeyDown(french, Key.Down) && french.IsKeyboardFocused &&
+            KeyDown(french, Key.Up) && filter.IsKeyboardFocused, "Teilsuche und Tastatur bis zu beiden Grenzen");
+        filter.Text = "PT";
+        Check(LanguageButton(w, UiLanguage.PortugueseBR).IsVisible, "Sprachkennung");
+        Check(KeyDown(filter, Key.Escape) && !w.LanguageList.IsVisible && w.Settings.IsVisible &&
+            w.ChooseLanguage.IsKeyboardFocused && filter.Text == "" && File.ReadAllText(settings) == before,
+            "Escape verwirft die Suche ohne Profiländerung");
+        Check(KeyDown(w.ChooseLanguage, Key.Down) && filter.IsKeyboardFocused &&
+            w.LanguageOptions.Children.OfType<Button>().All(b => b.IsVisible), "Pfeil öffnet die vollständige Auswahl");
+        filter.Text = "ital";
+        w.Smaller.Focus();
+        Check(!w.LanguageList.IsVisible && w.Smaller.IsKeyboardFocused && filter.Text == "", "Fokuswechsel schließt ohne Übernahme");
+        Press(w.ChooseLanguage);
+        Check(KeyDown(filter, Key.Enter) && w.LanguageList.IsVisible, "Eingabe ohne Suchtext ändert nichts");
+    }
+
     static void CheckLanguageCatalog()
     {
         var languages = LanguageCatalog.Current;
@@ -246,6 +323,7 @@ static partial class Program
         Check(SizeText() == "1,5 KB" && window.Bytes.Text == "1,5 KB", "Deutsche Größenangabe");
         Choose(MenuCommand(window, "Settings"));
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        await LanguagePickerTest(window, settings);
         var catalog = LanguageCatalog.Current.Options;
         Check(window.LanguageOptions.Children.Count == catalog.Length + 1 &&
             window.LanguageOptions.Children.OfType<Button>().Skip(1).Select(button => button.Content)
@@ -257,7 +335,9 @@ static partial class Program
                 button.FlowDirection == option.Direction,
                 $"Sprachwahl {option.Name} · {button.IsVisible} · {AutomationProperties.GetName(button)} · {button.FlowDirection}");
         }
-        Press(LanguageButton(window, UiLanguage.English));
+        window.LanguageFilter.Text = "english";
+        Check(KeyDown(window.LanguageFilter, Key.Enter) && window.ChooseLanguage.IsKeyboardFocused &&
+            !window.LanguageList.IsVisible && window.LanguageLabel.Text == "English", "Eingabe übernimmt Treffer");
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         Check(window.PageTitle.Text == "Settings" && window.DriveLabel.Text == "Drive" &&
             AutomationProperties.GetName(window.Hamburger) == "Menu" &&
@@ -313,11 +393,11 @@ static partial class Program
         window.Start(path);
         await Until(() => window.Status.Text == "Choose a folder or drive.", "Datei als Scanziel");
         Choose(MenuCommand(window, "Settings"));
-        Press(LanguageButton(window, UiLanguage.German));
+        SelectLanguage(window, UiLanguage.German);
         Check(window.PageTitle.Text == "Einstellungen" && window.Status.Text == "Bitte einen Ordner oder ein Laufwerk auswählen." &&
             Share() == "< 0,1 %" && TextExtension.T("FileCount", 1234) == "1.234 Dateien", "Zurück zu Deutsch");
-        Press(LanguageButton(window, UiLanguage.English));
-        Press(window.SystemLanguage);
+        SelectLanguage(window, UiLanguage.English);
+        SelectLanguage(window, UiLanguage.Auto);
         window.Close();
         Check(await window.Saving && Preferences.Read(settings) == new Preferences(Scheme.Dark, 110), "Schnelle Wechsel und Schließen");
         var system = CultureInfo.CurrentUICulture;
@@ -328,9 +408,9 @@ static partial class Program
             await Until(() => window.Count.Text == "1 file" && window.Current?.Watching == true, "Windows-Vorgabe Englisch");
             CheckButtonLabels(window);
             Choose(MenuCommand(window, "Settings"));
-            Press(LanguageButton(window, UiLanguage.German));
+            SelectLanguage(window, UiLanguage.German);
             Check(window.PageTitle.Text == "Einstellungen", "Deutsch auf englischem System");
-            Press(window.SystemLanguage);
+            SelectLanguage(window, UiLanguage.Auto);
             Check(window.PageTitle.Text == "Settings", "Systemvorgabe wiederherstellen");
             window.Close();
             Check(await window.Saving, "Systemvorgabe gespeichert");
@@ -439,9 +519,9 @@ static partial class Program
             window.Rows.SelectedIndex = 0;
             var worker = window.WorkerId;
             Choose(MenuCommand(window, "Settings"));
-            Press(LanguageButton(window, UiLanguage.German));
+            SelectLanguage(window, UiLanguage.German);
             Check(window.PageTitle.Text == "Einstellungen", "Manuell Deutsch wählen");
-            Press(LanguageButton(window, profile));
+            SelectLanguage(window, profile);
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             Check(window.PageTitle.Text == sample.Settings &&
                 (string)window.Back.ToolTip == sample.Escape &&
@@ -505,8 +585,13 @@ static partial class Program
             window.Height = window.MinHeight;
             Choose(MenuCommand(window, "Settings"));
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Check(window.LanguageLabel.Text == language.Name &&
+                window.LanguageLabel.ActualWidth + 32 <= window.ChooseLanguage.ActualWidth,
+                "Sprachname in einer Zeile bei 160 % · " + profile);
+            Press(window.ChooseLanguage);
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             var previous = window.SystemLanguage;
-            Check(previous.Focus(), "Fokus auf System");
+            Check(window.LanguageFilter.MoveFocus(new(FocusNavigationDirection.Next)) && previous.IsKeyboardFocused, "Tab auf System");
             foreach (var button in window.LanguageOptions.Children.OfType<Button>().Skip(1))
             {
                 Check(previous.MoveFocus(new(FocusNavigationDirection.Next)) && button.IsKeyboardFocused,
@@ -519,7 +604,7 @@ static partial class Program
                     "Sprachwahl im sichtbaren Bereich " + button.Tag);
                 previous = button;
             }
-            Press(window.SystemLanguage);
+            SelectLanguage(window, UiLanguage.Auto);
             Check(window.PageTitle.Text == "Settings", "Automatik wiederhergestellt");
             window.Close();
             Check(await window.Saving && Preferences.Read(settings).Language == UiLanguage.Auto, "Automatik gespeichert");
@@ -705,7 +790,7 @@ static partial class Program
         await Until(() => first.Current?.Watching == true && second.Current?.Watching == true, "Zwei Fenster mit demselben Altprofil");
         Choose(MenuCommand(first, "Settings"));
         Choose(MenuCommand(second, "Settings"));
-        Press(LanguageButton(first, UiLanguage.English));
+        SelectLanguage(first, UiLanguage.English);
         Press(second.Larger);
         Press(first.LightMode);
         Press(second.Group10M);
@@ -721,7 +806,7 @@ static partial class Program
         string original = File.ReadAllText(settings);
         using (File.Open(settings, FileMode.Open, FileAccess.Read, FileShare.None))
         {
-            Press(LanguageButton(first, UiLanguage.German));
+            SelectLanguage(first, UiLanguage.German);
             Check(!await first.Saving && first.PageTitle.Text == "Einstellungen", "Sprachwechsel trotz gesperrtem Profil");
             await Until(() => first.Status.Text == TextExtension.T("SaveError"), "Sichtbarer Speicherfehler");
         }
@@ -730,7 +815,7 @@ static partial class Program
         Press(second.Larger);
         Check(await second.Saving && Preferences.Read(settings) == new Preferences(Scheme.Dark, 130, UiLanguage.English, GroupBelow: 10 << 20),
             "Anderes Fenster nach Freigabe speichern");
-        Press(LanguageButton(first, UiLanguage.German));
+        SelectLanguage(first, UiLanguage.German);
         first.Close();
         second.Close();
         Check(await first.Saving && Preferences.Read(settings) == new Preferences(Scheme.Dark, 130, UiLanguage.German, GroupBelow: 10 << 20),

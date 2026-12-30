@@ -161,6 +161,7 @@
   <data name="Checking" xml:space="preserve"><value>Item controleren…</value></data>
   <data name="Selected" xml:space="preserve"><value>Geselecteerd</value></data>
   <data name="SearchShort" xml:space="preserve"><value>Zoeken</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>Taal zoeken</value></data>
   <data name="Language" xml:space="preserve"><value>Taal</value></data>
   <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
   <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>

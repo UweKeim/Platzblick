@@ -113,6 +113,7 @@ public partial class MainWindow
     void LanguageClick(object sender, RoutedEventArgs e)
     {
         var choice = LanguageCatalog.Current.ReadProfile((string)((Button)sender).Tag);
+        CloseLanguages();
         Change(p => p with { Language = choice });
     }
 

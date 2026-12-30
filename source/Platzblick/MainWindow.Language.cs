@@ -1,6 +1,8 @@
 ﻿using System.Globalization;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Markup;
 using Platzblick.Core;
 using static Platzblick.TextExtension;
@@ -21,18 +23,99 @@ public partial class MainWindow
             {
                 Content = language.Name,
                 Tag = language.Profile.ToString(),
-                Margin = SystemLanguage.Margin,
+                HorizontalContentAlignment = HorizontalAlignment.Left,
                 FlowDirection = language.Direction
             };
-            button.SetResourceReference(BorderBrushProperty, "Line");
             button.Click += LanguageClick;
             LanguageOptions.Children.Add(button);
         }
     }
 
-    void ApplyLanguage(UiLanguage language)
+    void ApplyLanguage(UiLanguage choice)
     {
-        var selected = LanguageCatalog.Current.Resolve(language, CultureInfo.CurrentUICulture);
+        var selected = LanguageCatalog.Current.Resolve(choice, CultureInfo.CurrentUICulture);
+        ApplyTranslation(selected);
+        ShowChoice(choice.ToString(), LanguageOptions.Children.OfType<Button>());
+        LanguageLabel.FlowDirection = selected.Direction;
+        LanguageLabel.Text = choice == UiLanguage.Auto ? $"{T("Auto")} · {selected.Name}" : selected.Name;
+        AutomationProperties.SetName(ChooseLanguage, $"{T("Language")} · {LanguageLabel.Text}");
+    }
+
+    void ToggleLanguages(object sender, RoutedEventArgs e)
+    {
+        if (LanguageList.IsVisible) CloseLanguages();
+        else
+        {
+            LanguageList.Visibility = Visibility.Visible;
+            LanguageArrow.Text = "\uE70D";
+            LanguageFilter.Focus();
+            // Auch im kleinsten Fenster soll unter dem Suchfeld Platz für Treffer bleiben.
+            Dispatcher.InvokeAsync(() =>
+            {
+                if (LanguageFilter.IsKeyboardFocused)
+                    LanguagePicker.BringIntoView(new Rect(0, 0, LanguagePicker.ActualWidth,
+                        Math.Min(LanguagePicker.ActualHeight, PageScroll.ViewportHeight)));
+            }, System.Windows.Threading.DispatcherPriority.Loaded);
+        }
+    }
+
+    void CloseLanguages()
+    {
+        if (LanguagePicker.IsKeyboardFocusWithin) ChooseLanguage.Focus();
+        LanguageList.Visibility = Visibility.Collapsed;
+        LanguageArrow.Text = "\uE76C";
+        LanguageFilter.Clear();
+    }
+
+    void LanguageFocusChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (!LanguagePicker.IsKeyboardFocusWithin && LanguageList.Visibility == Visibility.Visible) CloseLanguages();
+    }
+
+    void FilterLanguages(object sender, TextChangedEventArgs e)
+    {
+        string query = LanguageFilter.Text.Trim();
+        LanguageHint.Visibility = LanguageFilter.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        var code = LanguageCatalog.Current.Options.FirstOrDefault(o =>
+            o.Code.Equals(query, StringComparison.OrdinalIgnoreCase))?.Profile.ToString();
+        bool any = false;
+        foreach (Button button in LanguageOptions.Children)
+        {
+            bool match = CultureInfo.InvariantCulture.CompareInfo.IndexOf((string)button.Content, query,
+                CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0 ||
+                code == (string)button.Tag;
+            button.Visibility = match ? Visibility.Visible : Visibility.Collapsed;
+            any |= match;
+        }
+        NoLanguage.Visibility = any ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    void LanguageKeys(object sender, KeyEventArgs e)
+    {
+        if (!LanguageList.IsVisible)
+        {
+            if (e.Key == Key.Down) ToggleLanguages(sender, e);
+            else return;
+        }
+        else if (e.Key == Key.Enter && LanguageFilter.IsKeyboardFocused)
+        {
+            if (LanguageFilter.Text.Trim().Length > 0 &&
+                LanguageOptions.Children.OfType<Button>().FirstOrDefault(b => b.IsVisible) is { } first)
+                LanguageClick(first, e);
+        }
+        else if (e.Key is Key.Up or Key.Down && e.OriginalSource is UIElement source)
+        {
+            var items = LanguageOptions.Children.OfType<Button>().Where(b => b.IsVisible).ToArray();
+            int index = Array.FindIndex(items, b => b == source) + (e.Key == Key.Down ? 1 : -1);
+            if (index < 0) LanguageFilter.Focus();
+            else if (index < items.Length) items[index].Focus();
+        }
+        else return;
+        e.Handled = true;
+    }
+
+    void ApplyTranslation(AppLanguage selected)
+    {
         var culture = selected.Culture;
         if (activeCulture == culture) return;
         activeCulture = culture;

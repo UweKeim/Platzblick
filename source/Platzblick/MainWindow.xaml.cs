@@ -880,6 +880,7 @@ public partial class MainWindow : Window
         if (!Body.IsEnabled || !Browser.IsEnabled && !installing) return;
         if (installing && e.Key == Key.Escape) CancelDownload();
         else if (installing && (download >= 100 || e.Key != Key.F || Keyboard.Modifiers != ModifierKeys.Control)) return;
+        else if (e.Key == Key.Escape && LanguageList.IsVisible) CloseLanguages();
         else if (e.Key == Key.Escape && Details.IsVisible) BackClick(this, e);
         else if (RecyclePanel.IsVisible)
         {
@@ -1022,7 +1023,6 @@ public partial class MainWindow : Window
         ApplyLanguage(p.Language);
         UpdateTitle();
         ShowChoice(p.Theme.ToString(), AutoMode, LightMode, DarkMode);
-        ShowChoice(p.Language.ToString(), LanguageOptions.Children.OfType<Button>());
         var option = p.GroupOption;
         ShowChoice(option, GroupOff, Group100K, Group1M, Group10M, Group100M);
         var label = p.GroupBelow > 0 ? T("GroupName", T(option)) : "";

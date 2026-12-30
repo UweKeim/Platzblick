@@ -350,7 +350,7 @@ static partial class Program
         await Until(() => rows.Items.Count == 1 && (rows.SelectedItem as Row)?.FullPath == folder, "Ordnerwahl wiederhergestellt");
         Check(w.Search.Text == "Projekt" && w.Kinds.IsVisible && w.KindLabel.Text == "Ordner", "Gleicher Suchtext bei Rückkehr");
         Choose(MenuCommand(w, "Settings"));
-        Press(LanguageButton(w, UiLanguage.English));
+        SelectLanguage(w, UiLanguage.English);
         Press(w.Back);
         await Until(() => w.Kinds.IsVisible && w.KindLabel.Text == "Folders" && w.Count.Text == "1 match", "Einstellungen");
         Check(AutomationProperties.GetName(w.Kinds).StartsWith("Folders") && w.WorkerId == worker, "Zugänglicher Name und Scan");

@@ -1,5 +1,42 @@
 ﻿[
   {
+    "version": "0.28.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Sprache schneller finden",
+      "en": "Find your language faster",
+      "fr": "Trouvez plus vite votre langue",
+      "es": "Encuentra tu idioma más rápido",
+      "pt": "Encontre seu idioma mais rápido",
+      "it": "Trova più rapidamente la tua lingua",
+      "nl": "Vind sneller je taal"
+    },
+    "summary": {
+      "de": "In den Einstellungen sehen Sie jetzt auf einen Blick, welche Sprache Platzblick verwendet.",
+      "en": "Settings now shows at a glance which language Platzblick uses.",
+      "fr": "Les paramètres indiquent désormais en un coup d’œil la langue utilisée par Platzblick.",
+      "es": "En los ajustes ahora se ve de un vistazo qué idioma usa Platzblick.",
+      "pt": "Agora você pode ver de relance nas configurações qual idioma o Platzblick usa.",
+      "it": "Nelle impostazioni ora vedi subito quale lingua usa Platzblick.",
+      "nl": "In de instellingen zie je nu in één oogopslag welke taal Platzblick gebruikt."
+    },
+    "changes": [
+      {
+        "id": "language-picker",
+        "category": "view",
+        "de": "Öffnen Sie die Sprachauswahl und geben Sie einen Teil des Namens ein. Mit den Pfeiltasten wählen Sie einen Treffer aus. Die Eingabetaste übernimmt die Sprache, Esc schließt die Liste ohne Änderung.",
+        "en": "Open the language list and type part of a name. Use the arrow keys to highlight a match. Press Enter to switch languages or Esc to close the list without making changes.",
+        "fr": "Ouvrez la liste des langues et saisissez une partie du nom. Utilisez les flèches pour sélectionner un résultat. Appuyez sur Entrée pour changer de langue ou sur Échap pour fermer la liste sans rien modifier.",
+        "es": "Abre la lista de idiomas y escribe parte del nombre. Usa las flechas para elegir un resultado. Pulsa Intro para cambiar el idioma o Esc para cerrar la lista sin hacer cambios.",
+        "pt": "Abra a lista de idiomas e digite parte do nome. Use as setas para escolher um resultado. Pressione Enter para mudar o idioma ou Esc para fechar a lista sem fazer alterações.",
+        "it": "Apri l’elenco delle lingue e digita parte del nome. Usa i tasti freccia per scegliere un risultato. Premi Invio per cambiare lingua o Esc per chiudere l’elenco senza modifiche.",
+        "nl": "Open de taallijst en typ een deel van de naam. Kies met de pijltoetsen een resultaat. Druk op Enter om van taal te wisselen of op Esc om de lijst zonder wijzigingen te sluiten."
+      }
+    ],
+    "reviewed": "4ff440ca439d5b639f76149feba0a291d6e4db9fbf268b1f5bbc4ee47debbfec"
+  },
+  {
     "version": "0.27.1",
     "date": "2026-12-30",
     "status": "release",
