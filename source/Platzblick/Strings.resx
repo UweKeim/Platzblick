@@ -233,4 +233,23 @@
   <data name="ReadModeHint" xml:space="preserve"><value>Sperrt das Löschen in diesem und in neuen Platzblick-Fenstern. Andere offene Fenster und der Explorer bleiben unverändert.</value></data>
   <data name="ReadModeBlocked" xml:space="preserve"><value>Löschen ist gesperrt. Sie können den Lesemodus in den Einstellungen ausschalten.</value></data>
   <data name="ReadModeSaveError" xml:space="preserve"><value>Die Einstellung konnte nicht gespeichert werden. Sie gilt nur in diesem Fenster.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Merkliste</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Merkliste öffnen (Strg+Umschalt+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Zur Merkliste hinzufügen</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Aus Liste entfernen</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Strg+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>„{0}“ wurde zur Merkliste hinzugefügt.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>„{0}“ wurde aus der Merkliste entfernt.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>Die Merkliste ist voll. Entfernen Sie einen der {0} Einträge.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Gesamtgröße</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>Dateien in gemerkten Ordnern zählen nur einmal.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} von {1} · Teilergebnis</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>{0} von {1} Plätzen belegt</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>Noch keine Einträge</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Wählen Sie eine Datei oder einen Ordner aus und drücken Sie Strg+M. Die Liste gilt für den aktuellen Scanordner in diesem Fenster.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>Im Baum anzeigen (Eingabe)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Nur aus der Merkliste entfernen (Entf). Die Datei oder der Ordner bleibt erhalten.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Im Scan nicht gefunden</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>Inhalt teilweise übersprungen</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>In gemerktem Ordner enthalten</value></data>
 </root>

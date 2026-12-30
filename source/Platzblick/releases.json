@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.19.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Dateien und Ordner vormerken",
+      "en": "Bookmark files and folders"
+    },
+    "summary": {
+      "de": "Sammeln Sie Dateien und Ordner aus verschiedenen Verzeichnissen in einer Merkliste. So sehen Sie vor dem Aufräumen, wie viel Platz sie zusammen belegen.",
+      "en": "Bookmark files and folders from different locations to see how much space they take up together before you clean up."
+    },
+    "changes": [
+      {
+        "id": "bookmark-entries",
+        "category": "view",
+        "de": "Merken Sie einen Eintrag per Rechtsklick oder mit Strg+M. Über das Lesezeichen neben dem Menü öffnen Sie die Liste. Mit der Eingabetaste springen Sie zum Eintrag im Baum.",
+        "en": "Right-click an item or press Ctrl+M to bookmark it. Select the bookmark icon next to the menu to open the list. Press Enter to show an item in the tree."
+      },
+      {
+        "id": "bookmark-size",
+        "category": "view",
+        "de": "Die Gesamtgröße zählt Dateien in gemerkten Ordnern nur einmal. Platzblick kennzeichnet Einträge, die im aktuellen Scan fehlen.",
+        "en": "The total counts files inside bookmarked folders only once. Platzblick flags items missing from the current scan."
+      },
+      {
+        "id": "bookmark-scope",
+        "category": "view",
+        "de": "Die Liste enthält bis zu 200 Einträge. Sie gilt für dieses Fenster, bis Sie ein anderes Ziel scannen. Wenn Sie einen Eintrag aus der Liste entfernen, bleiben die Dateien erhalten.",
+        "en": "Each window holds up to 200 bookmarks until you scan a different location. Removing a bookmark leaves your files untouched."
+      }
+    ],
+    "reviewed": "e330b569a17475bf3deee5f28813e5fa10688d7f9b795d034e5f233ccf921925"
+  },
+  {
     "version": "0.18.0",
     "date": "2026-12-30",
     "status": "release",

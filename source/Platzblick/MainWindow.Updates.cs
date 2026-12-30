@@ -130,6 +130,8 @@ public partial class MainWindow
     void RenderUpdate()
     {
         SkipButton.IsEnabled = !installing;
+        BookmarkButton.IsEnabled = !installing && scan != null;
+        if (bookmarking) UpdateBookmarkActions();
         if (inspecting) UpdateSkipActions();
         Types.IsEnabled = !installing && Largest.IsEnabled;
         if (TypeOverview) UpdateTypeActions();
@@ -137,10 +139,13 @@ public partial class MainWindow
         if (updateMessage == null) return;
         UpdateText.Text = updateMessage switch
         {
+            "UpdateAvailable" when ActualWidth / Scale.ScaleX < 500 && ActualHeight / Scale.ScaleY < 430 =>
+                available!.ToString(),
             "UpdateAvailable" => T(updateMessage, available!),
             "Downloading" => T(updateMessage, download),
             _ => T(updateMessage)
         };
+        UpdateText.ToolTip = updateMessage == "UpdateAvailable" ? T(updateMessage, available!) : null;
         bool retry = updateMessage is "InstallFailed" or "UserUpdateFailed" or "UpdateCancelled" or "CloseOtherWindows";
         bool offer = available != null && (retry || updateMessage == "UpdateAvailable");
         InstallUpdate.Content = T(retry ? "RetryUpdate" : "InstallUpdate");

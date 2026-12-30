@@ -26,6 +26,10 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Ordnersprung bei gleichnamiger Gruppe an der Seitengrenze", VerifyGroupLocation),
     ("Erste und letzte Seite einer Million gruppierter Dateien", VerifyLargeGroup),
     ("Tiefer Baum und Windows-Pfade oberhalb von MAX_PATH", VerifyDeep),
+    ("Merkliste und Referenzsumme für Dateien, Ordner und aktuelle Snapshots", VerifyBookmarks),
+    ("Merkliste mit 199, 200 und 201 Zielen", VerifyBookmarkLimits),
+    ("Merkliste mit 1.200 Ordnerebenen", VerifyDeepBookmarks),
+    ("200 Merkziele unter einer Million Dateien", VerifyLargeBookmarks),
     ("Abbruch vor dem Start und während paralleler Abfragen", VerifyCancellation)
 ];
 
@@ -868,6 +872,175 @@ static void VerifyDeep()
     }
 }
 
+static void VerifyBookmarks()
+{
+    foreach (string rootName in new[] { RootPath, @"C:\", @"\\Server\Freigabe", @"\\Server\Freigabe\" })
+    {
+        var sub = MakeFolder("Unterordner", [], [new("Katze.bin", 19)], skipped: 1);
+        var parent = MakeFolder("Äste", [sub], [new("leer", 0), new("Katze.bin", 13)], skipped: 1);
+        var sibling = MakeFolder("Äste-alt", [], [new("Katze.bin", 23)]);
+        var otherCase = MakeFolder("äste", [], [new("Katze.bin", 27)]);
+        var root = MakeFolder(rootName, [parent, sibling, otherCase], [new("Katze.bin", 31)], skipped: 1);
+
+        var rootTarget = new TreeTarget(rootName, true);
+        var parentTarget = new TreeTarget(Path.Join(rootName, parent.Name), true);
+        var subTarget = new TreeTarget(Path.Join(parentTarget.Path, sub.Name), true);
+        var directFile = new TreeTarget(Path.Join(parentTarget.Path, "Katze.bin"), false);
+        var subFile = new TreeTarget(Path.Join(subTarget.Path, "Katze.bin"), false);
+        var siblingFile = new TreeTarget(Path.Join(rootName, sibling.Name, "Katze.bin"), false);
+        var otherFile = new TreeTarget(Path.Join(rootName, otherCase.Name, "Katze.bin"), false);
+        var rootFile = new TreeTarget(Path.Join(rootName, "Katze.bin"), false);
+        var emptyFile = new TreeTarget(Path.Join(parentTarget.Path, "leer"), false);
+        TreeTarget[] targets =
+        [
+            subFile, directFile, siblingFile, otherFile, subTarget, parentTarget, rootFile, emptyFile,
+            directFile, directFile with { IsFolder = true }, parentTarget with { IsFolder = false },
+            new(Path.Join(rootName, "ÄSTE", "Katze.bin"), false),
+            new(Path.Join(parentTarget.Path, "katze.bin"), false),
+            new(Path.Join(parentTarget.Path, "fehlt"), false),
+            new(Path.Join(rootName, "Äste-alt", "Unterordner"), true),
+            new(parentTarget.Path + @"\\Katze.bin", false),
+            new(rootName.ToLowerInvariant(), true)
+        ];
+
+        Check(VerifyBookmarkReference(root, []).Bytes == 0, "Eine leere Merkliste ergibt null Byte.");
+        foreach (var order in new[] { targets, targets.Reverse().ToArray() })
+        {
+            var report = VerifyBookmarkReference(root, order);
+            Check(report is { Bytes: 113, Rows.Length: 16 } &&
+                report.Rows.Single(row => row.Target == subTarget) is { Bytes: 19, Incomplete: true, IncludedInParent: true } &&
+                report.Rows.Single(row => row.Target == emptyFile) is { Bytes: 0, Incomplete: false, IncludedInParent: true },
+                "Nur gefundene Kinder liegen in einer Eltersumme. Nullbyte-Dateien und Auslassungen bleiben erkennbar.");
+
+            var withoutParent = VerifyBookmarkReference(root, order.Where(target => target != parentTarget).ToArray());
+            Check(withoutParent.Rows.Single(row => row.Target == directFile) is { Bytes: 13, IncludedInParent: false } &&
+                withoutParent.Rows.Single(row => row.Target == subTarget) is { Bytes: 19, IncludedInParent: false },
+                "Nach Entfernen des Elternordners zählen die gemerkten Kinder.");
+            var withRoot = VerifyBookmarkReference(root, [.. order, rootTarget]);
+            Check(withRoot.Bytes == root.Bytes && withRoot.Rows[^1] is { IncludedInParent: false, Incomplete: true },
+                "Ein gemerkter Stamm zählt seine Größe einmal.");
+        }
+
+        // Der Typwechsel ersetzt den gemerkten Ordner, die umbenannte Datei verschwindet aus ihren alten Zeilen.
+        var changed = MakeFolder(rootName, [otherCase],
+            [new("Neuer Name.bin", 71), new(parent.Name, 41)]);
+        var changedReport = VerifyBookmarkReference(changed, targets);
+        Check(changedReport is { Bytes: 68 } &&
+            changedReport.Rows.Single(row => row.Target == parentTarget) is { Bytes: null, IncludedInParent: false, Incomplete: false } &&
+            changedReport.Rows.Single(row => row.Target == rootFile) is { Bytes: null } &&
+            changedReport.Rows.Single(row => row.Target == parentTarget with { IsFolder = false }) is { Bytes: 41 },
+            "Ein neuer Snapshot meldet Verlust, Umbenennung und Typwechsel mit seinem aktuellen Stand.");
+
+        Parallel.Invoke(() => VerifyBookmarkReference(root, targets), () => VerifyBookmarkReference(changed, targets));
+    }
+}
+
+static void VerifyBookmarkLimits()
+{
+    var files = Enumerable.Range(1, BookmarkReport.Limit + 1).Select(i => new DiskFile($"Datei-{i}", i)).ToArray();
+    var root = MakeFolder(RootPath, [], files);
+    var targets = files.Select(file => new TreeTarget(Path.Join(RootPath, file.Name), false)).ToArray();
+    var rootTarget = new TreeTarget(RootPath, true);
+    for (int count = 199; count <= 201; count++)
+    {
+        var report = VerifyBookmarkReference(root, [targets[0], .. targets.Take(count), targets[0]]);
+        int included = Math.Min(200, count);
+        Check(report.Rows.Length == included && report.Bytes == included * (included + 1) / 2,
+            "Bei 199, 200 und 201 Zielen zählen die ersten höchstens 200 unterschiedlichen Ziele.");
+    }
+    var full = VerifyBookmarkReference(root, [.. targets.Take(200), rootTarget]);
+    Check(full is { Bytes: 20_100, Rows.Length: 200 } && full.Rows.All(row => !row.IncludedInParent),
+        "Ein Ordner nach der Höchstgrenze verändert keine Summen.");
+    var freed = VerifyBookmarkReference(root, [.. targets.Skip(1).Take(199), rootTarget]);
+    Check(freed is { Bytes: 20_301, Rows.Length: 200 } && freed.Rows.Take(199).All(row => row.IncludedInParent),
+        "Auf dem freigewordenen Platz zählt der neu gemerkte Elternordner.");
+}
+
+static void VerifyDeepBookmarks()
+{
+    const int depth = 1200;
+    var leaf = MakeFolder("Ebene", [], [new("Katze.dat", 27)], skipped: 1);
+    for (var index = 1; index < depth; index++)
+        leaf = MakeFolder("Ebene", [leaf], [], skipped: 1);
+    var root = MakeFolder(RootPath, [leaf], [], skipped: 1);
+    var path = Path.Join(RootPath, string.Join(Path.DirectorySeparatorChar, Enumerable.Repeat(leaf.Name, depth)));
+    var folder = new TreeTarget(path, true);
+    var file = new TreeTarget(Path.Join(path, "Katze.dat"), false);
+    var above = new TreeTarget(Path.Join(RootPath, leaf.Name), true);
+    Check(VerifyBookmarkReference(root, [file, folder, above]) is
+        { Bytes: 27, Rows: [{ IncludedInParent: true }, { IncludedInParent: true, Incomplete: true }, { IncludedInParent: false }] },
+        "Auch ein sehr tiefer Fund liegt unter dem exakten gemerkten Vorfahren.");
+}
+
+static BookmarkReport VerifyBookmarkReference(Folder root, TreeTarget[] targets)
+{
+    var index = new Dictionary<TreeTarget, (long Bytes, bool Incomplete, TreeTarget[] Parents)>();
+    var pending = new Stack<(Folder Folder, string Path, TreeTarget[] Parents)>();
+    pending.Push((root, root.Name, []));
+    while (pending.TryPop(out var branch))
+    {
+        var target = new TreeTarget(branch.Path, true);
+        index.Add(target, (branch.Folder.Bytes, branch.Folder.Skipped > 0, branch.Parents));
+        TreeTarget[] parents = [.. branch.Parents, target];
+        foreach (var file in branch.Folder.Files)
+            index.Add(new(Path.Join(branch.Path, file.Name), false), (file.Bytes, false, parents));
+        foreach (var child in branch.Folder.Folders)
+            pending.Push((child, Path.Join(branch.Path, child.Name), parents));
+    }
+    var selected = targets.Distinct().Take(200).ToArray();
+    var expected = selected.Select(target => index.TryGetValue(target, out var item)
+        ? new BookmarkRow(target, item.Bytes, item.Parents.Any(selected.Contains), item.Incomplete)
+        : new BookmarkRow(target, null, false, false)).ToArray();
+    var report = BookmarkReport.Build(root, targets, default);
+    Check(report.Rows.SequenceEqual(expected) &&
+        report.Bytes == expected.Where(row => !row.IncludedInParent).Sum(row => row.Bytes ?? 0),
+        "Reihenfolge, Größe, Status und Summe entsprechen der Referenz aus dem Snapshot-Baum.");
+    return report;
+}
+
+static void VerifyLargeBookmarks()
+{
+    const int count = 1_000_000;
+    const long factor = 10_000;
+    var files = new DiskFile[count];
+    for (int i = 0; i < files.Length; i++)
+        files[i] = new($"Datei-{i}", i * factor);
+    var root = MakeFolder(RootPath, [MakeFolder("Breit", [], files)], []);
+    string branch = Path.Join(RootPath, "Breit");
+    var missing = new TreeTarget(Path.Join(branch, "fehlt.dat"), false);
+    var targets = Enumerable.Range(count - 199, 199)
+        .Select(i => new TreeTarget(Path.Join(branch, $"Datei-{i}"), false)).Append(missing).ToArray();
+    TreeTarget[] single = [missing];
+    var singleScan = Measure(single);
+    var batch = Measure(targets);
+    Check(batch.Report.Rows.Length == 200 &&
+        batch.Report.Rows.Take(199).Select(row => row.Bytes ?? -1)
+            .SequenceEqual(Enumerable.Range(count - 199, 199).Select(i => i * factor)) &&
+        batch.Report.Rows[^1] is { Bytes: null } &&
+        batch.Report.Bytes == (count - 199L + count - 1) * 199 / 2 * factor,
+        "Eine Million Geschwister und 200 Ziele ergeben die erwarteten Einzelwerte und eine 64-Bit-Summe.");
+    Check(batch.Bytes < 150_000, "Der temporäre Speicherbedarf richtet sich nach der Merkliste.");
+    Console.WriteLine($"   Merkliste mit 1.000.000 Geschwistern, 1 Ziel {singleScan.Milliseconds:F1} ms, " +
+        $"200 Ziele {batch.Milliseconds:F1} ms und {batch.Bytes:N0} Byte temporär");
+
+    (BookmarkReport Report, double Milliseconds, long Bytes) Measure(TreeTarget[] requests)
+    {
+        var report = BookmarkReport.Build(root, requests, default);
+        var best = (Report: report, Milliseconds: double.MaxValue, Bytes: 0L);
+        for (int i = 0; i < 3; i++)
+        {
+            var start = System.Diagnostics.Stopwatch.GetTimestamp();
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            report = BookmarkReport.Build(root, requests, default);
+            long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+            double milliseconds = System.Diagnostics.Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            if (milliseconds < best.Milliseconds)
+                best = (report, milliseconds, allocated);
+        }
+        return best;
+    }
+}
+
 static void VerifyCancellation()
 {
     using var canceled = new CancellationTokenSource();
@@ -881,6 +1054,8 @@ static void VerifyCancellation()
     ExpectCanceled(() => Views.LocateFolder(empty, RootPath, Order.Name, false, canceled.Token), canceled.Token);
     var busy = MakeFolder(RootPath, [MakeFolder("Ziel", [], [])], files);
     ExpectCanceled(() => FileTypes.Build(empty, new(RootPath), canceled.Token), canceled.Token);
+    ExpectCanceled(() => BookmarkReport.Build(empty, [], canceled.Token), canceled.Token);
+    AbortQuery(token => BookmarkReport.Build(busy, [new(Path.Join(RootPath, "fehlt"), false)], token));
     ExpectCanceled(() => Views.LocateEntry(empty, "", false, Order.Name, true, canceled.Token), canceled.Token);
     foreach (var file in new[] { "fehlt", "finde" })
         AbortQuery(token => Views.LocateEntry(busy, Path.Join(RootPath, file), false, Order.Name, false, token, 2, "Alle"));

@@ -42,7 +42,13 @@ public partial class MainWindow
         UpdateFileHeading();
         SetRunning(!stopped && Current?.Scanning != false);
         UpdateColumns();
-        if (inspecting)
+        RefreshBookmarkButton();
+        if (bookmarking)
+        {
+            RenderBookmarks(bookmarkReport);
+            BookmarkRows.Items.Refresh();
+        }
+        else if (inspecting)
         {
             RenderSkipped(skippedReport);
             SkipRows.Items.Refresh();

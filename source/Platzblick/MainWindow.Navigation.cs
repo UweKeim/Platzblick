@@ -81,7 +81,7 @@ public partial class MainWindow
             SourceLink.ToolTip = SourceUrl;
         }
         Browser.Visibility = Visibility.Hidden;
-        TypeDetails.Visibility = Comparison.Visibility = SkipDetails.Visibility = Visibility.Collapsed;
+        TypeDetails.Visibility = Comparison.Visibility = SkipDetails.Visibility = BookmarkDetails.Visibility = Visibility.Collapsed;
         Details.Visibility = Visibility.Visible;
         PageScroll.ScrollToHome();
         (startup ? Continue : Back).Focus();
@@ -95,9 +95,9 @@ public partial class MainWindow
             return;
         }
         Details.Visibility = Visibility.Collapsed;
-        (inspecting ? SkipDetails : TypeOverview ? TypeDetails : comparison == null ? Browser : Comparison).Visibility = Visibility.Visible;
+        (bookmarking ? BookmarkDetails : inspecting ? SkipDetails : TypeOverview ? TypeDetails : comparison == null ? Browser : Comparison).Visibility = Visibility.Visible;
         if (previousFocus is not UIElement { IsVisible: true } element || !element.Focus())
-            (inspecting ? SkipBack : TypeOverview ? TypeBack : comparison == null ? Hamburger : CompareBack).Focus();
+            (bookmarking ? BookmarkBack : inspecting ? SkipBack : TypeOverview ? TypeBack : comparison == null ? Hamburger : CompareBack).Focus();
         previousFocus = null;
     }
 
@@ -206,9 +206,11 @@ public partial class MainWindow
     void RevealEntry(TreeTarget wanted, Frame frame)
     {
         var path = wanted.Path;
-        bool current = inspecting
-            ? SkipDetails.IsVisible && !installing && SkipRows.SelectedItem is SkippedRow skip && skip.Path == path
-            : CanJump && Rows.SelectedItem is Row row && row.FullPath == path && row.IsFolder == wanted.IsFolder;
+        bool current = bookmarking
+            ? BookmarkDetails.IsVisible && !installing && BookmarkRows.SelectedItem is BookmarkRow mark && mark.Target == wanted
+            : inspecting
+                ? SkipDetails.IsVisible && !installing && SkipRows.SelectedItem is SkippedRow skip && skip.Path == path
+                : CanJump && Rows.SelectedItem is Row row && row.FullPath == path && row.IsFolder == wanted.IsFolder;
         if (!current || frame.Location == null)
         {
             RequestView();
@@ -216,6 +218,7 @@ public partial class MainWindow
             if (current) Notify(T("FolderMissing", Path.GetFileName(path)), true);
             return;
         }
+        CloseBookmarks();
         ClearSkipped();
         previousList = null;
         ClearTypes();

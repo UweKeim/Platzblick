@@ -7,6 +7,7 @@
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Controls.xaml"/></ResourceDictionary.MergedDictionaries>
+            <local:BookmarkFlag x:Key="BookmarkFlagConverter"/>
             <SolidColorBrush x:Key="Danger" Color="#B42636"/>
         </ResourceDictionary>
     </Window.Resources>
@@ -57,7 +58,7 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Style="{StaticResource Glyph}" Foreground="{DynamicResource Muted}" Text="&#xE721;" Margin="1,0,9,0"/>
+                            <TextBlock x:Name="SearchIcon" Style="{StaticResource Glyph}" Foreground="{DynamicResource Muted}" Text="&#xE721;" Margin="1,0,9,0"/>
                             <Grid Grid.Column="1">
                                 <TextBlock x:Name="Hint" Text="{DynamicResource Text.SearchHint}" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"
                                            TextTrimming="CharacterEllipsis" Margin="2,0"/>
@@ -78,10 +79,21 @@
                             </Button>
                         </Grid>
                     </Border>
-                    <Button x:Name="Hamburger" Grid.Column="2" Padding="11,7" Click="OpenMenu"
-                            ToolTip="{DynamicResource Text.AppMenu}" AutomationProperties.Name="{DynamicResource Text.AppMenu}">
-                        <TextBlock Style="{StaticResource Glyph}" FontSize="19" Text="&#xE700;"/>
-                    </Button>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        <Button x:Name="BookmarkButton" Click="BookmarkClick" IsEnabled="False"
+                                ToolTip="{DynamicResource Text.BookmarkOpen}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M2,1 H15 V18 L8.5,13 L2,18 Z" Width="18" Height="20"
+                                      Stroke="{Binding Foreground, ElementName=BookmarkButton}" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+                                <TextBlock x:Name="BookmarkCount" Visibility="Collapsed" Foreground="{DynamicResource Focus}"
+                                           Margin="6,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="Hamburger" Padding="11,7" Click="OpenMenu"
+                                ToolTip="{DynamicResource Text.AppMenu}" AutomationProperties.Name="{DynamicResource Text.AppMenu}">
+                            <TextBlock Style="{StaticResource Glyph}" FontSize="19" Text="&#xE700;"/>
+                        </Button>
+                    </StackPanel>
                 </Grid>
             </Border>
             <Grid x:Name="Summary" Grid.Row="1" Margin="22,16,24,16">
@@ -343,6 +355,16 @@
                                           HorizontalAlignment="Center" VerticalAlignment="Center" StrokeLineJoin="Round"
                                           Data="M1,0 H9 L14,5 V17 H1 Z M9,0 V5 H14 M4,9 H11 M4,12 H9"/>
                                 </Grid>
+                                <Path x:Name="BookmarkFlag" DockPanel.Dock="Right" Width="12" Height="16" Margin="4,0,6,0"
+                                      Data="M1,1 H11 V15 L6,11 L1,15 Z" Fill="{DynamicResource Focus}" Stretch="Uniform"
+                                      ToolTip="{DynamicResource Text.Bookmarks}">
+                                    <Path.Visibility>
+                                        <MultiBinding Converter="{StaticResource BookmarkFlagConverter}">
+                                            <Binding/>
+                                            <Binding ElementName="BookmarkButton" Path="Tag"/>
+                                        </MultiBinding>
+                                    </Path.Visibility>
+                                </Path>
                                 <TextBlock x:Name="SkippedIndicator" DockPanel.Dock="Right" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
                                            VerticalAlignment="Center" Text="&#xE7BA;" Foreground="{DynamicResource Caution}" Margin="5,0"/>
                                 <StackPanel VerticalAlignment="Center" Margin="0,6,3,6">
@@ -675,6 +697,92 @@
                     <TextBlock x:Name="CompareRange" Margin="7,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                AutomationProperties.LiveSetting="Polite" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                 </DockPanel>
+            </Border>
+        </Grid>
+        <Grid x:Name="BookmarkDetails" Visibility="Collapsed" IsEnabled="{Binding IsEnabled, ElementName=Browser}">
+            <Grid.Resources>
+                <local:BookmarkText x:Key="BookmarkText"/>
+            </Grid.Resources>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DockPanel Margin="{Binding Margin, ElementName=Summary}">
+                <Button x:Name="BookmarkBack" Click="BookmarkBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
+                        ToolTip="{DynamicResource Text.SkipBack}" AutomationProperties.Name="{DynamicResource Text.SkipBack}">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
+                </Button>
+                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0">
+                    <TextBlock x:Name="BookmarkTotal" Foreground="{DynamicResource Focus}" FontSize="{Binding FontSize, ElementName=Bytes}"
+                               HorizontalAlignment="Right" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular"/>
+                    <TextBlock Text="{DynamicResource Text.BookmarkSize}" Foreground="{DynamicResource Muted}" FontSize="13"
+                               HorizontalAlignment="Right" ToolTip="{DynamicResource Text.BookmarkSizeHint}"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource Text.Bookmarks}" FontWeight="SemiBold" FontSize="{Binding FontSize, ElementName=Location}"/>
+                    <TextBlock x:Name="BookmarkInfo" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"
+                               AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </DockPanel>
+            <ListBox x:Name="BookmarkRows" Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}"
+                     Background="{DynamicResource Surface}" Padding="0" AutomationProperties.Name="{DynamicResource Text.Bookmarks}"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     VirtualizingPanel.ScrollUnit="Pixel" SelectionChanged="BookmarkSelectionChanged" PreviewKeyDown="BookmarkKeyDown">
+                <ListBox.Resources>
+                    <Style TargetType="ScrollBar" BasedOn="{StaticResource Scroll}"/>
+                </ListBox.Resources>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Converter={StaticResource BookmarkText}}"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="16,9,8,9" ToolTip="{Binding Converter={StaticResource BookmarkText}}">
+                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource Numeric}" FontWeight="SemiBold"
+                                       Text="{Binding Converter={StaticResource BookmarkText}, ConverterParameter=size}"/>
+                            <TextBlock x:Name="ItemIcon" Margin="0,0,12,0" Style="{StaticResource Glyph}" Text="&#xE7C3;"
+                                       Foreground="{DynamicResource Page}" FontSize="19"/>
+                            <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="{Binding Converter={StaticResource BookmarkText}, ConverterParameter=name}"
+                                           TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding Converter={StaticResource BookmarkText}, ConverterParameter=parent}"
+                                           Foreground="{DynamicResource Muted}" Margin="0,2,0,0" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="ItemState" Text="{Binding Converter={StaticResource BookmarkText}, ConverterParameter=state}"
+                                           Foreground="{DynamicResource Focus}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Target.IsFolder}" Value="True">
+                                <Setter TargetName="ItemIcon" Property="Text" Value="&#xE8B7;"/>
+                                <Setter TargetName="ItemIcon" Property="Foreground" Value="{DynamicResource Caution}"/>
+                            </DataTrigger>
+                            <Trigger SourceName="ItemState" Property="TextBlock.Text" Value="">
+                                <Setter TargetName="ItemState" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding Bytes}" Value="{x:Null}">
+                                <Setter TargetName="ItemState" Property="Foreground" Value="{DynamicResource Caution}"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Incomplete}" Value="True">
+                                <Setter TargetName="ItemState" Property="Foreground" Value="{DynamicResource Caution}"/>
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel x:Name="BookmarkEmpty" Grid.Row="1" VerticalAlignment="Center" MaxWidth="440" Margin="20,6">
+                <Path Data="M2,1 H15 V18 L8.5,13 L2,18 Z" Width="26" Height="34" Stretch="Uniform"
+                      Stroke="{DynamicResource Focus}" StrokeThickness="2" StrokeLineJoin="Round" HorizontalAlignment="Center"/>
+                <TextBlock Text="{DynamicResource Text.BookmarkEmpty}" TextAlignment="Center" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,10,0,4"/>
+                <TextBlock Text="{DynamicResource Text.BookmarkHelp}" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+            </StackPanel>
+            <Border x:Name="BookmarkActions" Grid.Row="2" Padding="8,7" BorderThickness="0,1,0,0"
+                    BorderBrush="{DynamicResource Line}" Background="{DynamicResource Bar}">
+                <WrapPanel HorizontalAlignment="Right">
+                    <Button x:Name="BookmarkRemove" Click="BookmarkRemoveClick" Margin="2,0" Padding="8,7"
+                            Content="{DynamicResource Text.BookmarkForget}" ToolTip="{DynamicResource Text.BookmarkKeep}"/>
+                    <Button x:Name="BookmarkJump" Click="BookmarkJumpClick" Margin="2,0" Padding="10,7" Background="{DynamicResource Primary}"
+                            Foreground="White" Content="{DynamicResource Text.SkipJump}" ToolTip="{DynamicResource Text.BookmarkJump}"/>
+                </WrapPanel>
             </Border>
         </Grid>
         <Grid x:Name="SkipDetails" Visibility="Collapsed" IsEnabled="{Binding IsEnabled, ElementName=Browser}">

@@ -229,8 +229,23 @@ static partial class Program
         Choose(MenuCommand(w, "CheckUpdates"));
         await Until(() => w.InstallUpdate.IsVisible && w.InstallUpdate.ToolTip.ToString()!.Contains("administrator") && w.InstallUpdate.IsEnabled, "Erhöhter Hinweis");
         Check(w.InstallUpdate.IsVisible && client.Installs == 0 && standard.Installs == 0, "Angebot ohne Installation");
-        Check(w.Rows.ActualHeight > 30, "Erhöhtes Angebot lässt Platz für die Liste");
         Snapshot(w, "AdminUpdate", 1.5);
+        var selectedLanguage = new Preferences(Scheme.Dark, 160, UiLanguage.English);
+        foreach (var language in new[] { UiLanguage.German, UiLanguage.English })
+        {
+            w.Apply(selectedLanguage with { Language = language });
+            w.Body.UpdateLayout();
+            Check(w.Search.ActualWidth > 80 && w.Rows.ActualHeight >= 45 &&
+                w.UpdateText.Text.Contains(next.ToString()) && w.UpdateText.ToolTip?.ToString() == TextExtension.T("UpdateAvailable", next),
+                $"Angebot bei 160 % · {language}, Suche {w.Search.ActualWidth:F0}, Liste {w.Rows.ActualHeight:F0}");
+            Snapshot(w, "AdminUpdate" + language, 1.5);
+            w.Search.Text = "Ziel";
+            w.Body.UpdateLayout();
+            Check(w.Rows.ActualHeight > 30 && w.Search.ActualWidth > 100 && w.Kinds.IsVisible,
+                $"Filter und Angebot bei 160 % · {language}, Liste {w.Rows.ActualHeight:F0}");
+            w.Search.Clear();
+        }
+        Check(w.Rows.ActualHeight > 30, "Erhöhtes Angebot lässt Platz für die Liste");
         standard.Install = (_, _) => Task.FromException(new IOException());
         Press(w.InstallUpdate);
         await Until(() => w.InstallUpdate.IsEnabled && w.UpdateText.Text.Contains("failed"), "Helfer nicht verfügbar");

@@ -233,4 +233,23 @@
   <data name="ReadModeHint" xml:space="preserve"><value>Disable deletion in this and all new Platzblick windows. Other open windows and File Explorer are unaffected.</value></data>
   <data name="ReadModeBlocked" xml:space="preserve"><value>Read-only mode is on. To delete files, turn it off in Settings.</value></data>
   <data name="ReadModeSaveError" xml:space="preserve"><value>Could not save your choice. It applies only to this window.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Bookmarks</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Open bookmarks (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Add to bookmarks</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Remove from list</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>Added “{0}” to bookmarks.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>Removed “{0}” from bookmarks.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>Bookmarks are full. Remove one of the {0} items first.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Total size</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>Files inside bookmarked folders count only once.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} of {1} · Partial results</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>{0} of {1} slots used</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>No bookmarks yet</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Select a file or folder and press Ctrl+M. Bookmarks stay in this window until you scan a different location.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>Show in tree (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Remove this bookmark (Del). The file or folder stays on disk.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Not found in scan</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>Some contents were skipped</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>Included in a bookmarked folder</value></data>
 </root>

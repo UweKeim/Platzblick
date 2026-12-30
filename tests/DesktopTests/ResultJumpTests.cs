@@ -10,7 +10,7 @@ using static Platzblick.TextExtension;
 
 static partial class Program
 {
-    static async Task ResultJumpDuringScan(string temp, string root, string name)
+    static async Task ResultJumpDuringScan(string temp, string root, string name, bool bookmark = false)
     {
         var profile = Path.Join(temp, "Scan.txt");
         Check(new Preferences(ReadOnly: true).Save(profile), "Lesemodus beim Start");
@@ -28,7 +28,16 @@ static partial class Program
         bool scanning = w.Current!.Scanning;
         w.Rows.SelectedItem = w.Rows.Items.Cast<Row>().Single(r => r.FullPath == full);
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        ControlEnter(w);
+        if (bookmark)
+        {
+            ModifiedKey(w, ModifierKeys.Control, Key.M);
+            ModifiedKey(w, ModifierKeys.Control | ModifierKeys.Shift, Key.M);
+            await Until(() => w.BookmarkDetails.IsVisible && w.BookmarkRows.SelectedItem is BookmarkRow row &&
+                row.Target.Path == full && row.Bytes == new FileInfo(full).Length && w.BookmarkJump.IsEnabled,
+                "Größe und Auswahl im laufenden Scan");
+            Press(w.BookmarkJump);
+        }
+        else ControlEnter(w);
         bool AtTarget() => w.Rows.Tag is "" && w.Rows.SelectedItem is Row r && r.FullPath == full;
         await Until(AtTarget, "Fundstelle im Baum");
         Console.WriteLine($"Scan beim Aufruf {scanning}, beim Ziel {w.Current!.Scanning}. Sprung bis zum UI-Leerlauf {watch.Elapsed.TotalMilliseconds:F1} ms.");

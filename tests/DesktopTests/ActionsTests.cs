@@ -57,8 +57,8 @@ static partial class Program
         var original = new byte[256];
         Check(GetKeyboardState(original), "Tastaturzustand");
         var state = (byte[])original.Clone();
-        if (modifier == ModifierKeys.Shift) state[0x10] = state[0xA0] = 128;
-        else state[0x11] = state[0xA2] = 128;
+        if (modifier.HasFlag(ModifierKeys.Shift)) state[0x10] = state[0xA0] = 128;
+        if (modifier.HasFlag(ModifierKeys.Control)) state[0x11] = state[0xA2] = 128;
         try
         {
             Check(SetKeyboardState(state) && Keyboard.Modifiers == modifier, modifier.ToString());

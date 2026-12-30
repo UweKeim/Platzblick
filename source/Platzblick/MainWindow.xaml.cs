@@ -147,6 +147,7 @@ public partial class MainWindow : Window
         stopped = false;
         noticeUntil = 0;
         after = 0;
+        if (target != path) bookmarks.Clear();
         target = path;
         Instances?.SetTarget(path);
         Current = null;
@@ -168,6 +169,7 @@ public partial class MainWindow : Window
         UpdateColumns();
         elapsed.Restart();
         var session = scan = new();
+        BookmarkButton.IsEnabled = true;
         SendRequest();
         _ = Task.Run(() => session.Run(value => session.Post(value, Dispatcher, frame =>
         {
@@ -195,6 +197,8 @@ public partial class MainWindow : Window
     void ClearRows()
     {
         ClearSkipped();
+        CloseBookmarks();
+        RefreshBookmarkButton();
         ClearComparison();
         ClearTypes();
         Compare.IsEnabled = Types.IsEnabled = Largest.IsEnabled = false;
@@ -234,6 +238,7 @@ public partial class MainWindow : Window
     {
         scan?.Dispose();
         scan = null;
+        BookmarkButton.IsEnabled = false;
         jump = reveal = null;
         folderRefresh = null;
         updating = null;
@@ -313,9 +318,10 @@ public partial class MainWindow : Window
     void SendRequest()
     {
         pending = false;
-        if (inspecting || jump != null)
+        if (inspecting || jump != null || bookmarking)
             scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, ShowSkipped: inspecting,
-                Locate: jump, GroupBelow: preferences.GroupBelow, GroupName: groupName));
+                Locate: jump, GroupBelow: preferences.GroupBelow, GroupName: groupName,
+                Bookmarks: bookmarking && jump == null ? [.. bookmarks] : null));
         else if (TypeOverview)
             scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, Types: typeRequest));
         else if (comparison != null)
@@ -357,6 +363,11 @@ public partial class MainWindow : Window
         if (jump is { } wanted)
         {
             RevealEntry(wanted, frame);
+            return;
+        }
+        if (bookmarking)
+        {
+            RenderBookmarks(frame.Bookmarks);
             return;
         }
         if (inspecting)
@@ -733,6 +744,9 @@ public partial class MainWindow : Window
         }
         AddItem(menu, T("Go"), () => OpenInExplorer(row));
         AddItem(menu, T("Copy"), () => CopyPath(row));
+        bool marked = bookmarks.Contains(new(row.FullPath, row.IsFolder));
+        AddItem(menu, T(marked ? "BookmarkForget" : "BookmarkAdd"), () => SetBookmark(row, !marked),
+            shortcut: T("BookmarkKey")).IsEnabled = CanBookmark;
         menu.Items.Add(new Separator());
         AddRemoval("RecycleMenu", "DeleteKey", false);
         AddRemoval("PermanentMenu", "PermanentKey", true);
@@ -779,8 +793,15 @@ public partial class MainWindow : Window
     void RowKey(object sender, KeyEventArgs e)
     {
         if (Rows.SelectedItem is not Row row) return;
+        if (e.Key == Key.M && Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            if (!e.IsRepeat && row.Page == null && !row.IsGroup)
+                SetBookmark(row, !bookmarks.Contains(new(row.FullPath, row.IsFolder)));
+            e.Handled = true;
+            return;
+        }
         // Beim Gedrückthalten darf nach dem Ansichtswechsel kein Explorer-Fenster aufgehen.
-        if (e.Key == Key.Enter && Keyboard.Modifiers == ModifierKeys.Control)
+        if (e.Key == Key.Enter && (e.IsRepeat || Keyboard.Modifiers == ModifierKeys.Control))
         {
             if (!e.IsRepeat) JumpToResult(row);
             e.Handled = true;
@@ -858,6 +879,12 @@ public partial class MainWindow : Window
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.OemMinus or Key.Subtract) SetZoom(preferences.Zoom - 10);
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.D0 or Key.NumPad0) SetZoom(100);
         else if (Details.IsVisible) return;
+        else if (bookmarking && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
+            BookmarkBackClick(this, e);
+        else if (e.Key == Key.M && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift))
+        {
+            if (!e.IsRepeat) BookmarkClick(this, e);
+        }
         else if (inspecting && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
             SkipBackClick(this, e);
         else if (inspecting && e.Key == Key.F5 && Keyboard.Modifiers == ModifierKeys.Shift)
@@ -872,7 +899,7 @@ public partial class MainWindow : Window
         }
         else if (e.Key == Key.F5) Start(target);
         else if (e.Key == Key.O && Keyboard.Modifiers == ModifierKeys.Control) Browse(this, e);
-        else if (inspecting) return;
+        else if (inspecting || bookmarking) return;
         else if (TypeOverview && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
             TypeBackClick(this, e);
         else if (TypeOverview) return;
@@ -975,7 +1002,7 @@ public partial class MainWindow : Window
             selectingPage = false;
             selection = null;
         }
-        if (scan != null && (regroup || relabel) && !inspecting && !TypeOverview && comparison == null &&
+        if (scan != null && (regroup || relabel) && !bookmarking && !inspecting && !TypeOverview && comparison == null &&
             fileFilter == null && !ShowKinds) RequestView();
         Scale.ScaleX = Scale.ScaleY = p.Zoom / 100.0;
         Zoom.Content = (p.Zoom / 100.0).ToString("P0", Display.Culture);
@@ -1054,7 +1081,12 @@ public partial class MainWindow : Window
         Kinds.Visibility = ShowKinds ? Visibility.Visible : Visibility.Collapsed;
         KindLabel.Text = T(searchKind.ToString());
         AutomationProperties.SetName(Kinds, KindLabel.Text + " · " + T("KindHint"));
-        bool split = !compact && width < 670 || ShowKinds && width < 500;
+        bool split = !compact && width < 720 || ShowKinds && width < 550;
+        bool tight = icons && width < 470;
+        SearchIcon.Visibility = tight && !split ? Visibility.Collapsed : Visibility.Visible;
+        Drives.Padding = Choose.Padding = Hamburger.Padding = tight ? new Thickness(5, 5, 5, 5) : new Thickness(11, 7, 11, 7);
+        Restart.Padding = BookmarkButton.Padding = tight ? new Thickness(4) : new Thickness(10, 7, 10, 7);
+        if (updateMessage == "UpdateAvailable") RenderUpdate();
         DriveLabel.Visibility = FolderLabel.Visibility = icons ? Visibility.Collapsed : Visibility.Visible;
         Toolbar.Padding = compact ? new Thickness(8, 4, 8, 4) : new Thickness(14, 11, 14, 11);
         Summary.Margin = compact ? new Thickness(15, 3, 14, 3) : new Thickness(22, 16, 24, 16);
@@ -1065,7 +1097,7 @@ public partial class MainWindow : Window
         Grid.SetColumn(SearchFrame, split ? 0 : 1);
         Grid.SetColumnSpan(SearchFrame, split ? 3 : 1);
         Grid.SetRow(SearchFrame, split ? 1 : 0);
-        SearchFrame.Margin = split ? new Thickness(0, 7, 0, 0) : icons ? new Thickness(3, 0, 3, 0) : new Thickness(10, 0, 12, 0);
+        SearchFrame.Margin = split ? new Thickness(0, compact ? 3 : 7, 0, 0) : icons ? new Thickness(3, 0, 3, 0) : new Thickness(10, 0, 12, 0);
         ArrangeColumns();
         Free.Visibility = width < 670 ? Visibility.Collapsed : Visibility.Visible;
         Duration.Visibility = width < 550 ? Visibility.Collapsed : Visibility.Visible;

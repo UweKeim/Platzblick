@@ -32,6 +32,9 @@ static partial class Program
                     await LiveTree(temp);
                     await FrameQueue(temp);
                     await LocateInWorker(temp);
+                    await BookmarkTests(temp);
+                    await BookmarkLimit(temp);
+                    await BookmarkScreenshots(temp);
                     await ResultJumpTests(temp);
                     await ResultJumpScreenshots(temp);
                     await MenuGroups(temp);
@@ -73,8 +76,13 @@ static partial class Program
                 else if (args is ["--changes"]) await ComparisonTests(temp);
                 else if (args is ["--kinds"]) await SearchKinds(temp);
                 else if (args is ["--windows"]) await InstanceTests(temp);
+                else if (args is ["--bookmark-during", var bRoot, var bName]) await ResultJumpDuringScan(temp, bRoot, bName, true);
                 else if (args is ["--jump-during", var scanRoot, var scanName]) await ResultJumpDuringScan(temp, scanRoot, scanName);
                 else if (args is ["--jump-shots"]) await ResultJumpScreenshots(temp);
+                else if (args is ["--bookmark-limit"]) await BookmarkLimit(temp);
+                else if (args is ["--bookmark-shots"]) await BookmarkScreenshots(temp);
+                else if (args is ["--bookmarks"]) await BookmarkTests(temp);
+                else if (args is ["--layout"]) await Components(temp);
                 else if (args is ["--jump"]) await ResultJumpTests(temp);
                 else if (args is ["--locate"]) await LocateInWorker(temp);
                 else if (args is ["--queue"]) await FrameQueue(temp);
