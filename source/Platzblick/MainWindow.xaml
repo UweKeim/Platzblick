@@ -100,7 +100,7 @@
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <Button x:Name="Up" Grid.RowSpan="2" Click="ParentClick" ToolTip="{DynamicResource Text.Up}" AutomationProperties.Name="{DynamicResource Text.Up}"
                         VerticalAlignment="Center" Margin="-9,0,5,0" Padding="8,10">
@@ -132,7 +132,16 @@
                         <TextBlock x:Name="TypesLabel" Text="{DynamicResource Text.Types}" FontWeight="SemiBold" Margin="8,0,0,0"/>
                     </StackPanel>
                 </Button>
-                <Button x:Name="Compare" Grid.Column="4" VerticalAlignment="Center" Click="CompareClick" IsEnabled="False"
+                <Button x:Name="Map" Grid.Column="4" VerticalAlignment="Center" Click="MapClick" IsEnabled="False"
+                        Margin="0,0,6,0" Padding="9,7" Foreground="{DynamicResource Focus}" BorderBrush="{DynamicResource Line}"
+                        ToolTip="{DynamicResource Text.MapHint}" AutomationProperties.Name="{DynamicResource Text.Map}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Width="16" Height="16" Stroke="{DynamicResource Focus}" StrokeThickness="1.4" StrokeLineJoin="Round"
+                              Data="M1,1 H15 V15 H1 Z M8,1 V15 M8,7 H15 M12,7 V15"/>
+                        <TextBlock x:Name="MapLabel" Text="{DynamicResource Text.Map}" FontWeight="SemiBold" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="Compare" Grid.Column="5" VerticalAlignment="Center" Click="CompareClick" IsEnabled="False"
                         Margin="0,0,12,0" Padding="9,7" Foreground="{DynamicResource Focus}" BorderBrush="{DynamicResource Line}"
                         ToolTip="{DynamicResource Text.CompareHint}" ToolTipService.ShowOnDisabled="True" AutomationProperties.Name="{DynamicResource Text.Compare}">
                     <StackPanel Orientation="Horizontal">
@@ -141,7 +150,7 @@
                         <TextBlock x:Name="CompareLabel" Text="{DynamicResource Text.Compare}" FontWeight="SemiBold" Margin="8,0,0,0"/>
                     </StackPanel>
                 </Button>
-                <StackPanel x:Name="SummarySize" Grid.Column="5" VerticalAlignment="Center" ToolTip="{DynamicResource Text.Details}">
+                <StackPanel x:Name="SummarySize" Grid.Column="6" VerticalAlignment="Center" ToolTip="{DynamicResource Text.Details}">
                     <TextBlock x:Name="Bytes" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Right" Foreground="{DynamicResource Focus}"/>
                     <TextBlock x:Name="SizeLabel" Text="{DynamicResource Text.Total}" Foreground="{DynamicResource Muted}" HorizontalAlignment="Right" Margin="0,2,0,0"/>
                 </StackPanel>
@@ -471,6 +480,90 @@
                         </WrapPanel>
                     </Grid>
                 </Border>
+            </Border>
+        </Grid>
+        <Grid x:Name="MapDetails" Visibility="Collapsed" IsEnabled="{Binding IsEnabled, ElementName=Browser}">
+            <Grid.Resources>
+                <local:MapText x:Key="MapText"/>
+            </Grid.Resources>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DockPanel Margin="{Binding Margin, ElementName=Summary}">
+                <Button x:Name="MapBack" Click="MapBackClick" Padding="8,10" Margin="-9,0,4,0" VerticalAlignment="Center"
+                        ToolTip="{DynamicResource Text.BackToList}" AutomationProperties.Name="{DynamicResource Text.BackToList}">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
+                </Button>
+                <Button x:Name="MapUp" Click="MapUpClick" Padding="7,10" Margin="0,0,5,0" VerticalAlignment="Center"
+                        ToolTip="{DynamicResource Text.Up}" AutomationProperties.Name="{DynamicResource Text.Up}">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE74A;"/>
+                </Button>
+                <TextBlock DockPanel.Dock="Right" x:Name="MapTotal" Foreground="{DynamicResource Focus}" FontSize="{Binding FontSize, ElementName=Bytes}"
+                           ToolTip="{DynamicResource Text.Details}" VerticalAlignment="Center" Margin="8,0,0,0" FontWeight="SemiBold"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="MapTitle" Text="{DynamicResource Text.Map}" FontWeight="SemiBold" FontSize="{Binding FontSize, ElementName=Location}"/>
+                    <TextBlock x:Name="MapPath" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"
+                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                </StackPanel>
+            </DockPanel>
+            <TextBlock x:Name="MapMessage" Grid.Row="1" Foreground="{DynamicResource Caution}" Margin="16,0,16,6"
+                       TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" AutomationProperties.LiveSetting="Polite"/>
+            <Grid Grid.Row="2" Margin="12,0,12,10">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Canvas x:Name="MapChart" ClipToBounds="True" SizeChanged="MapChartSizeChanged"/>
+                <ListBox x:Name="MapRows" Grid.Column="1" Margin="12,0,0,0" BorderThickness="0" Padding="0" Background="{DynamicResource Surface}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         AutomationProperties.Name="{DynamicResource Text.List}" SelectionChanged="MapSelectionChanged"
+                         PreviewKeyDown="MapKeyDown" MouseDoubleClick="MapDoubleClick">
+                    <ListBox.Resources>
+                        <Style TargetType="ScrollBar" BasedOn="{StaticResource Scroll}"/>
+                    </ListBox.Resources>
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding Converter={StaticResource MapText}, ConverterParameter=tip}"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel Margin="10,8,7,8" ToolTip="{Binding Converter={StaticResource MapText}, ConverterParameter=tip}">
+                                <Ellipse Width="10" Height="10" Fill="{Binding Converter={StaticResource MapText}, ConverterParameter=color}" Margin="0,0,10,0"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Converter={StaticResource MapText}, ConverterParameter=share}"
+                                           VerticalAlignment="Center" Margin="6,0,0,0" Typography.NumeralAlignment="Tabular" FontWeight="SemiBold"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Converter={StaticResource MapText}, ConverterParameter=name}" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Converter={StaticResource MapText}, ConverterParameter=details}" Foreground="{DynamicResource Muted}"
+                                               FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock x:Name="MapEmpty" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextWrapping="Wrap" Foreground="{DynamicResource Muted}" TextAlignment="Center" IsHitTestVisible="False"/>
+            </Grid>
+            <Border Grid.Row="3" Padding="12,6" Background="{DynamicResource Bar}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" x:Name="MapJump" Click="MapJumpClick" BorderBrush="{DynamicResource Line}"
+                            ToolTip="{DynamicResource Text.MapJumpHint}" AutomationProperties.Name="{DynamicResource Text.SkipJump}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Width="16" Height="16" VerticalAlignment="Center" Stroke="{DynamicResource Ink}" StrokeThickness="1.4"
+                                  StrokeLineJoin="Round" Data="M1,1 H6 V6 H1 Z M3.5,6 V13 H9 M9,10 H15 V16 H9 Z"/>
+                            <TextBlock x:Name="MapJumpLabel" Text="{DynamicResource Text.SkipJump}" Margin="7,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button DockPanel.Dock="Right" x:Name="MapOpen" Click="MapOpenClick" Margin="0,0,6,0"
+                            Background="{DynamicResource Primary}" Foreground="{DynamicResource OnPrimary}"
+                            ToolTip="{DynamicResource Text.MapOpen}" AutomationProperties.Name="{DynamicResource Text.MapOpen}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE838;"/>
+                            <TextBlock x:Name="MapOpenLabel" Text="{DynamicResource Text.MapOpen}" Margin="7,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="MapSwitch" Padding="8,6" Margin="0,0,6,0" Click="MapSwitchClick" BorderBrush="{DynamicResource Line}"/>
+                    <TextBlock x:Name="MapSelection" VerticalAlignment="Center" Margin="4,0,10,0" TextTrimming="CharacterEllipsis"
+                               AutomationProperties.LiveSetting="Polite"/>
+                </DockPanel>
             </Border>
         </Grid>
         <Grid x:Name="TypeDetails" Visibility="Collapsed" IsEnabled="{Binding IsEnabled, ElementName=Browser}">

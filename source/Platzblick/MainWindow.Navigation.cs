@@ -81,7 +81,7 @@ public partial class MainWindow
             SourceLink.ToolTip = SourceUrl;
         }
         Browser.Visibility = Visibility.Hidden;
-        TypeDetails.Visibility = Comparison.Visibility = SkipDetails.Visibility = BookmarkDetails.Visibility = Visibility.Collapsed;
+        MapDetails.Visibility = TypeDetails.Visibility = Comparison.Visibility = SkipDetails.Visibility = BookmarkDetails.Visibility = Visibility.Collapsed;
         Details.Visibility = Visibility.Visible;
         PageScroll.ScrollToHome();
         (startup ? Continue : Back).Focus();
@@ -95,9 +95,9 @@ public partial class MainWindow
             return;
         }
         Details.Visibility = Visibility.Collapsed;
-        (bookmarking ? BookmarkDetails : inspecting ? SkipDetails : TypeOverview ? TypeDetails : comparison == null ? Browser : Comparison).Visibility = Visibility.Visible;
+        (mapScope != null ? MapDetails : bookmarking ? BookmarkDetails : inspecting ? SkipDetails : TypeOverview ? TypeDetails : comparison == null ? Browser : Comparison).Visibility = Visibility.Visible;
         if (previousFocus is not UIElement { IsVisible: true } element || !element.Focus())
-            (bookmarking ? BookmarkBack : inspecting ? SkipBack : TypeOverview ? TypeBack : comparison == null ? Hamburger : CompareBack).Focus();
+            (mapScope != null ? MapBack : bookmarking ? BookmarkBack : inspecting ? SkipBack : TypeOverview ? TypeBack : comparison == null ? Hamburger : CompareBack).Focus();
         previousFocus = null;
     }
 
@@ -206,7 +206,9 @@ public partial class MainWindow
     void RevealEntry(TreeTarget wanted, Frame frame)
     {
         var path = wanted.Path;
-        bool current = bookmarking
+        bool current = mapScope != null
+            ? MapDetails.IsVisible && !installing && SelectedMapTarget == wanted
+            : bookmarking
             ? BookmarkDetails.IsVisible && !installing && BookmarkRows.SelectedItem is BookmarkRow mark && mark.Target == wanted
             : inspecting
                 ? SkipDetails.IsVisible && !installing && SkipRows.SelectedItem is SkippedRow skip && skip.Path == path
@@ -218,6 +220,7 @@ public partial class MainWindow
             if (current) Notify(T("FolderMissing", Path.GetFileName(path)), true);
             return;
         }
+        ClearMap();
         CloseBookmarks();
         ClearSkipped();
         previousList = null;

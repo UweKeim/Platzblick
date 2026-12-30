@@ -12,9 +12,9 @@ namespace Platzblick;
 internal record Request(long Revision, string Path, string[] Expanded, string Search, Order Sort, bool Descending, bool Stop,
     Dictionary<string, int>? Pages = null, FileFilter? Filter = null, SearchKind Kind = SearchKind.All,
     CompareRequest? Compare = null, RefreshRequest? Refresh = null, bool ShowSkipped = false, TreeTarget? Locate = null,
-    long GroupBelow = 0, string GroupName = "", TypeRequest? Types = null, TreeTarget[]? Bookmarks = null);
+    long GroupBelow = 0, string GroupName = "", TypeRequest? Types = null, TreeTarget[]? Bookmarks = null, string? MapScope = null);
 internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes, ComparePage? Comparison = null,
-    SkippedReport? Skipped = null, Dictionary<string, int>? Location = null, TypePage? Types = null, BookmarkReport? Bookmarks = null);
+    SkippedReport? Skipped = null, Dictionary<string, int>? Location = null, TypePage? Types = null, BookmarkReport? Bookmarks = null, SpaceMap? Map = null);
 
 // Der vollständige Baum bleibt im Scanprozess. Über die
 // lokalen Standardstreams gehen nur Ansichtsanforderungen und die angezeigten Zeilen.
@@ -191,7 +191,8 @@ internal sealed class ScanSession : IDisposable
                     SkippedReport? report = null;
                     Dictionary<string, int>? location = null;
                     BookmarkReport? bookmarks = null;
-                    if (command.ShowSkipped || command.Locate != null || command.Bookmarks != null)
+                    SpaceMap? map = null;
+                    if (command.ShowSkipped || command.Locate != null || command.Bookmarks != null || command.MapScope != null)
                     {
                         comparison = null;
                         if (command.ShowSkipped) report = SkippedReport.Build(snapshot.Root, token);
@@ -200,6 +201,8 @@ internal sealed class ScanSession : IDisposable
                                 command.Descending, token, command.GroupBelow, command.GroupName);
                         else if (command.Bookmarks is { } targets)
                             bookmarks = BookmarkReport.Build(snapshot.Root, targets, token);
+                        else if (command.MapScope is { } scope)
+                            map = SpaceMap.Build(snapshot.Root, scope, token);
                         table = new([], 0);
                     }
                     else if (command.Types is { } typeRequest)
@@ -223,10 +226,10 @@ internal sealed class ScanSession : IDisposable
                     }
                     var state = snapshot with { Root = snapshot.Root with { Files = [], Folders = [] } };
                     process.Refresh();
-                    var line = JsonSerializer.Serialize(new Frame(command.Revision, state, table, process.PeakWorkingSet64, page, report, location, types, bookmarks));
+                    var line = JsonSerializer.Serialize(new Frame(command.Revision, state, table, process.PeakWorkingSet64, page, report, location, types, bookmarks, map));
                     if (!token.IsCancellationRequested) output.WriteLine(line);
                     // Häufige Änderungen dürfen keine ununterbrochene Suche oder Auswertung auslösen.
-                    if (command.Search.Length > 0 || command.Filter != null || command.Types != null || command.Bookmarks != null) token.WaitHandle.WaitOne(450);
+                    if (command.Search.Length > 0 || command.Filter != null || command.Types != null || command.Bookmarks != null || command.MapScope != null) token.WaitHandle.WaitOne(450);
                 }
                 catch (OperationCanceledException) when (token.IsCancellationRequested) { }
                 catch (IOException) { return; }

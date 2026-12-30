@@ -198,10 +198,11 @@ public partial class MainWindow : Window
     {
         ClearSkipped();
         CloseBookmarks();
+        ClearMap();
         RefreshBookmarkButton();
         ClearComparison();
         ClearTypes();
-        Compare.IsEnabled = Types.IsEnabled = Largest.IsEnabled = false;
+        Compare.IsEnabled = Map.IsEnabled = Types.IsEnabled = Largest.IsEnabled = false;
         searchKind = SearchKind.All;
         previousList = null;
         if (fileFilter != null) SetFileMode(null);
@@ -322,6 +323,8 @@ public partial class MainWindow : Window
             scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, ShowSkipped: inspecting,
                 Locate: jump, GroupBelow: preferences.GroupBelow, GroupName: groupName,
                 Bookmarks: bookmarking && jump == null ? [.. bookmarks] : null));
+        else if (mapScope != null)
+            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, MapScope: mapScope));
         else if (TypeOverview)
             scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, Types: typeRequest));
         else if (comparison != null)
@@ -345,7 +348,7 @@ public partial class MainWindow : Window
         if ((loading ? "\uE71A" : "\uE72C") != RestartIcon.Text) SetRunning(loading);
         Location.Text = snapshot.Root.Name;
         Largest.IsEnabled = scan != null && snapshot.Error == null;
-        Types.IsEnabled = Largest.IsEnabled && !installing;
+        Map.IsEnabled = Types.IsEnabled = Largest.IsEnabled && !installing;
         if (folderRefresh is { } active)
         {
             if (!snapshot.Watching || snapshot.Error != null)
@@ -363,6 +366,11 @@ public partial class MainWindow : Window
         if (jump is { } wanted)
         {
             RevealEntry(wanted, frame);
+            return;
+        }
+        if (mapScope != null)
+        {
+            RenderMap(frame.Map);
             return;
         }
         if (bookmarking)
@@ -431,7 +439,7 @@ public partial class MainWindow : Window
         refreshing = false;
         MeasureFirstRow();
         CheckSelection();
-        if (restore?.Selected != null && (Largest.IsKeyboardFocused || Types.IsKeyboardFocused || Compare.IsKeyboardFocused)) Rows.Focus();
+        if (restore?.Selected != null && (Largest.IsKeyboardFocused || Types.IsKeyboardFocused || Map.IsKeyboardFocused || Compare.IsKeyboardFocused)) Rows.Focus();
         // Ein verzögertes Zurückscrollen zur alten Liste würde den Sprung wieder verdecken.
         if (destination == null && scroll != null && (replace || Math.Abs(scroll.VerticalOffset - offset) > .01))
             scroll.ScrollToVerticalOffset(offset);
@@ -734,6 +742,7 @@ public partial class MainWindow : Window
         {
             AddItem(menu, T("Largest"), () => ShowLargest(row.FullPath)).IsEnabled = !installing;
             AddItem(menu, T("Types"), () => ShowTypes(row.FullPath)).IsEnabled = !installing;
+            AddItem(menu, T("Map"), () => ShowMap(row.FullPath)).IsEnabled = !installing;
             AddItem(menu, T("Compare"), () => ShowComparison(row.FullPath)).IsEnabled = LiveReady && !installing;
             menu.Items.Add(new Separator());
             var refresh = AddItem(menu, T("RefreshFolder"), () => RefreshFolder(row), shortcut: T("RefreshFolderKey"));
@@ -899,7 +908,11 @@ public partial class MainWindow : Window
         }
         else if (e.Key == Key.F5) Start(target);
         else if (e.Key == Key.O && Keyboard.Modifiers == ModifierKeys.Control) Browse(this, e);
-        else if (inspecting || bookmarking) return;
+        else if (mapScope != null && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
+            MapBackClick(this, e);
+        else if (mapScope != null && (e.Key == Key.Back || e.SystemKey == Key.Up && Keyboard.Modifiers == ModifierKeys.Alt))
+            MapUpClick(this, e);
+        else if (inspecting || bookmarking || mapScope != null) return;
         else if (TypeOverview && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
             TypeBackClick(this, e);
         else if (TypeOverview) return;
@@ -1002,7 +1015,7 @@ public partial class MainWindow : Window
             selectingPage = false;
             selection = null;
         }
-        if (scan != null && (regroup || relabel) && !bookmarking && !inspecting && !TypeOverview && comparison == null &&
+        if (scan != null && (regroup || relabel) && mapScope == null && !bookmarking && !inspecting && !TypeOverview && comparison == null &&
             fileFilter == null && !ShowKinds) RequestView();
         Scale.ScaleX = Scale.ScaleY = p.Zoom / 100.0;
         Zoom.Content = (p.Zoom / 100.0).ToString("P0", Display.Culture);
@@ -1055,19 +1068,21 @@ public partial class MainWindow : Window
         if (Body == null) return;
         double width = ActualWidth / Scale.ScaleX;
         bool compact = ActualHeight / Scale.ScaleY < 430;
-        bool icons = compact && width < 670;
+        bool narrow = width < 550;
+        bool icons = narrow || compact && width < 670;
         Hint.Text = T(width < 445 && compact ? "SearchShort" : fileFilter == null ? "SearchHint" : "FileHint");
-        LargestLabel.Visibility = TypesLabel.Visibility = CompareLabel.Visibility = width < 920 ? Visibility.Collapsed : Visibility.Visible;
-        bool narrow = width < 500;
+        LargestLabel.Visibility = TypesLabel.Visibility = MapLabel.Visibility = CompareLabel.Visibility = width < 1050 ? Visibility.Collapsed : Visibility.Visible;
         Grid.SetRow(Largest, narrow ? 1 : 0);
         Grid.SetRow(Types, narrow ? 1 : 0);
+        Grid.SetRow(Map, narrow ? 1 : 0);
         Grid.SetRow(Compare, narrow ? 1 : 0);
-        Grid.SetColumn(SummarySize, narrow ? 2 : 5);
-        Grid.SetColumnSpan(SummarySize, narrow ? 3 : 1);
+        Grid.SetColumn(SummarySize, narrow ? 2 : 6);
+        Grid.SetColumnSpan(SummarySize, narrow ? 4 : 1);
         SizeLabel.Visibility = narrow ? Visibility.Collapsed : Visibility.Visible;
         Compare.Margin = narrow ? new Thickness(0) : new Thickness(0, 0, 12, 0);
-        Largest.Padding = Types.Padding = Compare.Padding = narrow ? new Thickness(7, 4, 7, 4) : new Thickness(9, 7, 9, 7);
+        Largest.Padding = Types.Padding = Map.Padding = Compare.Padding = narrow ? new Thickness(5, 4, 5, 4) : new Thickness(9, 7, 9, 7);
         FitTypes(width);
+        if (mapScope != null) FitMap();
         bool stacked = width < 580;
         Resources["SkipReasonWidth"] = stacked ? 0d : 245d;
         Resources["SkipStacked"] = stacked ? Visibility.Visible : Visibility.Collapsed;
@@ -1089,7 +1104,7 @@ public partial class MainWindow : Window
         if (updateMessage == "UpdateAvailable") RenderUpdate();
         DriveLabel.Visibility = FolderLabel.Visibility = icons ? Visibility.Collapsed : Visibility.Visible;
         Toolbar.Padding = compact ? new Thickness(8, 4, 8, 4) : new Thickness(14, 11, 14, 11);
-        Summary.Margin = compact ? new Thickness(15, 3, 14, 3) : new Thickness(22, 16, 24, 16);
+        Summary.Margin = compact || narrow ? new Thickness(15, 3, 14, 3) : new Thickness(22, 16, 24, 16);
         ActionCard.Padding = compact ? new Thickness(14) : new Thickness(24);
         Location.FontSize = Bytes.FontSize = compact ? 17 : 24;
         PageContent.Margin = compact ? new Thickness(16, 8, 16, 8) : new Thickness(24, 22, 24, 22);

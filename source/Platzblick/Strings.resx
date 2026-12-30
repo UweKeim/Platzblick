@@ -252,4 +252,14 @@
   <data name="BookmarkMissing" xml:space="preserve"><value>Im Scan nicht gefunden</value></data>
   <data name="BookmarkIncomplete" xml:space="preserve"><value>Inhalt teilweise übersprungen</value></data>
   <data name="BookmarkIncluded" xml:space="preserve"><value>In gemerktem Ordner enthalten</value></data>
+  <data name="Map" xml:space="preserve"><value>Platzverteilung</value></data>
+  <data name="MapHint" xml:space="preserve"><value>Größen der Ordner und Dateien als Flächen vergleichen</value></data>
+  <data name="MapOther" xml:space="preserve"><value>Weitere Einträge ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>Die übrigen Einträge mit mehr als 0 Byte sind hier zusammengefasst.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>Keine Einträge größer als 0 Byte</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>Ordner öffnen</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>Im Baum anzeigen (Strg+Eingabe)</value></data>
+  <data name="MapList" xml:space="preserve"><value>Liste</value></data>
+  <data name="MapChart" xml:space="preserve"><value>Flächen</value></data>
+  <data name="MapFile" xml:space="preserve"><value>Datei</value></data>
 </root>

@@ -1,5 +1,45 @@
 [
   {
+    "version": "0.20.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Platzverteilung auf einen Blick",
+      "en": "See what takes up space at a glance"
+    },
+    "summary": {
+      "de": "In der Platzverteilung sehen Sie die größten Ordner und Dateien als farbige Flächen. Je größer die Fläche, desto größer der Anteil am gewählten Ordner.",
+      "en": "The space map shows the largest folders and files as colored tiles. Larger tiles represent a greater share of the selected folder."
+    },
+    "changes": [
+      {
+        "id": "map-open",
+        "category": "view",
+        "de": "Öffnen Sie die Platzverteilung oben in der Übersicht oder per Rechtsklick auf einen Ordner. Dafür ist kein neuer Scan nötig.",
+        "en": "Open the space map from the overview or right-click a folder. It uses the current scan."
+      },
+      {
+        "id": "map-size",
+        "category": "view",
+        "de": "Die zwölf größten Einträge bekommen eigene Flächen. Weitere Einträge fasst Platzblick zusammen. Einträge mit 0 Byte bleiben im Baum sichtbar.",
+        "en": "The twelve largest items have their own tiles. Platzblick groups the remaining items together. Items with zero bytes are still available in the tree."
+      },
+      {
+        "id": "map-jump",
+        "category": "view",
+        "de": "Wählen Sie eine Fläche oder einen Listeneintrag aus. Mit der Eingabetaste öffnen Sie einen Unterordner, mit Strg+Eingabe springen Sie direkt zur passenden Stelle im Baum.",
+        "en": "Select a tile or a list item. Press Enter to open a subfolder or Ctrl+Enter to jump to the item in the tree."
+      },
+      {
+        "id": "menu-narrow",
+        "category": "view",
+        "de": "Auch in schmalen Fenstern bleiben das Hauptmenü und die Dateizahl bei großer Schrift sichtbar. Für Laufwerke und Ordner zeigt Platzblick dort nur die Symbole.",
+        "en": "The main menu and file count stay visible in narrow windows even with large text. The drive and folder buttons use icons only when space is limited."
+      }
+    ],
+    "reviewed": "6657626e2aeff14ebee4c36d7c07a93eb91f89bf87e76af2b782f1a980e66b0d"
+  },
+  {
     "version": "0.19.0",
     "date": "2026-12-30",
     "status": "release",

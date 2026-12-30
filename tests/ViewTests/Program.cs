@@ -11,6 +11,9 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Globale Suche nach Namen, Ordnern und Anteilen", VerifySearch),
     ("Datei- und Ordnertreffer vor der Ergebnisbegrenzung filtern", VerifySearchKind),
     ("Größte Dateien je Zweig, Mindestgröße, Dateiendung und Name", VerifyFileFilter),
+    ("Platzverteilung mit Größen, Ebenen, Rest und Gleichständen", VerifySpaceMap),
+    ("Proportionale Platzverteilung mit schmalen und extremen Flächen", VerifySpaceMapGeometry),
+    ("Platzverteilung mit einer Million Geschwistern und begrenztem Speicher", VerifyLargeSpaceMap),
     ("Dateitypen im Zweig, Unicode und exakte Einzeldateien", VerifyFileTypes),
     ("Dateitypen mit Seiten, Sortierrichtungen und Gleichständen", VerifyTypePages),
     ("Dateitypen mit Speichergrenzen, Restsumme und einer Million Dateien", VerifyTypeLimits),
@@ -245,6 +248,163 @@ static void VerifyFileFilter()
         Check(result.Rows.Single().FullPath == Path.Join(path, branch.Name, "Paket.tar.gz"),
             "Laufwerks- und Freigabewurzeln behalten ihre Pfadtrenner.");
     }
+}
+
+static void VerifySpaceMap()
+{
+    var zero = MakeFolder("leer", [], [new("leer.bin", 0)], 2);
+    var nested = MakeFolder("Innen", [], [new("unten.bin", 17)], 1);
+    var branch = MakeFolder("Daten", [nested, zero], [new("direkt.bin", 91), new("leer.bin", 0)], 3);
+    var root = MakeFolder(RootPath, [branch, zero], [new("außen.bin", 47)], 6);
+    var scope = Path.Join(RootPath, branch.Name);
+    var empty = SpaceMap.Build(MakeFolder(RootPath, [], []), RootPath, default);
+    Check(empty is { Bytes: 0, Items.Length: 0, Skipped: 0, Missing: false } && empty.Layout(50, 50).Length == 0,
+        "Der leere Stamm liefert eine leere Karte.");
+    Check(SpaceMap.Build(root, Path.Join(scope, zero.Name), default) is
+        { Bytes: 0, Items.Length: 0, Skipped: 2, Missing: false }, "Nullbyte-Einträge belegen keinen Platz.");
+    Check(SpaceMap.Build(root, scope, default) is { Bytes: 108, Skipped: 3, Missing: false, Items:
+        [{ Name: "direkt.bin", Bytes: 91, IsFolder: false, Count: 1 }, { Name: "Innen", Bytes: 17, IsFolder: true, Count: 1 }] },
+        "Nur unmittelbare Kinder erscheinen mit ihrer Größe. Auslassungen werden übernommen.");
+    var single = SpaceMap.Build(root, Path.Join(scope, nested.Name), default);
+    Check(single is { Bytes: 17, Skipped: 1, Items: [{ Name: "unten.bin", IsOther: false }] } &&
+        single.Layout(800, 230) is [{ X: 0, Y: 0, Width: 800, Height: 230 }], "Eine Datei belegt die ganze Fläche.");
+    Check(SpaceMap.Build(root, RootPath, default) is { Bytes: 155, Skipped: 6, Items:
+        [{ Name: "Daten", Bytes: 108, IsFolder: true }, { Name: "außen.bin", Bytes: 47, IsFolder: false }] },
+        "Der Stamm zählt direkte Ordner und Dateien ohne doppelte Untereinträge.");
+
+    var changed = MakeFolder(RootPath, [branch with { Name = "Daten neu" }], [new("außen.bin", 21)]);
+    Parallel.Invoke(() => Check(SpaceMap.Build(root, scope, default).Bytes == 108, "Der alte Snapshot bleibt lesbar."),
+        () => Check(SpaceMap.Build(changed, scope, default).Missing, "Eine Umbenennung meldet den alten Pfad als fehlend."));
+    foreach (var missing in new[] { "", RootPath + "-alt", scope.ToLowerInvariant(), Path.Join(scope, "fehlt"),
+        Path.Join(scope, "direkt.bin"), Path.Join(scope, "..") })
+        Check(SpaceMap.Build(root, missing, default) is { Bytes: 0, Items.Length: 0, Skipped: 0, Missing: true },
+            "Nur exakte vorhandene Ordner lassen sich als Ausgangspunkt wählen.");
+
+    for (int count = 12; count <= 13; count++)
+    {
+        var files = Enumerable.Range(1, count).Select(i => new DiskFile($"Datei-{i:D2}", 7)).Reverse().ToArray();
+        var report = VerifyMapReference(MakeFolder(RootPath, [], [new("leer", 0), .. files]));
+        Check(report.Items.Length == count && report.Items[^1].IsOther == (count == 13),
+            "Erst beim dreizehnten positiven Eintrag erscheint eine Restfläche.");
+    }
+
+    var random = new Random(813);
+    var folders = Enumerable.Range(0, 120).Select(i => MakeFolder($"Test-{i:D3}", [], [new("innen", random.Next(8))])).ToArray();
+    var siblings = Enumerable.Range(0, 200).Select(i => new DiskFile($"test-{i:D3}", random.Next(8))).ToArray();
+    var first = VerifyMapReference(MakeFolder(RootPath, folders, siblings));
+    var second = VerifyMapReference(MakeFolder(RootPath, folders.Reverse().ToArray(), siblings.Reverse().ToArray()));
+    Check(first.Items.SequenceEqual(second.Items), "Auch an der Auswahlgrenze entscheidet der Name reproduzierbar.");
+    Check(first.Items[^1].Bytes > first.Items[0].Bytes, "Der Rest bleibt in der Liste am Ende, auch wenn er die größte Fläche bildet.");
+    VerifyMapAreas(first, 850, 330);
+
+    var json = System.Text.Json.JsonSerializer.Serialize(first);
+    var decoded = System.Text.Json.JsonSerializer.Deserialize<SpaceMap>(json)!;
+    Check(!json.Contains(nameof(MapItem.IsOther), StringComparison.Ordinal) && decoded.Items.SequenceEqual(first.Items) &&
+        decoded.Items[^1].IsOther && decoded.Bytes == first.Bytes, "Der Rest ist auch nach der Übertragung eindeutig.");
+}
+
+static SpaceMap VerifyMapReference(Folder root)
+{
+    var direct = root.Files.Select(file => new MapItem(file.Name, file.Bytes, false))
+        .Concat(root.Folders.Select(folder => new MapItem(folder.Name, folder.Bytes, true))).Where(item => item.Bytes > 0)
+        .OrderByDescending(item => item.Bytes).ThenBy(item => item.Name, StringComparer.OrdinalIgnoreCase)
+        .ThenBy(item => item.Name, StringComparer.Ordinal).ThenByDescending(item => item.IsFolder).ToArray();
+    var expected = direct.Take(12).ToList();
+    if (direct.Length > 12)
+        expected.Add(new("", direct.Skip(12).Sum(item => item.Bytes), false, direct.Length - 12));
+    var result = SpaceMap.Build(root, root.Name, default);
+    Check(result.Items.SequenceEqual(expected) && result.Bytes == direct.Sum(item => item.Bytes) &&
+        result.Items.Sum(item => item.Count) == direct.Length && result.Items.Sum(item => item.Bytes) == result.Bytes,
+        "Auswahl, Restsumme, Anzahl und Gesamtsumme stimmen mit der unabhängigen Vollsortierung überein.");
+    return result;
+}
+
+static void VerifySpaceMapGeometry()
+{
+    var equal = VerifyMapReference(MakeFolder(RootPath, [],
+        Enumerable.Range(1, 12).Select(i => new DiskFile($"Gleich-{i:D2}", 1)).ToArray()));
+    VerifyMapAreas(equal, 600, 600);
+    Check(equal.Layout(600, 600).All(box => Math.Max(box.Width, box.Height) / Math.Min(box.Width, box.Height) <= 3.01),
+        "Gleich große Einträge in einem quadratischen Fenster bilden kompakte Rechtecke.");
+
+    var extreme = VerifyMapReference(MakeFolder(RootPath, [], [new("groß", long.MaxValue - 32),
+        .. Enumerable.Range(1, 32).Select(i => new DiskFile($"Klein-{i:D2}", 1))]));
+    var boundary = VerifyMapReference(MakeFolder(RootPath, [], [new("groß", long.MaxValue - 1), new("klein", 1)]));
+    const long third = (long.MaxValue - 4) / 3;
+    var mixed = VerifyMapReference(MakeFolder(RootPath, [], [new("A", third + 3), new("B", third),
+        new("C", third), new("klein", 1)]));
+    foreach (var report in new[] { equal, extreme, boundary, mixed })
+    {
+        foreach (var (width, height) in new (double, double)[] { (800, 260), (19, 650), (650, 19), (0.03, 0.001),
+            (double.MaxValue, double.MaxValue), (double.MaxValue, 0.006), (0.006, double.MaxValue) })
+            VerifyMapAreas(report, width, height);
+        foreach (var (width, height) in new (double, double)[] { (0, 8), (8, 0), (-1, 8), (8, -1),
+            (double.PositiveInfinity, 8), (8, double.NaN) })
+        {
+            var unusable = report.Layout(width, height);
+            Check(unusable.Length == report.Items.Length && unusable.All(box => box == default),
+                "Bei ungültiger Größe bleiben die Plätze für dieselben Einträge erhalten.");
+        }
+    }
+
+    var random = new Random(125);
+    for (int count = 2; count < 55; count++)
+    {
+        var files = Enumerable.Range(1, count)
+            .Select(i => new DiskFile($"Datei-{i:D2}", random.NextInt64(1, long.MaxValue / count))).ToArray();
+        VerifyMapAreas(VerifyMapReference(MakeFolder(RootPath, [], files)), random.Next(1, 700), random.Next(1, 700));
+    }
+}
+
+static void VerifyMapAreas(SpaceMap report, double width, double height)
+{
+    var areas = report.Layout(width, height);
+    Check(areas.Length == report.Items.Length && areas.SequenceEqual(report.Layout(width, height)),
+        "Das Layout ist deterministisch und erhält die Indexzuordnung.");
+    double covered = 0;
+    for (int i = 0; i < areas.Length; i++)
+    {
+        var box = areas[i];
+        Check(box is { X: >= 0, Y: >= 0, Width: > 0, Height: > 0 } &&
+            box.X + box.Width <= width && box.Y + box.Height <= height, "Alle Rechtecke liegen innerhalb der Karte.");
+        double area = (box.Width / width) * (box.Height / height);
+        double expected = (double)report.Items[i].Bytes / report.Bytes;
+        Check(Math.Abs(area - expected) <= expected * 1e-12, "Die Fläche ist proportional zur Bytezahl am gleichen Index.");
+        covered += area;
+
+        for (int other = 0; other < i; other++)
+        {
+            var prior = areas[other];
+            Check(box.X + box.Width <= prior.X || prior.X + prior.Width <= box.X ||
+                box.Y + box.Height <= prior.Y || prior.Y + prior.Height <= box.Y, "Die Rechtecke überschneiden sich nicht.");
+        }
+    }
+    Check(Math.Abs(covered - 1) <= 1e-12, "Die Karte ist vollständig belegt.");
+}
+
+static void VerifyLargeSpaceMap()
+{
+    const int count = 1_000_000;
+    const long factor = 12_345;
+    var files = new DiskFile[count];
+    for (int i = 0; i < files.Length; i++)
+        files[i] = new("Datei", i * factor);
+    var root = MakeFolder(RootPath, [MakeFolder("Ordner", [], [new("leer", 0)])], files);
+    _ = SpaceMap.Build(root, RootPath, default);
+    long before = GC.GetAllocatedBytesForCurrentThread();
+    long start = System.Diagnostics.Stopwatch.GetTimestamp();
+    var map = SpaceMap.Build(root, RootPath, default);
+    double milliseconds = System.Diagnostics.Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+    long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+    const long total = (count - 1L) * count / 2 * factor;
+    const long included = (count - 12L + count - 1L) * 12 / 2 * factor;
+    Check(map.Bytes == total && map.Items.Length == 13 &&
+        map.Items.Take(12).Select(item => item.Bytes).SequenceEqual(Enumerable.Range(count - 12, 12).Reverse().Select(i => i * factor)) &&
+        map.Items[^1] is { IsOther: true, Count: count - 13 } && map.Items[^1].Bytes == total - included,
+        "Eine Million Geschwister ergeben die bekannten größten Größen und den vollständigen Rest.");
+    Check(allocated < 4_096, "Der temporäre Speicher der Auswahl bleibt unabhängig von der Anzahl der Einträge.");
+    Console.WriteLine($"   Platzverteilung mit 1.000.000 Geschwistern, {milliseconds:F1} ms und {allocated:N0} Byte temporär");
 }
 
 static void VerifyFileTypes()
@@ -1053,6 +1213,8 @@ static void VerifyCancellation()
     Array.Fill(files, new DiskFile("finde", 1));
     ExpectCanceled(() => Views.LocateFolder(empty, RootPath, Order.Name, false, canceled.Token), canceled.Token);
     var busy = MakeFolder(RootPath, [MakeFolder("Ziel", [], [])], files);
+    ExpectCanceled(() => SpaceMap.Build(empty, RootPath, canceled.Token), canceled.Token);
+    AbortQuery(token => SpaceMap.Build(busy, RootPath, token));
     ExpectCanceled(() => FileTypes.Build(empty, new(RootPath), canceled.Token), canceled.Token);
     ExpectCanceled(() => BookmarkReport.Build(empty, [], canceled.Token), canceled.Token);
     AbortQuery(token => BookmarkReport.Build(busy, [new(Path.Join(RootPath, "fehlt"), false)], token));
@@ -1074,14 +1236,17 @@ static void VerifyCancellation()
         var work = Task.Factory.StartNew(() =>
         {
             started.Set();
-            run(source.Token);
+            // Der Abbruch kann erst nach dem Ende einer kurzen Abfrage ankommen.
+            do { run(source.Token); } while (!source.IsCancellationRequested);
         }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
 
-        Check(started.Wait(TimeSpan.FromSeconds(5)), "Hintergrundabfrage startet.");
-        var other = Read(MakeFolder(RootPath, [], [new("andere Datei", 7)]));
-        Names(other, "andere Datei");
-        // Direkt vom Testthread abbrechen. Ein Timer kann erst nach der Abfrage eingeplant werden.
-        source.Cancel();
+        try
+        {
+            Check(started.Wait(TimeSpan.FromSeconds(5)), "Hintergrundabfrage startet.");
+            var other = Read(MakeFolder(RootPath, [], [new("andere Datei", 7)]));
+            Names(other, "andere Datei");
+        }
+        finally { source.Cancel(); }
         ExpectCanceled(() => work.WaitAsync(TimeSpan.FromSeconds(5)).GetAwaiter().GetResult(), source.Token);
     }
 }

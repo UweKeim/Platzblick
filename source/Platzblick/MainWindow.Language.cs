@@ -43,7 +43,8 @@ public partial class MainWindow
         SetRunning(!stopped && Current?.Scanning != false);
         UpdateColumns();
         RefreshBookmarkButton();
-        if (bookmarking)
+        if (mapScope != null) RenderMap(mapData, true);
+        else if (bookmarking)
         {
             RenderBookmarks(bookmarkReport);
             BookmarkRows.Items.Refresh();

@@ -222,7 +222,7 @@ static partial class Program
                 var count = new TextBlock { Text = "24.000.000 Dateien", FontFamily = w.Count.FontFamily, FontSize = w.Count.FontSize };
                 count.Measure(new System.Windows.Size(double.PositiveInfinity, double.PositiveInfinity));
                 Check(w.Location.ActualWidth >= count.DesiredSize.Width && w.Types.IsVisible && w.Largest.IsVisible &&
-                    w.Compare.IsVisible && w.Rows.ActualHeight > 48, "Dateizahl neben allen drei Aktionen bei 160 %");
+                    w.Map.IsVisible && w.Compare.IsVisible && w.Rows.ActualHeight > 48, "Dateizahl neben allen vier Aktionen bei 160 %");
                 Snapshot(w.Body, "Schmal", 1.6, output);
                 w.Width = 1050;
             }

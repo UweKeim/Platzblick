@@ -32,6 +32,8 @@ static partial class Program
                     await LiveTree(temp);
                     await FrameQueue(temp);
                     await LocateInWorker(temp);
+                    await SpaceMapTests(temp);
+                    await SpaceMapLayout(temp);
                     await BookmarkTests(temp);
                     await BookmarkLimit(temp);
                     await BookmarkScreenshots(temp);
@@ -81,6 +83,8 @@ static partial class Program
                 else if (args is ["--jump-shots"]) await ResultJumpScreenshots(temp);
                 else if (args is ["--bookmark-limit"]) await BookmarkLimit(temp);
                 else if (args is ["--bookmark-shots"]) await BookmarkScreenshots(temp);
+                else if (args is ["--map-shots"]) await SpaceMapLayout(temp);
+                else if (args is ["--map"]) await SpaceMapTests(temp);
                 else if (args is ["--bookmarks"]) await BookmarkTests(temp);
                 else if (args is ["--layout"]) await Components(temp);
                 else if (args is ["--jump"]) await ResultJumpTests(temp);

@@ -133,7 +133,8 @@ public partial class MainWindow
         BookmarkButton.IsEnabled = !installing && scan != null;
         if (bookmarking) UpdateBookmarkActions();
         if (inspecting) UpdateSkipActions();
-        Types.IsEnabled = !installing && Largest.IsEnabled;
+        Map.IsEnabled = Types.IsEnabled = !installing && Largest.IsEnabled;
+        if (mapScope != null) UpdateMapActions();
         if (TypeOverview) UpdateTypeActions();
         UpdateBar.Visibility = updateMessage != null && !RecyclePanel.IsVisible ? Visibility.Visible : Visibility.Collapsed;
         if (updateMessage == null) return;
