@@ -83,7 +83,7 @@ public static class Views
                 var filesOnly = inside != null || (parent.Folders.Length == 0 && group == null);
                 var page = new PageInfo(key, offset, total, other, filesOnly);
                 // Navigationszeilen haben absichtlich keinen Dateisystempfad.
-                rows.Add(new("", "", false, 0, 0, 0, depth, 0, false, false, page));
+                rows.Add(new(inside == null ? "" : groupName, "", false, 0, 0, 0, depth, 0, false, false, page));
             }
             pending.Push(new(children, parent, path, depth, 0));
         }

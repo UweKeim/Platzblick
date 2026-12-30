@@ -148,6 +148,10 @@
   <data name="PreviousPage" xml:space="preserve"><value>Vorige pagina</value></data>
   <data name="NextPage" xml:space="preserve"><value>Volgende pagina</value></data>
   <data name="LastPage" xml:space="preserve"><value>Laatste pagina</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>Pagina {0:N0} van {1:N0}</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>Bestandsgroep</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>Items {0:N0}–{1:N0} van {2:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>Bestanden {0:N0}–{1:N0} van {2:N0}</value></data>
   <data name="Opening" xml:space="preserve"><value>Map openen…</value></data>
   <data name="Recycle" xml:space="preserve"><value>Naar de Prullenbak</value></data>
   <data name="RecycleMenu" xml:space="preserve"><value>Naar de Prullenbak…</value></data>

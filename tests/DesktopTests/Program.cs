@@ -29,6 +29,7 @@ static partial class Program
                 {
                     await Components(temp);
                     await Pages(temp);
+                    await TreePages(temp);
                     await LiveTree(temp);
                     await FrameQueue(temp);
                     await LocateInWorker(temp);
@@ -77,6 +78,7 @@ static partial class Program
                     await AdministratorStartup(temp);
                     await NewsPreferences(temp);
                 }
+                else if (args is ["--tree-pages"]) { await Pages(temp); await TreePages(temp); }
                 else if (args is ["--paths"]) await MixedPaths(temp);
                 else if (args is ["--menu"]) await MenuGroups(temp);
                 else if (args is ["--columns"]) await ColumnTests(temp);

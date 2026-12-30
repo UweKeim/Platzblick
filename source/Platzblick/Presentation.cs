@@ -162,23 +162,44 @@ public class Display : IValueConverter
         return key == null ? null : TextExtension.T("ErrorSystemProtected") + " " + TextExtension.T(key);
     }
 
+    static string PageOwner(PageInfo page, string groupName)
+    {
+        if (page.Parent.StartsWith('\0')) return groupName.Length > 0 ? FileLabel(groupName) : TextExtension.T("PageGroup");
+        var name = Path.GetFileName(Path.TrimEndingDirectorySeparator(page.Parent));
+        return FileLabel(name.Length == 0 ? page.Parent : name);
+    }
+
+    static string PageNumber(PageInfo page) => TextExtension.T("PageNumber",
+        page.Offset / PageInfo.Limit + 1, (page.Total - 1) / PageInfo.Limit + 1);
+
+    static string PageRange(PageInfo page) => TextExtension.T(page.FilesOnly ? "PageFiles" : "PageEntries",
+        page.Offset + 1, page.End, page.Total);
+
+    static string PageDescription(PageInfo page, string groupName)
+    {
+        var path = FileLabel(page.Parent.TrimStart('\0'));
+        if (page.Parent.StartsWith('\0')) path += " · " + PageOwner(page, groupName);
+        var others = TextExtension.T("Others", page.Total - (page.End - page.Offset), Size(page.OtherBytes));
+        return $"{path}\n{PageNumber(page)} · {PageRange(page)}\n{others}";
+    }
+
     public object Convert(object value, Type type, object parameter, CultureInfo culture)
     {
         if (value is not Row row) return DependencyProperty.UnsetValue;
         return parameter switch
         {
             "compactIndent" => new Thickness(5 + Math.Min(6, row.Depth) * 9, 0, 0, 0),
-            "pageIndent" => new Thickness(6 + Math.Min(3, row.Depth) * 9, 0, 0, 0),
             "indent" => new Thickness(6 + Math.Min(8, row.Depth) * 18, 0, 0, 0),
             "toggle" => row.Expanded ? "\uE70D" : "\uE76C",
             "protected" => SystemFile(row) != WindowsFile.None,
             "path" or "range" when Protection(row) is string reason => FileLabel(row.FullPath) + "\n" + reason,
-            "pagePath" when row.Page is { } page => FileLabel(page.Parent.TrimStart('\0')),
+            "pageOwner" when row.Page is { } p => PageOwner(p, row.Name),
+            "pageNumber" when row.Page is { } p => PageNumber(p),
+            "pageRange" when row.Page is { } p => PageRange(p),
+            "range" when row.Page is { } p => PageDescription(p, row.Name),
             "name" or "path" or "range" when row.IsGroup => Language.Profile is UiLanguage.Polish or UiLanguage.Ukrainian or UiLanguage.Russian
                 ? $"{FileLabel(row.Name)}: {row.FileCount.ToString("N0", Culture)}"
                 : $"{row.FileCount.ToString("N0", Culture)} {FileLabel(row.Name)}",
-            "range" when row.Page is { } p => TextExtension.T(p.FilesOnly ? "FileRange" : "EntryRange", p.Offset + 1, p.End, p.Total),
-            "others" when row.Page is { } p => TextExtension.T("Others", p.Total - (p.End - p.Offset), Size(p.OtherBytes)),
             "band" => Band(row.Fraction),
             "bytes" => Size(row.Bytes),
             "files" => row.IsFolder || row.IsGroup ? row.FileCount.ToString("N0", Culture) : "—",

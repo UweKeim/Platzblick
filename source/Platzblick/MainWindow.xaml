@@ -322,10 +322,29 @@
                 <ListBox.Resources>
                     <Style TargetType="ScrollBar" BasedOn="{StaticResource Scroll}"/>
                     <Geometry x:Key="LockIcon">M1,7 H15 V17 H1 Z M4,7 V4 A4,4 0 0 1 12,4 V7 M8,11 V14</Geometry>
+                    <Style x:Key="TreeIndent" TargetType="FrameworkElement">
+                        <Setter Property="Margin" Value="{Binding Converter={StaticResource Display}, ConverterParameter=indent}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=Tag}" Value="Narrow">
+                                <Setter Property="Margin" Value="{Binding Converter={StaticResource Display}, ConverterParameter=compactIndent}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
                     <DataTemplate x:Key="Paging">
-                        <Border Background="{DynamicResource Bar}" Padding="9,4" ToolTip="{Binding Converter={StaticResource Display}, ConverterParameter=pagePath}">
-                            <DockPanel Margin="{Binding Converter={StaticResource Display}, ConverterParameter=pageIndent}">
-                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                        <Border x:Name="PageBar" Style="{StaticResource TreeIndent}" Background="{DynamicResource Bar}"
+                                BorderBrush="{DynamicResource Line}" BorderThickness="2,0,0,0" Padding="10,4,4,4"
+                                ToolTip="{Binding Converter={StaticResource Display}, ConverterParameter=range}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="{DynamicResource PageLeadWidth}"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                     <Button x:Name="FirstPage" Padding="7,6" Tag="0" Click="PageClick" IsEnabled="{Binding Page.HasPrevious}"
                                             ToolTip="{DynamicResource Text.FirstPage}" AutomationProperties.Name="{DynamicResource Text.FirstPage}">
                                         <TextBlock Style="{StaticResource DirectionGlyph}" FontSize="13" Text="&#xE892;"/>
@@ -343,12 +362,24 @@
                                         <TextBlock Style="{StaticResource DirectionGlyph}" FontSize="13" Text="&#xE893;"/>
                                     </Button>
                                 </StackPanel>
-                                <WrapPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Converter={StaticResource Display}, ConverterParameter=range}" FontWeight="SemiBold" Margin="4,2,16,2"/>
-                                    <TextBlock Text="{Binding Converter={StaticResource Display}, ConverterParameter=others}" Foreground="{DynamicResource Muted}" Margin="4,2"/>
+                                <WrapPanel Grid.ColumnSpan="{DynamicResource PageTextSpan}" VerticalAlignment="Center">
+                                    <TextBlock x:Name="PageOwner" Text="{Binding Converter={StaticResource Display}, ConverterParameter=pageOwner}"
+                                               FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="225" Margin="0,2,10,2"/>
+                                    <TextBlock x:Name="PageNumber" Text="{Binding Converter={StaticResource Display}, ConverterParameter=pageNumber}"
+                                               Foreground="{DynamicResource Focus}" TextWrapping="Wrap" Margin="0,2,15,2"/>
                                 </WrapPanel>
-                            </DockPanel>
+                                <TextBlock x:Name="PageRange" Grid.Column="1" Grid.ColumnSpan="{DynamicResource PageTextSpan}"
+                                           Grid.Row="{DynamicResource PageRangeRow}" VerticalAlignment="Center"
+                                           Text="{Binding Converter={StaticResource Display}, ConverterParameter=pageRange}"
+                                           Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,2,4,2"/>
+                            </Grid>
                         </Border>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=IsSelected}" Value="True">
+                                <Setter TargetName="PageBar" Property="BorderBrush" Value="{DynamicResource Focus}"/>
+                                <Setter TargetName="PageBar" Property="Background" Value="{DynamicResource Hover}"/>
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
                     </DataTemplate>
                     <DataTemplate x:Key="LargeFile">
                         <DockPanel Margin="13,0,0,0" ToolTip="{Binding Converter={StaticResource Display}, ConverterParameter=path}">
@@ -382,17 +413,7 @@
                                 <ColumnDefinition Width="{DynamicResource Slot3}"/>
                                 <ColumnDefinition Width="{DynamicResource Slot4}"/>
                             </Grid.ColumnDefinitions>
-                            <DockPanel>
-                                    <DockPanel.Style>
-                                        <Style TargetType="DockPanel">
-                                            <Setter Property="Margin" Value="{Binding Converter={StaticResource Display}, ConverterParameter=indent}"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=Tag}" Value="Narrow">
-                                                    <Setter Property="Margin" Value="{Binding Converter={StaticResource Display}, ConverterParameter=compactIndent}"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </DockPanel.Style>
+                            <DockPanel Style="{StaticResource TreeIndent}">
                                 <Button x:Name="Toggle" Width="29" Height="29" Padding="0" Visibility="Hidden" Focusable="False"
                                         AutomationProperties.Name="{DynamicResource Text.Expand}" ClickMode="Press" Click="ToggleClick">
                                     <TextBlock Text="{Binding Converter={StaticResource Display}, ConverterParameter=toggle}"
@@ -492,6 +513,17 @@
                         <Setter Property="ContentTemplate" Value="{StaticResource Paging}"/>
                         <Setter Property="AutomationProperties.Name" Value="{Binding Converter={StaticResource Display}, ConverterParameter=range}"/>
                         <Style.Triggers>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=ContentTemplate}" Value="{StaticResource Paging}">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border Padding="3,0,0,0" BorderBrush="{DynamicResource QuietLine}" BorderThickness="0,0,0,1">
+                                                <ContentPresenter/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
                             <DataTrigger Binding="{Binding Page}" Value="{x:Null}">
                                 <Setter Property="ContentTemplate" Value="{StaticResource Entry}"/>
                             </DataTrigger>

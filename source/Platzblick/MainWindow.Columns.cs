@@ -44,6 +44,10 @@ public partial class MainWindow
         Tag = name < 300 ? "Narrow" : "";
         ColumnLabel.Visibility = name >= 320 ? Visibility.Visible : Visibility.Collapsed;
         ColumnWarning.Visibility = narrow ? Visibility.Visible : Visibility.Collapsed;
+        bool stackPage = available < 810;
+        Set("PageLeadWidth", stackPage ? new GridLength(0) : GridLength.Auto);
+        Set("PageTextSpan", stackPage ? 2 : 1);
+        Set("PageRangeRow", stackPage ? 1 : 0);
         Set("MoveWidth", new GridLength(available < 465 ? 66 : 93));
         ColumnsCard.Padding = available < 465 ? new Thickness(10) : new Thickness(22);
         bool compact = Body.ActualHeight < 395;

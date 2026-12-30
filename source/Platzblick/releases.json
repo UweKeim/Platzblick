@@ -1,5 +1,84 @@
 ﻿[
   {
+    "version": "0.34.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Seitennavigation für große Ordner",
+      "en": "Page navigation in large folders",
+      "fr": "Navigation par pages dans les dossiers volumineux",
+      "es": "Navegación por páginas en carpetas grandes",
+      "pt": "Navegação por páginas em pastas grandes",
+      "it": "Navigazione per pagine nelle cartelle grandi",
+      "nl": "Paginanavigatie in grote mappen",
+      "pl": "Nawigacja po stronach w dużych folderach",
+      "uk": "Навігація сторінками у великих папках",
+      "tr": "Büyük klasörlerde sayfa gezintisi",
+      "ru": "Навигация по страницам в больших папках"
+    },
+    "summary": {
+      "de": "Beim Blättern in großen Ordnern sehen Sie auf einen Blick, wo Sie im Baum sind und welche Einträge die aktuelle Seite zeigt.",
+      "en": "When browsing large folders, you can see where you are in the tree and which items are on the current page.",
+      "fr": "Dans les dossiers volumineux, vous voyez d’un coup d’œil où vous êtes dans l’arborescence et quels éléments figurent sur la page en cours.",
+      "es": "Al recorrer carpetas grandes, puede ver de un vistazo dónde está en el árbol y qué elementos aparecen en la página actual.",
+      "pt": "Ao navegar por pastas grandes, você pode ver em que ponto da árvore está e quais itens aparecem na página atual.",
+      "it": "Quando sfogli cartelle grandi, puoi vedere a colpo d’occhio dove ti trovi nell’albero e quali elementi compaiono nella pagina corrente.",
+      "nl": "Wanneer u door grote mappen bladert, ziet u in één oogopslag waar u bent in de boomstructuur en welke items op de huidige pagina staan.",
+      "pl": "Podczas przeglądania dużych folderów od razu widać, gdzie jesteś w drzewie i które pozycje znajdują się na bieżącej stronie.",
+      "uk": "Переглядаючи великі папки, ви одразу бачите, де перебуваєте в дереві та які елементи відображено на поточній сторінці.",
+      "tr": "Büyük klasörlere göz atarken ağaçta nerede olduğunuzu ve geçerli sayfada hangi öğelerin yer aldığını hemen görebilirsiniz.",
+      "ru": "При просмотре больших папок сразу видно, где вы находитесь в дереве и какие элементы показаны на текущей странице."
+    },
+    "changes": [
+      {
+        "id": "tree-pages",
+        "category": "view",
+        "de": "Die Seitennavigation beginnt auf Höhe der direkten Einträge. Sie zeigt den Namen des Ordners oder der Dateigruppe und die Seitennummer.",
+        "en": "The page controls align with the folder’s immediate children. They show the folder or file group name and the page number.",
+        "fr": "Les commandes de navigation sont alignées sur les éléments de premier niveau du dossier. Elles indiquent le nom du dossier ou du groupe de fichiers et le numéro de page.",
+        "es": "Los controles de página se alinean con los elementos del primer nivel de la carpeta. Muestran el nombre de la carpeta o del grupo de archivos y el número de página.",
+        "pt": "Os controles de página ficam alinhados aos itens do primeiro nível da pasta. Eles mostram o nome da pasta ou do grupo de arquivos e o número da página.",
+        "it": "I comandi di navigazione sono allineati agli elementi di primo livello della cartella. Mostrano il nome della cartella o del gruppo di file e il numero di pagina.",
+        "nl": "De paginabediening heeft dezelfde inspringing als de items die rechtstreeks in de map staan. U ziet de naam van de map of bestandsgroep en het paginanummer.",
+        "pl": "Przyciski nawigacji po stronach mają takie samo wcięcie jak elementy znajdujące się bezpośrednio w folderze. Obok nich widać nazwę folderu lub grupy plików oraz numer strony.",
+        "uk": "Елементи керування сторінками мають такий самий відступ, як елементи безпосередньо в папці. Вони показують назву папки або групи файлів і номер сторінки.",
+        "tr": "Sayfa denetimleri, klasörün doğrudan içerdiği öğelerle aynı hizada başlar. Klasörün veya dosya grubunun adını ve sayfa numarasını gösterir.",
+        "ru": "Элементы навигации по страницам имеют тот же отступ, что и элементы непосредственно в папке. Они показывают название папки или группы файлов и номер страницы."
+      },
+      {
+        "id": "tree-page-range",
+        "category": "view",
+        "de": "Die Bereichsanzeige nennt den ersten und letzten Eintrag der Seite sowie die Gesamtzahl. In Dateigruppen zählt sie die Dateien.",
+        "en": "The range shows the first and last item numbers on the page and the total count. In file groups, it counts files.",
+        "fr": "La plage indique les numéros du premier et du dernier élément affichés ainsi que le total. Dans les groupes de fichiers, elle compte les fichiers.",
+        "es": "El intervalo indica los números del primer y del último elemento de la página y el total. En los grupos de archivos, indica el intervalo y el total de archivos.",
+        "pt": "O intervalo indica o número do primeiro e do último item da página, além do total. Nos grupos de arquivos, a contagem é de arquivos.",
+        "it": "L’intervallo indica il numero del primo e dell’ultimo elemento della pagina e il totale. Nei gruppi di file, il conteggio riguarda i file.",
+        "nl": "Het bereik toont het nummer van het eerste en laatste item op de pagina en het totale aantal. In bestandsgroepen gaat het om het aantal bestanden.",
+        "pl": "Zakres pokazuje numery pierwszego i ostatniego elementu na stronie oraz łączną liczbę elementów. W grupach plików dotyczy to plików.",
+        "uk": "Діапазон показує номери першого й останнього елементів на сторінці та загальну кількість елементів. У групах файлів підраховуються файли.",
+        "tr": "Aralık, sayfadaki ilk ve son öğenin sırasını ve toplam öğe sayısını gösterir. Dosya gruplarında dosyalar sayılır.",
+        "ru": "Диапазон показывает номера первого и последнего элементов на странице и общее количество элементов. В группах файлов подсчитываются файлы."
+      },
+      {
+        "id": "tree-page-details",
+        "category": "view",
+        "de": "Der Tooltip zeigt Anzahl und Gesamtgröße der übrigen Einträge sowie den vollständigen Ordnerpfad. Diese Angaben sind auch für die Sprachausgabe zugänglich.",
+        "en": "The tooltip shows the count and total size of the remaining items and the full folder path. Screen readers can read these details.",
+        "fr": "L’info-bulle indique le nombre et la taille totale des éléments restants ainsi que le chemin complet du dossier. Les lecteurs d’écran peuvent lire ces informations.",
+        "es": "La descripción emergente muestra la cantidad y el tamaño total de los elementos restantes y la ruta completa de la carpeta. Los lectores de pantalla pueden leer estos datos.",
+        "pt": "A dica mostra a quantidade e o tamanho total dos itens restantes, além do caminho completo da pasta. Leitores de tela podem ler essas informações.",
+        "it": "La descrizione che appare al passaggio del mouse mostra il numero e le dimensioni totali degli elementi rimanenti e il percorso completo della cartella. Queste informazioni sono accessibili anche ai lettori di schermo.",
+        "nl": "De helptip toont het aantal en de totale grootte van de overige items en het volledige mappad. Schermlezers kunnen deze gegevens voorlezen.",
+        "pl": "Podpowiedź pokazuje liczbę i łączny rozmiar pozostałych elementów oraz pełną ścieżkę folderu. Te informacje są dostępne dla czytników ekranu.",
+        "uk": "Підказка показує кількість і загальний розмір решти елементів та повний шлях до папки. Ці відомості доступні програмам зчитування з екрана.",
+        "tr": "İpucu, kalan öğelerin sayısını ve toplam boyutunu, ayrıca klasörün tam yolunu gösterir. Ekran okuyucular bu bilgileri okuyabilir.",
+        "ru": "Всплывающая подсказка показывает количество и общий размер остальных элементов, а также полный путь к папке. Эти сведения доступны программам чтения с экрана."
+      }
+    ],
+    "reviewed": "b854dbcd0881dd075592983241bb35945d148f161947f66c14e3ebfdc6ff3c72"
+  },
+  {
     "version": "0.33.0",
     "date": "2026-12-30",
     "status": "release",

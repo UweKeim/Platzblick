@@ -150,6 +150,10 @@
   <data name="PreviousPage" xml:space="preserve"><value>Попередня сторінка</value></data>
   <data name="NextPage" xml:space="preserve"><value>Наступна сторінка</value></data>
   <data name="LastPage" xml:space="preserve"><value>Остання сторінка</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>Сторінка {0:N0} з {1:N0}</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>Група файлів</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>Елементи {0:N0}–{1:N0} з {2:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>Файли {0:N0}–{1:N0} з {2:N0}</value></data>
   <data name="Opening" xml:space="preserve"><value>Відкриття папки…</value></data>
   <data name="Recycle" xml:space="preserve"><value>До кошика</value></data>
   <data name="RecycleMenu" xml:space="preserve"><value>До кошика…</value></data>

@@ -149,6 +149,10 @@
   <data name="PreviousPage" xml:space="preserve"><value>Poprzednia strona</value></data>
   <data name="NextPage" xml:space="preserve"><value>Następna strona</value></data>
   <data name="LastPage" xml:space="preserve"><value>Ostatnia strona</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>Strona {0:N0} z {1:N0}</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>Grupa plików</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>Elementy {0:N0}–{1:N0} z {2:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>Pliki {0:N0}–{1:N0} z {2:N0}</value></data>
   <data name="Opening" xml:space="preserve"><value>Otwieranie folderu…</value></data>
   <data name="Recycle" xml:space="preserve"><value>Przenieś do Kosza</value></data>
   <data name="RecycleMenu" xml:space="preserve"><value>Przenieś do Kosza…</value></data>

@@ -148,6 +148,10 @@
   <data name="PreviousPage" xml:space="preserve"><value>Página anterior</value></data>
   <data name="NextPage" xml:space="preserve"><value>Página siguiente</value></data>
   <data name="LastPage" xml:space="preserve"><value>Última página</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>Página {0:N0} de {1:N0}</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>Grupo de archivos</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>Elementos {0:N0}–{1:N0} de {2:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>Archivos {0:N0}–{1:N0} de {2:N0}</value></data>
   <data name="Opening" xml:space="preserve"><value>Abriendo carpeta…</value></data>
   <data name="Recycle" xml:space="preserve"><value>Mover a la Papelera</value></data>
   <data name="RecycleMenu" xml:space="preserve"><value>Mover a la Papelera…</value></data>

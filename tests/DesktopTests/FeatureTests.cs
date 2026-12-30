@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -252,6 +253,200 @@ static partial class Program
         Check(Find<Button>(0, "FirstPage").IsVisible, "Schmale Navigation");
         window.Close();
         Console.WriteLine("Balken, Seiten, Suchumfang, Umschalten, Sortierung und Live-Seitenende geprüft.");
+    }
+
+    static async Task TreePages(string temp)
+    {
+        const string output = "artifacts/screenshots/tree-pages";
+        const string path = @"C:\Profile\Beispiel\AppData\Local";
+        const string longName = "Local mit einem sehr langen Ordnernamen für gespeicherte Anwendungsdaten und temporäre Dateien";
+        const int total = 551;
+        var folders = Enumerable.Range(0, total).Where(i => i % 4 == 0).Select(i =>
+        {
+            long bytes = (total - i) * 1024L;
+            return new Folder($"Cache {i:D3}", [], [new("Index.db", bytes)], bytes, 1, 0);
+        }).ToArray();
+        var files = Enumerable.Range(0, total).Where(i => i % 4 != 0)
+            .Select(i => new DiskFile($"Cache {i:D3}.tmp", (total - i) * 1024L)).ToArray();
+        var local = new Folder("Local", folders, files, folders.Sum(f => f.Bytes) + files.Sum(f => f.Bytes), total, 0);
+        static Folder Parent(string name, Folder child) => new(name, [child], [], child.Bytes, child.FileCount, 0);
+        static Folder Drive(Folder leaf) => Parent(@"C:\", Parent("Profile", Parent("Beispiel", Parent("AppData", leaf))));
+        static HashSet<string> Expanded(string leaf) => [@"C:\Profile", @"C:\Profile\Beispiel", @"C:\Profile\Beispiel\AppData", leaf];
+        var root = Drive(local);
+        var empty = Directory.CreateDirectory(Path.Join(temp, nameof(TreePages))).FullName;
+        var prefs = Path.Join(temp, "TreePages.txt");
+
+        foreach (bool elevated in new[] { false, true })
+        {
+            var window = new MainWindow(empty, Prepared(prefs), prefs) { ShowActivated = false, Elevated = elevated };
+            window.Show();
+            window.Width = 1050;
+            window.Height = 650;
+            var rows = window.Rows;
+            await Until(() => window.Current is { Scanning: false, Watching: true } && window.Largest.IsEnabled &&
+                rows.Items.Count == 0, "Leerer Scan für die Seitenvorschau");
+            window.Apply(new(Scheme.Dark, 100, UiLanguage.German));
+            Check(window.Title.Contains("Administrator", StringComparison.Ordinal) == elevated, "Simulierte Administratorrechte");
+
+            ListBoxItem? Container(int index) => rows.ItemContainerGenerator.ContainerFromIndex(index) as ListBoxItem;
+            T Find<T>(int index, string name) where T : FrameworkElement =>
+                Child<T>(Container(index), name) ?? throw new Exception($"Bedienelement fehlt: {index} {name}");
+
+            async Task<int> ShowPage(Folder sample, HashSet<string> expanded, string key, int offset = 0, long groupBelow = 0)
+            {
+                var view = Views.Build(sample, expanded, "", Order.Name, false, default,
+                    new Dictionary<string, int> { [key] = offset }, groupBelow: groupBelow,
+                    groupName: groupBelow > 0 ? TextExtension.T("GroupName", TextExtension.T("Group1M")) : "");
+                int index = Array.FindIndex(view.Rows, row => row.Page?.Parent == key);
+                Check(index >= 0 && view.Rows[index].Page?.Offset == offset, $"Seite bei {key.TrimStart('\0')} fehlt");
+                window.ShowFrame(new(1, new(sample, false, true), view, 0));
+                rows.ScrollIntoView(rows.Items[index + 1]);
+                rows.ScrollIntoView(rows.Items[index]);
+                await Until(() => Container(index) != null && Container(index + 1) != null, "Seite und erste Kindzeile");
+                return index;
+            }
+
+            static Rect Bounds(FrameworkElement element) => new(element.PointToScreen(new()),
+                element.PointToScreen(new(element.ActualWidth, element.ActualHeight)));
+            DockPanel ChildLine(int index) => (DockPanel)VisualTreeHelper.GetParent(Find<Button>(index + 1, "Toggle"));
+            double Offset(FrameworkElement bar, int index) =>
+                bar.PointToScreen(new()).X - ChildLine(index).PointToScreen(new()).X;
+            void Capture(string name) => Snapshot(window.Body, name, window.Scale.ScaleX, output);
+
+            FormattedText TextLayout(TextBlock block) => new(block.Text, Display.Culture, block.FlowDirection,
+                new Typeface(block.FontFamily, block.FontStyle, block.FontWeight, block.FontStretch), block.FontSize,
+                Brushes.Black, VisualTreeHelper.GetDpi(block).PixelsPerDip);
+
+            void Verify(int index, string owner, string fullPath, int expectedTotal, int offset, bool filesOnly,
+                bool longOwner = false)
+            {
+                var page = ((Row)rows.Items[index]).Page!;
+                int end = Math.Min(offset + PageInfo.Limit, expectedTotal);
+                Check(page.Total == expectedTotal && page.Offset == offset && page.End == end && page.FilesOnly == filesOnly &&
+                    ((Row)rows.Items[index + 1]).Depth == ((Row)rows.Items[index]).Depth, $"Seiteninhalt bei {owner}");
+                var bar = Find<Border>(index, "PageBar");
+                var label = Find<TextBlock>(index, "PageOwner");
+                var number = Find<TextBlock>(index, "PageNumber");
+                var range = Find<TextBlock>(index, "PageRange");
+                double indent = Offset(bar, index);
+                string context = $"{Display.Culture.Name}, {window.Zoom.Content}, {owner}, Offset {offset}";
+                Check(Math.Abs(indent) <= 2, $"Seitenleiste um {indent:F1} px versetzt ({context})");
+                string numberText = TextExtension.T("PageNumber", offset / PageInfo.Limit + 1, (expectedTotal - 1) / PageInfo.Limit + 1);
+                string rangeText = TextExtension.T(filesOnly ? "PageFiles" : "PageEntries", offset + 1, end, expectedTotal);
+                Check(label.IsVisible && label.ActualWidth > 0 && label.Text == owner &&
+                    number.Text == numberText && range.Text == rangeText, $"Sichtbare Seitenbeschriftung ({context})");
+                if (longOwner)
+                    Check(label.TextTrimming == TextTrimming.CharacterEllipsis && TextLayout(label).WidthIncludingTrailingWhitespace > label.ActualWidth,
+                        $"Langer Ordnername ohne Auslassung ({context})");
+
+                string others = TextExtension.T("Others", expectedTotal - (end - offset), Display.Size(page.OtherBytes));
+                foreach (string? details in new[] { AutomationProperties.GetName(Container(index)!), bar.ToolTip as string })
+                    Check(details != null && details.Contains(fullPath) && details.Contains(owner) && details.Contains(numberText) &&
+                        details.Contains(rangeText) && details.Contains(others) && !details.Contains('\0'),
+                        $"Pfad, Seite, Bereich oder übrige Größe fehlen ({context}): {details}");
+
+                var barBounds = Bounds(bar);
+                barBounds.Inflate(2, 2);
+                foreach (var text in new[] { number, range })
+                {
+                    var layout = TextLayout(text);
+                    if (text.TextWrapping != TextWrapping.NoWrap && text.ActualWidth > 0) layout.MaxTextWidth = text.ActualWidth;
+                    Check(text.IsVisible && text.ActualWidth + 2 >= layout.Width &&
+                        text.ActualHeight + 2 >= layout.Height && barBounds.Contains(Bounds(text)),
+                        $"Seitenzahl oder Bereich abgeschnitten ({context}): {text.Text}");
+                }
+                var buttons = new[] { "FirstPage", "PreviousPage", "NextPage", "LastPage" }
+                    .Select(name => Find<Button>(index, name)).ToArray();
+                var rowBounds = Bounds(rows);
+                rowBounds.Inflate(2, 2);
+                foreach (var (button, i) in buttons.Select((button, i) => (button, i)))
+                {
+                    var glyph = (TextBlock)button.Content;
+                    var buttonBounds = Bounds(button);
+                    Check(button.IsVisible && button.Focusable && button.ActualWidth >= glyph.ActualWidth + 2 &&
+                        glyph.ActualWidth >= TextLayout(glyph).WidthIncludingTrailingWhitespace - 2 && barBounds.Contains(buttonBounds) && rowBounds.Contains(buttonBounds) &&
+                        button.IsEnabled == (i < 2 ? offset > 0 : end < expectedTotal) &&
+                        AutomationProperties.GetName(button) == TextExtension.T(button.Name),
+                        $"Pfeil unvollständig oder falsch beschriftet ({context}): {button.Name}");
+                }
+                Check(buttons.Zip(buttons.Skip(1)).All(pair => window.FlowDirection == FlowDirection.LeftToRight
+                    ? Bounds(pair.First).Right <= Bounds(pair.Second).Left + 2
+                    : Bounds(pair.Second).Right <= Bounds(pair.First).Left + 2), $"Pfeilreihenfolge ({context})");
+            }
+
+            int first = await ShowPage(root, Expanded(path), path);
+            Check(((Row)rows.Items[first]).Depth == 4 && ((Row)rows.Items[first]).Page?.Total == total,
+                "551 direkte Einträge auf der vierten Ebene");
+            Verify(first, "Local", path, total, 0, false);
+            Check(Find<TextBlock>(first, "PageNumber").Text == "Seite 1 von 6" &&
+                Find<TextBlock>(first, "PageRange").Text == "Einträge 1–100 von 551", "Deutsche erste Seite");
+            if (elevated)
+            {
+                window.Close();
+                continue;
+            }
+
+            Console.WriteLine($"Nachher: Abstand zur ersten Kindzeile {Offset(Find<Border>(first, "PageBar"), first):F1} px.");
+            rows.SelectedIndex = first;
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Check(Find<Border>(first, "PageBar").BorderBrush == window.Resources["Focus"], "Fokus nur an der eingerückten Leiste");
+            Capture("Nachher");
+            foreach (var (offset, name) in new[] { (200, "Mitte"), (500, "Ende") })
+            {
+                int index = await ShowPage(root, Expanded(path), path, offset);
+                Verify(index, "Local", path, total, offset, false);
+                Capture(name);
+                if (offset == 200)
+                {
+                    window.Activate();
+                    var next = Find<Button>(index, "NextPage");
+                    Keyboard.Focus(next);
+                    Check(next.IsKeyboardFocused && Child<Border>(next, "Face")?.BorderBrush == window.Resources["Focus"],
+                        "Sichtbarer Tastaturfokus auf dem Seitenpfeil");
+                    window.Search.Focus();
+                }
+            }
+
+            var rootEntries = local with { Name = @"C:\" };
+            int top = await ShowPage(rootEntries, [], rootEntries.Name);
+            Verify(top, rootEntries.Name, rootEntries.Name, total, 0, false);
+            Capture("Laufwerksstamm");
+
+            var groupRoot = new Folder(path, [], files, files.Sum(f => f.Bytes), files.Length, 0);
+            string groupKey = "\0" + path;
+            int group = await ShowPage(groupRoot, [groupKey], groupKey, groupBelow: 1024 * 1024);
+            Verify(group, TextExtension.T("GroupName", TextExtension.T("Group1M")), path, files.Length, 0, true);
+            Capture("Dateigruppe");
+
+            window.Width = window.MinWidth;
+            string longPath = Path.Join(@"C:\Profile\Beispiel\AppData", longName);
+            var longRoot = Drive(local with { Name = longName });
+            foreach (var language in Enum.GetValues<UiLanguage>().Where(language => language != UiLanguage.Auto))
+            {
+                window.Apply(new(Scheme.Light, 160, language));
+                int index = await ShowPage(longRoot, Expanded(longPath), longPath, 200);
+                Capture("Schmal-" + language);
+                Verify(index, longName, longPath, total, 200, false, longOwner: true);
+            }
+            window.Apply(new(Scheme.Dark, 100, UiLanguage.German));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            foreach (int width in new[] { 809, 811, 880, 1050 })
+            {
+                window.Width = width + window.Width - window.HeadingGrid.ActualWidth * window.Scale.ScaleX + SystemParameters.VerticalScrollBarWidth;
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                int index = await ShowPage(longRoot, Expanded(longPath), longPath, 200);
+                Verify(index, longName, longPath, total, 200, false, longOwner: true);
+                Capture("Breite-" + width);
+            }
+            window.Width = window.MinWidth;
+            window.Apply(new(Scheme.Dark, 160, UiLanguage.English));
+            window.FlowDirection = FlowDirection.RightToLeft;
+            int rtl = await ShowPage(longRoot, Expanded(longPath), longPath, 200);
+            Verify(rtl, longName, longPath, total, 200, false, longOwner: true);
+            Snapshot(window, "Schmal-RTL", 1, output);
+            window.Close();
+        }
+        Console.WriteLine("Seitenleiste, Ausrichtung, vollständige Angaben, Fokus, Rollen, elf Sprachen und RTL geprüft.");
     }
 
     static async Task Navigation(string temp)
