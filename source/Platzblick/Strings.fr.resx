@@ -54,6 +54,10 @@
   <data name="Size" xml:space="preserve"><value>Taille</value></data>
   <data name="Share" xml:space="preserve"><value>Part</value></data>
   <data name="Files" xml:space="preserve"><value>Fichiers</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>Extension</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>Taille</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>Part</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>Fichiers</value></data>
   <data name="Total" xml:space="preserve"><value>Taille des fichiers</value></data>
   <data name="Details" xml:space="preserve"><value>Somme des tailles des fichiers (1 Ko = 1 024 octets). L’espace occupé sur le disque peut différer. Les fichiers ayant plusieurs liens physiques sont comptés une fois par chemin.</value></data>
   <data name="ShareHint" xml:space="preserve"><value>Part du dossier parent ou du groupe. Orange à partir de 20 %, rouge à partir de 50 %.</value></data>

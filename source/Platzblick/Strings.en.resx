@@ -54,6 +54,10 @@
   <data name="Size" xml:space="preserve"><value>Size</value></data>
   <data name="Share" xml:space="preserve"><value>Share</value></data>
   <data name="Files" xml:space="preserve"><value>Files</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>Extension</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>Size</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>Share</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>Files</value></data>
   <data name="Total" xml:space="preserve"><value>Total file size</value></data>
   <data name="Details" xml:space="preserve"><value>Sum of file sizes (1 KB = 1,024 bytes). Space on disk may differ. Hard links count once per path.</value></data>
   <data name="ShareHint" xml:space="preserve"><value>Share of the parent folder or group. Orange from 20%, red from 50%.</value></data>

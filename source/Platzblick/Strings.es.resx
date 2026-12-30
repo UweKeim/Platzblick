@@ -54,6 +54,10 @@
   <data name="Size" xml:space="preserve"><value>Tamaño</value></data>
   <data name="Share" xml:space="preserve"><value>Porcentaje</value></data>
   <data name="Files" xml:space="preserve"><value>Archivos</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>Extensión</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>Tam.</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>%</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>Arch.</value></data>
   <data name="Total" xml:space="preserve"><value>Tamaño de los archivos</value></data>
   <data name="Details" xml:space="preserve"><value>Suma de los tamaños de los archivos (1 KB = 1024 bytes). El espacio ocupado en disco puede variar. Los archivos con varios enlaces físicos se cuentan una vez por ruta.</value></data>
   <data name="ShareHint" xml:space="preserve"><value>Porcentaje de la carpeta superior o del grupo. Naranja a partir del 20 % y rojo a partir del 50 %.</value></data>

@@ -1,5 +1,42 @@
 ﻿[
   {
+    "version": "0.27.1",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Lesbare Überschriften bei den Dateitypen",
+      "en": "Clearer file type headings",
+      "fr": "Des en-têtes plus lisibles pour les types de fichiers",
+      "es": "Encabezados más legibles en los tipos de archivo",
+      "pt": "Títulos mais legíveis nos tipos de arquivo",
+      "it": "Intestazioni più leggibili nei tipi di file",
+      "nl": "Duidelijkere kolomkoppen bij bestandstypen"
+    },
+    "summary": {
+      "de": "Bei wenig Platz bleiben die Spaltennamen und Sortierpfeile in der Dateitypenansicht lesbar.",
+      "en": "File type headings and sort arrows remain visible in narrow windows.",
+      "fr": "Dans une fenêtre étroite, les en-têtes de colonnes et les flèches de tri restent visibles dans la vue des types de fichiers.",
+      "es": "En ventanas estrechas, la vista de tipos de archivo mantiene visibles los encabezados y las flechas de ordenación.",
+      "pt": "Em janelas estreitas, os títulos das colunas e as setas de ordenação continuam visíveis na lista de tipos de arquivo.",
+      "it": "Nelle finestre strette, i titoli delle colonne e le frecce di ordinamento restano visibili nella vista dei tipi di file.",
+      "nl": "In smalle vensters blijven bij de bestandstypen de kolomkoppen en sorteerpijlen zichtbaar."
+    },
+    "changes": [
+      {
+        "id": "type-headings",
+        "category": "view",
+        "de": "Bei großer Schrift oder schmalem Fenster nutzt Platzblick kürzere Spaltennamen. Wenn Sie den Mauszeiger über eine Überschrift bewegen, sehen Sie den vollständigen Namen und bei der sortierten Spalte auch die Sortierrichtung.",
+        "en": "With larger text or a narrow window, Platzblick uses shorter column headings. Hover over a heading to see its full name and, for the sorted column, the sort direction.",
+        "fr": "Si le texte est agrandi ou la fenêtre étroite, Platzblick abrège les en-têtes de colonnes. Survolez un en-tête pour lire son nom complet et, pour la colonne triée, le sens du tri.",
+        "es": "Con texto grande o en ventanas estrechas, Platzblick acorta los encabezados. Pase el puntero sobre uno para ver su nombre completo y, en la columna ordenada, el sentido de la ordenación.",
+        "pt": "Com texto grande ou em janelas estreitas, o Platzblick usa títulos mais curtos. Passe o mouse sobre um título para ver o nome completo e, na coluna usada para ordenar, a direção da ordenação.",
+        "it": "Con caratteri grandi o in una finestra stretta, Platzblick usa intestazioni più brevi. Passa il puntatore su un’intestazione per vedere il nome completo e, per la colonna ordinata, la direzione dell’ordinamento.",
+        "nl": "Bij grote tekst of in een smal venster gebruikt Platzblick kortere kolomkoppen. Wijs een kop aan om de volledige naam te zien. Bij de gesorteerde kolom ziet u ook de sorteerrichting."
+      }
+    ],
+    "reviewed": "0f7e38540dfe0acc875b283b459a4f1b239f24be22cfe73b1a4984eb2c65f2c3"
+  },
+  {
     "version": "0.27.0",
     "date": "2026-12-30",
     "status": "release",

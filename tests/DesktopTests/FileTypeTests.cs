@@ -241,23 +241,33 @@ static partial class Program
         await Until(() => Ready(sibling), "Neustart nach Speichergrenze");
         Press(w.Types);
         await Until(() => list.IsVisible && list.Items.Count == 2, "Typen nach Neustart");
-        w.Width = w.MinWidth;
-        w.Apply(new(Scheme.Dark, 160, UiLanguage.Dutch));
-        await Until(() => Math.Abs(w.ActualWidth - w.MinWidth) < 2, "Schmale Dateitypen");
-        foreach (var (button, label) in new[] { (w.TypeByShare, "Aandeel"), (w.TypeByFiles, "Aantal") })
-        foreach (var arrow in new[] { " ↓", " ↑" })
+        foreach (var compact in new[] { true, false })
         {
-            Press(button);
-            await Until(() => Equals(button.Content, label + arrow), "Sortierung nach " + label + arrow);
-            w.Body.UpdateLayout();
-            var text = new FormattedText((string)button.Content, Display.Culture, button.FlowDirection,
-                new Typeface(button.FontFamily, button.FontStyle, button.FontWeight, button.FontStretch), button.FontSize,
-                button.Foreground, null, TextOptions.GetTextFormattingMode(button), VisualTreeHelper.GetDpi(button).PixelsPerDip);
-            Check(text.Width + button.Padding.Left + button.Padding.Right + 2 <= button.ActualWidth,
-                "Vollständige Überschrift mit Sortierpfeil · " + button.Content);
+            w.Width = compact ? w.MinWidth : 1040;
+            await Until(() => Math.Abs(w.ActualWidth - w.Width) < 2, "Breite der Dateitypen");
+            foreach (var language in Enum.GetValues<UiLanguage>())
+            {
+                w.Apply(new(compact ? Scheme.Dark : Scheme.Light, compact ? 160 : 100, language));
+                foreach (var (button, key) in new[] { (w.TypeByName, "Extension"), (w.TypeBySize, "Size"),
+                    (w.TypeByShare, "Share"), (w.TypeByFiles, "Files") })
+                foreach (var arrow in button == w.TypeByName ? new[] { " ↑", " ↓" } : new[] { " ↓", " ↑" })
+                {
+                    Press(button);
+                    w.Body.UpdateLayout();
+                    string label = TextExtension.T(compact ? key + "Compact" : key) + arrow;
+                    string full = TextExtension.T(key) + arrow;
+                    Check(Equals(button.Content, label) && Equals(button.ToolTip, full) &&
+                        AutomationProperties.GetName(button) == full, $"Sortierung und voller Name · {language} · {full}");
+                    var text = new FormattedText(label, Display.Culture, button.FlowDirection,
+                        new Typeface(button.FontFamily, button.FontStyle, button.FontWeight, button.FontStretch), button.FontSize,
+                        button.Foreground, null, TextOptions.GetTextFormattingMode(button), VisualTreeHelper.GetDpi(button).PixelsPerDip);
+                    Check(text.Width + button.Padding.Left + button.Padding.Right + 2 <= button.ActualWidth,
+                        $"Vollständige Überschrift mit Sortierpfeil · {language} · {label} · {button.ActualWidth}");
+                }
+            }
         }
         Press(w.TypeBySize);
-        await Until(() => Equals(w.TypeBySize.Content, "Grootte ↓"), "Zurück zur Größensortierung");
+        await Until(() => Types().FirstOrDefault()?.Bytes == 2, "Zurück zur Größensortierung");
         await FileTypeScreenshots(w);
         w.Close();
         await w.Saving;

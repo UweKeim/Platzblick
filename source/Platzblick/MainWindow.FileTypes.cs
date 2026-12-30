@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -62,6 +63,7 @@ public partial class MainWindow
         var order = sender == TypeByName ? Order.Name : sender == TypeByFiles ? Order.Files :
             sender == TypeByShare ? Order.Share : Order.Size;
         typeRequest = new(typeRequest.Scope, order, typeRequest.Sort == order ? !typeRequest.Descending : order != Order.Name);
+        TypeHeadings(ActualWidth / Scale.ScaleX);
         RequestView();
     }
 
@@ -82,12 +84,6 @@ public partial class MainWindow
             typeRequest = typeRequest with { Offset = page.Offset };
             RequestView();
         }
-        string Heading(string key, Order order) => T(key) +
-            (typeRequest.Sort != order ? "" : typeRequest.Descending ? " ↓" : " ↑");
-        TypeByName.Content = Heading("Extension", Order.Name);
-        TypeBySize.Content = Heading("Size", Order.Size);
-        TypeByShare.Content = Heading("Share", Order.Share);
-        TypeByFiles.Content = Heading(Display.Language.Profile == UiLanguage.Dutch ? "SkipCount" : "Files", Order.Files);
         TypeTotal.Text = page is { Missing: false } ? Display.Size(page.Bytes) : "—";
         TypeCount.Text = page is not { Missing: false } ? "" : Display.Files(page.FileCount);
         var hints = new List<string>();
@@ -167,9 +163,28 @@ public partial class MainWindow
     void UpdateFileHeading() => FileHeading.Text = fileFilter?.ExactExtension is string ext ?
         T("TypeFiles", FileTypeText.Name(ext)) : T("Largest");
 
+    void TypeHeadings(double width)
+    {
+        if (typeRequest == null) return;
+        void Set(Button button, string key, Order order, bool compact)
+        {
+            string arrow = typeRequest.Sort != order ? "" : typeRequest.Descending ? " ↓" : " ↑";
+            string full = T(key) + arrow;
+            button.Content = compact ? T(key + "Compact") + arrow : full;
+            button.ToolTip = full;
+            ToolTipService.SetShowOnDisabled(button, true);
+            AutomationProperties.SetName(button, full);
+        }
+        Set(TypeByName, "Extension", Order.Name, width < 520);
+        Set(TypeBySize, "Size", Order.Size, width < 520);
+        Set(TypeByShare, "Share", Order.Share, width < 600);
+        Set(TypeByFiles, "Files", Order.Files, width < 520);
+    }
+
     void FitTypes(double width)
     {
         if (typeRequest == null) return;
+        TypeHeadings(width);
         Resources["TypeSizeWidth"] = new GridLength(width < 520 ? 88 : 132);
         Resources["TypeShareWidth"] = new GridLength(width < 600 ? 76 : Math.Clamp(width * .32, 150, 350));
         Resources["TypeFilesWidth"] = new GridLength(width < 520 ? 76 : 115);
