@@ -100,8 +100,7 @@
             <Grid x:Name="Summary" Grid.Row="1" Margin="22,16,24,16">
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <Button x:Name="Up" Grid.RowSpan="2" Click="ParentClick" ToolTip="{DynamicResource Text.Up}" AutomationProperties.Name="{DynamicResource Text.Up}"
                         VerticalAlignment="Center" Margin="-9,0,5,0" Padding="8,10">
@@ -115,43 +114,59 @@
                         <TextBlock x:Name="Free" Margin="14,0,0,0" TextTrimming="CharacterEllipsis"/>
                     </DockPanel>
                 </StackPanel>
-                <Button x:Name="Largest" Grid.Column="2" VerticalAlignment="Center" Click="LargestClick" IsEnabled="False"
-                        Margin="0,0,6,0" Padding="9,7" Foreground="{DynamicResource Focus}" BorderBrush="{DynamicResource Line}"
-                        ToolTip="{DynamicResource Text.LargestHint}" AutomationProperties.Name="{DynamicResource Text.Largest}">
+                <Border x:Name="AnalysisGroup" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"
+                        BorderThickness="1" CornerRadius="6" Tag="{DynamicResource {x:Static SystemParameters.HighContrastKey}}">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{DynamicResource Bar}"/>
+                            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+                            <Setter Property="TextElement.Foreground" Value="{DynamicResource Focus}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+                                    <Setter Property="TextElement.Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
                     <StackPanel Orientation="Horizontal">
-                        <Path Width="16" Height="14" VerticalAlignment="Center" Stroke="{DynamicResource Focus}"
-                              StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M1,2 H15 M1,7 H11 M1,12 H7"/>
-                        <TextBlock x:Name="LargestLabel" Text="{DynamicResource Text.Largest}" FontWeight="SemiBold" Margin="8,0,0,0"/>
+                        <StackPanel.Resources>
+                            <Style TargetType="Path">
+                                <Setter Property="Stroke" Value="{Binding (TextElement.Foreground), ElementName=AnalysisGroup}"/>
+                            </Style>
+                            <Style TargetType="Border" x:Key="DividerLine">
+                                <Setter Property="Width" Value="1"/>
+                                <Setter Property="Height" Value="18"/>
+                                <Setter Property="Background" Value="{Binding BorderBrush, ElementName=AnalysisGroup}"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Button x:Name="Largest" Click="LargestClick" IsEnabled="False" ToolTipService.ShowOnDisabled="True"
+                                AutomationProperties.Name="{DynamicResource Text.Largest}" AutomationProperties.HelpText="{DynamicResource Text.LargestHint}">
+                            <Path Width="16" Height="14" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  Data="M1,2 H15 M1,7 H11 M1,12 H7"/>
+                        </Button>
+                        <Border Style="{StaticResource DividerLine}"/>
+                        <Button x:Name="Types" Click="TypesClick" IsEnabled="False" ToolTipService.ShowOnDisabled="True"
+                                AutomationProperties.Name="{DynamicResource Text.Types}" AutomationProperties.HelpText="{DynamicResource Text.TypesHint}">
+                            <Path Width="16" Height="16" StrokeThickness="1.5" StrokeLineJoin="Round"
+                                  Data="M1,1 H7 V7 H1 Z M10,1 H15 V7 H10 Z M1,10 H7 V15 H1 Z M10,10 H15 V15 H10 Z"/>
+                        </Button>
+                        <Border Style="{StaticResource DividerLine}"/>
+                        <Button x:Name="Map" Click="MapClick" IsEnabled="False" ToolTipService.ShowOnDisabled="True"
+                                AutomationProperties.Name="{DynamicResource Text.Map}" AutomationProperties.HelpText="{DynamicResource Text.MapHint}">
+                            <Path Width="16" Height="16" StrokeThickness="1.4" StrokeLineJoin="Round"
+                                  Data="M1,1 H15 V15 H1 Z M8,1 V15 M8,7 H15 M12,7 V15"/>
+                        </Button>
+                        <Border Style="{StaticResource DividerLine}"/>
+                        <Button x:Name="Compare" Click="CompareClick" IsEnabled="False" ToolTipService.ShowOnDisabled="True"
+                                AutomationProperties.Name="{DynamicResource Text.Compare}" AutomationProperties.HelpText="{DynamicResource Text.CompareHint}">
+                            <Path Width="16" Height="16" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round" Data="M1,6 L5,2 9,6 M5,2 V14 M7,10 L11,14 15,10 M11,14 V2"/>
+                        </Button>
                     </StackPanel>
-                </Button>
-                <Button x:Name="Types" Grid.Column="3" VerticalAlignment="Center" Click="TypesClick" IsEnabled="False"
-                        Margin="0,0,6,0" Padding="9,7" Foreground="{DynamicResource Focus}" BorderBrush="{DynamicResource Line}"
-                        ToolTip="{DynamicResource Text.TypesHint}" AutomationProperties.Name="{DynamicResource Text.Types}">
-                    <StackPanel Orientation="Horizontal">
-                        <Path Width="16" Height="16" Stroke="{DynamicResource Focus}" StrokeThickness="1.5" StrokeLineJoin="Round"
-                              Data="M1,1 H7 V7 H1 Z M10,1 H15 V7 H10 Z M1,10 H7 V15 H1 Z M10,10 H15 V15 H10 Z"/>
-                        <TextBlock x:Name="TypesLabel" Text="{DynamicResource Text.Types}" FontWeight="SemiBold" Margin="8,0,0,0"/>
-                    </StackPanel>
-                </Button>
-                <Button x:Name="Map" Grid.Column="4" VerticalAlignment="Center" Click="MapClick" IsEnabled="False"
-                        Margin="0,0,6,0" Padding="9,7" Foreground="{DynamicResource Focus}" BorderBrush="{DynamicResource Line}"
-                        ToolTip="{DynamicResource Text.MapHint}" AutomationProperties.Name="{DynamicResource Text.Map}">
-                    <StackPanel Orientation="Horizontal">
-                        <Path Width="16" Height="16" Stroke="{DynamicResource Focus}" StrokeThickness="1.4" StrokeLineJoin="Round"
-                              Data="M1,1 H15 V15 H1 Z M8,1 V15 M8,7 H15 M12,7 V15"/>
-                        <TextBlock x:Name="MapLabel" Text="{DynamicResource Text.Map}" FontWeight="SemiBold" Margin="8,0,0,0"/>
-                    </StackPanel>
-                </Button>
-                <Button x:Name="Compare" Grid.Column="5" VerticalAlignment="Center" Click="CompareClick" IsEnabled="False"
-                        Margin="0,0,12,0" Padding="9,7" Foreground="{DynamicResource Focus}" BorderBrush="{DynamicResource Line}"
-                        ToolTip="{DynamicResource Text.CompareHint}" ToolTipService.ShowOnDisabled="True" AutomationProperties.Name="{DynamicResource Text.Compare}">
-                    <StackPanel Orientation="Horizontal">
-                        <Path Width="16" Height="16" Stroke="{DynamicResource Focus}" StrokeThickness="1.7" StrokeLineJoin="Round"
-                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M1,6 L5,2 9,6 M5,2 V14 M7,10 L11,14 15,10 M11,14 V2"/>
-                        <TextBlock x:Name="CompareLabel" Text="{DynamicResource Text.Compare}" FontWeight="SemiBold" Margin="8,0,0,0"/>
-                    </StackPanel>
-                </Button>
-                <StackPanel x:Name="SummarySize" Grid.Column="6" VerticalAlignment="Center" ToolTip="{DynamicResource Text.Details}">
+                </Border>
+                <StackPanel x:Name="SummarySize" Grid.Column="3" VerticalAlignment="Center" ToolTip="{DynamicResource Text.Details}">
                     <TextBlock x:Name="Bytes" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Right" Foreground="{DynamicResource Focus}"/>
                     <TextBlock x:Name="SizeLabel" Text="{DynamicResource Text.Total}" Foreground="{DynamicResource Muted}" HorizontalAlignment="Right" Margin="0,2,0,0"/>
                 </StackPanel>
@@ -816,6 +831,15 @@
                     <TextBlock Text="{DynamicResource Text.BookmarkSize}" Foreground="{DynamicResource Muted}" FontSize="13"
                                HorizontalAlignment="Right" ToolTip="{DynamicResource Text.BookmarkSizeHint}"/>
                 </StackPanel>
+                <Button x:Name="BookmarkCopy" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="6,0,8,0" Padding="9,7"
+                        Visibility="{Binding Visibility, ElementName=BookmarkActions}" IsEnabled="False" Click="BookmarkCopyClick"
+                        AutomationProperties.Name="{DynamicResource Text.BookmarkCopy}" AutomationProperties.AcceleratorKey="Ctrl+C"
+                        AutomationProperties.HelpText="{DynamicResource Text.BookmarkCopyHint}" ToolTip="{DynamicResource Text.BookmarkCopyHint}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE8C8;"/>
+                        <TextBlock x:Name="BookmarkCopyLabel" Text="{DynamicResource Text.BookmarkCopy}" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </Button>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="{DynamicResource Text.Bookmarks}" FontWeight="SemiBold" FontSize="{Binding FontSize, ElementName=Location}"/>
                     <TextBlock x:Name="BookmarkInfo" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"

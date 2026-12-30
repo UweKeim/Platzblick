@@ -49,6 +49,8 @@ public partial class MainWindow
         Language = XmlLanguage.GetLanguage(culture.Name);
         Project.ToolTip = ProjectUrl;
         History.ToolTip = NotesUrl;
+        foreach (var button in new[] { Largest, Types, Map, Compare })
+            button.ToolTip = $"{T(button.Name)}\n{T(button.Name + "Hint")}";
         if (Details.Visibility == Visibility.Visible)
         {
             if (WhatsNew.Visibility == Visibility.Visible) LoadNotes();

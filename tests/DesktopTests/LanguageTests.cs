@@ -38,10 +38,18 @@ static partial class Program
 
         Label(w.Drives, w.DriveLabel, "Drive", "DriveHint");
         Label(w.Choose, w.FolderLabel, "Folder", "Choose");
-        Label(w.Largest, w.LargestLabel, "Largest");
-        Label(w.Types, w.TypesLabel, "Types");
-        Label(w.Map, w.MapLabel, "Map");
-        Label(w.Compare, w.CompareLabel, "Compare");
+        Check(w.AnalysisGroup.IsVisible && w.AnalysisGroup.ActualWidth is > 0 and < 170,
+            "Kompakte Gruppe für alle vier Auswertungen");
+        foreach (var button in new[] { w.Largest, w.Types, w.Map, w.Compare })
+        {
+            var name = TextExtension.T(button.Name);
+            var hint = TextExtension.T(button.Name + "Hint");
+            Check(button is { IsVisible: true, ActualWidth: >= 28, ActualHeight: >= 26, IsTabStop: true } &&
+                button.Content is System.Windows.Shapes.Path { Stroke: not null, Data: not null } &&
+                AutomationProperties.GetName(button) == name && AutomationProperties.GetHelpText(button) == hint &&
+                ToolTipService.GetShowOnDisabled(button) && (string)button.ToolTip == $"{name}\n{hint}",
+                $"Symbol, Tastatur und zugängliche Texte · {Display.Language.Code} · {button.Name}");
+        }
         Label(w.ChooseColumns, w.ColumnLabel, "Columns", "ConfigureColumns");
     }
 
@@ -93,6 +101,18 @@ static partial class Program
                 w.Resources.MergedDictionaries.Count == resources && w.WorkerId == worker &&
                 w.Count.Text == (english ? "160 files" : "160 Dateien"), "Sprachwechsel ohne alte Texte oder weitere Scanner");
         }
+        Check(w.Largest.Focus(), "Tastaturfokus auf größte Dateien");
+        foreach (var next in new[] { w.Types, w.Map, w.Compare })
+        {
+            var current = (Button)Keyboard.FocusedElement;
+            Check(current.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next)) && next.IsKeyboardFocused,
+                "Tab-Reihenfolge der Auswertungen " + next.Name);
+        }
+        w.AnalysisGroup.Tag = true;
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Check(w.AnalysisGroup.Background == SystemColors.ControlBrush &&
+            ((System.Windows.Shapes.Path)w.Largest.Content).Stroke == SystemColors.ControlTextBrush, "Windows-Kontrastfarben");
+        w.AnalysisGroup.SetResourceReference(FrameworkElement.TagProperty, SystemParameters.HighContrastKey);
         check.SetResult(null);
         await Until(() => MenuCommand(w, "CheckUpdates").IsEnabled, "Updateprüfung beendet");
         Check(updates.Checks == 1 && w.WorkerId == worker, "Einmalige Prüfung und unveränderter Scanner");
@@ -112,6 +132,8 @@ static partial class Program
             w.ShowFrame(new(1, new(demo, false, true), Views.Build(demo, [], "", Order.Size, true, default), 0));
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             Check(w.Rows.Items.Count == folders.Length && w.Location.Text == demo.Name, "Vorschau enthält nur Beispieldaten");
+            CheckButtonLabels(w);
+            Check(w.Location.ActualWidth > w.Summary.ActualWidth / 2, "Mehr als die halbe Kopfzeile für den Pfad");
             Snapshot(w.Body, name, 1, "artifacts/screenshots/start");
         }
         w.Close();
@@ -270,7 +292,7 @@ static partial class Program
         window.Apply(new(Scheme.Light, 160, UiLanguage.English));
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         CheckButtonLabels(window);
-        Check(!window.FolderLabel.IsVisible && !window.LargestLabel.IsVisible && !window.ColumnLabel.IsVisible,
+        Check(!window.FolderLabel.IsVisible && window.AnalysisGroup.IsVisible && !window.ColumnLabel.IsVisible,
             "Schmales Fenster bei 160 % zeigt Symbole");
         Snapshot(window, "EnglishNarrow", 2);
         window.Close();

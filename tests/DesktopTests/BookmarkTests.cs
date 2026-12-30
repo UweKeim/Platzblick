@@ -7,6 +7,31 @@ using static Platzblick.TextExtension;
 
 static partial class Program
 {
+    static void CheckBookmarkTable()
+    {
+        const string unc = @"\\server\Bilder\דוח (2)\مايو\=Preis; Café.jpg";
+        BookmarkRow[] rows = [
+            new(new(unc, false), 0, true, false),
+            new(new(@"D:\Fotos", true), 1234567890123, false, true),
+            new(new("D:\\Fotos\\a\u202eb.jpg", false), null, false, false),
+            new(new("=1+1\tZelle\r\nZeile\0", false), 8, false, false),
+            new(new(@"D:\" + new string('a', 450) + @"\Bilder", true), 7, true, true)
+        ];
+        var report = new BookmarkReport(rows, 1234567890131);
+        var lines = BookmarkText.Table(report, false).Split("\r\n");
+        Check(lines.Length == rows.Length + 1 && lines.All(line => line.Split('\t').Length == 5), "Fünf Spalten");
+        Check(lines[1] == $"{unc}\tDatei\t0\t0\tIn gemerktem Ordner enthalten" &&
+            lines[2] == "D:\\Fotos\tOrdner\t1234567890123\t1234567890123\tInhalt teilweise übersprungen" &&
+            lines[3] == "D:\\Fotos\\a<U+202E>b.jpg\tDatei\t\t\tIm Scan nicht gefunden" &&
+            lines[4].StartsWith("'=1+1<U+0009>Zelle<U+000D><U+000A>Zeile<U+0000>\t", StringComparison.Ordinal) &&
+            lines[5] == rows[4].Target.Path + "\tOrdner\t7\t0\tInhalt teilweise übersprungen · In gemerktem Ordner enthalten",
+            "Originale, unbekannte Größen, sichtbare Steuerzeichen, lange Pfade und Überschneidungen");
+        Check(lines.Skip(1).Sum(s => long.TryParse(s.Split('\t')[3], out long n) ? n : 0) == report.Bytes,
+            "Anrechenbare Größen ergeben die Gesamtsumme");
+        Check(BookmarkText.Table(report, true).Split("\r\n").Skip(1).All(s => s.Contains("\tTeilergebnis")),
+            "Laufender und angehaltener Scan liefern gekennzeichnete Teilwerte");
+    }
+
     static async Task BookmarkTests(string temp)
     {
         var test = Directory.CreateDirectory(Path.Join(temp, nameof(BookmarkTests))).FullName;
@@ -36,9 +61,16 @@ static partial class Program
         client.Install = (_, token) => Task.Delay(-1, token);
         Check(UpdateSettings.Edit(profile, s => s with { Available = new Version(100, 0, 0) }), "Testupdate für Merkliste");
         int launches = 0;
+        bool busy = false;
+        string? copied = null;
         var w = new MainWindow(root, client, profile)
         {
-            Elevated = false, ShowActivated = false, Launch = _ => Interlocked.Increment(ref launches)
+            Elevated = false, ShowActivated = false, Launch = _ => Interlocked.Increment(ref launches),
+            SetClipboardText = text =>
+            {
+                if (busy) throw new System.Runtime.InteropServices.ExternalException();
+                copied = text;
+            }
         };
         w.Show();
         var rows = w.Rows;
@@ -92,8 +124,11 @@ static partial class Program
 
         await Until(() => Ready(root) && w.Current!.Root.FileCount == 4 && w.InstallUpdate.IsVisible,
             "Bestand für Merkliste im normalen Fenster");
+        CheckBookmarkTable();
         var worker = w.WorkerId;
         await OpenList(0, 0, "Leere Merkliste auf Deutsch");
+        ModifiedKey(w, ModifierKeys.Control, Key.C);
+        Check(copied == null && !w.BookmarkCopy.IsVisible && !w.BookmarkCopy.IsEnabled, "Leere Liste kopiert nichts");
         Check(!w.BookmarkJump.IsEnabled && !w.BookmarkRemove.IsEnabled && w.BookmarkBack.IsEnabled, "Leere Merkliste ohne Zeilenaktionen");
         Press(w.BookmarkBack);
         await BackTo("");
@@ -119,8 +154,19 @@ static partial class Program
         CheckMark(folder, 16);
         CheckMark(child, 5, included: true);
         CheckMark(file, 0, included: true);
+        busy = true;
+        Press(w.BookmarkCopy);
+        Check(copied == null && w.Status.Text == T("CopyError"), "Belegte Zwischenablage");
+        busy = false;
+        ModifiedKey(w, ModifierKeys.Control, Key.C);
+        Check(copied == "Pfad\tArt\tGröße (Bytes)\tIn der Summe (Bytes)\tHinweis\r\n" +
+            $"{parent}\tOrdner\t16\t16\t\r\n{file.Path}\tDatei\t0\t0\tIn gemerktem Ordner enthalten\r\n" +
+            $"{nested}\tOrdner\t5\t0\tIn gemerktem Ordner enthalten" &&
+            w.Status.Text == T("BookmarkCopied") && w.WorkerId == worker, "Neuversuch per Strg+C in sichtbarer Reihenfolge");
         Press(w.BookmarkBack);
         await BackTo("", child);
+        ModifiedKey(w, ModifierKeys.Control, Key.C);
+        Check(copied == child.Path, "Strg+C im Baum kopiert nur den Pfad");
         var forgetFolder = Command(folder, "BookmarkForget");
         string germanForget = (string)forgetFolder.Header;
         Choose(forgetFolder);
@@ -129,8 +175,12 @@ static partial class Program
         CheckMark(file, 0, included: true);
         SelectMark(child);
         Check(KeyDown(marks, Key.Delete), "Entf in der Merkliste");
+        Press(w.BookmarkCopy);
+        Check(!w.BookmarkCopy.IsEnabled && copied == child.Path, "Kein altes Ergebnis nach Entfernen");
         await VisibleReport(1, 0, "Nach Entfernen des Unterordners zählt die Nullbyte-Datei");
         CheckMark(file, 0);
+        Press(w.BookmarkCopy);
+        Check(copied!.EndsWith($"\r\n{file.Path}\tDatei\t0\t0\t", StringComparison.Ordinal), "Nullbyte-Datei übernommen");
         Check(!w.RecyclePanel.IsVisible && Directory.Exists(nested) && File.Exists(file.Path), "Entf ändert nur die Merkliste");
         Press(w.BookmarkBack);
         await BackTo("", folder);
@@ -152,6 +202,9 @@ static partial class Program
         Choose(Command(twin, "BookmarkAdd"));
         await OpenList(4, 33, "Namenspräfix Bilder alt gehört nicht zum Ordner Bilder");
         CheckMark(twin, 17);
+        Press(w.BookmarkCopy);
+        Check(copied!.Contains(file.Path + "\tDatei\t0\t0\t") && copied.Contains(twin.Path + "\tDatei\t17\t17\t"),
+            "Gleichnamige Treffer getrennt");
         Check(KeyDown(marks, Key.Escape), "Esc in der Merkliste");
         await BackTo("Search", twin);
         Check(w.Search.Text == "Ziel", "Suchtext und Auswahl nach Rückkehr");
@@ -191,6 +244,8 @@ static partial class Program
         await Until(() => Mark(file) is { Bytes: null, IncludedInParent: false }, "Umbenannter Eintrag bleibt als fehlend gemerkt");
         SelectMark(file);
         Check(!w.BookmarkJump.IsEnabled, "Fehlende Datei hat keinen Sprung");
+        Press(w.BookmarkCopy);
+        Check(copied!.Contains(file.Path + "\tFile\t\t\t" + T("BookmarkMissing")), "Fehlende Datei im Lesemodus");
         KeyDown(marks, Key.Enter);
         Check(w.BookmarkDetails.IsVisible && Mark(twin) is { Bytes: 17 } && marks.SelectedItem is BookmarkRow missing &&
             missing.Target == file && w.Status.Text != T("Locating"), "Kein Sprung zum gleichnamigen Nachbarn");
@@ -213,12 +268,16 @@ static partial class Program
             Mark(child) is { Bytes: 5, IncludedInParent: true, Incomplete: true }, "Ausgelassene Datei in beiden Ordnern gekennzeichnet");
         Check(w.BookmarkTotal.Text == Display.Size(33) && w.BookmarkInfo.Text == T("BookmarkPartial", 4, BookmarkReport.Limit),
             "Summe des bekannten Bestands und Hinweis auf Teilergebnis");
+        Press(w.BookmarkCopy);
+        Check(copied!.Contains(nested + "\tFolder\t5\t0\t" + T("BookmarkIncomplete") + " · " + T("BookmarkIncluded")),
+            "Beide Hinweise im Teilergebnis kopiert");
         File.Delete(offline);
         await Until(() => Mark(folder) is { Incomplete: false } && Mark(child) is { Incomplete: false },
             "Wieder vollständige Ordner");
 
         SelectMark(file);
         Press(w.BookmarkJump);
+        Check(!w.BookmarkCopy.IsEnabled, "Kein Kopieren während eines Sprungs");
         Check(w.Status.Text == T("Locating") && KeyDown(marks, Key.Escape), "Laufenden Sprung abbrechen");
         await Until(() => w.BookmarkDetails.IsVisible && w.Status.Text != T("Locating") && w.BookmarkJump.IsEnabled,
             "Abbruch erhält Liste und Ziel");
@@ -256,6 +315,10 @@ static partial class Program
 
         w.Stop();
         await OpenList(4, 33, "Merkliste zeigt den angehaltenen Stand");
+        Press(w.BookmarkCopy);
+        Check(copied!.Split("\r\n").Skip(1).All(s => s.Contains(T("Partial"))), "Angehaltener Stand gekennzeichnet");
+        Check(w.Status.Text == T("BookmarkCopied") && w.WorkerId == worker, "Bestätigung ohne erneuten Scan");
+        await Until(() => w.Status.Text == T("Incomplete"), "Nach der Kopierbestätigung erscheint wieder der Scanstatus");
         SelectMark(twin);
         Press(w.BookmarkJump);
         await Destination(twin);
@@ -271,7 +334,11 @@ static partial class Program
         CheckMark(child, 5);
         CheckMark(file, 0, included: true);
 
-        var independent = new MainWindow(root, new FakeUpdates(), profile) { Elevated = true, ShowActivated = false };
+        string? secondTable = null;
+        var independent = new MainWindow(root, new FakeUpdates(), profile)
+        {
+            Elevated = true, ShowActivated = false, SetClipboardText = text => secondTable = text
+        };
         independent.Show();
         await Until(() => independent.Current is { Scanning: false, Watching: true } &&
             independent.ReadMode.IsEnabled && independent.BookmarkButton.IsVisible, "Zweites Fenster mit simulierten erhöhten Rechten");
@@ -288,6 +355,9 @@ static partial class Program
         await Until(() => independent.BookmarkRows.Items.Cast<BookmarkRow>().SingleOrDefault()?.Target == folder &&
             independent.BookmarkTotal.Text == Display.Size(16), "Merken im zweiten Fenster im Lesemodus");
         Check(Count(3) && Mark(folder) == null, "Änderungen bleiben auf das jeweilige Fenster beschränkt");
+        Press(independent.BookmarkCopy);
+        Check(secondTable!.Split("\r\n").Length == 2 && secondTable.Contains(folder.Path + "\tFolder\t16\t16\t") &&
+            copied!.Split("\r\n").Length == 5, "Zwei unabhängige Tabellen");
         independent.Close();
         await independent.Saving;
 
@@ -300,6 +370,9 @@ static partial class Program
         rows.SelectedItem = rows.Items.Cast<Row>().Single(r => r.Page != null);
         Check(!w.PrepareRowMenu() && Count(0), "Seitenzeile ist kein Merkziel");
         await OpenList(0, 0, "Leere Merkliste für anderes Ziel");
+        copied = null;
+        Press(w.BookmarkCopy);
+        Check(copied == null && !w.BookmarkCopy.IsEnabled, "Zielwechsel gibt keine alten Einträge aus");
         w.Start(root);
         await Until(() => Ready(root) && Count(0) && !w.BookmarkDetails.IsVisible, "Altes Ziel wird ohne alte Merkliste erneut geöffnet");
 

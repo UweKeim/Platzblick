@@ -232,6 +232,14 @@
   <data name="ReadModeBlocked" xml:space="preserve"><value>Exclusão bloqueada. Você pode desativar “Somente leitura” em Configurações.</value></data>
   <data name="ReadModeSaveError" xml:space="preserve"><value>Não foi possível salvar a opção. Ela só vale para esta janela.</value></data>
   <data name="Bookmarks" xml:space="preserve"><value>Favoritos</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Copiar como tabela</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Copiar todos os favoritos com os caminhos e tamanhos (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Favoritos copiados como tabela.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Caminho</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Tipo</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Tamanho (bytes)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Contabilizado no total (bytes)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Observação</value></data>
   <data name="BookmarkOpen" xml:space="preserve"><value>Abrir favoritos (Ctrl+Shift+M)</value></data>
   <data name="BookmarkAdd" xml:space="preserve"><value>Adicionar aos favoritos</value></data>
   <data name="BookmarkForget" xml:space="preserve"><value>Remover dos favoritos</value></data>

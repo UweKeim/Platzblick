@@ -18,9 +18,11 @@ static partial class Program
         var paths = Enumerable.Range(0, max + 1).Select(i => Path.Join(root, $"Foto {i:D3}.jpg")).ToArray();
         foreach (var path in paths) File.WriteAllBytes(path, [1]);
         bool low = false;
+        string? copied = null;
         var w = new MainWindow(root, Prepared(profile), profile)
         {
-            ShowActivated = false, Elevated = true, MemoryLimit = _ => Volatile.Read(ref low)
+            ShowActivated = false, Elevated = true, MemoryLimit = _ => Volatile.Read(ref low),
+            SetClipboardText = text => copied = text
         };
         w.Show();
         var rows = w.Rows;
@@ -42,9 +44,17 @@ static partial class Program
         Mark(max);
         Check(w.Status.Text == T("BookmarkFull", max), "Obergrenze sichtbar");
         ModifiedKey(w, ModifierKeys.Control | ModifierKeys.Shift, Key.M);
+        Press(w.BookmarkCopy);
+        Check(copied == null && !w.BookmarkCopy.IsEnabled, "Auf die erste Auswertung warten");
         await Until(() => list.Items.Count == max && w.BookmarkTotal.Text == Display.Size(max), "Volle Liste");
+        Press(w.BookmarkCopy);
+        Check(copied!.Split("\r\n").Skip(1).SequenceEqual(paths.Take(max).Select(p => p + "\tDatei\t1\t1\t")),
+            "Alle 200 Zeilen einschließlich der nicht sichtbaren in der angezeigten Reihenfolge");
         Check(KeyDown(list, Key.F1), "Hilfe in der Merkliste");
         await Until(() => w.About.IsVisible && !w.BookmarkDetails.IsVisible, "Hilfe überdeckt die Liste");
+        copied = null;
+        Press(w.BookmarkCopy);
+        Check(copied == null, "Keine Kopie bei verdeckter Merkliste");
         Press(w.Back);
         await Until(() => w.BookmarkDetails.IsVisible && list.Items.Count == max, "Merkliste nach Hilfe");
         Check(w.BookmarkJump.IsEnabled && w.BookmarkRemove.IsEnabled, "Bedienung nach Hilfe");
@@ -55,6 +65,8 @@ static partial class Program
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         File.WriteAllBytes(paths[^2], [1, 2]);
         await Until(() => w.BookmarkTotal.Text == Display.Size(max + 1), "Live-Änderung trotz voller Liste");
+        ModifiedKey(w, ModifierKeys.Control, Key.C);
+        Check(copied!.EndsWith(paths[^2] + "\tDatei\t2\t2\t", StringComparison.Ordinal), "Neuer Wert vor dem Kopieren");
         Check(list.SelectedIndex == max - 1 && list.ItemContainerGenerator.ContainerFromIndex(max - 1) is ListBoxItem { IsVisible: true },
             "Auswahl und sichtbares Ende der langen Liste");
         var last = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(max - 1);
@@ -73,6 +85,9 @@ static partial class Program
         await Until(() => w.Current?.Error == "ScanMemory" && w.WorkerId == null, "Speichergrenze in der Merkliste");
         Check(!w.BookmarkDetails.IsVisible && !w.BookmarkButton.IsEnabled && w.BookmarkRows.Items.Count == 0,
             "Alte Ergebnisse bei Speicherabbruch gesperrt");
+        copied = null;
+        Press(w.BookmarkCopy);
+        Check(copied == null, "Keine veraltete Tabelle nach Speicherabbruch");
         Volatile.Write(ref low, false);
         Press(w.Restart);
         await Until(() => w.Current is { Scanning: false, Watching: true } && w.BookmarkButton.IsEnabled, "Neustart");
@@ -94,11 +109,20 @@ static partial class Program
             (UiLanguage.German, Scheme.Dark, 100, "Deutsch"),
             (UiLanguage.English, Scheme.Light, 100, "English"),
             (UiLanguage.German, Scheme.Light, 160, "Schmal"),
-            (UiLanguage.English, Scheme.Dark, 160, "Narrow")
+            (UiLanguage.English, Scheme.Dark, 160, "Narrow"),
+            (UiLanguage.French, Scheme.Light, 160, "Français"),
+            (UiLanguage.Spanish, Scheme.Dark, 160, "Español"),
+            (UiLanguage.PortugueseBR, Scheme.Light, 160, "Português")
         })
         {
             bool de = language == UiLanguage.German;
-            var w = Open(empty, Path.Join(temp, "Bookmarks-" + name + ".txt"));
+            string? table = null;
+            var settings = Path.Join(temp, "Bookmarks-" + name + ".txt");
+            var w = new MainWindow(empty, Prepared(settings), settings)
+            {
+                ShowActivated = false, SetClipboardText = text => table = text
+            };
+            w.Show();
             w.Width = zoom == 100 ? 900 : w.MinWidth;
             w.Height = zoom == 100 ? 560 : w.MinHeight;
             w.Apply(new(theme, zoom, language));
@@ -147,11 +171,22 @@ static partial class Program
                 w.BookmarkRows.Items.Count == 4 && w.BookmarkTotal.Text == Display.Size(2848 * mb) &&
                 w.BookmarkRows.Items.Cast<BookmarkRow>().All(row => row.Target.Path.StartsWith(root.Name, StringComparison.Ordinal)),
                 "Vorschau ausschließlich mit Beispieldaten und korrekter Summe");
-            foreach (FrameworkElement b in new[] { w.BookmarkJump, w.BookmarkRemove, w.BookmarkBack })
+            foreach (FrameworkElement b in new[] { w.BookmarkJump, w.BookmarkRemove, w.BookmarkBack, w.BookmarkCopy })
             {
                 var point = b.TranslatePoint(new Point(b.ActualWidth, b.ActualHeight), w.Body);
                 Check(b.IsVisible && point.X <= w.Body.ActualWidth + 2 && point.Y <= w.Body.ActualHeight + 2, "Sichtbar " + b.Name);
             }
+            Check(w.BookmarkCopy.Focus() && w.BookmarkCopy.IsFocused &&
+                System.Windows.Automation.AutomationProperties.GetName(w.BookmarkCopy) == T("BookmarkCopy") &&
+                System.Windows.Automation.AutomationProperties.GetHelpText(w.BookmarkCopy) == T("BookmarkCopyHint") &&
+                w.BookmarkCopyLabel.IsVisible == (zoom == 100), "Fokus, Beschriftung und kompakte Darstellung");
+            Press(w.BookmarkCopy);
+            var lines = table!.Split("\r\n");
+            Check(lines.Length == 5 && lines[0] == string.Join('\t', T("BookmarkPath"), T("BookmarkKind"), T("BookmarkBytes"),
+                T("BookmarkCounted"), T("BookmarkNote")) && lines[3].EndsWith("\t0\t" + T("BookmarkIncluded"), StringComparison.Ordinal) &&
+                lines.Skip(1).Sum(s => long.Parse(s.Split('\t')[3])) == 2848 * mb && w.Status.Text == T("BookmarkCopied"),
+                "Übersetzte Tabelle, korrekte Summe und Bestätigung " + name);
+            w.Body.UpdateLayout();
             Snapshot(w.Body, name, w.Scale.ScaleX, output);
             w.Close();
             await w.Saving;

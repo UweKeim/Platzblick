@@ -313,6 +313,11 @@ public partial class MainWindow : Window
         if (navigating) UpdateStatus();
         pending = scan != null;
         revision++;
+        if (bookmarking)
+        {
+            bookmarkReport = null;
+            BookmarkCopy.IsEnabled = false;
+        }
         after = delay ? Environment.TickCount64 + 160 : 0;
         if (pending && !delay) SendRequest();
     }
@@ -899,6 +904,10 @@ public partial class MainWindow : Window
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.OemMinus or Key.Subtract) SetZoom(preferences.Zoom - 10);
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.D0 or Key.NumPad0) SetZoom(100);
         else if (Details.IsVisible) return;
+        else if (bookmarking && e.Key == Key.C && Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            if (!e.IsRepeat) BookmarkCopyClick(this, e);
+        }
         else if (bookmarking && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
             BookmarkBackClick(this, e);
         else if (e.Key == Key.M && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift))
@@ -1082,16 +1091,12 @@ public partial class MainWindow : Window
         bool narrow = width < 550;
         bool icons = narrow || compact && width < 670;
         Hint.Text = T(width < 445 && compact ? "SearchShort" : fileFilter == null ? "SearchHint" : "FileHint");
-        LargestLabel.Visibility = TypesLabel.Visibility = MapLabel.Visibility = CompareLabel.Visibility = width < 1050 ? Visibility.Collapsed : Visibility.Visible;
-        Grid.SetRow(Largest, narrow ? 1 : 0);
-        Grid.SetRow(Types, narrow ? 1 : 0);
-        Grid.SetRow(Map, narrow ? 1 : 0);
-        Grid.SetRow(Compare, narrow ? 1 : 0);
-        Grid.SetColumn(SummarySize, narrow ? 2 : 6);
-        Grid.SetColumnSpan(SummarySize, narrow ? 4 : 1);
+        Grid.SetRow(AnalysisGroup, narrow ? 1 : 0);
+        Grid.SetColumn(SummarySize, narrow ? 2 : 3);
+        BookmarkCopyLabel.Visibility = width < 670 ? Visibility.Collapsed : Visibility.Visible;
         SizeLabel.Visibility = narrow ? Visibility.Collapsed : Visibility.Visible;
-        Compare.Margin = narrow ? new Thickness(0) : new Thickness(0, 0, 12, 0);
-        Largest.Padding = Types.Padding = Map.Padding = Compare.Padding = narrow ? new Thickness(5, 4, 5, 4) : new Thickness(9, 7, 9, 7);
+        AnalysisGroup.Margin = narrow ? new Thickness(0, 3, 0, 0) : new Thickness(0, 0, 16, 0);
+        Largest.Padding = Types.Padding = Map.Padding = Compare.Padding = narrow ? new Thickness(6, 5, 6, 5) : new Thickness(10, 8, 10, 8);
         FitTypes(width);
         if (mapScope != null) FitMap();
         bool stacked = width < 580;

@@ -1,5 +1,54 @@
 [
   {
+    "version": "0.24.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Merkliste kopieren und mehr Platz für den Pfad",
+      "en": "Copy bookmarks and see more of the path",
+      "fr": "Copie des favoris et plus de place pour le chemin",
+      "es": "Copie sus favoritos y vea más de la ruta",
+      "pt": "Copie os favoritos e veja mais do caminho"
+    },
+    "summary": {
+      "de": "Mit Strg+C kopieren Sie die gesamte Merkliste als Tabelle. Die vier Auswertungen lassen im Hauptfenster mehr Platz für lange Ordnerpfade.",
+      "en": "Press Ctrl+C in Bookmarks to copy the list as a table. Four compact buttons leave more room for long folder paths.",
+      "fr": "Dans les favoris, appuyez sur Ctrl+C pour copier la liste sous forme de tableau. Quatre boutons compacts laissent plus de place aux longs chemins.",
+      "es": "En Favoritos, pulse Ctrl+C para copiar la lista como tabla. Los cuatro botones compactos dejan más espacio para las rutas largas.",
+      "pt": "Em Favoritos, pressione Ctrl+C para copiar a lista como tabela. Quatro botões compactos deixam mais espaço para caminhos longos."
+    },
+    "changes": [
+      {
+        "id": "bookmark-table",
+        "category": "view",
+        "de": "Öffnen Sie die Merkliste und wählen Sie „Als Tabelle kopieren“. Fügen Sie die Einträge danach zum Beispiel in Excel ein.",
+        "en": "Open Bookmarks and select “Copy as table”. You can then paste the entries into a spreadsheet such as Excel.",
+        "fr": "Ouvrez les favoris et sélectionnez « Copier le tableau ». Vous pouvez ensuite coller les éléments dans un tableur comme Excel.",
+        "es": "Abra Favoritos y elija «Copiar como tabla». Después puede pegar las entradas en una hoja de cálculo, por ejemplo, en Excel.",
+        "pt": "Abra os Favoritos e selecione “Copiar como tabela”. Depois, cole os itens em uma planilha, por exemplo, no Excel."
+      },
+      {
+        "id": "bookmark-counted",
+        "category": "view",
+        "de": "Eine eigene Spalte zeigt, wie viele Bytes jeder Eintrag zur Summe beiträgt. Dateien in gemerkten Ordnern zählen nur einmal.",
+        "en": "A separate column shows how many bytes each entry adds to the total. Files in bookmarked folders count only once.",
+        "fr": "Une colonne indique le nombre d’octets que chaque élément ajoute au total. Les fichiers des dossiers favoris ne comptent qu’une fois.",
+        "es": "Una columna indica cuántos bytes aporta cada entrada al total. Los archivos de las carpetas favoritas se cuentan una sola vez.",
+        "pt": "Uma coluna mostra quantos bytes cada item acrescenta ao total. Os arquivos em pastas favoritas são contados uma única vez."
+      },
+      {
+        "id": "analysis-buttons",
+        "category": "view",
+        "de": "Vier Symbole neben dem Pfad öffnen die Auswertungen direkt. Zeigen Sie mit der Maus auf ein Symbol, um seine Funktion zu sehen.",
+        "en": "Four icons next to the path open the analysis views directly. Hover over an icon to see what it does.",
+        "fr": "Quatre icônes à côté du chemin ouvrent directement les vues d’analyse. Survolez une icône pour découvrir sa fonction.",
+        "es": "Cuatro iconos junto a la ruta abren las vistas de análisis. Pase el puntero sobre un icono para ver su función.",
+        "pt": "Quatro ícones ao lado do caminho abrem as análises diretamente. Passe o mouse sobre um ícone para ver sua função."
+      }
+    ],
+    "reviewed": "41708d7127db55ecd2eec9dd0cf3ef16ff432dd2e96e2335c16ee2eeb9117556"
+  },
+  {
     "version": "0.23.2",
     "date": "2026-12-30",
     "status": "release",

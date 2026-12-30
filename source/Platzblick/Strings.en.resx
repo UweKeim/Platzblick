@@ -232,6 +232,14 @@
   <data name="ReadModeBlocked" xml:space="preserve"><value>Read-only mode is on. To delete files, turn it off in Settings.</value></data>
   <data name="ReadModeSaveError" xml:space="preserve"><value>Could not save your choice. It applies only to this window.</value></data>
   <data name="Bookmarks" xml:space="preserve"><value>Bookmarks</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Copy as table</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Copy all bookmarks with paths and sizes (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Bookmarks copied as a table.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Path</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Type</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Size (bytes)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Counted in total (bytes)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Note</value></data>
   <data name="BookmarkOpen" xml:space="preserve"><value>Open bookmarks (Ctrl+Shift+M)</value></data>
   <data name="BookmarkAdd" xml:space="preserve"><value>Add to bookmarks</value></data>
   <data name="BookmarkForget" xml:space="preserve"><value>Remove from list</value></data>

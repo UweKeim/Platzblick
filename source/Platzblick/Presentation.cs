@@ -72,13 +72,13 @@ public class Display : IValueConverter
 
     internal static string FileLabel(string text) => FileLabel(text, out _);
 
-    internal static string FileLabel(string text, out bool hasHidden)
+    internal static string FileLabel(string text, out bool hasHidden, bool isolate = true)
     {
         hasHidden = false;
         var chars = text.AsSpan();
         if (System.Text.Ascii.IsValid(chars)) return text;
 
-        bool rtl = HasRtl(chars);
+        bool rtl = isolate && HasRtl(chars);
         if (!rtl && !chars.ContainsAny(Hidden)) return text;
 
         const char leftToRight = '\u200E';

@@ -232,6 +232,14 @@
   <data name="ReadModeBlocked" xml:space="preserve"><value>Löschen ist gesperrt. Sie können den Lesemodus in den Einstellungen ausschalten.</value></data>
   <data name="ReadModeSaveError" xml:space="preserve"><value>Die Einstellung konnte nicht gespeichert werden. Sie gilt nur in diesem Fenster.</value></data>
   <data name="Bookmarks" xml:space="preserve"><value>Merkliste</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Als Tabelle kopieren</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Gesamte Merkliste mit Pfaden und Größen kopieren (Strg+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Merkliste als Tabelle kopiert.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Pfad</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Art</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Größe (Bytes)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>In der Summe (Bytes)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Hinweis</value></data>
   <data name="BookmarkOpen" xml:space="preserve"><value>Merkliste öffnen (Strg+Umschalt+M)</value></data>
   <data name="BookmarkAdd" xml:space="preserve"><value>Zur Merkliste hinzufügen</value></data>
   <data name="BookmarkForget" xml:space="preserve"><value>Aus Liste entfernen</value></data>

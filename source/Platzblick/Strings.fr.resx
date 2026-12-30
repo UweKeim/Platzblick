@@ -232,6 +232,14 @@
   <data name="ReadModeBlocked" xml:space="preserve"><value>Suppression bloquée. Vous pouvez désactiver le mode lecture seule dans les paramètres.</value></data>
   <data name="ReadModeSaveError" xml:space="preserve"><value>Impossible d’enregistrer ce choix. Il ne s’applique qu’à cette fenêtre.</value></data>
   <data name="Bookmarks" xml:space="preserve"><value>Favoris</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Copier le tableau</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Copier tous les favoris avec leurs chemins et tailles (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Favoris copiés sous forme de tableau.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Chemin</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Type</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Taille (octets)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Part du total (octets)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Remarque</value></data>
   <data name="BookmarkOpen" xml:space="preserve"><value>Ouvrir les favoris (Ctrl+Maj+M)</value></data>
   <data name="BookmarkAdd" xml:space="preserve"><value>Ajouter aux favoris</value></data>
   <data name="BookmarkForget" xml:space="preserve"><value>Retirer des favoris</value></data>

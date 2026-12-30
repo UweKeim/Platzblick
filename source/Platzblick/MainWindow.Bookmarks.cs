@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using System.Text;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -59,6 +60,7 @@ public partial class MainWindow
         if (!bookmarking) return;
         bookmarking = false;
         bookmarkReport = null;
+        BookmarkCopy.IsEnabled = false;
         BookmarkRows.ItemsSource = null;
         BookmarkDetails.Visibility = Visibility.Collapsed;
         if (!Details.IsVisible) Browser.Visibility = Visibility.Visible;
@@ -73,7 +75,7 @@ public partial class MainWindow
 
     void RenderBookmarks(BookmarkReport? report)
     {
-        bool first = bookmarkReport == null;
+        bool first = BookmarkRows.ItemsSource == null;
         bookmarkReport = report;
         BookmarkEmpty.Visibility = bookmarks.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         BookmarkActions.Visibility = bookmarks.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
@@ -101,11 +103,23 @@ public partial class MainWindow
     void UpdateBookmarkActions()
     {
         var selected = BookmarkRows.SelectedItem as BookmarkRow;
+        BookmarkCopy.IsEnabled = !installing && bookmarkReport is { Rows.Length: > 0 };
         BookmarkRemove.IsEnabled = !installing && selected != null && bookmarks.Contains(selected.Target);
         BookmarkJump.IsEnabled = BookmarkRemove.IsEnabled && jump == null && selected?.Bytes != null;
     }
 
     void BookmarkSelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateBookmarkActions();
+
+    void BookmarkCopyClick(object sender, RoutedEventArgs e)
+    {
+        if (!BookmarkCopy.IsVisible || !BookmarkCopy.IsEnabled || bookmarkReport == null) return;
+        try
+        {
+            SetClipboardText(BookmarkText.Table(bookmarkReport, stopped || Current?.Scanning == true));
+            Notify(T("BookmarkCopied"));
+        }
+        catch (System.Runtime.InteropServices.ExternalException) { Notify(T("CopyError"), true); }
+    }
 
     void BookmarkJumpClick(object sender, RoutedEventArgs e)
     {
@@ -157,10 +171,35 @@ public sealed class BookmarkText : IValueConverter
         if (parameter is "parent") return Display.FileLabel(Path.GetDirectoryName(path) ?? "");
         var size = row.Bytes is long bytes ? Display.Size(bytes) : "—";
         if (parameter is "size") return size;
+        var state = State(row);
+        return parameter is "state" ? state : $"{Display.FileLabel(path)}\n{size} {state}".TrimEnd();
+    }
+
+    internal static string Table(BookmarkReport report, bool partial)
+    {
+        var table = new StringBuilder();
+        table.AppendJoin('\t', T("BookmarkPath"), T("BookmarkKind"), T("BookmarkBytes"), T("BookmarkCounted"), T("BookmarkNote"));
+        foreach (var row in report.Rows)
+        {
+            string path = Display.FileLabel(row.Target.Path, out _, isolate: false);
+            // Nur absolute Windows-Pfade unverändert übernehmen. Eine Zelle darf keine Formel beginnen.
+            if (!Path.IsPathFullyQualified(path)) path = "'" + path;
+            path = path.Replace("\t", "<U+0009>").Replace("\r", "<U+000D>").Replace("\n", "<U+000A>").Replace("\0", "<U+0000>");
+            string size = row.Bytes?.ToString(CultureInfo.InvariantCulture) ?? "";
+            string state = State(row);
+            if (partial) state = state.Length == 0 ? T("Partial") : $"{T("Partial")} · {state}";
+            table.Append("\r\n").AppendJoin('\t', path, T(row.Target.IsFolder ? "Folder" : "MapFile"),
+                size, row.IncludedInParent ? "0" : size, state);
+        }
+        return table.ToString();
+    }
+
+    static string State(BookmarkRow row)
+    {
         string state = row.Bytes == null ? T("BookmarkMissing") :
             row.Incomplete ? T("BookmarkIncomplete") : row.IncludedInParent ? T("BookmarkIncluded") : "";
         if (row.Incomplete && row.IncludedInParent) state += " · " + T("BookmarkIncluded");
-        return parameter is "state" ? state : $"{Display.FileLabel(path)}\n{size} {state}".TrimEnd();
+        return state;
     }
 
     public object ConvertBack(object value, Type type, object parameter, CultureInfo culture) => throw new NotSupportedException();
