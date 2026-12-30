@@ -1,0 +1,25 @@
+name: "Zaproponuj funkcję · Polski"
+description: "Brakuje funkcji lub coś można uprościć."
+body:
+  - type: markdown
+    attributes:
+      value: "**Zgłoszenie jest publiczne.** Usuń dane osobowe, nazwy plików i ścieżki, także z obrazów. [Zobacz istniejące zgłoszenia](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Co chcesz zrobić w Platzblick?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Co by w tym pomogło?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Dane techniczne (opcjonalnie)"
+      description: "Sprawdź dane przed wysłaniem. Warto podać wersje Platzblick i Windows."
+    validations:
+      required: false

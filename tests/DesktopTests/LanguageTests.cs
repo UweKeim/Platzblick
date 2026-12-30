@@ -127,7 +127,8 @@ static partial class Program
         w.Height = 650;
         foreach (var (language, theme, name) in new[] {
             (UiLanguage.German, Scheme.Dark, "Start"), (UiLanguage.English, Scheme.Light, "English"),
-            (UiLanguage.Italian, Scheme.Light, "Italiano"), (UiLanguage.Dutch, Scheme.Light, "Nederlands") })
+            (UiLanguage.Italian, Scheme.Light, "Italiano"), (UiLanguage.Dutch, Scheme.Light, "Nederlands"),
+            (UiLanguage.Polish, Scheme.Light, "Polski"), (UiLanguage.Polish, Scheme.Dark, "Polski-Dark") })
         {
             w.Apply(new(theme, 100, language));
             w.ShowFrame(new(1, new(demo, false, true), Views.Build(demo, [], "", Order.Size, true, default), 0));
@@ -225,16 +226,17 @@ static partial class Program
     static void CheckLanguageCatalog()
     {
         var languages = LanguageCatalog.Current;
-        Check(languages.Options.Select(o => o.Code).SequenceEqual(["de", "en", "fr", "es", "pt", "it", "nl"]), "Alle Sprachdateien geladen");
-        foreach (var culture in new[] { "de-DE", "de-AT", "de-CH", "en-GB", "en-US", "fr-FR", "fr-CA", "es-ES", "es-AR", "es-MX", "pt-BR", "pt-PT", "pt", "it-IT", "it-CH", "it", "nl-NL", "nl-BE", "nl", "ja-JP", "" })
+        Check(languages.Options.Select(o => o.Code).SequenceEqual(["de", "en", "fr", "es", "pt", "it", "nl", "pl"]), "Alle Sprachdateien geladen");
+        foreach (var culture in new[] { "de-DE", "de-AT", "de-CH", "en-GB", "en-US", "fr-FR", "fr-CA", "es-ES", "es-AR", "es-MX", "pt-BR", "pt-PT", "pt", "it-IT", "it-CH", "it", "nl-NL", "nl-BE", "nl", "pl-PL", "pl", "ja-JP", "" })
         {
             var system = CultureInfo.GetCultureInfo(culture);
             Check(languages.Resolve(UiLanguage.Auto, system).Culture.Name ==
-                (system.TwoLetterISOLanguageName switch { "de" => "de-DE", "fr" => "fr-FR", "es" => "es-ES", "pt" => "pt-BR", "it" => "it-IT", "nl" => "nl-NL", _ => "en-US" }), "Windows-Sprache " + culture);
+                (system.TwoLetterISOLanguageName switch { "de" => "de-DE", "fr" => "fr-FR", "es" => "es-ES", "pt" => "pt-BR", "it" => "it-IT", "nl" => "nl-NL", "pl" => "pl-PL", _ => "en-US" }), "Windows-Sprache " + culture);
             Check(languages.Resolve(UiLanguage.German, system).Code == "de" &&
                 languages.Resolve(UiLanguage.English, system).Code == "en" &&
                 languages.Resolve(UiLanguage.Italian, system).Code == "it" &&
-                languages.Resolve(UiLanguage.Dutch, system).Code == "nl", "Manuelle Wahl " + culture);
+                languages.Resolve(UiLanguage.Dutch, system).Code == "nl" &&
+                languages.Resolve(UiLanguage.Polish, system).Code == "pl", "Manuelle Wahl " + culture);
         }
 
         using var sample = JsonDocument.Parse("""{"en":"Fallback","de":"Übersetzung"}""");
@@ -248,6 +250,10 @@ static partial class Program
             languages.ReleaseText(old.RootElement, dutch) == "Fallback", "Niederländisch und englische ältere Hinweise");
         Check(languages.ReleaseText(sample.RootElement, german) == "Übersetzung" &&
             languages.ReleaseText(old.RootElement, german) == "Fallback", "Ersatzsprache bei älterem Versionshinweis");
+
+        var polish = languages.Resolve(UiLanguage.Polish, CultureInfo.InvariantCulture);
+        Check(polish.Name == "Polski" && polish.Direction == FlowDirection.LeftToRight &&
+            languages.ReleaseText(old.RootElement, polish) == "Fallback", "Polnisch und englische ältere Hinweise");
 
         using var stream = typeof(MainWindow).Assembly.GetManifestResourceStream("Platzblick.languages.json")!;
         var source = System.Text.Json.Nodes.JsonNode.Parse(stream)!;
@@ -448,6 +454,7 @@ static partial class Program
         await VerifyFallback(temp, expected, "pt-BR", "PortugueseBR");
         await VerifyFallback(temp, expected, "it-IT", "Italian");
         await VerifyFallback(temp, expected, "nl-BE", "Dutch");
+        await VerifyFallback(temp, expected, "pl-PL", "Polish");
     }
 
     static async Task VerifyFallback(string temp, string expected, string culture, string profile)
@@ -496,11 +503,14 @@ static partial class Program
             UiLanguage.Dutch => new LanguageSample("nl-BE", "0 bestanden", "1 bestand", " bestanden", "1 byte", "MB", "KB",
                 "0 resultaten", "1 resultaat", "Instellingen", "Esc", "Geselecteerd", "Annuleren",
                 "Naar de Prullenbak", "Definitief verwijderen", "/nl/", "/nl/versies/"),
+            UiLanguage.Polish => new LanguageSample("pl-PL", "0 plików", "1 plik", " plików", "1 B", "MB", "KB",
+                "Wyniki: 0", "Wyniki: 1", "Ustawienia", "Esc", "Wybrano", "Anuluj",
+                "Przenieś do Kosza", "Usuń trwale", "/pl/", "/pl/wersje/"),
             _ => throw new ArgumentOutOfRangeException(nameof(language))
         };
         var settings = Path.Join(temp, language.Code + ".txt");
         var root = Directory.CreateDirectory(Path.Join(temp, language.Code + "-Änderungen")).FullName;
-        var path = Path.Join(root, "Essai 2026 – été 資料 " + new string('W', 112) + ".dat");
+        var path = Path.Join(root, "Łódź 2026 – été 資料 " + new string('W', 112) + ".dat");
         var original = CultureInfo.CurrentUICulture;
         try
         {
@@ -510,11 +520,22 @@ static partial class Program
             CheckButtonLabels(window);
             Check(Display.Size(1) == sample.Byte && Display.Size(1024 * 1024) == "1,0 " + sample.MB &&
                 Display.Files(12345) == 12345.ToString("N0", Display.Culture) + sample.Files, "Einheiten und Zahlen");
+            if (profile == UiLanguage.Polish)
+            {
+                foreach (int n in new[] { 2, 3, 4, 22, 23, 24, 102, 124 })
+                    Check(Display.Files(n) == $"{n} pliki", "Polnische Dateizahl · " + n);
+                foreach (int n in new[] { 0, 5, 11, 12, 13, 14, 15, 21, 25, 101, 112, 114, 115 })
+                    Check(Display.Files(n) == $"{n} plików", "Polnische Dateizahl · " + n);
+                var group = new Row(TextExtension.T("GroupName", "1 MB"), "", true, 600, 12, 0, 1, .2, true, true, GroupParent: root);
+                foreach (var column in new[] { "name", "path", "range" })
+                    Check(Equals(new Display().Convert(group, typeof(string), column, Display.Culture), "Pliki poniżej 1 MB: 12"),
+                        "Polnische Dateigruppe · " + column);
+            }
             File.WriteAllBytes(path, new byte[1536]);
             await Until(() => window.Rows.Items.Count == 1 && window.Count.Text == sample.One, "Neue Datei nach dem Start");
             window.Search.Text = "absent";
             await Until(() => window.Count.Text == sample.NoMatch, "Suche ohne Treffer");
-            window.Search.Text = "été";
+            window.Search.Text = profile == UiLanguage.Polish ? "łódź" : "été";
             await Until(() => window.Count.Text == sample.Match && window.Rows.Items.Count == 1, "Akzente in der Suche");
             window.Rows.SelectedIndex = 0;
             var worker = window.WorkerId;
@@ -531,6 +552,8 @@ static partial class Program
                 Check((string)window.SystemLanguage.Content == "Sistema", "Italienische Windows-Vorgabe");
             if (profile == UiLanguage.Dutch)
                 Check((string)window.SystemLanguage.Content == "Systeem", "Niederländische Windows-Vorgabe");
+            if (profile == UiLanguage.Polish)
+                Check((string)window.SystemLanguage.Content == "Systemowy", "Polnische Windows-Vorgabe");
             Snapshot(window, "Settings" + profile);
             Press(window.Back);
             Check(window.WorkerId == worker && window.Bytes.Text == "1,5 " + sample.KB &&
@@ -554,7 +577,7 @@ static partial class Program
                 var confirm = window.ConfirmRecycle;
                 Check(cancel.IsFocused && cancel.MoveFocus(new(FocusNavigationDirection.Previous)) && confirm.IsFocused &&
                     confirm.MoveFocus(new(FocusNavigationDirection.Previous)) && cancel.IsFocused, "Rückwärts zwischen beiden Schaltflächen");
-                if (profile is UiLanguage.Italian or UiLanguage.Dutch)
+                if (profile is UiLanguage.Italian or UiLanguage.Dutch or UiLanguage.Polish)
                     Snapshot(window.ActionCard, (permanent ? "Delete" : "Recycle") + profile, 1.5);
                 var info = window.RecycleInfo;
                 Check(info.ScrollableHeight > 0 && info.VerticalOffset == 0, "Langer Zielpfad beginnt oben");

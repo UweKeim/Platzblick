@@ -1,0 +1,34 @@
+name: "Zgłoś spowolnienie · Polski"
+description: "Czynność trwa zbyt długo lub Platzblick przestaje odpowiadać."
+body:
+  - type: markdown
+    attributes:
+      value: "**Zgłoszenie jest publiczne.** Usuń dane osobowe, nazwy plików i ścieżki, także z obrazów. [Zobacz istniejące zgłoszenia](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Która czynność trwa zbyt długo?"
+      description: "Na przykład rozwijanie folderu lub wyszukiwanie."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Ile mniej więcej to trwa?"
+      description: "Jeśli Platzblick przestaje odpowiadać, podaj czas oczekiwania."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "Kiedy problem się powtarza?"
+      description: "Na przykład tylko przy pierwszym skanowaniu lub przy każdej próbie."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Dane techniczne (opcjonalnie)"
+      description: "Sprawdź dane przed wysłaniem. Warto podać wersje Platzblick i Windows."
+    validations:
+      required: false

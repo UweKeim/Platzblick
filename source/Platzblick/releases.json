@@ -1,5 +1,81 @@
 ﻿[
   {
+    "version": "0.29.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Platzblick auf Polnisch",
+      "en": "Platzblick in Polish",
+      "fr": "Platzblick en polonais",
+      "es": "Platzblick en polaco",
+      "pt": "Platzblick em polonês",
+      "it": "Platzblick in polacco",
+      "nl": "Platzblick in het Pools",
+      "pl": "Platzblick po polsku"
+    },
+    "summary": {
+      "de": "Platzblick, das Setup und die Website sind jetzt auch auf Polnisch verfügbar.",
+      "en": "Platzblick, the installer and the website are now available in Polish.",
+      "fr": "Platzblick, le programme d’installation et le site sont désormais disponibles en polonais.",
+      "es": "Platzblick, el instalador y el sitio web ya están disponibles en polaco.",
+      "pt": "O Platzblick, o instalador e o site agora estão disponíveis em polonês.",
+      "it": "Platzblick, il programma di installazione e il sito sono ora disponibili anche in polacco.",
+      "nl": "Platzblick, het installatieprogramma en de website zijn nu ook in het Pools beschikbaar.",
+      "pl": "Program Platzblick, instalator i strona internetowa są teraz dostępne po polsku."
+    },
+    "changes": [
+      {
+        "id": "polish-language",
+        "category": "view",
+        "de": "Wenn Sie Windows auf Polnisch verwenden, übernimmt Platzblick mit „System“ diese Sprache. Sie können in den Einstellungen auch direkt „Polski“ wählen.",
+        "en": "If your Windows language is Polish, choose System to use it in Platzblick. You can also select Polski in Settings.",
+        "fr": "Si Windows est en polonais, choisissez « Système » pour utiliser cette langue dans Platzblick. Vous pouvez aussi sélectionner « Polski » dans les paramètres.",
+        "es": "Si Windows está en polaco, elija «Sistema» para usar ese idioma en Platzblick. También puede seleccionar «Polski» en la configuración.",
+        "pt": "Se o Windows estiver em polonês, escolha “Sistema” para usar esse idioma no Platzblick. Você também pode selecionar “Polski” nas configurações.",
+        "it": "Se Windows è in polacco, seleziona «Sistema» per usare la stessa lingua in Platzblick. Puoi anche scegliere «Polski» nelle impostazioni.",
+        "nl": "Gebruikt u Windows in het Pools? Kies dan ‘Systeem’ om die taal in Platzblick te gebruiken. U kunt ook ‘Polski’ kiezen in de instellingen.",
+        "pl": "Jeśli korzystasz z polskiej wersji systemu Windows, Platzblick automatycznie wybierze język polski. W ustawieniach możesz też wybrać opcję „Polski”."
+      },
+      {
+        "id": "polish-feedback",
+        "category": "feedback",
+        "de": "Die Formulare für private Rückmeldungen und öffentliche Meldungen auf GitHub gibt es auf Polnisch.",
+        "en": "The forms for private feedback and public GitHub issues are available in Polish.",
+        "fr": "Les formulaires de commentaires privés et de signalement public sur GitHub sont disponibles en polonais.",
+        "es": "Los formularios para enviar comentarios privados y publicar incidencias en GitHub están disponibles en polaco.",
+        "pt": "Os formulários de feedback privado e de relatos públicos no GitHub estão disponíveis em polonês.",
+        "it": "Puoi usare i moduli in polacco per inviare un commento privato o aprire una segnalazione pubblica su GitHub.",
+        "nl": "U kunt de formulieren voor privéfeedback en openbare meldingen op GitHub nu in het Pools invullen.",
+        "pl": "Formularze do przesyłania prywatnych opinii i publikowania zgłoszeń w serwisie GitHub są dostępne po polsku."
+      },
+      {
+        "id": "polish-notes",
+        "category": "view",
+        "de": "Ab dieser Version erscheinen die Versionshinweise auch auf Polnisch. Ältere Hinweise sind als englische Originale gekennzeichnet.",
+        "en": "Starting with this version, release notes are available in Polish. Earlier notes are marked as English originals.",
+        "fr": "Les notes de version sont désormais disponibles en polonais. Les notes précédentes sont signalées comme étant en anglais.",
+        "es": "A partir de esta versión, las notas están disponibles en polaco. Las anteriores se identifican como originales en inglés.",
+        "pt": "A partir desta versão, as notas também estão disponíveis em polonês. As anteriores são identificadas como originais em inglês.",
+        "it": "Da questa versione le note di rilascio sono disponibili anche in polacco. Le note precedenti sono contrassegnate come originali in inglese.",
+        "nl": "Vanaf deze versie zijn de versienotities ook in het Pools beschikbaar. Eerdere versienotities zijn als Engelse originelen gemarkeerd.",
+        "pl": "Od tej wersji opis zmian jest dostępny również po polsku. Starsze opisy są oznaczone jako oryginały w języku angielskim."
+      },
+      {
+        "id": "release-link-highlight",
+        "category": "view",
+        "de": "Die Website hebt die verlinkte Version kurz farbig hervor.",
+        "en": "When you follow a version link, the website briefly highlights the release.",
+        "fr": "Quand vous ouvrez un lien vers une version, le site met brièvement en évidence la note correspondante.",
+        "es": "Al abrir un enlace a una versión, el sitio web resalta brevemente la entrada correspondiente.",
+        "pt": "Ao abrir um link para uma versão, o site destaca por alguns instantes a entrada correspondente.",
+        "it": "Quando apri il link a una versione, il sito evidenzia per un attimo la voce corrispondente.",
+        "nl": "Als u een link naar een versie opent, licht die versie op de website even op.",
+        "pl": "Po otwarciu linku do wersji strona na chwilę podświetla odpowiedni wpis."
+      }
+    ],
+    "reviewed": "a22b2805ac1e63be4f2248dd9fa25ab1422a6fc71f12f1d36749b5f3cb299d3e"
+  },
+  {
     "version": "0.28.0",
     "date": "2026-12-30",
     "status": "release",

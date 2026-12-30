@@ -105,6 +105,21 @@
         "feedback": "/nl/feedback/",
         "legal": "/nl/colofon/"
       }
+    },
+    {
+      "code": "pl",
+      "name": "Polski",
+      "culture": "pl-PL",
+      "profile": "Polish",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/pl/",
+        "history": "/pl/wersje/",
+        "feedback": "/pl/opinie/",
+        "legal": "/pl/informacje-prawne/"
+      }
     }
   ]
 }

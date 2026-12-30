@@ -233,6 +233,10 @@ static partial class Program
         var dutch = System.Globalization.CultureInfo.GetCultureInfo("nl-NL");
         Check(w.CompareSince.Text == "Wijzigingen sinds " + result.Started.LocalDateTime.ToString("G", dutch),
             "Datum und Uhrzeit des Vergleichs auf Niederländisch");
+        await Capture("Polski", Scheme.Light, 100, UiLanguage.Polish, result);
+        var polish = System.Globalization.CultureInfo.GetCultureInfo("pl-PL");
+        Check(w.CompareSince.Text == "Zmiany od " + result.Started.LocalDateTime.ToString("G", polish),
+            "Datum und Uhrzeit des Vergleichs auf Polnisch");
         var partial = now with { Root = after with { Skipped = 1 } };
         var incomplete = model.Build(partial, request, default);
         await Capture("Schmal", Scheme.Dark, 160, UiLanguage.German, result);

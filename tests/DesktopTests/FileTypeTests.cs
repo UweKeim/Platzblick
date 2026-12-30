@@ -297,6 +297,7 @@ static partial class Program
             ("Übersicht", Scheme.Dark, 100, UiLanguage.German),
             ("English", Scheme.Light, 100, UiLanguage.English),
             ("Italiano", Scheme.Light, 160, UiLanguage.Italian),
+            ("Polski", Scheme.Light, 160, UiLanguage.Polish),
             ("Nederlands", Scheme.Light, 160, UiLanguage.Dutch),
             ("Schmal", Scheme.Dark, 160, UiLanguage.German) })
         {

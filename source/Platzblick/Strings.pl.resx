@@ -1,0 +1,282 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Drive" xml:space="preserve"><value>Dysk</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Wybierz dysk</value></data>
+  <data name="Folder" xml:space="preserve"><value>Folder</value></data>
+  <data name="Choose" xml:space="preserve"><value>Wybierz folder</value></data>
+  <data name="Stop" xml:space="preserve"><value>Zatrzymaj</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Odśwież</value></data>
+  <data name="Largest" xml:space="preserve"><value>Największe pliki</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>Pokaż największe pliki w tym folderze i jego podfolderach</value></data>
+  <data name="Compare" xml:space="preserve"><value>Śledź rozmiary</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Porównuj rozmiary od tej chwili. Wymaga ukończonego skanowania i włączonego śledzenia zmian.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Porównanie rozmiarów</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>Zmiany od {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>Zakończ porównanie i wróć do listy (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Zmiana łączna</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Foldery są porównywane według nazw. Po zmianie nazwy stara pozycja jest oznaczana jako usunięta, a nowa jako dodana.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Przedtem</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Teraz</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Zmiana</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>Pliki w tym folderze</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>Nowe</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Usunięte</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Pominięto część elementów. Kreska (—) oznacza brak danych.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>Trwa ponowne skanowanie folderów. Porównanie zostanie wznowione po jego zakończeniu.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Śledzenie zmian zostało przerwane. Naciśnij F5, aby ponowić skanowanie.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>Porównywany folder jest niedostępny.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>Zbyt wiele elementów do porównania. Wybierz mniejszy folder.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Wróć do poprzedniego widoku (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>Szukaj według nazwy pliku</value></data>
+  <data name="FileHint" xml:space="preserve"><value>Nazwa pliku (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>Rozszerzenie</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>Rozszerzenie pliku, np. .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Min.</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>Minimalny rozmiar w MB (1 MB = 1024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>Wpisz poprawny rozmiar, co najmniej 0 MB.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>Wpisz jedno rozszerzenie pliku, np. .zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Nie znaleziono plików</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>Rozmiar ↓</value></data>
+  <data name="All" xml:space="preserve"><value>Wszystkie</value></data>
+  <data name="Folders" xml:space="preserve"><value>Foldery</value></data>
+  <data name="KindHint" xml:space="preserve"><value>Filtruj według typu wyniku</value></data>
+  <data name="Search" xml:space="preserve"><value>Szukaj plików i folderów</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Szukaj (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>Wyczyść wyszukiwanie</value></data>
+  <data name="Smaller" xml:space="preserve"><value>Zmniejsz tekst (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>Powiększ tekst (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>Domyślny rozmiar tekstu (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>Wygląd</value></data>
+  <data name="Auto" xml:space="preserve"><value>Systemowy</value></data>
+  <data name="Dark" xml:space="preserve"><value>Ciemny</value></data>
+  <data name="Light" xml:space="preserve"><value>Jasny</value></data>
+  <data name="Name" xml:space="preserve"><value>Nazwa</value></data>
+  <data name="Size" xml:space="preserve"><value>Rozmiar</value></data>
+  <data name="Share" xml:space="preserve"><value>Udział</value></data>
+  <data name="Files" xml:space="preserve"><value>Pliki</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>Rozsz.</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>Rozm.</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>Udział</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>Pliki</value></data>
+  <data name="Total" xml:space="preserve"><value>Łączny rozmiar plików</value></data>
+  <data name="Details" xml:space="preserve"><value>Suma rozmiarów plików (1 KB = 1024 B). Zajęte miejsce na dysku może się różnić. Każda ścieżka dowiązania twardego jest liczona osobno.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Udział w rozmiarze folderu nadrzędnego lub grupy. Pomarańczowy od 20%, czerwony od 50%.</value></data>
+  <data name="Go" xml:space="preserve"><value>Pokaż w Eksploratorze plików</value></data>
+  <data name="Copy" xml:space="preserve"><value>Kopiuj ścieżkę</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>Skanuj od tego miejsca</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>Odśwież folder</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>Przeskanuj ponownie ten folder i podfoldery. Dostępne po zakończeniu skanowania, gdy działa śledzenie zmian.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>Odświeżanie „{0}”…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>Odświeżono „{0}”</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>Podczas odświeżania „{0}” pominięto część elementów.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>„{0}” nie należy już do skanowanego obszaru.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>Nie można odczytać folderu „{0}”</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>Nie udało się odświeżyć „{0}”</value></data>
+  <data name="Expand" xml:space="preserve"><value>Rozwiń lub zwiń folder</value></data>
+  <data name="Searching" xml:space="preserve"><value>Wyszukiwanie…</value></data>
+  <data name="Loading" xml:space="preserve"><value>Skanowanie…</value></data>
+  <data name="Live" xml:space="preserve"><value>Śledzenie zmian</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Zatrzymano · Wyniki częściowe</value></data>
+  <data name="Offline" xml:space="preserve"><value>Śledzenie zmian wyłączone</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Pominięte elementy</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>Pokaż foldery i powody pominięcia</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Wróć do listy (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>Brak dalszych informacji.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>Podane rozmiary nie obejmują tych elementów.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>Wyświetlono część listy (wiersze: {0:N0}). Łączna liczba obejmuje wszystkie pominięte elementy.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>Obecnie nie ma pominiętych elementów.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Liczba</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Powód</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Tylko online lub oznaczony jako offline</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Dowiązanie lub punkt połączenia</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Odmowa dostępu</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>Element nie jest już dostępny</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Błąd odczytu</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>Pokaż w drzewie</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>Szukanie elementu w drzewie…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Przejdź do folderu w drzewie (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Skanuj wszystko ponownie</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>Przeskanuj ponownie całą lokalizację (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>Pominięto: {0:N0}</value></data>
+  <data name="Why" xml:space="preserve"><value>Pomijane są niedostępne elementy, dowiązania i elementy dostępne tylko online.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Brak wyników</value></data>
+  <data name="Empty" xml:space="preserve"><value>Ten folder jest pusty.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>Brak elementów do odczytu</value></data>
+  <data name="Failed" xml:space="preserve"><value>Nie udało się odczytać folderu.</value></data>
+  <data name="Matches" xml:space="preserve"><value>Wyniki: {0:N0}</value></data>
+  <data name="Limited" xml:space="preserve"><value>Wyniki: {0:N0} z {1:N0}</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Wybierz prawidłowy folder.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Skopiowano ścieżkę</value></data>
+  <data name="ShellError" xml:space="preserve"><value>Nie udało się otworzyć Eksploratora plików.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>Schowek jest zajęty.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Nie udało się zapisać ustawienia.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} plików</value></data>
+  <data name="FileCountFew" xml:space="preserve"><value>{0:N0} pliki</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 plik</value></data>
+  <data name="Root" xml:space="preserve"><value>Skanowany folder</value></data>
+  <data name="Busy" xml:space="preserve"><value>Aktualizowanie…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Nie ma jeszcze elementów</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>B|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>Wyniki częściowe</value></data>
+  <data name="List" xml:space="preserve"><value>Foldery i pliki</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>Brak dostępnych dysków</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>Folder jest niedostępny. Wybierz inną lokalizację.</value></data>
+  <data name="Free" xml:space="preserve"><value>Wolne: {0} z {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>Skanowanie zatrzymano z powodu braku pamięci. Wybierz mniejszy folder.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Przerwano skanowanie. Uruchom je ponownie.</value></data>
+  <data name="Up" xml:space="preserve"><value>Otwórz folder nadrzędny (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Settings" xml:space="preserve"><value>Ustawienia</value></data>
+  <data name="About" xml:space="preserve"><value>O programie Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>Wstecz</value></data>
+  <data name="Exit" xml:space="preserve"><value>Zakończ</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Uruchom jako administrator…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>Uruchomiono jako administrator</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>Nie udało się uruchomić programu jako administrator.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Anulowano uruchamianie jako administrator.</value></data>
+  <data name="Version" xml:space="preserve"><value>Wersja {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>Otwórz witrynę projektu</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>Nie udało się otworzyć witryny projektu.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick pokazuje, które foldery i pliki zajmują najwięcej miejsca.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>Rozmiar tekstu</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + plus lub minus · Ctrl + 0 przywraca 100%</value></data>
+  <data name="FileRange" xml:space="preserve"><value>Pliki: {0:N0}–{1:N0} z {2:N0}</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>Elementy: {0:N0}–{1:N0} z {2:N0}</value></data>
+  <data name="Others" xml:space="preserve"><value>Pozostałe: {0:N0} · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>Pierwsza strona</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Poprzednia strona</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Następna strona</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Ostatnia strona</value></data>
+  <data name="Opening" xml:space="preserve"><value>Otwieranie folderu…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>Przenieś do Kosza</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>Przenieś do Kosza…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>Przenieść „{0}”?</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>Przenieść „{0}” i całą jego zawartość?</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Anuluj</value></data>
+  <data name="Moving" xml:space="preserve"><value>Przenoszenie do Kosza…</value></data>
+  <data name="Moved" xml:space="preserve"><value>Przeniesiono do Kosza</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>Nie udało się przenieść elementu. Odśwież widok.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>Najpierw odśwież widok klawiszem F5.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Sprawdzanie elementu…</value></data>
+  <data name="Selected" xml:space="preserve"><value>Wybrano</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>Szukaj</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>Szukaj języka</value></data>
+  <data name="Language" xml:space="preserve"><value>Język</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>Wyniki: 1</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 B</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>Zbyt wiele zmian, by śledzić je wiarygodnie. Ponów skanowanie.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>Wybierz folder lub dysk.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>Pomijane są dowiązania i elementy dostępne tylko online.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>Śledzenie zmian zostało przerwane. Otwórz ponownie folder.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>Śledzenie zmian jest niedostępne. Odśwież widok klawiszem F5.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>Nie masz uprawnień do odczytu tego folderu.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>Wybierz element na dysku lokalnym.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>Wybierz plik lub podfolder w skanowanej lokalizacji.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>Kosz i jego zawartość są chronione.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>Element został zastąpiony. Wybierz go ponownie.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>Kosz jest dostępny tylko na lokalnych dyskach stałych.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>Ścieżka prowadzi przez dowiązanie lub element dostępny tylko online.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>Nie można przenosić dowiązań ani elementów dostępnych tylko online.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>Typ elementu uległ zmianie. Wybierz go ponownie.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>System Windows nie mógł zweryfikować wybranej ścieżki.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>System Windows nie mógł potwierdzić, że to ten sam element.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>Element został już przeniesiony lub usunięty.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>Nie masz uprawnień do przeniesienia tego elementu.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>Plik lub folder jest zablokowany. Najpierw go zamknij.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>Na dysku brakuje miejsca, aby przenieść element do Kosza.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>Kosz jest niedostępny na tym dysku.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>Element jest za duży, aby przenieść go do Kosza.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>Ścieżka jest za długa, aby przenieść element do Kosza.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>System Windows nie może przenieść tego elementu do Kosza.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>System Windows zgłosił inną ścieżkę niż wybrana.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>System Windows nie potwierdził przeniesienia do Kosza.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>Nie masz uprawnień do usunięcia tego elementu.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>Nie można trwale usuwać elementów tylko do odczytu.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>Nie można trwale usuwać dowiązań ani elementów dostępnych tylko online.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>System Windows nie mógł trwale usunąć elementu.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>Folder usunięto tylko częściowo. Sprawdź pozostałą zawartość.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>Odmowa dostępu.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>Operacja się nie powiodła. Odśwież widok.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>Nowości w tej wersji</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Kilka elementów wskazuje ten sam plik. Usuń je pojedynczo.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Prowadź lokalny dziennik błędów</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>To okno przechowuje w pamięci osiem ostatnich błędów bez nazw plików i folderów. Wyłączenie tej opcji lub zamknięcie okna czyści dziennik. Możesz go przejrzeć w widoku „Przekaż opinię” przed prywatnym wysłaniem.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Dziennik błędów (opcjonalnie)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Dołącz te wpisy do prywatnej wiadomości</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Uruchamianie</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Skanowanie</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Aktualizacja</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Usuwanie</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Kosz</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Obraz</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Opinia</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Grupuj małe pliki</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Jeśli w folderze są co najmniej dwa mniejsze pliki, pojawią się w rozwijanej grupie. Wyszukiwanie nadal pokazuje każdy plik osobno.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>Pliki poniżej {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Wyłączone</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>Typy plików</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Rozmiar i liczba plików według rozszerzenia, także w podfolderach</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Pokaż pliki</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>Bez rozszerzenia</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>Ten folder nie jest już dostępny.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>Trwa skanowanie. Dane są wstępne.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Pominięte elementy · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Pliki bez osobnego wiersza · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} z {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>Pliki · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Tryb tylko do odczytu</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Blokuje usuwanie w tym oknie oraz w nowo otwieranych oknach programu Platzblick. Inne otwarte okna i Eksplorator plików działają tak jak dotąd.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>Tryb tylko do odczytu jest włączony. Aby usuwać pliki, wyłącz go w ustawieniach.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Nie udało się zapisać ustawienia. Obowiązuje tylko w tym oknie.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Zakładki</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Kopiuj jako tabelę</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Skopiuj wszystkie zakładki ze ścieżkami i rozmiarami (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Skopiowano zakładki jako tabelę.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Ścieżka</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Typ</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Rozmiar (B)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Wliczono do sumy (B)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Uwaga</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Otwórz zakładki (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Dodaj do zakładek</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Usuń z listy</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>Dodano „{0}” do zakładek.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>Usunięto „{0}” z zakładek.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>Osiągnięto limit zakładek ({0}). Najpierw usuń jedną z nich.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Łączny rozmiar</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>Pliki w folderach dodanych do zakładek są liczone tylko raz.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} z {1} · Wyniki częściowe</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>Zajęte miejsca: {0} z {1}</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>Nie ma jeszcze zakładek</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Zaznacz plik lub folder i naciśnij Ctrl+M. Zakładki pozostaną w tym oknie do rozpoczęcia skanowania innej lokalizacji.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>Pokaż w drzewie (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Usuń tę zakładkę (Del). Plik lub folder pozostanie na dysku.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Brak w wynikach skanowania</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>Pominięto część zawartości</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>Uwzględniono w folderze z zakładek</value></data>
+  <data name="Map" xml:space="preserve"><value>Mapa miejsca na dysku</value></data>
+  <data name="MapHint" xml:space="preserve"><value>Porównaj rozmiary folderów i plików według powierzchni pól</value></data>
+  <data name="MapOther" xml:space="preserve"><value>Pozostałe elementy ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>To pole obejmuje pozostałe elementy o rozmiarze większym niż 0 B.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>Brak elementów o rozmiarze większym niż 0 B</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>Otwórz folder</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>Pokaż w drzewie (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>Lista</value></data>
+  <data name="MapChart" xml:space="preserve"><value>Wykres</value></data>
+  <data name="MapFile" xml:space="preserve"><value>Plik</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 plików</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>Wyniki: 0</value></data>
+</root>

@@ -1,0 +1,32 @@
+name: "Zgłoś błąd · Polski"
+description: "Coś działa inaczej, niż oczekujesz."
+body:
+  - type: markdown
+    attributes:
+      value: "**Zgłoszenie jest publiczne.** Usuń dane osobowe, nazwy plików i ścieżki, także z obrazów. [Zobacz istniejące zgłoszenia](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Jak odtworzyć błąd?"
+      description: "Opisz czynności od uruchomienia programu Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Co się stało?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Co powinno się stać?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Dane techniczne (opcjonalnie)"
+      description: "Sprawdź dane przed wysłaniem. Warto podać wersje Platzblick i Windows."
+    validations:
+      required: false

@@ -125,6 +125,8 @@ public class Display : IValueConverter
     {
         0 => TextExtension.T("ZeroFile"),
         1 => TextExtension.T("OneFile"),
+        _ when Language.Profile == UiLanguage.Polish && count % 10 is >= 2 and <= 4 && count % 100 is not (>= 12 and <= 14)
+            => TextExtension.T("FileCountFew", count),
         _ => TextExtension.T("FileCount", count)
     };
 
@@ -152,7 +154,9 @@ public class Display : IValueConverter
             "indent" => new Thickness(6 + Math.Min(8, row.Depth) * 18, 0, 0, 0),
             "toggle" => row.Expanded ? "\uE70D" : "\uE76C",
             "pagePath" when row.Page is { } page => FileLabel(page.Parent.TrimStart('\0')),
-            "name" or "path" or "range" when row.IsGroup => $"{row.FileCount.ToString("N0", Culture)} {FileLabel(row.Name)}",
+            "name" or "path" or "range" when row.IsGroup => Language.Profile == UiLanguage.Polish
+                ? $"{FileLabel(row.Name)}: {row.FileCount.ToString("N0", Culture)}"
+                : $"{row.FileCount.ToString("N0", Culture)} {FileLabel(row.Name)}",
             "range" when row.Page is { } p => TextExtension.T(p.FilesOnly ? "FileRange" : "EntryRange", p.Offset + 1, p.End, p.Total),
             "others" when row.Page is { } p => TextExtension.T("Others", p.Total - (p.End - p.Offset), Size(p.OtherBytes)),
             "band" => Band(row.Fraction),
@@ -171,7 +175,7 @@ public class Display : IValueConverter
 
 internal enum Scheme { Auto, Light, Dark }
 
-internal enum UiLanguage { Auto, German, English, French, Spanish, PortugueseBR, Italian, Dutch }
+internal enum UiLanguage { Auto, German, English, French, Spanish, PortugueseBR, Italian, Dutch, Polish }
 
 internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLanguage Language = UiLanguage.Auto, string? Columns = null,
     long GroupBelow = 0, bool ReadOnly = false)

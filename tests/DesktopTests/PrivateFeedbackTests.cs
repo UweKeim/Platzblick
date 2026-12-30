@@ -223,6 +223,9 @@ static partial class Program
         PublicIssue[] nl = [new(1, "Deze optie wordt niet getoond", "open", null), new(2, "De scan is traag", "open", null)];
         Check(FeedbackClient.Similar(nl, "Deze scan wordt niet gestart", "nl").Single().Number == 2,
             "Niederländische Füllwörter erzeugen keine Vorschläge");
+        PublicIssue[] pl = [new(1, "Które opcje działają jeszcze", "open", null), new(2, "Błąd skanowania", "open", null)];
+        Check(FeedbackClient.Similar(pl, "Które czynności powodują jeszcze błąd?", "pl").Single().Number == 2,
+            "Polnische Füllwörter erzeugen keine Vorschläge");
         var root = Directory.CreateDirectory(Path.Join(temp, "Eigene Daten")).FullName;
         var path = Path.Join(root, "Lokales Bild.png");
         File.WriteAllText(path, "kein Bild");
@@ -268,7 +271,7 @@ static partial class Program
             {
                 if (lang != UiLanguage.German) return;
                 int sent = handler.Posts.Count;
-                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch })
+                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish })
                 {
                     Press(w.Back);
                     w.Apply(new(Scheme.Light, 100, target));

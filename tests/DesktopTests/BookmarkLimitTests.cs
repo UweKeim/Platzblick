@@ -114,6 +114,7 @@ static partial class Program
             (UiLanguage.Spanish, Scheme.Dark, 160, "Español"),
             (UiLanguage.PortugueseBR, Scheme.Light, 160, "Português"),
             (UiLanguage.Italian, Scheme.Dark, 160, "Italiano"),
+            (UiLanguage.Polish, Scheme.Dark, 160, "Polski"),
             (UiLanguage.Dutch, Scheme.Dark, 160, "Nederlands")
         })
         {

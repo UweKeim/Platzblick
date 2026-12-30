@@ -1,0 +1,25 @@
+name: "Inne uwagi · Polski"
+description: "Pytanie lub uwaga dotycząca Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**Zgłoszenie jest publiczne.** Usuń dane osobowe, nazwy plików i ścieżki, także z obrazów. [Zobacz istniejące zgłoszenia](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Co chcesz nam przekazać?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "W jakiej sytuacji to się zdarza?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Dane techniczne (opcjonalnie)"
+      description: "Sprawdź dane przed wysłaniem. Warto podać wersje Platzblick i Windows."
+    validations:
+      required: false

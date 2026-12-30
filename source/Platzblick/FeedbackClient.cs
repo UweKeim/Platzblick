@@ -90,7 +90,10 @@ internal sealed class FeedbackClient
                 (language != "it" || w is not ("anche" or "come" or "dalla" or "delle" or "della" or "dello" or "degli" or
                     "dopo" or "mentre" or "nella" or "nelle" or "quando" or "questa" or "questo" or "sono" or "sulla")) &&
                 (language != "nl" || w is not ("deze" or "door" or "geen" or "heeft" or "hier" or "maar" or "meer" or
-                    "naar" or "niet" or "over" or "voor" or "wanneer" or "wordt" or "zijn")));
+                    "naar" or "niet" or "over" or "voor" or "wanneer" or "wordt" or "zijn")) &&
+                (language != "pl" || w is not ("albo" or "bardzo" or "chociaż" or "gdzie" or "jednak" or "jeszcze" or "jeśli" or "kiedy" or
+                    "która" or "które" or "których" or "który" or "mimo" or "mojej" or "mojego" or "można" or "oraz" or "podczas" or
+                    "ponieważ" or "przed" or "przez" or "tego" or "teraz" or "tylko" or "wtedy")));
         var words = Words(text).ToHashSet();
         return issues.Select(i => (Issue: i, Score: Words(i.Title).Intersect(words).Count()))
             .Where(item => item.Score > 0).OrderByDescending(item => item.Score).Take(3).Select(item => item.Issue);

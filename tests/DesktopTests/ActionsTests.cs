@@ -76,6 +76,7 @@ static partial class Program
             Check(message.Text == TextExtension.T("AdminWaiting") && message.ActualHeight > 0 &&
                 message.TranslatePoint(new Point(0, message.ActualHeight), original.Body).Y < original.Body.ActualHeight,
                 $"Text beim Neustart in {language}");
+            if (language == UiLanguage.Polish) Snapshot(original, "AdminRestartPolish");
             if (language == UiLanguage.Dutch) Snapshot(original, "AdminRestartDutch");
         }
         original.Apply(new(Scheme.Dark, 100));
