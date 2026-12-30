@@ -91,7 +91,7 @@ static partial class Program
         normal = Create();
         normal.Show();
         await ReadyAfterCancellation(normal);
-        Check(normal.IsVisible && requests == 1 &&
+        Check(normal.IsVisible && !normal.AdminProgress.IsVisible && requests == 1 &&
             !normal.Details.IsVisible && normal.AlwaysAdmin.IsChecked == true, "UAC abgelehnt und normal fortgesetzt");
         normal.Close();
 
@@ -102,7 +102,7 @@ static partial class Program
         normal.Show();
         var command = await request.Task.WaitAsync(Limit);
         KeyDown(normal, Key.F5);
-        Check(normal.Current == null && normal.WorkerId == null && !normal.Body.IsEnabled &&
+        Check(normal.Current == null && normal.WorkerId == null && !normal.Body.IsEnabled && normal.AdminProgress.IsVisible &&
             UpdateSettings.Read(settings).Seen == new Version(0, 4, 0), "Keine doppelte Arbeit");
         var elevated = Create(true);
         elevated.ConfirmStartup(Guid.ParseExact(command.ArgumentList[2], "N"));
@@ -140,8 +140,88 @@ static partial class Program
         Console.WriteLine("Administratorstart, Altprofil, UAC-Abbruch, Übergabe, Rückkehr und Neustart geprüft.");
     }
 
+    static async Task NewsPreferences(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Versionshinweise")).FullName;
+        var settings = Path.Join(temp, "Neuigkeiten.txt");
+        var old = new Version(0, 3, 0);
+        var client = new FakeUpdates();
+        Check(new Preferences(Scheme.Dark, 100, UiLanguage.German).Save(settings), "Profil für Versionshinweise");
+        File.WriteAllText(settings + ".updates.json", """{"Seen":"0.3.0","Automatic":false}""");
+
+        async Task<MainWindow> Start()
+        {
+            var window = new MainWindow(root, client, settings) { ShowActivated = false };
+            window.Show();
+            await Until(() => window.ShowNews.IsEnabled && window.Current?.Scanning == false, "Neuigkeiten geladen");
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            return window;
+        }
+        static void Space(Control item)
+        {
+            item.Focus();
+            foreach (var key in new[] { Keyboard.KeyDownEvent, Keyboard.KeyUpEvent })
+                item.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(item), 0, Key.Space)
+                    { RoutedEvent = key });
+        }
+
+        var w = await Start();
+        Check(w.WhatsNew.IsVisible && w.HideNews.IsChecked == false && w.ShowNews.IsChecked == true,
+            "Ältere Profile zeigen nach Updates weiterhin Änderungen");
+        Snapshot(w, "NeuDunkel");
+        using (File.Open(settings + ".updates.json", FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            Space(w.HideNews);
+            await Until(() => w.HideNews.IsEnabled && w.Status.Text.Contains("gespeichert"), "Schreibfehler sichtbar");
+            Check(!await w.Saving && w.HideNews.IsChecked == false && !UpdateSettings.Read(settings).HideNews,
+                "Fehlgeschlagene Änderung zurückgenommen");
+        }
+        Space(w.HideNews);
+        await Until(() => w.HideNews.IsEnabled && w.HideNews.IsChecked == true, "Künftige Neuigkeiten ausgeblendet");
+        Check(await w.Saving && UpdateSettings.Read(settings).HideNews, "Auswahl gespeichert");
+        w.Width = w.MinWidth;
+        w.Height = w.MinHeight;
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.German));
+        w.UpdateLayout();
+        w.ContinueNews.BringIntoView();
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var pos = w.ContinueNews.TranslatePoint(new Point(), w.PageScroll);
+        Check(pos.X >= 0 && pos.Y >= 0 && pos.X + w.ContinueNews.ActualWidth <= w.PageScroll.ViewportWidth + 1 &&
+            pos.Y + w.ContinueNews.ActualHeight <= w.PageScroll.ViewportHeight + 1, "Untere Schaltfläche erreichbar");
+        Snapshot(w, "NeuSchmal", 1.6);
+        Space(w.ContinueNews);
+        Check(w.Browser.IsVisible && !w.Details.IsVisible, "Unten per Leertaste zur Übersicht");
+        w.Close();
+
+        Check(UpdateSettings.Edit(settings, s => s with { Seen = old }), "Nächstes Update simulieren");
+        w = await Start();
+        Check(w.Browser.IsVisible && !w.Details.IsVisible && UpdateSettings.Read(settings).Seen == MainWindow.CurrentVersion,
+            "Ausgeblendete Versionshinweise nicht nachholen");
+        Choose(MenuCommand(w, "Settings"));
+        w.UpdateLayout();
+        w.PageScroll.ScrollToBottom();
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Check(w.ShowNews.IsVisible && w.ShowNews.IsChecked == false && w.AutomaticUpdates.IsChecked == false,
+            "Einstellungen für Versionshinweise und Updateprüfung");
+        Snapshot(w, "NeuEinstellung");
+        Space(w.ShowNews);
+        w.Close();
+        Check(await w.Saving && UpdateSettings.Read(settings) is { HideNews: false, Automatic: false },
+            "Wiedereinschalten beim Schließen gespeichert");
+        w = await Start();
+        Check(!w.Details.IsVisible, "Keine nachträgliche Anzeige derselben Version");
+        w.Close();
+        Check(UpdateSettings.Edit(settings, s => s with { Seen = old }), "Weiteres Update simulieren");
+        w = await Start();
+        Check(w.WhatsNew.IsVisible && client.Checks == 0, "Nächstes Update zeigt Änderungen ohne Updateprüfung");
+        Press(w.ContinueNews);
+        Check(w.Browser.IsVisible, "Unten per Klick zur Übersicht");
+        w.Close();
+    }
+
     static async Task Updates(string temp)
     {
+        await NewsPreferences(temp);
         await AdministratorStartup(temp);
         var root = Directory.CreateDirectory(Path.Join(temp, "Aktualisierung")).FullName;
         var path = Directory.CreateDirectory(Path.Join(root, "Neues Ziel")).FullName;
@@ -158,6 +238,7 @@ static partial class Program
         var firstChange = release.GetProperty("changes")[0];
         void CheckHeadings(MainWindow window, string lang, string heading)
         {
+            window.UpdateLayout();
             double Top(FrameworkElement element) => element.TranslatePoint(new Point(), window.WhatsNew).Y;
             Check(window.NewsHeading.IsVisible && window.NewsHeading.Text == heading &&
                 window.NewsTitle.Text == release.GetProperty("title").GetProperty(lang).GetString() &&
@@ -165,6 +246,15 @@ static partial class Program
                 Top(window.NewsHeading) + window.NewsHeading.ActualHeight <= Top(window.NewsTitle) &&
                 Top(window.NewsTitle) + window.NewsTitle.ActualHeight <= Top(window.NewsChanges),
                 "Hauptüberschrift, Versionstitel und Inhalt");
+            foreach (var button in new[] { window.Continue, window.ContinueNews })
+                Check(button.IsVisible && button.IsTabStop && AutomationProperties.GetName(button) == TextExtension.T("Continue") &&
+                    Child<StackPanel>(button, "") is { Children.Count: 2 } content &&
+                    content.Children[0] is TextBlock caption && caption.Text == TextExtension.T("Continue") &&
+                    content.Children[1] is TextBlock { Text: "\uE72A" }, "Zur Übersicht mit Vorwärtspfeil " + lang);
+            Check(Top(window.HideNews) > Top(window.NewsLink) + window.NewsLink.ActualHeight &&
+                Top(window.ContinueNews) > Top(window.HideNews) + window.HideNews.ActualHeight &&
+                AutomationProperties.GetName(window.HideNews) == TextExtension.T("HideNews") &&
+                AutomationProperties.GetName(window.ShowNews) == TextExtension.T("ShowNews"), "Option und Abstand " + lang);
             string[] changes = release.GetProperty("changes").EnumerateArray()
                 .Select(change => change.GetProperty(lang).GetString()!).ToArray();
             Check(window.NewsChanges.Text == string.Join("\n\n", changes.Take(3)) && window.NewsLink.IsVisible,

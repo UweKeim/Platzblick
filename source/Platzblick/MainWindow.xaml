@@ -9,6 +9,21 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Controls.xaml"/></ResourceDictionary.MergedDictionaries>
             <local:BookmarkFlag x:Key="BookmarkFlagConverter"/>
+            <Style x:Key="DetailBack" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="Margin" Value="-8,0,14,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Content" Value="{DynamicResource Text.Back}"/>
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
+                                <TextBlock Text="{Binding}" Margin="9,0,0,0" Visibility="{DynamicResource DetailBackLabel}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
             <SolidColorBrush x:Key="Danger" Color="#B42636"/>
         </ResourceDictionary>
     </Window.Resources>
@@ -175,10 +190,8 @@
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <DockPanel>
-                    <Button x:Name="FileBack" Click="FileBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
-                            ToolTip="{DynamicResource Text.BackToList}" AutomationProperties.Name="{DynamicResource Text.BackToList}">
-                        <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
-                    </Button>
+                    <Button x:Name="FileBack" Click="FileBackClick" Style="{StaticResource DetailBack}"
+                            ToolTip="{DynamicResource Text.BackToList}" AutomationProperties.Name="{DynamicResource Text.BackToList}"/>
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock x:Name="FileHeading" FontWeight="SemiBold" FontSize="{Binding FontSize, ElementName=Location}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                         <TextBlock x:Name="FileScope" Foreground="{DynamicResource Muted}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
@@ -294,6 +307,17 @@
                      ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      AutomationProperties.Name="{DynamicResource Text.List}" PreviewMouseRightButtonDown="PickRow"
                      ContextMenuOpening="RowMenu" MouseDoubleClick="DoubleClickRow" PreviewKeyDown="RowKey">
+                <!-- Das WPF-Standardtemplate zeichnet im deaktivierten Zustand eine helle Fläche. -->
+                <ListBox.Template>
+                    <ControlTemplate TargetType="ListBox">
+                        <ScrollViewer Focusable="False" Background="{TemplateBinding Background}"
+                                      CanContentScroll="{TemplateBinding ScrollViewer.CanContentScroll}"
+                                      VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
+                                      HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}">
+                            <ItemsPresenter/>
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </ListBox.Template>
                 <ListBox.ContextMenu><ContextMenu/></ListBox.ContextMenu>
                 <ListBox.Resources>
                     <Style TargetType="ScrollBar" BasedOn="{StaticResource Scroll}"/>
@@ -511,11 +535,9 @@
                 <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <DockPanel Margin="{Binding Margin, ElementName=Summary}">
-                <Button x:Name="MapBack" Click="MapBackClick" Padding="8,10" Margin="-9,0,4,0" VerticalAlignment="Center"
-                        ToolTip="{DynamicResource Text.BackToList}" AutomationProperties.Name="{DynamicResource Text.BackToList}">
-                    <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
-                </Button>
-                <Button x:Name="MapUp" Click="MapUpClick" Padding="7,10" Margin="0,0,5,0" VerticalAlignment="Center"
+                <Button x:Name="MapBack" Click="MapBackClick" Style="{StaticResource DetailBack}"
+                        ToolTip="{DynamicResource Text.BackToList}" AutomationProperties.Name="{DynamicResource Text.BackToList}"/>
+                <Button x:Name="MapUp" Click="MapUpClick" Padding="7,10" Margin="-10,0,14,0" VerticalAlignment="Center"
                         ToolTip="{DynamicResource Text.Up}" AutomationProperties.Name="{DynamicResource Text.Up}">
                     <TextBlock Style="{StaticResource Glyph}" Text="&#xE74A;"/>
                 </Button>
@@ -596,10 +618,8 @@
                 <RowDefinition/><RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <DockPanel Margin="{Binding Margin, ElementName=Summary}">
-                <Button x:Name="TypeBack" Click="TypeBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
-                        ToolTip="{DynamicResource Text.BackToList}" AutomationProperties.Name="{DynamicResource Text.BackToList}">
-                    <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
-                </Button>
+                <Button x:Name="TypeBack" Click="TypeBackClick" Style="{StaticResource DetailBack}"
+                        ToolTip="{DynamicResource Text.BackToList}" AutomationProperties.Name="{DynamicResource Text.BackToList}"/>
                 <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0">
                     <TextBlock x:Name="TypeTotal" Foreground="{DynamicResource Focus}" FontSize="{Binding FontSize, ElementName=Bytes}"
                                HorizontalAlignment="Right" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular"/>
@@ -718,10 +738,8 @@
                 <RowDefinition/><RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <DockPanel Margin="{Binding Margin, ElementName=Summary}">
-                <Button x:Name="CompareBack" Click="CompareBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
-                        ToolTip="{DynamicResource Text.CompareBack}" AutomationProperties.Name="{DynamicResource Text.CompareBack}">
-                    <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
-                </Button>
+                <Button x:Name="CompareBack" Click="CompareBackClick" Style="{StaticResource DetailBack}"
+                        ToolTip="{DynamicResource Text.CompareBack}" AutomationProperties.Name="{DynamicResource Text.CompareBack}"/>
                 <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0" ToolTip="{DynamicResource Text.Details}">
                     <TextBlock x:Name="CompareTotal" Foreground="{DynamicResource Focus}" FontSize="{Binding FontSize, ElementName=Bytes}"
                                HorizontalAlignment="Right" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular"/>
@@ -821,10 +839,8 @@
                 <RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <DockPanel Margin="{Binding Margin, ElementName=Summary}">
-                <Button x:Name="BookmarkBack" Click="BookmarkBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
-                        ToolTip="{DynamicResource Text.SkipBack}" AutomationProperties.Name="{DynamicResource Text.SkipBack}">
-                    <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
-                </Button>
+                <Button x:Name="BookmarkBack" Click="BookmarkBackClick" Style="{StaticResource DetailBack}"
+                        ToolTip="{DynamicResource Text.SkipBack}" AutomationProperties.Name="{DynamicResource Text.SkipBack}"/>
                 <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0">
                     <TextBlock x:Name="BookmarkTotal" Foreground="{DynamicResource Focus}" FontSize="{Binding FontSize, ElementName=Bytes}"
                                HorizontalAlignment="Right" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular"/>
@@ -916,10 +932,8 @@
                 <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <DockPanel Margin="{Binding Margin, ElementName=Summary}">
-                <Button x:Name="SkipBack" Click="SkipBackClick" Padding="8,10" Margin="-9,0,5,0" VerticalAlignment="Center"
-                        ToolTip="{DynamicResource Text.SkipBack}" AutomationProperties.Name="{DynamicResource Text.SkipBack}">
-                    <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72B;"/>
-                </Button>
+                <Button x:Name="SkipBack" Click="SkipBackClick" Style="{StaticResource DetailBack}"
+                        ToolTip="{DynamicResource Text.SkipBack}" AutomationProperties.Name="{DynamicResource Text.SkipBack}"/>
                 <TextBlock x:Name="SkipTotal" DockPanel.Dock="Right" FontWeight="SemiBold" Margin="9,0,0,0"
                            VerticalAlignment="Center" FontSize="{Binding FontSize, ElementName=Bytes}"
                            Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource Caution}"/>
@@ -981,6 +995,25 @@
             </Border>
         </Grid>
         <Grid x:Name="Details" Visibility="Collapsed" Background="{DynamicResource Surface}">
+            <Grid.Resources>
+                <Style x:Key="ContinueButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                    <Setter Property="Background" Value="{DynamicResource Primary}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource OnPrimary}"/>
+                    <Setter Property="ToolTip" Value="{DynamicResource Text.EscapeKey}"/>
+                    <Setter Property="AutomationProperties.Name" Value="{DynamicResource Text.Continue}"/>
+                    <Setter Property="Content" Value="{DynamicResource Text.Continue}"/>
+                    <Setter Property="ContentTemplate">
+                        <Setter.Value>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding}"/>
+                                    <TextBlock Style="{StaticResource DirectionGlyph}" Text="&#xE72A;" Margin="9,0,0,0"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Grid.Resources>
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
             <Border Background="{DynamicResource Bar}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="14,11">
                 <DockPanel>
@@ -990,8 +1023,7 @@
                             <TextBlock Text="{DynamicResource Text.Back}" Margin="9,0,0,0"/>
                         </StackPanel>
                     </Button>
-                    <Button x:Name="Continue" DockPanel.Dock="Right" Click="BackClick" ToolTip="{DynamicResource Text.EscapeKey}"
-                            Content="{DynamicResource Text.Continue}" Background="{DynamicResource Primary}" Foreground="White"/>
+                    <Button x:Name="Continue" DockPanel.Dock="Right" Click="BackClick" Style="{StaticResource ContinueButton}"/>
                     <TextBlock x:Name="PageTitle" TextWrapping="Wrap" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" Margin="14,0,0,0"/>
                 </DockPanel>
             </Border>
@@ -1024,6 +1056,12 @@
                         <TextBlock x:Name="NewsChanges" Margin="0,8,0,10" TextWrapping="Wrap"/>
                         <Button x:Name="NewsLink" Click="HistoryClick" HorizontalAlignment="Left" Padding="0,7"
                                 Foreground="{DynamicResource Focus}" Content="{DynamicResource Text.ReleaseDetails}"/>
+                        <CheckBox x:Name="HideNews" IsEnabled="False" Foreground="{DynamicResource Ink}" Margin="0,18,0,0" VerticalContentAlignment="Center"
+                                  Click="NewsPreferenceClick" AutomationProperties.Name="{DynamicResource Text.HideNews}">
+                            <TextBlock Text="{DynamicResource Text.HideNews}" TextWrapping="Wrap" Margin="5,0,0,0"/>
+                        </CheckBox>
+                        <Button x:Name="ContinueNews" Click="BackClick" Style="{StaticResource ContinueButton}"
+                                HorizontalAlignment="Left" Margin="0,18,0,0"/>
                     </StackPanel>
                     <StackPanel x:Name="Settings">
                         <TextBlock Text="{DynamicResource Text.Scheme}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
@@ -1080,6 +1118,10 @@
                         <CheckBox x:Name="AutomaticUpdates" IsEnabled="False" Foreground="{DynamicResource Ink}" Margin="0,22,0,0" VerticalContentAlignment="Center"
                                   Click="AutomaticUpdatesClick" AutomationProperties.Name="{DynamicResource Text.AutomaticUpdates}">
                             <TextBlock Text="{DynamicResource Text.AutomaticUpdates}" TextWrapping="Wrap" Margin="5,0,0,0"/>
+                        </CheckBox>
+                        <CheckBox x:Name="ShowNews" IsEnabled="False" Foreground="{DynamicResource Ink}" Margin="0,14,0,0" VerticalContentAlignment="Center"
+                                  Click="NewsPreferenceClick" AutomationProperties.Name="{DynamicResource Text.ShowNews}">
+                            <TextBlock Text="{DynamicResource Text.ShowNews}" TextWrapping="Wrap" Margin="5,0,0,0"/>
                         </CheckBox>
                         <CheckBox x:Name="AlwaysAdmin" IsEnabled="False" Foreground="{DynamicResource Ink}" Margin="0,14,0,0" VerticalContentAlignment="Center"
                                   Click="AlwaysAdminClick" AutomationProperties.Name="{DynamicResource Text.AlwaysAdmin}">
@@ -1422,6 +1464,15 @@
                     </WrapPanel>
                 </Grid>
             </Border>
+        </Border>
+        <Border x:Name="AdminProgress" Grid.RowSpan="3" Visibility="Collapsed" Background="{DynamicResource Surface}" Padding="18">
+            <StackPanel VerticalAlignment="Center" MaxWidth="520">
+                <Path Width="38" Height="44" Stretch="Uniform" HorizontalAlignment="Center" Margin="0,0,0,18"
+                      Stroke="{DynamicResource Focus}" StrokeThickness="2" StrokeLineJoin="Round"
+                      Data="M 12,1 Q 16,4 22,4 L 22,11 C 22,17 18,21 12,24 C 6,21 2,17 2,11 L 2,4 Q 8,4 12,1 Z"/>
+                <TextBlock Text="{DynamicResource Text.AdminWaiting}" TextAlignment="Center" TextWrapping="Wrap"
+                           FontSize="21" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
         </Border>
     </Grid>
 </Window>

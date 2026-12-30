@@ -26,6 +26,8 @@
   <data name="Continue" xml:space="preserve"><value>Mostra i risultati</value></data>
   <data name="WhatsNew" xml:space="preserve"><value>Novità della versione {0}</value></data>
   <data name="ReleaseDetails" xml:space="preserve"><value>Vedi tutte le modifiche di questa versione</value></data>
+  <data name="HideNews" xml:space="preserve"><value>Non mostrare più le novità dopo gli aggiornamenti</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>Mostra le novità dopo gli aggiornamenti</value></data>
   <data name="AutomaticUpdates" xml:space="preserve"><value>Controlla ogni giorno gli aggiornamenti</value></data>
   <data name="CheckUpdates" xml:space="preserve"><value>Controlla gli aggiornamenti</value></data>
   <data name="CheckingUpdates" xml:space="preserve"><value>Controllo degli aggiornamenti…</value></data>

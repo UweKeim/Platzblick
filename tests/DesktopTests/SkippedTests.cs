@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -278,6 +279,12 @@ static partial class Program
             Check(w.SkipRows.IsVisible && w.SkipRows.ActualHeight >= 32 && w.SkipRows.Items.Count == rows.Length &&
                 w.SkipBack.IsVisible && w.SkipJump.IsEnabled && w.SkipRetry.IsEnabled && w.Location.Text == @"D:\Projekte",
                 "Beispieldaten und Aktionen sichtbar");
+            w.Body.UpdateLayout();
+            var gap = w.SkipInfo.TranslatePoint(new Point(), w.SkipBack).X - w.SkipBack.ActualWidth;
+            Check(Math.Abs(gap - 14) <= 1, $"Abstand zum Titel bei {zoom} %: {gap}");
+            var label = Child<StackPanel>(w.SkipBack, "")!.Children.OfType<TextBlock>().Last();
+            Check(label.IsVisible == (zoom == 100) && label.Text == TextExtension.T("Back") &&
+                !string.IsNullOrEmpty(AutomationProperties.GetName(w.SkipBack)), "Zurück mit Platz für den Titel");
             foreach (var row in rows.Take(zoom == 100 ? rows.Length : 1))
             {
                 var item = w.SkipRows.ItemContainerGenerator.ContainerFromItem(row);
@@ -288,8 +295,15 @@ static partial class Program
             Snapshot(w.Body, name, w.Scale.ScaleX, "artifacts/screenshots/skipped");
         }
         await Capture("Übersicht", Scheme.Light, 100, UiLanguage.German);
+        await Capture("Dunkel", Scheme.Dark, 100, UiLanguage.German);
+        Sample(limited: true);
+        w.Body.UpdateLayout();
+        Snapshot(w.Body, "AuszugDunkel", 1, "artifacts/screenshots/skipped");
         await Capture("Schmal", Scheme.Dark, 160, UiLanguage.German);
         await Capture("English", Scheme.Light, 100, UiLanguage.English);
+        await Capture("Français", Scheme.Light, 100, UiLanguage.French);
+        await Capture("Español", Scheme.Dark, 100, UiLanguage.Spanish);
+        await Capture("Português", Scheme.Light, 100, UiLanguage.PortugueseBR);
         await Capture("Italiano", Scheme.Light, 160, UiLanguage.Italian);
         await Capture("Nederlands", Scheme.Light, 160, UiLanguage.Dutch);
         await Capture("Narrow", Scheme.Dark, 160, UiLanguage.English);

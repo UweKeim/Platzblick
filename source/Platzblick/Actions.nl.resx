@@ -26,6 +26,8 @@
   <data name="Continue" xml:space="preserve"><value>Naar het overzicht</value></data>
   <data name="WhatsNew" xml:space="preserve"><value>Nieuw in {0}</value></data>
   <data name="ReleaseDetails" xml:space="preserve"><value>Alle wijzigingen in deze versie</value></data>
+  <data name="HideNews" xml:space="preserve"><value>Na updates geen nieuwe functies en wijzigingen meer tonen</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>Na updates nieuwe functies en wijzigingen tonen</value></data>
   <data name="AutomaticUpdates" xml:space="preserve"><value>Dagelijks naar updates zoeken</value></data>
   <data name="CheckUpdates" xml:space="preserve"><value>Naar updates zoeken</value></data>
   <data name="CheckingUpdates" xml:space="preserve"><value>Zoeken naar updates…</value></data>

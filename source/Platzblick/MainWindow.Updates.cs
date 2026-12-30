@@ -54,7 +54,11 @@ public partial class MainWindow
         });
         if (closed) return;
         if ((state.Seen == null || state.Seen < CurrentVersion) && !Details.IsVisible && !RecyclePanel.IsVisible)
-            ShowPage(state.Seen == null && !legacy ? Welcome : WhatsNew);
+        {
+            if (state.Seen == null && !legacy) ShowPage(Welcome);
+            else if (!state.HideNews) ShowPage(WhatsNew);
+        }
+        SetNewsPreference(state.HideNews);
         AlwaysAdmin.IsChecked = state.AlwaysAdmin;
         AlwaysAdmin.IsEnabled = true;
         LoadDiagnostics(state.Diagnostics);
@@ -73,6 +77,21 @@ public partial class MainWindow
             daily.Start();
             CheckUpdates(true);
         }
+    }
+
+    void SetNewsPreference(bool hidden)
+    {
+        HideNews.IsChecked = hidden;
+        ShowNews.IsChecked = !hidden;
+        HideNews.IsEnabled = ShowNews.IsEnabled = true;
+    }
+
+    async void NewsPreferenceClick(object sender, RoutedEventArgs e)
+    {
+        bool hidden = sender == HideNews ? HideNews.IsChecked == true : ShowNews.IsChecked != true;
+        HideNews.IsEnabled = ShowNews.IsEnabled = false;
+        bool saved = await EditUpdates(s => s with { HideNews = hidden });
+        SetNewsPreference(saved ? hidden : !hidden);
     }
 
     async void AutomaticUpdatesClick(object sender, RoutedEventArgs e)

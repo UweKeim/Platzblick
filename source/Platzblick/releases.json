@@ -1,5 +1,75 @@
 ﻿[
   {
+    "version": "0.27.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Neuigkeiten nach Updates ausblenden",
+      "en": "Hide what’s new after updates",
+      "fr": "Masquer les nouveautés après les mises à jour",
+      "es": "Ocultar las novedades tras las actualizaciones",
+      "pt": "Ocultar as novidades após as atualizações",
+      "it": "Nascondere le novità dopo gli aggiornamenti",
+      "nl": "Nieuwe functies en wijzigingen na updates verbergen"
+    },
+    "summary": {
+      "de": "Sie können die Versionshinweise überspringen. Beim Neustart als Administrator bleibt die gewählte Darstellung erhalten.",
+      "en": "You can skip the release notes. Platzblick keeps your theme when it restarts as administrator.",
+      "fr": "Vous pouvez passer les notes de version. Platzblick conserve votre thème au redémarrage en tant qu’administrateur.",
+      "es": "Puede omitir las notas de la versión. Platzblick mantiene el tema elegido al reiniciarse como administrador.",
+      "pt": "Você pode pular as notas da versão. O Platzblick mantém o tema escolhido ao reiniciar como administrador.",
+      "it": "Puoi saltare le note di rilascio. Platzblick mantiene il tema scelto al riavvio come amministratore.",
+      "nl": "U kunt de versienotities overslaan. Platzblick behoudt het gekozen thema bij een herstart als administrator."
+    },
+    "changes": [
+      {
+        "id": "admin-restart",
+        "category": "view",
+        "de": "Beim Neustart als Administrator sehen Sie einen Hinweis im gewählten Design. Im dunklen Modus blitzt die Dateiliste nicht mehr weiß auf.",
+        "en": "When you restart as administrator, a message appears in your chosen theme. In dark mode, the file list no longer flashes white.",
+        "fr": "Au redémarrage en tant qu’administrateur, un message s’affiche dans le thème choisi. En mode sombre, la liste des fichiers ne devient plus brièvement blanche.",
+        "es": "Al reiniciar como administrador, aparece un aviso con el tema elegido. En modo oscuro, la lista de archivos ya no parpadea en blanco.",
+        "pt": "Ao reiniciar como administrador, você vê um aviso no tema escolhido. No modo escuro, a lista de arquivos não pisca mais em branco.",
+        "it": "Al riavvio come amministratore compare un messaggio nel tema scelto. In modalità scura, l’elenco dei file non lampeggia più in bianco.",
+        "nl": "Bij een herstart als administrator ziet u een melding in het gekozen thema. In de donkere modus flitst de bestandslijst niet meer wit op."
+      },
+      {
+        "id": "news-actions",
+        "category": "view",
+        "de": "„Zur Übersicht“ finden Sie jetzt auch unter den Versionshinweisen. Beide Schaltflächen tragen einen Pfeil nach rechts.",
+        "en": "The “View results” button now appears below the release notes as well as at the top. Both buttons have a right arrow.",
+        "fr": "Le bouton « Voir les résultats » figure aussi sous les notes de version. Les deux boutons portent une flèche vers la droite.",
+        "es": "Ahora también encontrará «Ver resultados» debajo de las notas de la versión. Ambos botones llevan una flecha hacia la derecha.",
+        "pt": "Agora você também encontra “Ver resultados” abaixo das notas da versão. Os dois botões têm uma seta para a direita.",
+        "it": "Ora trovi «Mostra i risultati» anche sotto le note di rilascio. Entrambi i pulsanti hanno una freccia verso destra.",
+        "nl": "‘Naar het overzicht’ staat nu ook onder de versienotities. Beide knoppen hebben een pijl naar rechts."
+      },
+      {
+        "id": "news-start",
+        "category": "view",
+        "de": "Unter den Neuigkeiten können Sie die Seite für künftige Updates ausblenden. In den Einstellungen können Sie sie wieder einblenden.",
+        "en": "Below the release notes, you can choose to skip this page after future updates. Turn it back on in Settings.",
+        "fr": "Sous les notes de version, vous pouvez masquer cette page pour les prochaines mises à jour. Pour la réactiver, ouvrez les Paramètres.",
+        "es": "Debajo de las notas puede ocultar esta página para futuras actualizaciones. Puede volver a activarla en Configuración.",
+        "pt": "Abaixo das notas da versão, você pode ocultar esta página nas próximas atualizações. Para reativá-la, abra Configurações.",
+        "it": "Sotto le note di rilascio puoi nascondere questa pagina per i prossimi aggiornamenti. Puoi riattivarla in Impostazioni.",
+        "nl": "Onder de versienotities kunt u ervoor kiezen deze pagina na toekomstige updates over te slaan. U kunt de pagina weer inschakelen in Instellingen."
+      },
+      {
+        "id": "detail-back",
+        "category": "view",
+        "de": "In den Detailansichten hat der Zurück-Pfeil mehr Abstand zur Überschrift. Bei genügend Platz steht „Zurück“ daneben.",
+        "en": "Detail views leave more space between the back arrow and the heading. When there is room, the arrow has a “Back” label.",
+        "fr": "Dans les vues détaillées, la flèche de retour est plus éloignée du titre. Si la place le permet, « Retour » apparaît à côté.",
+        "es": "En las vistas de detalle hay más espacio entre la flecha de retroceso y el título. Si hay espacio, aparece «Volver» junto a la flecha.",
+        "pt": "Nas visualizações de detalhes, há mais espaço entre a seta de voltar e o título. Quando há espaço, aparece “Voltar” ao lado da seta.",
+        "it": "Nelle viste di dettaglio c’è più spazio tra la freccia indietro e il titolo. Se lo spazio lo consente, accanto alla freccia compare «Indietro».",
+        "nl": "In de detailweergaven staat de pijl terug verder van de titel. Als er genoeg ruimte is, staat er ‘Terug’ naast de pijl."
+      }
+    ],
+    "reviewed": "6274fd458ead873dba8f794d0dd23507f7843a11b64234f5be62a98848e63645"
+  },
+  {
     "version": "0.26.0",
     "date": "2026-12-30",
     "status": "release",

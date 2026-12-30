@@ -296,14 +296,20 @@ static partial class Program
         Choose(MenuCommand(window, "Settings"));
         Check(KeyDown(window, Key.Escape) && window.Browser.IsVisible && ((Row)window.Rows.Items[0]).Expanded,
             "Esc muss zum selben Baum zurückkehren");
+        FocusManager.SetFocusedElement(window, window.Search);
         Choose(MenuCommand(window, "OpenAdmin"));
         await Until(() => window.Status.Text.Contains("abgebrochen"), "UAC-Abbruch");
+        Check(window.Body.IsEnabled && !window.AdminProgress.IsVisible && ((Row)window.Rows.Items[0]).Expanded &&
+            FocusManager.GetFocusedElement(window) == window.Search,
+            "UAC-Abbruch erhält die Ansicht");
         Check(launched is { Verb: "runas", UseShellExecute: true } && launched.ArgumentList[0] == root && launched.ArgumentList[1] == "--ready",
             "Unverändertes Startziel");
         Choose(MenuCommand(window, "OpenAdmin"));
         await Until(() => window.Status.Text.Contains("fehlgeschlagen"), "Startfehler");
+        Check(window.Body.IsEnabled && !window.AdminProgress.IsVisible, "Bedienung nach Startfehler");
         Choose(MenuCommand(window, "OpenAdmin"));
         await Until(() => Volatile.Read(ref calls) == 3 && window.Status.Text.Contains("nicht gemeldet"), "Start ohne Rückmeldung");
+        Check(window.Body.IsEnabled && !window.AdminProgress.IsVisible, "Bedienung nach Zeitüberschreitung");
         window.Search.Text = "Aufnahmen";
         await Until(() => window.Rows.Items.Count == 1, "Suche");
         window.Rows.SelectedIndex = 0;
@@ -312,6 +318,7 @@ static partial class Program
         Check(window.About.IsVisible && window.VersionText.Text.Contains(typeof(MainWindow).Assembly.GetName().Version!.ToString(3)), "Version");
         Snapshot(window, "Info");
         Press(window.Project);
+        Check(!window.AdminProgress.IsVisible, "Projektlink ohne Neustarthinweis");
         await Until(() => window.Status.Text.Contains("Projektseite"), "Zuordnungsfehler");
         Check(launched!.FileName == "https://platzblick.uwe.co/de/", "Deutscher Projektlink");
         Press(window.SourceLink);

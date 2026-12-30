@@ -4,12 +4,46 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Platzblick;
 using Platzblick.Core;
 
 static partial class Program
 {
+    static async Task StartSurface(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Test")).FullName;
+        var settings = Path.Join(temp, "Testprofil.txt");
+        var profile = new TaskCompletionSource<Preferences>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var window = new MainWindow(root, Prepared(settings), settings, profile.Task)
+        {
+            Elevated = true, ShowActivated = false, Instances = new WindowInstances(settings, true)
+        };
+        window.ConfirmStartup(Guid.NewGuid());
+        window.Show();
+        foreach (var scheme in new[] { Scheme.Dark, Scheme.Light })
+        {
+            window.Apply(new(scheme, 100));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Check(!window.Browser.IsEnabled, "Verzögerter Start");
+            Snapshot(window, $"Handover{scheme}");
+            using var png = File.OpenRead($"artifacts/test/Handover{scheme}.png");
+            var frame = BitmapFrame.Create(png);
+            var pixel = new byte[4];
+            var point = window.Rows.TranslatePoint(new Point(18, 30), window.Body);
+            frame.CopyPixels(new Int32Rect((int)point.X, (int)point.Y, 1, 1), pixel, 4, 0);
+            var expected = ((SolidColorBrush)window.FindResource("Surface")).Color;
+            Check(pixel[0] == expected.B && pixel[1] == expected.G && pixel[2] == expected.R,
+                $"Listenfläche beim Start in {scheme} weicht von {expected} ab");
+        }
+        profile.SetResult(new(Scheme.Dark, 100));
+        await Until(() => window.Browser.IsEnabled && window.Current?.Scanning == false, "Start mit Profil");
+        Snapshot(window, "HandoverReady");
+        window.Close();
+    }
+
     static async Task Elevation(string temp)
     {
         string root = Directory.CreateDirectory(Path.Join(temp, "Übernahme mit Leerzeichen")).FullName;
@@ -23,10 +57,28 @@ static partial class Program
         original.Show();
         await Until(() => original.Current?.Scanning == false, "Normaler Start");
         Check(original.Title == $"Platzblick {MainWindow.CurrentVersion}", "Normaler Fenstertitel");
+        original.Apply(new(Scheme.Dark, 100));
         Choose(MenuCommand(original, "OpenAdmin"));
         var request = await launch.Task.WaitAsync(Limit);
         Check(request.ArgumentList is [var path, "--ready", _] && path == root && request.Verb == "runas" &&
-            request.UseShellExecute && !MenuCommand(original, "OpenAdmin").IsEnabled, "Rechte und Mehrfachstart");
+            request.UseShellExecute && original.AdminProgress.IsVisible && !original.Hamburger.IsEnabled &&
+            !original.Body.IsEnabled, "Übergabe sperrt weitere Aktionen");
+        bool covered = false;
+        original.Closing += (_, _) => covered = original.AdminProgress.IsVisible;
+        Snapshot(original, "AdminRestart");
+        original.Width = 600;
+        original.Height = 520;
+        foreach (var language in Enum.GetValues<UiLanguage>().Where(x => x != UiLanguage.Auto))
+        {
+            original.Apply(new(Scheme.Light, 180, language));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            var message = ((StackPanel)original.AdminProgress.Child).Children.OfType<TextBlock>().Last();
+            Check(message.Text == TextExtension.T("AdminWaiting") && message.ActualHeight > 0 &&
+                message.TranslatePoint(new Point(0, message.ActualHeight), original.Body).Y < original.Body.ActualHeight,
+                $"Text beim Neustart in {language}");
+            if (language == UiLanguage.Dutch) Snapshot(original, "AdminRestartDutch");
+        }
+        original.Apply(new(Scheme.Dark, 100));
         var id = Guid.ParseExact(request.ArgumentList[2], "N");
         var normal = new MainWindow(root, Prepared(settings), settings) { Elevated = false, ShowActivated = false };
         normal.ConfirmStartup(id);
@@ -38,8 +90,23 @@ static partial class Program
         admin.ConfirmStartup(id);
         admin.Show();
         await Until(() => !original.IsVisible && admin.IsVisible && admin.Current?.Root.Name == root, "Übergabe");
-        Check(admin.Title == $"Platzblick {MainWindow.CurrentVersion} · Administrator" && !MenuCommand(admin, "Elevated").IsEnabled, "Administratortitel");
+        Check(covered && admin.Title == $"Platzblick {MainWindow.CurrentVersion} · Administrator" && !MenuCommand(admin, "Elevated").IsEnabled, "Administratortitel");
         admin.Close();
+
+        int attempts = 0;
+        var leaving = new MainWindow(root, Prepared(settings), settings)
+        {
+            Elevated = false, ShowActivated = false, Launch = _ => Interlocked.Increment(ref attempts)
+        };
+        leaving.Show();
+        await Until(() => leaving.Current != null, "Scan gestartet");
+        var action = MenuCommand(leaving, "OpenAdmin");
+        Choose(action);
+        Choose(action);
+        Check(leaving.AdminProgress.IsVisible, "Hinweis vor dem eigentlichen Start");
+        leaving.Close();
+        await Until(() => !leaving.Launching, "Abbruch vor dem Rechtewechsel");
+        Check(attempts == 0, "Kein Start nach dem Schließen");
         Console.WriteLine("Simulierter Rechtewechsel mit echter Fensterübernahme, Bereitschaft und Titel geprüft.");
     }
 

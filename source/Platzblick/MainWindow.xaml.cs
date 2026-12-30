@@ -1093,6 +1093,7 @@ public partial class MainWindow : Window
         Hint.Text = T(width < 445 && compact ? "SearchShort" : fileFilter == null ? "SearchHint" : "FileHint");
         Grid.SetRow(AnalysisGroup, narrow ? 1 : 0);
         Grid.SetColumn(SummarySize, narrow ? 2 : 3);
+        Resources["DetailBackLabel"] = width < 900 ? Visibility.Collapsed : Visibility.Visible;
         BookmarkCopyLabel.Visibility = width < 670 ? Visibility.Collapsed : Visibility.Visible;
         SizeLabel.Visibility = narrow ? Visibility.Collapsed : Visibility.Visible;
         AnalysisGroup.Margin = narrow ? new Thickness(0, 3, 0, 0) : new Thickness(0, 0, 16, 0);

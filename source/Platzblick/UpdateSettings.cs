@@ -3,7 +3,7 @@
 namespace Platzblick;
 
 internal record UpdateSettings(Version? Seen = null, bool Automatic = true, DateTime Checked = default, Version? Available = null,
-    bool AlwaysAdmin = false, bool Diagnostics = false)
+    bool AlwaysAdmin = false, bool Diagnostics = false, bool HideNews = false)
 {
     internal static UpdateSettings Read(string settings)
     {

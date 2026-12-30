@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · Administrator</value></data>
   <data name="AlwaysAdmin" xml:space="preserve"><value>Always run as administrator</value></data>
@@ -26,6 +26,8 @@
   <data name="Continue" xml:space="preserve"><value>View results</value></data>
   <data name="WhatsNew" xml:space="preserve"><value>New in {0}</value></data>
   <data name="ReleaseDetails" xml:space="preserve"><value>See all changes in this version</value></data>
+  <data name="HideNews" xml:space="preserve"><value>Don’t show what’s new after future updates</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>Show what’s new after updates</value></data>
   <data name="AutomaticUpdates" xml:space="preserve"><value>Check for updates daily</value></data>
   <data name="CheckUpdates" xml:space="preserve"><value>Check for updates</value></data>
   <data name="CheckingUpdates" xml:space="preserve"><value>Checking for updates…</value></data>

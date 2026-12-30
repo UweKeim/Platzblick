@@ -6,6 +6,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Threading;
 using Platzblick.Core;
 using static Platzblick.TextExtension;
 
@@ -150,6 +151,9 @@ public partial class MainWindow
     {
         if (launching) return;
         launching = true;
+        bool elevating = command.Verb == "runas";
+        bool enabled = Body.IsEnabled;
+        var focus = elevating ? FocusManager.GetFocusedElement(this) : null;
         RenderUpdate();
         try
         {
@@ -158,7 +162,7 @@ public partial class MainWindow
                 await Saving;
                 if (closed) return;
             }
-            if (command.Verb != "runas")
+            if (!elevating)
             {
                 await Task.Run(() => Launch(command));
                 if (!closed && notice == T("ProjectError"))
@@ -172,7 +176,9 @@ public partial class MainWindow
             using var ready = new EventWaitHandle(false, EventResetMode.ManualReset, SignalName(id));
             command.ArgumentList.Add(target.Length == 0 && ForceWindow ? "--ready-new" : target.Length == 0 && LastWindow ? "--ready-last" : "--ready");
             command.ArgumentList.Add(id.ToString("N"));
-            Notify(T("AdminWaiting"));
+            AdminProgress.Visibility = Visibility.Visible;
+            Body.IsEnabled = false;
+            await Dispatcher.Yield(DispatcherPriority.Loaded);
             await Saving;
             if (closed) return;
             await Task.Run(() => Launch(command));
@@ -185,10 +191,24 @@ public partial class MainWindow
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) { Notify(T("Cancelled")); }
         catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or UnauthorizedAccessException or IOException or WaitHandleCannotBeOpenedException)
         {
-            if (command.Verb == "runas") RecordError(ErrorArea.Start, ex);
-            Notify(T(command.Verb == "runas" ? "ElevationError" : "ProjectError"));
+            if (elevating) RecordError(ErrorArea.Start, ex);
+            Notify(T(elevating ? "ElevationError" : "ProjectError"));
         }
-        finally { launching = false; if (!closed) RenderUpdate(); }
+        finally
+        {
+            launching = false;
+            if (!closed)
+            {
+                if (elevating)
+                {
+                    AdminProgress.Visibility = Visibility.Collapsed;
+                    Body.IsEnabled = enabled;
+                    if (enabled)
+                        FocusManager.SetFocusedElement(this, focus is UIElement { IsVisible: true, IsEnabled: true } ? focus : Hamburger);
+                }
+                RenderUpdate();
+            }
+        }
     }
 
     readonly Dictionary<string, int> pages = new(StringComparer.OrdinalIgnoreCase);

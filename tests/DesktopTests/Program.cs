@@ -44,6 +44,7 @@ static partial class Program
                     await Recycling(temp);
                     await PermanentActions(temp);
                     await MixedPaths(temp);
+                    await StartSurface(temp);
                     await Elevation(temp);
                     await StartupTests(temp);
                     await LanguageTests(temp);
@@ -65,6 +66,16 @@ static partial class Program
                 }
                 else if (args is ["--measure", var exe, var runs]) Environment.ExitCode = await LaunchMetrics(temp, exe, int.Parse(runs));
                 else if (args is ["--processes", var appPath]) await ProcessStarts(temp, appPath);
+                else if (args is ["--handover"])
+                {
+                    var folder = Directory.CreateDirectory(Path.Join(temp, "Bestand", "Aufnahmen"));
+                    File.WriteAllText(Path.Join(folder.FullName, "Notiz.txt"), "Test");
+                    await StartSurface(temp);
+                    await Elevation(temp);
+                    await Navigation(temp);
+                    await AdministratorStartup(temp);
+                    await NewsPreferences(temp);
+                }
                 else if (args is ["--paths"]) await MixedPaths(temp);
                 else if (args is ["--menu"]) await MenuGroups(temp);
                 else if (args is ["--columns"]) await ColumnTests(temp);
