@@ -15,6 +15,7 @@ public partial class MainWindow
     async void PrepareFeedback()
     {
         ShowFeedbackMode(true);
+        if (IssueMatches.Children.Count != 0) RefreshIssueMatches();
         if (catalog?.IsFaulted == true) catalog = null;
         bool refresh = FeedbackMessage.Text.Length == 0 || PrivateOptions.Tag as string != Display.Culture.Name;
         if (refresh)
@@ -33,7 +34,7 @@ public partial class MainWindow
         Offer($"Platzblick {CurrentVersion}");
         Offer($"Windows {Environment.OSVersion.Version}");
         if (GetPhysicallyInstalledSystemMemory(out var kb) && kb > 0)
-            Offer($"RAM · {(kb / 1048576d).ToString("0.#", Display.Culture)} GiB");
+            Offer(T("FeedbackMemory", kb / 1048576d));
         if (!stopped && Current is { Scanning: false, Error: null } snapshot)
         {
             Offer(T("FeedbackFiles", snapshot.Root.FileCount));
@@ -75,7 +76,7 @@ public partial class MainWindow
     void NewIssueClick(object sender, RoutedEventArgs e)
     {
         if (sender is not Button { Tag: "bug" or "feature" or "performance" or "other" } button) return;
-        var language = Display.Culture.TwoLetterISOLanguageName;
+        var language = Display.Language.Code;
         var url = $"{IssuesUrl}/new?template={button.Tag}-{language}.yml";
         var details = ChosenDetails(FeedbackOptions);
         if (details.Length > 0) url += "&environment=" + Uri.EscapeDataString(details);

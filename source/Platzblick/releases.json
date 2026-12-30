@@ -1,5 +1,51 @@
 [
   {
+    "version": "0.21.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Platzblick auf Französisch",
+      "en": "Platzblick in French",
+      "fr": "Platzblick en français"
+    },
+    "summary": {
+      "de": "Sie können Platzblick jetzt auf Französisch nutzen. Das gilt auch für das Installationsprogramm, die Website und das Feedback.",
+      "en": "Platzblick is now available in French, including the installer, website and feedback forms.",
+      "fr": "Platzblick est désormais disponible en français, y compris le programme d’installation, le site et les formulaires de contact."
+    },
+    "changes": [
+      {
+        "id": "french-language",
+        "category": "view",
+        "de": "Die Einstellung „System“ übernimmt Französisch von Windows. Sie können die Sprache auch selbst auswählen.",
+        "en": "The System setting follows your Windows language and now supports French. You can also choose the language yourself.",
+        "fr": "L’option « Système » reprend la langue de Windows et reconnaît désormais le français. Vous pouvez aussi choisir la langue vous-même."
+      },
+      {
+        "id": "french-history",
+        "category": "view",
+        "de": "Auf der Website finden Sie die neuen Versionshinweise auch auf Französisch. Ältere Hinweise sind dort als englisches Original gekennzeichnet.",
+        "en": "The website now includes French release notes. Earlier notes are labelled as English originals on the French site.",
+        "fr": "Les nouvelles notes de version sont disponibles en français sur le site. Les précédentes portent la mention « Original en anglais »."
+      },
+      {
+        "id": "french-feedback",
+        "category": "feedback",
+        "de": "Für eine private Nachricht oder eine öffentliche Meldung auf GitHub stehen französische Formulare bereit.",
+        "en": "You can use French forms to send a private message or open a public issue on GitHub.",
+        "fr": "Les formulaires sont disponibles en français pour envoyer un message privé ou signaler un problème publiquement sur GitHub."
+      },
+      {
+        "id": "uninstall-retry",
+        "category": "setup",
+        "de": "Wenn Windows die Startmenü-Verknüpfung sperrt, können Sie die Deinstallation nach dem Entsperren erneut starten.",
+        "en": "If Windows locks the Start menu shortcut, you can retry the uninstall once the shortcut is available again.",
+        "fr": "Si Windows verrouille le raccourci du menu Démarrer, vous pouvez relancer la désinstallation une fois le raccourci déverrouillé."
+      }
+    ],
+    "reviewed": "42757955b1ca66283ae20559da923742a40a62ac9ab8324a65dd0fdd1dcaee6f"
+  },
+  {
     "version": "0.20.0",
     "date": "2026-12-30",
     "status": "release",

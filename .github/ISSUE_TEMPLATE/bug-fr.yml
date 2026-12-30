@@ -1,0 +1,32 @@
+name: "Signaler un problème · Français"
+description: "Platzblick ne fonctionne pas comme prévu."
+body:
+  - type: markdown
+    attributes:
+      value: "**Votre message sera public.** Supprimez les données personnelles, les noms de fichiers et les chemins d’accès, y compris dans les images. [Consulter les messages existants](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Comment reproduire le problème ?"
+      description: "Décrivez les étapes depuis l’ouverture de Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Que s’est-il passé ?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "À quel résultat vous attendiez-vous ?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Informations techniques (facultatives)"
+      description: "Les versions de Platzblick et de Windows peuvent nous aider. Vérifiez ces informations avant l’envoi."
+    validations:
+      required: false

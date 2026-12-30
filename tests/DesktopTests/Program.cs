@@ -93,6 +93,8 @@ static partial class Program
                 else if (args is ["--live-tree"]) { await LiveTree(temp); await FrameQueue(temp); }
                 else if (args is ["--watched", var root, var leaf]) await WhileScanning(temp, leaf, long.MaxValue, root);
                 else if (args is ["--feedback"]) { await FeedbackTests(temp); await PrivateFeedbackTests(temp); }
+                else if (args is ["--missing-language", var fallback]) await MissingLanguage(temp, fallback);
+                else if (args is ["--languages"]) await LanguageTests(temp);
                 else if (args is ["--startup"]) await StartupTests(temp);
                 else if (args is ["--updates"]) { await LanguageTests(temp); await Updates(temp); }
                 else if (args is ["--during", var path, var after]) await WhileScanning(temp, path, long.Parse(after));
@@ -335,7 +337,7 @@ static partial class Program
         await Until(() => rows.Items.Count == 1 && (rows.SelectedItem as Row)?.FullPath == folder, "Ordnerwahl wiederhergestellt");
         Check(w.Search.Text == "Projekt" && w.Kinds.IsVisible && w.KindLabel.Text == "Ordner", "Gleicher Suchtext bei Rückkehr");
         Choose(MenuCommand(w, "Settings"));
-        Press(w.EnglishLanguage);
+        Press(LanguageButton(w, UiLanguage.English));
         Press(w.Back);
         await Until(() => w.Kinds.IsVisible && w.KindLabel.Text == "Folders" && w.Count.Text == "1 match", "Einstellungen");
         Check(AutomationProperties.GetName(w.Kinds).StartsWith("Folders") && w.WorkerId == worker, "Zugänglicher Name und Scan");

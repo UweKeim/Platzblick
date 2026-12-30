@@ -21,12 +21,12 @@ public partial class MainWindow
         using var stream = typeof(MainWindow).Assembly.GetManifestResourceStream("Platzblick.releases.json")!;
         using var catalog = JsonDocument.Parse(stream);
         var release = catalog.RootElement.EnumerateArray().FirstOrDefault(r => r.GetProperty("version").GetString() == CurrentVersion.ToString());
-        string language = Display.Culture.TwoLetterISOLanguageName;
+        static string Text(JsonElement item) => LanguageCatalog.Current.ReleaseText(item, Display.Language);
         if (release.ValueKind == JsonValueKind.Object)
         {
-            NewsTitle.Text = release.GetProperty("title").GetProperty(language).GetString();
+            NewsTitle.Text = Text(release.GetProperty("title"));
             NewsChanges.Text = string.Join("\n\n", release.GetProperty("changes").EnumerateArray().Take(3)
-                .Select(c => c.GetProperty(language).GetString()));
+                .Select(Text));
         }
         else NewsTitle.Text = T("Version", CurrentVersion);
         NewsLink.ToolTip = NotesUrl;

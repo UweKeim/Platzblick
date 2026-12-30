@@ -48,22 +48,26 @@ static partial class Program
         w.Search.Text = "Privat &";
         await Until(() => w.Count.Text == "1 Treffer", "Suchbegriff vor Feedback");
         w.Rows.SelectedIndex = 0;
-        foreach (bool en in new[] { false, true })
+        foreach (var (profile, language, menuText, heading, drive, account, visibility) in new[]
+        {
+            (UiLanguage.German, "de", "Feedback geben …", "Feedback geben", "Laufwerk", "GitHub-Konto", "öffentlich"),
+            (UiLanguage.English, "en", "Give feedback…", "Give feedback", "Drive", "GitHub account", "public"),
+            (UiLanguage.French, "fr", "Donner votre avis…", "Donner votre avis", "Lecteur", "compte GitHub", "public")
+        })
         foreach (bool narrow in new[] { false, true })
         {
-            var language = en ? "en" : "de";
             w.Width = narrow ? 580 : 1050;
             w.Height = narrow ? 510 : 760;
-            w.Apply(new(narrow ? Scheme.Dark : Scheme.Light, narrow ? 160 : 100, en ? UiLanguage.English : UiLanguage.German));
+            w.Apply(new(narrow ? Scheme.Dark : Scheme.Light, narrow ? 160 : 100, profile));
             var item = MenuCommand(w, "FeedbackMenu");
-            Check((string)item.Header == (en ? "Give feedback…" : "Feedback geben …"), "Feedbackmenü");
+            Check((string)item.Header == menuText, "Feedbackmenü");
             Choose(item);
             Press(w.PublicMode);
             await Until(() => w.FeedbackOptions.Children.Count >= 5 &&
-                ((string)((CheckBox)w.FeedbackOptions.Children[^1]).Content).StartsWith(en ? "Drive" : "Laufwerk"), "Laufwerkstyp");
-            Check(w.Feedback.IsVisible && !w.Browser.IsVisible && w.PageTitle.Text == (en ? "Give feedback" : "Feedback geben") &&
-                w.FeedbackNotice.Text.Contains(en ? "GitHub account" : "GitHub-Konto") &&
-                w.FeedbackNotice.Text.Contains(en ? "public" : "öffentlich"), "Hinweise auf Konto und Öffentlichkeit");
+                ((string)((CheckBox)w.FeedbackOptions.Children[^1]).Content).StartsWith(drive), "Laufwerkstyp");
+            Check(w.Feedback.IsVisible && !w.Browser.IsVisible && w.PageTitle.Text == heading &&
+                w.FeedbackNotice.Text.Contains(account) &&
+                w.FeedbackNotice.Text.Contains(visibility), "Hinweise auf Konto und Öffentlichkeit");
             var boxes = w.FeedbackOptions.Children.Cast<CheckBox>().ToArray();
             var buttons = w.FeedbackCategories.Children.Cast<Button>().ToArray();
             Check(boxes.All(b => b.IsChecked == false) && buttons.Length == 4, "Keine Vorauswahl");
@@ -112,6 +116,6 @@ static partial class Program
             "Feedback auch ohne Updateprüfung");
         local.Close();
         await local.Saving;
-        Console.WriteLine("Feedback DE/EN, Formulare, Datenschutz, Browserfehler, Zoom, Tab und laufender Scan geprüft.");
+        Console.WriteLine("Feedback DE/EN/FR, Formulare, Datenschutz, Browserfehler, Zoom, Tab und laufender Scan geprüft.");
     }
 }

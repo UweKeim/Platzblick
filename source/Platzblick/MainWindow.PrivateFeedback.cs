@@ -49,7 +49,12 @@ public partial class MainWindow
             catch (Exception ex) { RecordError(ErrorArea.Feedback, ex); return; }
             if (closed || catalog != request || FeedbackMessage.Text.Trim().EnumerateRunes().Count() is < 10 or > 4000) return;
         }
-        if (!catalog.IsCompletedSuccessfully) return;
+        RefreshIssueMatches();
+    }
+
+    void RefreshIssueMatches()
+    {
+        if (catalog?.IsCompletedSuccessfully != true) return;
         IssueMatches.Children.Clear();
         foreach (var issue in FeedbackClient.Similar(catalog.Result, FeedbackMessage.Text))
         {
@@ -178,7 +183,7 @@ public partial class MainWindow
             return;
         }
         var kind = (string)PrivateKinds.Children.Cast<RadioButton>().First(b => b.IsChecked == true).Tag;
-        var lang = Display.Culture.TwoLetterISOLanguageName;
+        var lang = Display.Language.Code;
         var details = ChosenDetails(PrivateOptions);
         if (AttachLog.IsVisible && AttachLog.IsChecked == true)
             details = details.Length == 0 ? LogPreview.Text : details + "\n" + LogPreview.Text;

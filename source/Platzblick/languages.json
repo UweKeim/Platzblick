@@ -1,0 +1,50 @@
+{
+  "default": "en",
+  "languages": [
+    {
+      "code": "de",
+      "name": "Deutsch",
+      "culture": "de-DE",
+      "profile": "German",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/de/",
+        "history": "/de/versionen/",
+        "feedback": "/de/feedback/",
+        "legal": "/de/impressum/"
+      }
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "culture": "en-US",
+      "profile": "English",
+      "direction": "ltr",
+      "fallback": null,
+      "enabled": true,
+      "routes": {
+        "home": "/en/",
+        "history": "/en/releases/",
+        "feedback": "/en/feedback/",
+        "legal": "/en/legal/"
+      }
+    },
+    {
+      "code": "fr",
+      "name": "Français",
+      "culture": "fr-FR",
+      "profile": "French",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/fr/",
+        "history": "/fr/versions/",
+        "feedback": "/fr/avis/",
+        "legal": "/fr/mentions-legales/"
+      }
+    }
+  ]
+}

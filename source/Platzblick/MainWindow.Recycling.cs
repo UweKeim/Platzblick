@@ -104,7 +104,7 @@ public partial class MainWindow
             prepared = result;
             if (permanent && row.IsFolder)
             {
-                string count = result.FileCount == 1 ? T("OneFile") : T("FileCount", result.FileCount);
+                string count = Display.Files(result.FileCount);
                 var size = result.Bytes < 1024 ? Display.Size(result.Bytes) : T("CheckedSize", Display.Size(result.Bytes), result.Bytes);
                 ActionHint.Text = $"{count} · {size}\n{T("NoUndo")}";
             }

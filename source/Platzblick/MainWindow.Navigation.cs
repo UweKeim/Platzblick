@@ -13,13 +13,12 @@ namespace Platzblick;
 
 public partial class MainWindow
 {
-    internal static string ProjectUrl => Display.Culture.TwoLetterISOLanguageName == "en"
-        ? "https://platzblick.uwe.co/en/" : "https://platzblick.uwe.co/de/";
+    const string SiteUrl = "https://platzblick.uwe.co";
+    internal static string ProjectUrl => SiteUrl + Display.Language.Home;
     internal static readonly Version CurrentVersion = new(typeof(MainWindow).Assembly.GetName().Version!.ToString(3));
     internal static string SourceUrl => "https://github.com/UweKeim/Platzblick/tree/v" + CurrentVersion;
     internal static string NotesUrl => NotesFor(CurrentVersion);
-    static string NotesFor(Version version) => ProjectUrl +
-        (Display.Culture.TwoLetterISOLanguageName == "en" ? "releases/" : "versionen/") + "#v" + version;
+    static string NotesFor(Version version) => SiteUrl + Display.Language.History + "#v" + version;
     internal bool Elevated { get; init; } = IsAdministrator();
     internal Action<ProcessStartInfo> Launch { get; init; } = info =>
         (Process.Start(info) ?? throw new InvalidOperationException()).Dispose();
@@ -76,8 +75,6 @@ public partial class MainWindow
         if (page == About)
         {
             VersionText.Text = T("Version", CurrentVersion);
-            Project.ToolTip = ProjectUrl;
-            History.ToolTip = NotesUrl;
             SourceLink.ToolTip = SourceUrl;
         }
         Browser.Visibility = Visibility.Hidden;
@@ -109,18 +106,18 @@ public partial class MainWindow
 
     void LanguageClick(object sender, RoutedEventArgs e)
     {
-        var choice = Enum.Parse<UiLanguage>((string)((Button)sender).Tag);
+        var choice = LanguageCatalog.Current.ReadProfile((string)((Button)sender).Tag);
         Change(p => p with { Language = choice });
     }
 
-    static void ShowChoice(string choice, params Button[] options)
+    static void ShowChoice(string choice, params IEnumerable<Button> options)
     {
         foreach (var b in options)
         {
             bool selected = (string)b.Tag == choice;
             b.SetResourceReference(BackgroundProperty, selected ? "Primary" : "Bar");
             b.SetResourceReference(ForegroundProperty, selected ? "OnPrimary" : "Ink");
-            AutomationProperties.SetName(b, T((string)b.Tag));
+            AutomationProperties.SetName(b, b.Content as string ?? T((string)b.Tag));
             AutomationProperties.SetItemStatus(b, selected ? T("Selected") : "");
         }
     }

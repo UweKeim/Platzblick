@@ -58,6 +58,7 @@ public partial class MainWindow : Window
         var loading = Task.Run(() => Preferences.Read(settingsFile));
         var startup = Task.Run(ReadStartupSettings);
         InitializeComponent();
+        AddLanguageOptions();
         if (client == null) AutomaticUpdates.Visibility = Visibility.Collapsed;
         Width = Math.Min(Width, SystemParameters.WorkArea.Width * .95);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height * .94);
@@ -250,7 +251,7 @@ public partial class MainWindow : Window
     {
         string label = T(running ? "Stop" : "Refresh");
         RestartIcon.Text = running ? "\uE71A" : "\uE72C";
-        Restart.ToolTip = label + (!running ? " (F5)" : fileFilter == null ? " (Esc)" : "");
+        Restart.ToolTip = label + (!running ? " (F5)" : fileFilter == null ? $" ({T("EscapeKey")})" : "");
         AutomationProperties.SetName(Restart, label);
     }
 
@@ -1002,7 +1003,7 @@ public partial class MainWindow : Window
         ApplyLanguage(p.Language);
         UpdateTitle();
         ShowChoice(p.Theme.ToString(), AutoMode, LightMode, DarkMode);
-        ShowChoice(p.Language.ToString(), SystemLanguage, GermanLanguage, EnglishLanguage);
+        ShowChoice(p.Language.ToString(), LanguageOptions.Children.OfType<Button>());
         var option = p.GroupOption;
         ShowChoice(option, GroupOff, Group100K, Group1M, Group10M, Group100M);
         var label = p.GroupBelow > 0 ? T("GroupName", T(option)) : "";

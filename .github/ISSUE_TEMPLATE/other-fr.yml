@@ -1,0 +1,25 @@
+name: "Autre remarque · Français"
+description: "Vous avez une question ou une remarque sur Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**Votre message sera public.** Supprimez les données personnelles, les noms de fichiers et les chemins d’accès, y compris dans les images. [Consulter les messages existants](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Que souhaitez-vous nous dire ?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Dans quelles circonstances l’avez-vous remarqué ?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Informations techniques (facultatives)"
+      description: "Les versions de Platzblick et de Windows peuvent nous aider. Vérifiez ces informations avant l’envoi."
+    validations:
+      required: false

@@ -158,8 +158,6 @@
   <data name="Selected" xml:space="preserve"><value>Ausgewählt</value></data>
   <data name="SearchShort" xml:space="preserve"><value>Suchen</value></data>
   <data name="Language" xml:space="preserve"><value>Sprache</value></data>
-  <data name="German" xml:space="preserve"><value>Deutsch</value></data>
-  <data name="English" xml:space="preserve"><value>English</value></data>
   <data name="SettingsKey" xml:space="preserve"><value>Strg+,</value></data>
   <data name="DeleteKey" xml:space="preserve"><value>Entf</value></data>
   <data name="PermanentKey" xml:space="preserve"><value>Umschalt+Entf</value></data>
@@ -262,4 +260,9 @@
   <data name="MapList" xml:space="preserve"><value>Liste</value></data>
   <data name="MapChart" xml:space="preserve"><value>Flächen</value></data>
   <data name="MapFile" xml:space="preserve"><value>Datei</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 Dateien</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 Treffer</value></data>
 </root>

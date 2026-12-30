@@ -89,7 +89,7 @@ public partial class MainWindow
         TypeByShare.Content = Heading("Share", Order.Share);
         TypeByFiles.Content = Heading("Files", Order.Files);
         TypeTotal.Text = page is { Missing: false } ? Display.Size(page.Bytes) : "—";
-        TypeCount.Text = page is not { Missing: false } ? "" : FileTypeText.Count(page.FileCount);
+        TypeCount.Text = page is not { Missing: false } ? "" : Display.Files(page.FileCount);
         var hints = new List<string>();
         if (page == null) hints.Add(T("Busy"));
         else if (page.Missing) hints.Add(T("TypeMissing"));
@@ -185,7 +185,6 @@ public partial class MainWindow
 public sealed class FileTypeText : IValueConverter
 {
     internal static string Name(string extension) => extension == "" ? T("TypeNone") : extension;
-    internal static string Count(long count) => count == 1 ? T("OneFile") : T("FileCount", count);
 
     public object Convert(object value, Type type, object parameter, CultureInfo culture)
     {
@@ -197,7 +196,7 @@ public sealed class FileTypeText : IValueConverter
             "count" => row.FileCount.ToString("N0", Display.Culture),
             "share" => Display.Share(row.Fraction),
             "band" => Display.Band(row.Fraction),
-            _ => $"{Name(row.Extension)} · {Display.Size(row.Bytes)} · {Display.Share(row.Fraction)} · {Count(row.FileCount)}"
+            _ => $"{Name(row.Extension)} · {Display.Size(row.Bytes)} · {Display.Share(row.Fraction)} · {Display.Files(row.FileCount)}"
         };
     }
 

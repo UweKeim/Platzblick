@@ -15,6 +15,14 @@ internal static class TextExtension
     internal static readonly ResourceManager Strings = new("Platzblick.Strings", typeof(Bootstrap).Assembly);
     private static readonly ResourceManager Actions = new("Platzblick.Actions", typeof(Bootstrap).Assembly);
 
+    internal static bool HasLanguage(string code)
+    {
+        if (code == "de") return true; // Neutral resources are part of the executable.
+        var language = CultureInfo.GetCultureInfo(code);
+        return Strings.GetResourceSet(language, true, false) != null &&
+            Actions.GetResourceSet(language, true, false) != null;
+    }
+
     internal static void LoadTexts(ResourceDictionary resources)
     {
         foreach (var source in new[] { Strings, Actions })
@@ -30,16 +38,13 @@ internal static class TextExtension
 
 public class Display : IValueConverter
 {
-    public static CultureInfo Culture { get; private set; } = Resolve(UiLanguage.Auto, CultureInfo.CurrentUICulture);
+    internal static AppLanguage Language { get; private set; } = LanguageCatalog.Current.Resolve(UiLanguage.Auto, CultureInfo.CurrentUICulture);
+    public static CultureInfo Culture => Language.Culture;
     static string[] Units = TextExtension.T("SizeUnits").Split('|');
 
-    internal static CultureInfo Resolve(UiLanguage language, CultureInfo system) =>
-        CultureInfo.GetCultureInfo(language == UiLanguage.German ||
-            language == UiLanguage.Auto && system.TwoLetterISOLanguageName == "de" ? "de-DE" : "en-US");
-
-    internal static void SetCulture(CultureInfo culture)
+    internal static void SetLanguage(AppLanguage language)
     {
-        Culture = culture;
+        Language = language;
         Units = TextExtension.T("SizeUnits").Split('|');
     }
 
@@ -59,6 +64,13 @@ public class Display : IValueConverter
             _ => "ErrorFallback"
         });
     }
+
+    internal static string Files(long count) => count switch
+    {
+        0 => TextExtension.T("ZeroFile"),
+        1 => TextExtension.T("OneFile"),
+        _ => TextExtension.T("FileCount", count)
+    };
 
     internal static string Size(long bytes)
     {
@@ -103,7 +115,7 @@ public class Display : IValueConverter
 
 internal enum Scheme { Auto, Light, Dark }
 
-internal enum UiLanguage { Auto, German, English }
+internal enum UiLanguage { Auto, German, English, French }
 
 internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLanguage Language = UiLanguage.Auto, string? Columns = null,
     long GroupBelow = 0, bool ReadOnly = false)
@@ -137,13 +149,13 @@ internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLangua
             using var reader = File.OpenText(file);
             bool themeValid = Enum.TryParse<Scheme>(reader.ReadLine(), out var mode) && Enum.IsDefined(mode);
             bool zoomValid = int.TryParse(reader.ReadLine(), out var zoom) && zoom is >= 90 and <= 160;
-            bool languageValid = Enum.TryParse<UiLanguage>(reader.ReadLine(), out var language) && Enum.IsDefined(language);
+            var language = LanguageCatalog.Current.ReadProfile(reader.ReadLine());
             string? columns = reader.ReadLine();
             long group = GroupSizes.GetValueOrDefault(reader.ReadLine() ?? "");
             // Alte Profile enden vor Zeile sechs. Auch bei defekten Anzeigewerten die Sperre beachten.
             bool readOnly = !string.IsNullOrEmpty(reader.ReadLine());
             if (!themeValid || !zoomValid) return new(ReadOnly: readOnly);
-            return new(mode, zoom, languageValid ? language : UiLanguage.Auto,
+            return new(mode, zoom, language,
                 ColumnSpec.Encode(ColumnSpec.Decode(columns)), group, readOnly);
         }
         catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException) { }

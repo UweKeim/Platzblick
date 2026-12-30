@@ -88,6 +88,7 @@ static partial class Program
     static async Task DiagnosticTests(string temp, string root, string image, UiLanguage language)
     {
         bool de = language == UiLanguage.German;
+        string deletion = language switch { UiLanguage.French => "Suppression", UiLanguage.English => "Delete", _ => "Löschen" };
         var settings = Path.Join(temp, "Diagnostics-" + language);
         var file = settings + ".updates.json";
         File.WriteAllText(file, JsonSerializer.Serialize(new { Seen = MainWindow.CurrentVersion, Automatic = false }));
@@ -142,7 +143,7 @@ static partial class Program
         await w.LoadImage(Path.Join(temp, "Geheim.png"));
         Check(w.ShowLog.IsVisible && !w.LogOptions.IsVisible, "Bildfehler protokolliert");
         Press(w.ShowLog);
-        Check(w.LogPreview.Text.Contains(de ? "Bild" : "Image") && w.LogPreview.Text.Contains(de ? "Löschen" : "Delete") &&
+        Check(w.LogPreview.Text.Contains(de ? "Bild" : "Image") && w.LogPreview.Text.Contains(deletion) &&
             !w.LogPreview.Text.Contains("Geheim") && !w.LogPreview.Text.Contains(row.Name), "Keine Dateinamen");
         w.AttachLog.IsChecked = true;
         Press(w.ShowLog);
@@ -151,7 +152,7 @@ static partial class Program
         Press(w.ShowLog);
         var preview = w.LogPreview.Text;
         Check(preview.Split('\n').Length == 8 && preview.Contains("0x00000003") && preview.EndsWith("0x0000000A") &&
-            preview.Contains(de ? "Löschen" : "Delete") && !preview.Contains("Geheim") &&
+            preview.Contains(deletion) && !preview.Contains("Geheim") &&
             !preview.Contains("0x00000002") && w.AttachLog.IsChecked == false, "Begrenzte Vorschau ohne Freitext");
         w.FeedbackMessage.Text = "Beispiel für einen Fehler";
         handler.Code = 503;
@@ -166,7 +167,7 @@ static partial class Program
         Check(!link!.Contains("environment") && !w.AttachLog.IsVisible, "Keine Diagnose in GitHub");
         Press(w.PrivateMode);
         Press(w.ShowLog);
-        Check(w.AttachLog.IsChecked == false && w.LogPreview.Text.EndsWith("Feedback"), "Wechsel und Fehlversuch");
+        Check(w.AttachLog.IsChecked == false && w.LogPreview.Text.EndsWith(language == UiLanguage.French ? "Avis" : "Feedback"), "Wechsel und Fehlversuch");
         await w.LoadImage(image);
         Press(w.MoreDetails);
         foreach (CheckBox item in w.PrivateOptions.Children) item.IsChecked = true;
@@ -223,12 +224,17 @@ static partial class Program
         Check(FeedbackClient.ValidEmail(email) && !FeedbackClient.ValidEmail("Name <" + email + ">") &&
             !FeedbackClient.ValidEmail(email + "\n") && !FeedbackClient.ValidEmail("ä" + email) &&
             !FeedbackClient.ValidEmail(new string('a', 255) + email), "Kontaktadresse");
-        foreach (bool en in new[] { false, true })
+        foreach (var (lang, languageCode, history) in new[]
+        {
+            (UiLanguage.German, "de", "/de/versionen/"),
+            (UiLanguage.English, "en", "/en/releases/"),
+            (UiLanguage.French, "fr", "/fr/versions/")
+        })
         {
             var handler = new FeedbackHandler();
             using var http = new HttpClient(handler);
             var api = new FeedbackClient { Http = http };
-            var settings = Path.Join(temp, "Privat-" + en);
+            var settings = Path.Join(temp, "Privat-" + languageCode);
             string? link = null;
             var w = new MainWindow(root, Prepared(settings), settings)
             {
@@ -236,7 +242,6 @@ static partial class Program
             };
             w.Show();
             await Until(() => w.Current?.Watching == true, "Privater Entwurf");
-            var lang = en ? UiLanguage.English : UiLanguage.German;
             w.Apply(new(Scheme.Light, 100, lang));
             Choose(MenuCommand(w, "FeedbackMenu"));
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
@@ -255,13 +260,24 @@ static partial class Program
             Check(handler.Posts.Count == 0 && w.FeedbackStatus.Text == TextExtension.T("FeedbackBadEmail"), "Keine ungültigen Daten senden");
             w.FeedbackEmail.Text = email;
             await Until(() => w.IssueMatches.Children.Count == 4, "Lokale Vorschläge und gültige Version");
+            if (lang == UiLanguage.French)
+            {
+                var draft = w.FeedbackMessage.Text;
+                w.Apply(new(Scheme.Light, 100, UiLanguage.German));
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                var fixedLink = (Button)w.IssueMatches.Children[2];
+                Check((string)fixedLink.ToolTip == "https://platzblick.uwe.co/de/versionen/#v0.5.0" &&
+                    w.FeedbackMessage.Text == draft && w.FeedbackEmail.Text == email && handler.Gets == 1 &&
+                    handler.Posts.Count == 0, "Sprachwechsel im Entwurf · " + fixedLink.ToolTip);
+                w.Apply(new(Scheme.Light, 100, lang));
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            }
             var matches = w.IssueMatches.Children.Cast<Button>().ToArray();
             Press(matches[0]);
             await Until(() => link == "https://github.com/UweKeim/Platzblick/issues/12", "Öffentliche Meldung");
             Press(matches[2]);
-            await Until(() => link == (en ? "https://platzblick.uwe.co/en/releases/#v0.5.0" :
-                "https://platzblick.uwe.co/de/versionen/#v0.5.0"), "Freigegebene Version");
-            if (!en)
+            await Until(() => link == "https://platzblick.uwe.co" + history + "#v0.5.0", "Freigegebene Version");
+            if (lang == UiLanguage.German)
             {
                 await w.LoadImage(path);
                 Check(w.Preview.Source == null && w.FeedbackStatus.Text == TextExtension.T("ImageError"), "Defektes Bild");
@@ -289,7 +305,7 @@ static partial class Program
             ((CheckBox)w.PrivateOptions.Children[0]).IsChecked = true;
             Press(w.PublicMode);
             Press((Button)w.FeedbackCategories.Children[0]);
-            await Until(() => link == "https://github.com/UweKeim/Platzblick/issues/new?template=bug-" + (en ? "en" : "de") + ".yml",
+            await Until(() => link == "https://github.com/UweKeim/Platzblick/issues/new?template=bug-" + languageCode + ".yml",
                 "Privater Entwurf bleibt lokal");
             Press(w.PrivateMode);
             Check(handler.Gets == 1 && handler.Posts.Count == 0 && !handler.BadRequest, "Katalog ohne Eingaben");
@@ -298,7 +314,7 @@ static partial class Program
             Press(w.SendFeedback);
             Press(w.SendFeedback);
             await Until(() => handler.Posts.Count == 1 && w.CancelFeedback.IsVisible, "Doppelklick");
-            if (en) Press(w.CancelFeedback);
+            if (lang == UiLanguage.English) Press(w.CancelFeedback);
             else Check(KeyDown(w, Key.Escape), "Abbruch per Escape");
             await Until(() => w.SendFeedback.IsVisible && w.FeedbackStatus.Text == TextExtension.T("FeedbackCancelled"), "Abbruchstatus");
             handler.Block = false;
@@ -326,7 +342,7 @@ static partial class Program
             var report = data.RootElement;
             Check(report.GetProperty("message").GetString() == w.FeedbackMessage.Text.Trim() &&
                 report.GetProperty("kind").GetString() == "performance" && report.GetProperty("email").GetString() == email &&
-                report.GetProperty("lang").GetString() == (en ? "en" : "de") &&
+                report.GetProperty("lang").GetString() == languageCode &&
                 report.GetProperty("environment").GetString() == "Platzblick " + MainWindow.CurrentVersion &&
                 report.GetProperty("id").GetGuid().Version == 4 && report.EnumerateObject().Count() == 7, "Übermittelte Felder");
             CheckMask(Decode(report.GetProperty("image").GetBytesFromBase64()));

@@ -1,0 +1,25 @@
+name: "Proposer une fonctionnalité · Français"
+description: "Une fonctionnalité manque ou pourrait être plus simple à utiliser."
+body:
+  - type: markdown
+    attributes:
+      value: "**Votre message sera public.** Supprimez les données personnelles, les noms de fichiers et les chemins d’accès, y compris dans les images. [Consulter les messages existants](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Que souhaitez-vous faire avec Platzblick ?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Qu’est-ce qui vous aiderait à le faire ?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Informations techniques (facultatives)"
+      description: "Les versions de Platzblick et de Windows peuvent nous aider. Vérifiez ces informations avant l’envoi."
+    validations:
+      required: false

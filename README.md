@@ -1,14 +1,14 @@
 ﻿# Platzblick
 
-[Download for Windows x64](https://platzblick.uwe.co/en/) · [Release history](https://platzblick.uwe.co/en/releases/) · [Deutsch](https://platzblick.uwe.co/de/) · [MIT license](LICENSE)
+[Download for Windows x64](https://platzblick.uwe.co/en/) · [Release history](https://platzblick.uwe.co/en/releases/) · [Deutsch](https://platzblick.uwe.co/de/) · [Français](https://platzblick.uwe.co/fr/) · [MIT license](LICENSE)
 
 Platzblick shows which files and folders take up space on a Windows PC. Start with a drive or folder, expand the largest entries and search while the scan runs. The view tracks changes on disk. A separate process scans directories so the window stays usable.
 
-The app supports German and English, system, light and dark themes, and adjustable text size. Scans stay on your computer. You can move individual items to the Recycle Bin or permanently delete them after confirmation.
+The app is available in English, German and French. You can adjust the text size and choose a light or dark theme or follow your system settings. Scans stay on your computer. You can move individual items to the Recycle Bin or permanently delete them after confirmation.
 
 ## Feedback
 
-Choose **Give feedback** in the app or open the [English](https://platzblick.uwe.co/en/feedback/) or [German](https://platzblick.uwe.co/de/feedback/) feedback page. Send a private message without an account or start a public GitHub issue. Private messages go to the project's server, which emails them to the maintainer. Only attach screenshots you have checked for private details. You can black out areas before sending.
+Choose **Give feedback** in the app or open the [English](https://platzblick.uwe.co/en/feedback/), [German](https://platzblick.uwe.co/de/feedback/) or [French](https://platzblick.uwe.co/fr/avis/) feedback page. Send a private message without an account or start a public GitHub issue. Private messages go to the project's server, which emails them to the maintainer. Only attach screenshots you have checked for private details. You can black out areas before sending.
 
 In Settings, you can choose to run as administrator at startup. Declining the Windows prompt keeps Platzblick open with standard permissions. Official builds also check for updates in administrator mode. Windows Explorer starts the updater with standard permissions for the same user.
 

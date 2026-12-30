@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Markup;
 using Platzblick.Core;
 using static Platzblick.TextExtension;
@@ -12,12 +13,31 @@ public partial class MainWindow
     CultureInfo? activeCulture;
     ResourceDictionary? translations;
 
+    void AddLanguageOptions()
+    {
+        foreach (var language in LanguageCatalog.Current.Options)
+        {
+            var button = new Button
+            {
+                Content = language.Name,
+                Tag = language.Profile.ToString(),
+                Margin = SystemLanguage.Margin,
+                FlowDirection = language.Direction
+            };
+            button.SetResourceReference(BorderBrushProperty, "Line");
+            button.Click += LanguageClick;
+            LanguageOptions.Children.Add(button);
+        }
+    }
+
     void ApplyLanguage(UiLanguage language)
     {
-        var culture = Display.Resolve(language, CultureInfo.CurrentUICulture);
+        var selected = LanguageCatalog.Current.Resolve(language, CultureInfo.CurrentUICulture);
+        var culture = selected.Culture;
         if (activeCulture == culture) return;
         activeCulture = culture;
-        Display.SetCulture(culture);
+        Display.SetLanguage(selected);
+        FlowDirection = selected.Direction;
         // Erst die komplette Übersetzung austauschen. Sonst prüft WPF für jeden
         // einzelnen Text die dynamischen Verweise im gesamten Fenster erneut.
         var next = new ResourceDictionary();
@@ -27,6 +47,8 @@ public partial class MainWindow
         else merged[merged.IndexOf(translations)] = next;
         translations = next;
         Language = XmlLanguage.GetLanguage(culture.Name);
+        Project.ToolTip = ProjectUrl;
+        History.ToolTip = NotesUrl;
         if (Details.Visibility == Visibility.Visible)
         {
             if (WhatsNew.Visibility == Visibility.Visible) LoadNotes();
@@ -96,8 +118,8 @@ public partial class MainWindow
         bool searching = fileFilter != null || Search.Text.Trim() != "";
         if (searching)
             Count.Text = count < matches ? T("Limited", count, matches) :
-                matches == 1 ? T("OneMatch") : T("Matches", matches);
-        else Count.Text = root.FileCount == 1 ? T("OneFile") : T("FileCount", root.FileCount);
+                matches switch { 0 => T("ZeroMatch"), 1 => T("OneMatch"), _ => T("Matches", matches) };
+        else Count.Text = Display.Files(root.FileCount);
         EmptyMessage.Text = count > 0 ? "" : stopped ? T("Incomplete") :
             snapshot.Scanning ? T("Loading") : snapshot.Error != null ? T("Failed") :
             fileFilter is { Extension: "", MinimumBytes: 0, ExactExtension: null } && Search.Text.Trim() == "" ? T("NoFiles") :

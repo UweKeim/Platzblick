@@ -64,6 +64,13 @@ static partial class Program
                 window.Body.IsEnabled, "Benutzbarer Start");
             Check(window.Current!.Root.Name == start, "Scanpfad erhalten");
         }
+        async Task ReadyAfterCancellation(MainWindow window)
+        {
+            // Der Abbruchhinweis kann bereits vor dem Ende eines langsamen Scans ablaufen.
+            await Until(() => window.IsVisible && window.Body.IsEnabled &&
+                window.Status.Text == TextExtension.T("Cancelled"), "Abbruchhinweis im normalen Fenster");
+            await Ready(window);
+        }
         async Task Set(MainWindow window, bool value)
         {
             Choose(MenuCommand(window, "Settings"));
@@ -83,8 +90,8 @@ static partial class Program
 
         normal = Create();
         normal.Show();
-        await Ready(normal);
-        Check(normal.IsVisible && normal.Status.Text.Contains("abgebrochen") && requests == 1 &&
+        await ReadyAfterCancellation(normal);
+        Check(normal.IsVisible && requests == 1 &&
             !normal.Details.IsVisible && normal.AlwaysAdmin.IsChecked == true, "UAC abgelehnt und normal fortgesetzt");
         normal.Close();
 
@@ -114,9 +121,9 @@ static partial class Program
         normal = Create();
         normal.ConfirmStartup(id, update: true, resumeAdmin: true);
         normal.Show();
-        await Ready(normal);
+        await ReadyAfterCancellation(normal);
         Check(ready.WaitOne(0) && requests == 3 && !UpdateSettings.Read(settings).AlwaysAdmin &&
-            normal.Status.Text.Contains("abgebrochen"), "Erhöhter Neustart nach Update, Abbruch, keine dauerhafte Änderung");
+            normal.AlwaysAdmin.IsChecked == false, "Erhöhter Neustart nach Update, Abbruch, keine dauerhafte Änderung");
         normal.Close();
         normal = Create();
         normal.Show();
@@ -224,6 +231,13 @@ static partial class Program
         Press(w.NewsLink);
         await Until(() => launched != null, "Versionslink");
         Check(launched!.FileName == "https://platzblick.uwe.co/en/releases/#v" + MainWindow.CurrentVersion, "Englischer Link");
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.French));
+        w.UpdateLayout();
+        CheckHeadings(w, "fr", "Nouveautés de cette version");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("fr").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/fr/versions/#v" + MainWindow.CurrentVersion, "Nouveautés en français");
+        Snapshot(w, "WhatsNewFrench", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.English));
         Press(w.Continue);
         client.Check = _ => Task.FromResult<Version?>(next);
         Choose(MenuCommand(w, "CheckUpdates"));

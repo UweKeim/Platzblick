@@ -192,7 +192,7 @@
                     <TextBlock Text="{DynamicResource Text.Minimum}" Margin="15,0,0,0" VerticalAlignment="Center"/>
                     <TextBox x:Name="FileMinimum" TextChanged="FilterChanged" ToolTip="{DynamicResource Text.MinimumHint}"
                              AutomationProperties.Name="{DynamicResource Text.MinimumHint}" TextAlignment="Right"/>
-                    <TextBlock Text="MB" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Text.MinimumUnit}" Margin="5,0,0,0" VerticalAlignment="Center"/>
                 </StackPanel>
             </Grid>
             <Border x:Name="FileHeader" Grid.Row="2" Visibility="Collapsed" BorderBrush="{DynamicResource Line}" BorderThickness="0,1"
@@ -954,13 +954,13 @@
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
             <Border Background="{DynamicResource Bar}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="14,11">
                 <DockPanel>
-                    <Button x:Name="Back" Click="BackClick" ToolTip="Esc" AutomationProperties.Name="{DynamicResource Text.Back}">
+                    <Button x:Name="Back" Click="BackClick" ToolTip="{DynamicResource Text.EscapeKey}" AutomationProperties.Name="{DynamicResource Text.Back}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource Glyph}" Text="&#xE72B;"/>
                             <TextBlock Text="{DynamicResource Text.Back}" Margin="9,0,0,0"/>
                         </StackPanel>
                     </Button>
-                    <Button x:Name="Continue" DockPanel.Dock="Right" Click="BackClick" ToolTip="Esc"
+                    <Button x:Name="Continue" DockPanel.Dock="Right" Click="BackClick" ToolTip="{DynamicResource Text.EscapeKey}"
                             Content="{DynamicResource Text.Continue}" Background="{DynamicResource Primary}" Foreground="White"/>
                     <TextBlock x:Name="PageTitle" TextWrapping="Wrap" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" Margin="14,0,0,0"/>
                 </DockPanel>
@@ -1018,10 +1018,8 @@
                             </Button>
                         </WrapPanel>
                         <TextBlock Text="{DynamicResource Text.Language}" FontSize="18" FontWeight="SemiBold" Margin="0,14,0,12"/>
-                        <WrapPanel>
+                        <WrapPanel x:Name="LanguageOptions">
                             <Button x:Name="SystemLanguage" Content="{DynamicResource Text.Auto}" Tag="Auto" Click="LanguageClick" Margin="0,0,6,6" BorderBrush="{DynamicResource Line}"/>
-                            <Button x:Name="GermanLanguage" Content="{DynamicResource Text.German}" Tag="German" Click="LanguageClick" Margin="0,0,6,6" BorderBrush="{DynamicResource Line}"/>
-                            <Button x:Name="EnglishLanguage" Content="{DynamicResource Text.English}" Tag="English" Click="LanguageClick" Margin="0,0,6,6" BorderBrush="{DynamicResource Line}"/>
                         </WrapPanel>
                         <Border x:Name="Divider" Height="1" Background="{DynamicResource Line}" Margin="0,18,0,22"/>
                         <TextBlock Text="{DynamicResource Text.ZoomTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
