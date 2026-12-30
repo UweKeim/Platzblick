@@ -1,0 +1,32 @@
+name: "Сообщить об ошибке · Русский"
+description: "Что-то работает не так, как ожидалось."
+body:
+  - type: markdown
+    attributes:
+      value: "**Эта задача будет общедоступна.** Удалите личные данные, имена файлов и пути к ним, в том числе со снимков экрана. [Посмотреть существующие задачи](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Как воспроизвести ошибку?"
+      description: "Опишите шаги, начиная с запуска Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Что произошло?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Какого результата вы ожидали?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Технические сведения (необязательно)"
+      description: "Перед отправкой проверьте эти сведения. Укажите версии Platzblick и Windows, если они известны."
+    validations:
+      required: false

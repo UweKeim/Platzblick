@@ -1,0 +1,25 @@
+name: "Другой отзыв · Русский"
+description: "Вопрос или комментарий о Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**Эта задача будет общедоступна.** Удалите личные данные, имена файлов и пути к ним, в том числе со снимков экрана. [Посмотреть существующие задачи](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Что бы вы хотели нам сообщить?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Когда вы это заметили?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Технические сведения (необязательно)"
+      description: "Перед отправкой проверьте эти сведения. Укажите версии Platzblick и Windows, если они известны."
+    validations:
+      required: false

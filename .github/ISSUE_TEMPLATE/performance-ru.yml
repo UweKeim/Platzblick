@@ -1,0 +1,34 @@
+name: "Сообщить о замедлении · Русский"
+description: "Операция занимает слишком много времени или Platzblick перестаёт отвечать."
+body:
+  - type: markdown
+    attributes:
+      value: "**Эта задача будет общедоступна.** Удалите личные данные, имена файлов и пути к ним, в том числе со снимков экрана. [Посмотреть существующие задачи](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Какая операция выполняется медленно?"
+      description: "Например, раскрытие папки или поиск."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Примерно сколько времени занимает операция?"
+      description: "Если Platzblick перестаёт отвечать, укажите, сколько времени вы ждали."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "Когда проблема повторяется?"
+      description: "Например, только при первом сканировании или при каждой попытке."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Технические сведения (необязательно)"
+      description: "Перед отправкой проверьте эти сведения. Укажите версии Platzblick и Windows, если они известны."
+    validations:
+      required: false

@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · Администратор</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Всегда запускать от имени администратора</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>При запуске Windows запросит разрешение. Если вы откажете, Platzblick откроется с обычными правами.</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>Не удалось обновить приложение. Повторите попытку без прав администратора.</value></data>
+  <data name="AdminWaiting" xml:space="preserve"><value>Запуск Platzblick от имени администратора…</value></data>
+  <data name="AdminTimeout" xml:space="preserve"><value>Новое окно не ответило. Это окно останется открытым.</value></data>
+  <data name="PermanentMenu" xml:space="preserve"><value>Удалить навсегда…</value></data>
+  <data name="Permanent" xml:space="preserve"><value>Удалить навсегда</value></data>
+  <data name="PermanentFile" xml:space="preserve"><value>Удалить «{0}» навсегда?</value></data>
+  <data name="PermanentFolder" xml:space="preserve"><value>Удалить «{0}» со всем содержимым навсегда?</value></data>
+  <data name="NoUndo" xml:space="preserve"><value>Элемент будет удалён без перемещения в корзину. Отменить удаление нельзя.</value></data>
+  <data name="RecycleHint" xml:space="preserve"><value>Элемент можно восстановить из корзины Windows.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>Удалено безвозвратно</value></data>
+  <data name="Deleting" xml:space="preserve"><value>Безвозвратное удаление…</value></data>
+  <data name="IncompleteFolder" xml:space="preserve"><value>При сканировании часть содержимого папки пропущена. Перед удалением проверьте содержимое в Проводнике.</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>Исходный код на GitHub</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>История версий</value></data>
+  <data name="PermanentFailure" xml:space="preserve"><value>Не удалось удалить элемент. Проверьте оставшееся содержимое.</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Добро пожаловать</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Что занимает место?</value></data>
+  <data name="WelcomeDrive" xml:space="preserve"><value>Выберите диск или папку. Platzblick покажет сначала самые большие элементы.</value></data>
+  <data name="WelcomeFolders" xml:space="preserve"><value>Нажмите стрелку, чтобы развернуть папку. Полоса показывает долю элемента в родительской папке.</value></data>
+  <data name="WelcomeSearch" xml:space="preserve"><value>Нажмите Ctrl+F для поиска во всех подпапках. Чтобы показать результат в Проводнике, откройте его контекстное меню правой кнопкой мыши.</value></data>
+  <data name="Continue" xml:space="preserve"><value>К результатам</value></data>
+  <data name="WhatsNew" xml:space="preserve"><value>Новое · {0}</value></data>
+  <data name="ReleaseDetails" xml:space="preserve"><value>Все изменения в этой версии</value></data>
+  <data name="HideNews" xml:space="preserve"><value>Не показывать новшества после обновлений</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>Показывать новшества после обновлений</value></data>
+  <data name="AutomaticUpdates" xml:space="preserve"><value>Проверять обновления ежедневно</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Проверить обновления</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>Проверка обновлений…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Установлена последняя версия Platzblick.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Доступна версия {0}.</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>При перезапуске Windows снова запросит разрешение на запуск от имени администратора.</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Установить и перезапустить</value></data>
+  <data name="DismissUpdate" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Загрузка обновления… {0} %</value></data>
+  <data name="Installing" xml:space="preserve"><value>Установка обновления…</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>Отмена загрузки…</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>Загрузка отменена.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Не удалось проверить обновления. Повторите попытку позже.</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Не удалось установить обновление.</value></data>
+  <data name="RetryUpdate" xml:space="preserve"><value>Повторить</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>Оставить отзыв…</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Оставить отзыв</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>Публично на GitHub</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>Для создания задачи нужна учётная запись GitHub. После отправки задача будет общедоступна. Не указывайте личные данные.</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>Посмотреть существующие задачи</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>Технические сведения (необязательно)</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>При открытии формы выбранные сведения передаются GitHub в её адресе. Имена файлов и папок остаются на вашем устройстве.</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>Просканировано файлов · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>Время сканирования · {0:N1} с</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>Диск · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Несъёмный</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>Съёмный</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Сетевой</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>Диск в ОЗУ</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>Открыть форму на GitHub</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>Предложение</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>Производительность</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>Другое</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>Личное сообщение</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>Учётная запись не нужна. Сервер Platzblick перешлёт сообщение разработчику по электронной почте. Сообщение останется личным.</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>Сообщение (от 10 до 4000 символов)</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>Электронная почта для ответа (необязательно)</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>Похожие задачи на GitHub</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>Открыта</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>Закрыта</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>Исправлено в версии {0}</value></data>
+  <data name="AddImage" xml:space="preserve"><value>Добавить изображение…</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>Убрать изображение</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>Выделите прямоугольником личные данные, чтобы их скрыть. Перед отправкой проверьте, что всё нужное закрыто.</value></data>
+  <data name="Preview" xml:space="preserve"><value>Предпросмотр изображения</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>Загрузка изображения…</value></data>
+  <data name="ImageError" xml:space="preserve"><value>Не удалось загрузить изображение. Выберите PNG или JPEG размером до 32 МБ и разрешением до 64 Мп.</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>Отправить лично</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>Новое сообщение</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>Введите от 10 до 4000 символов.</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>Проверьте адрес электронной почты или оставьте поле пустым.</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>Отправка сообщения…</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>Спасибо, сообщение получено. Номер обращения: {0}.</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>Сообщение не принято. Проверьте данные и изображение.</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>Неизвестно, получено ли сообщение. Повторите отправку позже без изменений, чтобы избежать дубликата.</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>Не удалось отправить сообщение. Повторите попытку позже.</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>Слишком много запросов. Повторите попытку позже.</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>Слишком много запросов. Повторите через {0} с.</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>Отправка отменена. Сообщение могло уже поступить. При повторной отправке оставьте его без изменений.</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>Проверка папки и её содержимого…</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} Б)</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>Закройте это сообщение и выберите элемент заново, чтобы повторить попытку.</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Новое окно</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>Области сканирования пересекаются</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>Другое сканирование уже охватывает эту папку целиком или частично. Для отдельного сканирования потребуется больше памяти.</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>Показать окно</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>Сканировать отдельно</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick занят</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>Другое окно устанавливает обновление. Повторите попытку после установки.</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>Другое окно не отвечает. Повторите попытку через некоторое время.</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>Закройте другие окна Platzblick и повторите попытку.</value></data>
+  <data name="Columns" xml:space="preserve"><value>Столбцы</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>Настроить столбцы</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>Столбец «Имя» всегда слева и занимает оставшееся место.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Пропущено</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>Перетащите границу влево или вправо, чтобы изменить ширину.</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>Столбец</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>Ширина</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>Позиция</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>Увеличьте ширину окна, чтобы увидеть больше столбцов.</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>Применить</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>По умолчанию</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>Восстановить исходный вид столбцов</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>Сузить столбец «{0}»</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>Расширить столбец «{0}»</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>Переместить столбец «{0}» влево</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>Переместить столбец «{0}» вправо</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>Сортировка: {0}</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>Скрытые символы помечены как &lt;U+…&gt;.</value></data>
+</root>

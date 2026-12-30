@@ -196,6 +196,7 @@ static partial class Program
             (UiLanguage.Polish, Scheme.Light, 100, "Polski"),
             (UiLanguage.Ukrainian, Scheme.Light, 100, "Ukrainian"),
             (UiLanguage.Turkish, Scheme.Light, 100, "Turkish"),
+            (UiLanguage.Russian, Scheme.Light, 100, "Russian"),
             (UiLanguage.Dutch, Scheme.Light, 100, "Nederlands"),
             (UiLanguage.German, Scheme.Dark, 160, "Schmal") })
         {
@@ -207,6 +208,7 @@ static partial class Program
                 UiLanguage.Polish => ("Tryb tylko do odczytu", "Eksplorator"),
                 UiLanguage.Ukrainian => ("Режим лише для читання", "Провідник"),
                 UiLanguage.Turkish => ("Salt okunur mod", "Dosya Gezgini"),
+                UiLanguage.Russian => ("Режим «Только чтение»", "Проводник"),
                 UiLanguage.Dutch => ("Alleen-lezen", "Verkenner"),
                 _ => ("Read-only mode", "Explorer")
             };

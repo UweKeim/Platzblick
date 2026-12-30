@@ -150,6 +150,21 @@
         "feedback": "/tr/geri-bildirim/",
         "legal": "/tr/yasal-bilgiler/"
       }
+    },
+    {
+      "code": "ru",
+      "name": "Русский",
+      "culture": "ru-RU",
+      "profile": "Russian",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/ru/",
+        "history": "/ru/istoriya-versiy/",
+        "feedback": "/ru/otzyv/",
+        "legal": "/ru/pravovaya-informatsiya/"
+      }
     }
   ]
 }

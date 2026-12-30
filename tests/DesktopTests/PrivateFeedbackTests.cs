@@ -237,6 +237,12 @@ static partial class Program
         Check(FeedbackClient.Similar(tr, "Nasıl ışık kullanılır?", "tr").Single().Number == 2 &&
             FeedbackClient.Similar(tr, "Nasıl izin verilir?", "tr").Single().Number == 3 &&
             !FeedbackClient.Similar(tr, "PLATZBLICK NASIL işik ızın", "tr").Any(), "Türkische Groß- und Kleinschreibung und Füllwörter");
+        PublicIssue[] ru = [new(1, "Когда уже можно открыть настройки?", "open", null), new(2, "Учёт занятого места", "open", null),
+            new(3, "Черный экран", "open", null)];
+        Check(FeedbackClient.Similar(ru, "Когда нужен УЧЕТ?", "ru").Single().Number == 2 &&
+            FeedbackClient.Similar(ru, "Можно ли включить ЧЁРНЫЙ?", "ru").Single().Number == 3 &&
+            FeedbackClient.Similar(ru, "Когда нужен УЧЕ\u0308Т?", "ru").Single().Number == 2 &&
+            !FeedbackClient.Similar(ru, "Когда уже можно?", "ru").Any(), "Russische Groß- und Kleinschreibung, ё/е und Füllwörter");
         var root = Directory.CreateDirectory(Path.Join(temp, "Eigene Daten")).FullName;
         var path = Path.Join(root, "Lokales Bild.png");
         File.WriteAllText(path, "kein Bild");
@@ -282,7 +288,7 @@ static partial class Program
             {
                 if (lang != UiLanguage.German) return;
                 int sent = handler.Posts.Count;
-                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish })
+                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian })
                 {
                     Press(w.Back);
                     w.Apply(new(Scheme.Light, 100, target));
@@ -299,7 +305,7 @@ static partial class Program
             w.FeedbackMessage.Clear();
             Press(w.SendFeedback);
             await CheckTranslation("FeedbackLength");
-            w.FeedbackMessage.Text = "  Suchfilter search filter – приват  ";
+            w.FeedbackMessage.Text = lang == UiLanguage.Russian ? "  Suchfilter search filter – отчёт  " : "  Suchfilter search filter – приват  ";
             w.FeedbackEmail.Text = "ungültig";
             Press(w.SendFeedback);
             Check(handler.Posts.Count == 0 && w.FeedbackStatus.Text == TextExtension.T("FeedbackBadEmail"), "Keine ungültigen Daten senden");

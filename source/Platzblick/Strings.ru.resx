@@ -1,0 +1,283 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Drive" xml:space="preserve"><value>Диск</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Выбрать диск</value></data>
+  <data name="Folder" xml:space="preserve"><value>Папка</value></data>
+  <data name="Choose" xml:space="preserve"><value>Выбрать папку</value></data>
+  <data name="Stop" xml:space="preserve"><value>Остановить</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Обновить</value></data>
+  <data name="Largest" xml:space="preserve"><value>Самые большие файлы</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>Показать самые большие файлы в этой папке и её подпапках</value></data>
+  <data name="Compare" xml:space="preserve"><value>Начать сравнение</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Сравнивать размеры в папке с этого момента. Доступно после сканирования, если включено отслеживание изменений.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Сравнение размеров</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>Изменения с {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>Завершить сравнение и вернуться к списку (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Общее изменение</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Папки сравниваются по именам. После переименования прежнее имя считается удалённым, а новое — добавленным.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Было</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Стало</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Изменение</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>Файлы в этой папке</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>Добавлено</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Удалено</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Часть элементов пропущена. Прочерк (—) означает, что значение неизвестно.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>Идёт повторное сканирование. Сравнение продолжится после его завершения.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Отслеживание изменений остановлено. Нажмите F5 для повторного сканирования.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>Папка для сравнения недоступна.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>Слишком много элементов для сравнения. Выберите папку поменьше.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Вернуться к предыдущему виду (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>Поиск по имени файла</value></data>
+  <data name="FileHint" xml:space="preserve"><value>Имя файла (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>Расширение</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>Расширение файла, например .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Мин.</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>Минимальный размер в МБ (1 МБ = 1024 КБ)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>Введите размер не менее 0 МБ.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>Введите одно расширение файла, например .zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Файлы не найдены</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>Размер ↓</value></data>
+  <data name="All" xml:space="preserve"><value>Все</value></data>
+  <data name="Folders" xml:space="preserve"><value>Папки</value></data>
+  <data name="KindHint" xml:space="preserve"><value>Фильтр по типу результата</value></data>
+  <data name="Search" xml:space="preserve"><value>Поиск файлов и папок</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Поиск (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>Очистить поиск</value></data>
+  <data name="Smaller" xml:space="preserve"><value>Уменьшить текст (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>Увеличить текст (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>Обычный размер текста (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>Оформление</value></data>
+  <data name="Auto" xml:space="preserve"><value>Как в Windows</value></data>
+  <data name="Dark" xml:space="preserve"><value>Тёмное</value></data>
+  <data name="Light" xml:space="preserve"><value>Светлое</value></data>
+  <data name="Name" xml:space="preserve"><value>Имя</value></data>
+  <data name="Size" xml:space="preserve"><value>Размер</value></data>
+  <data name="Share" xml:space="preserve"><value>Доля</value></data>
+  <data name="Files" xml:space="preserve"><value>Файлы</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>Расш.</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>Разм.</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>Доля</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>Файлы</value></data>
+  <data name="Total" xml:space="preserve"><value>Объём</value></data>
+  <data name="Details" xml:space="preserve"><value>Сумма размеров файлов (1 КБ = 1024 байта). Место на диске может отличаться. Для жёстких ссылок каждый путь учитывается отдельно.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Доля в родительской папке или группе. От 20 % — оранжевый цвет, от 50 % — красный.</value></data>
+  <data name="Go" xml:space="preserve"><value>Показать в Проводнике</value></data>
+  <data name="Copy" xml:space="preserve"><value>Копировать путь</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>Сканировать отсюда</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>Обновить папку</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>Заново просканировать эту папку и её подпапки. Доступно после завершения сканирования, пока отслеживаются изменения.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>Обновление «{0}»…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>Обновлено: «{0}»</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>При обновлении «{0}» часть элементов пропущена.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>Папка «{0}» больше не входит в область сканирования.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>Не удалось прочитать папку «{0}»</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>Не удалось обновить «{0}»</value></data>
+  <data name="Expand" xml:space="preserve"><value>Развернуть или свернуть папку</value></data>
+  <data name="Searching" xml:space="preserve"><value>Поиск…</value></data>
+  <data name="Loading" xml:space="preserve"><value>Сканирование…</value></data>
+  <data name="Live" xml:space="preserve"><value>Отслеживание изменений</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Остановлено · Неполные результаты</value></data>
+  <data name="Offline" xml:space="preserve"><value>Автообновление выключено</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Пропущенные элементы</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>Показать папки и причины пропуска</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Вернуться к списку (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>Дополнительных сведений нет.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>Размеры указаны без учёта этих элементов.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>Показано строк: {0:N0}. Итог включает все пропущенные элементы.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>Пропущенных элементов нет.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Кол-во</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Причина</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Только в облаке или с атрибутом «Автономный»</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Ссылка или точка соединения</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Отказано в доступе</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>Больше недоступен</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Ошибка чтения</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>Показать в дереве</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>Поиск элемента в дереве…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Перейти к папке в дереве (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Сканировать всё заново</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>Заново просканировать всё выбранное расположение (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>Пропущено: {0:N0}</value></data>
+  <data name="Why" xml:space="preserve"><value>Пропускаются недоступные элементы, ссылки и облачные файлы без локальной копии.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Совпадений нет</value></data>
+  <data name="Empty" xml:space="preserve"><value>Папка пуста.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>Нет доступных для чтения элементов</value></data>
+  <data name="Failed" xml:space="preserve"><value>Не удалось прочитать папку.</value></data>
+  <data name="Matches" xml:space="preserve"><value>Найдено: {0:N0}</value></data>
+  <data name="Limited" xml:space="preserve"><value>Найдено: {0:N0} из {1:N0}</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Выберите доступную папку.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Путь скопирован</value></data>
+  <data name="ShellError" xml:space="preserve"><value>Не удалось открыть Проводник.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>Буфер обмена занят.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Не удалось сохранить настройку.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} файлов</value></data>
+  <data name="FileCountOne" xml:space="preserve"><value>{0:N0} файл</value></data>
+  <data name="FileCountFew" xml:space="preserve"><value>{0:N0} файла</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 файл</value></data>
+  <data name="Root" xml:space="preserve"><value>Сканируемая папка</value></data>
+  <data name="Busy" xml:space="preserve"><value>Обновление…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Элементов пока нет</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>Б|КБ|МБ|ГБ|ТБ|ПБ|ЭБ</value></data>
+  <data name="Partial" xml:space="preserve"><value>Неполные результаты</value></data>
+  <data name="List" xml:space="preserve"><value>Папки и файлы</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>Нет доступных дисков</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>Папка недоступна. Выберите другое расположение.</value></data>
+  <data name="Free" xml:space="preserve"><value>Свободно {0} из {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>Сканирование остановлено из-за нехватки памяти. Выберите папку поменьше.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Сканирование прервано. Запустите его заново.</value></data>
+  <data name="Up" xml:space="preserve"><value>Открыть родительскую папку (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>Меню</value></data>
+  <data name="Settings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="About" xml:space="preserve"><value>О программе Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="Exit" xml:space="preserve"><value>Выход</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Запуск от имени администратора…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>Запущено от имени администратора</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>Не удалось запустить от имени администратора.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Запуск от имени администратора отменён.</value></data>
+  <data name="Version" xml:space="preserve"><value>Версия {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>Открыть сайт проекта</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>Не удалось открыть сайт проекта.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick показывает, какие папки и файлы занимают больше всего места.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>Размер текста</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl с «+» или «−» · Ctrl+0 для 100 %</value></data>
+  <data name="FileRange" xml:space="preserve"><value>Файлы: {0:N0}–{1:N0} из {2:N0}</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>Элементы: {0:N0}–{1:N0} из {2:N0}</value></data>
+  <data name="Others" xml:space="preserve"><value>Ещё {0:N0} · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>Первая страница</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Предыдущая страница</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Следующая страница</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Последняя страница</value></data>
+  <data name="Opening" xml:space="preserve"><value>Открытие папки…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>В корзину</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>Переместить в корзину…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>Переместить «{0}» в корзину?</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>Переместить «{0}» со всем содержимым в корзину?</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Moving" xml:space="preserve"><value>Перемещение в корзину…</value></data>
+  <data name="Moved" xml:space="preserve"><value>Перемещено в корзину</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>Не удалось переместить элемент. Обновите список.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>Сначала обновите список клавишей F5.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Проверка элемента…</value></data>
+  <data name="Selected" xml:space="preserve"><value>Выбрано</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>Поиск</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>Поиск языка</value></data>
+  <data name="Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>Найдено: 1</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 байт</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>Слишком много изменений для надёжного отслеживания. Повторите сканирование.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>Выберите папку или диск.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>Ссылки и облачные файлы без локальной копии пропускаются.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>Отслеживание изменений остановлено. Откройте папку заново.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>Отслеживание изменений недоступно. Нажмите F5 для обновления.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>У вас нет прав на чтение этой папки.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>Выберите элемент на локальном диске.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>Выберите файл или подпапку в пределах области сканирования.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>Корзина и её содержимое защищены.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>Элемент был заменён. Выберите его заново.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>Корзина доступна только на локальных несъёмных дисках.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>Путь проходит через ссылку или облачный файл без локальной копии.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>Ссылки и облачные файлы без локальной копии нельзя переместить в корзину.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>Тип элемента изменился. Выберите его заново.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows не удалось проверить выбранный путь.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows не удалось удостовериться, что это тот же элемент.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>Элемент уже перемещён или удалён.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>У вас нет прав на перемещение этого элемента.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>Закройте заблокированный файл или папку и повторите попытку.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>На диске недостаточно места для корзины.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>Корзина на этом диске недоступна.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>Элемент слишком велик для корзины.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>Путь слишком длинный для корзины.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows не удаётся переместить этот элемент в корзину.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows вернула путь, отличный от выбранного.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows не подтвердила перемещение в корзину.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>У вас нет прав на удаление этого элемента.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>Элементы с атрибутом «Только чтение» нельзя удалить безвозвратно.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>Ссылки и облачные файлы без локальной копии нельзя удалить безвозвратно.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows не удалось удалить элемент безвозвратно.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>Папка удалена частично. Проверьте оставшееся содержимое.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>Отказано в доступе.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>Не удалось выполнить операцию. Обновите список.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>Что нового в этой версии</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Несколько элементов указывают на один файл. Удалите их по отдельности.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Вести локальный журнал ошибок</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>В памяти окна хранятся последние восемь ошибок без имён файлов и папок. Журнал очищается при отключении этой настройки или закрытии окна. Просмотреть журнал перед личной отправкой можно в разделе «Оставить отзыв».</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Журнал ошибок (необязательно)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Приложить эти записи к личному сообщению</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Запуск</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Сканирование</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Обновление</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Удаление</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Корзина</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Изображение</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Отзывы</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Группировать небольшие файлы</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Если несколько файлов в папке меньше заданного размера, они попадут в раскрываемую группу. В поиске каждый файл виден отдельно.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>Файлы меньше {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 КБ</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 МБ</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 МБ</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 МБ</value></data>
+  <data name="Types" xml:space="preserve"><value>Типы файлов</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Размер и количество файлов по расширениям, включая подпапки</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Показать файлы</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>Без расширения</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>Эта папка больше недоступна.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>Идёт сканирование. Данные предварительные.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Пропущено · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Остальные файлы · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} из {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>Файлы · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Режим «Только чтение»</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Блокирует удаление в этом и всех новых окнах Platzblick. На другие открытые окна и Проводник настройка не влияет.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>Включён режим «Только чтение». Чтобы удалить файлы, отключите его в настройках.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Не удалось сохранить настройку. Она действует только в этом окне.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Закладки</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Копировать таблицу</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Скопировать все закладки с путями и размерами (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Закладки скопированы в виде таблицы.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Путь</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Тип</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Размер (Б)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Учтено в итоге (Б)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Примечание</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Открыть закладки (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Добавить в закладки</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Убрать из списка</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>«{0}» добавлено в закладки.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>«{0}» убрано из закладок.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>Список закладок заполнен (макс. {0}). Сначала уберите одну закладку.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Общий размер</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>Файлы в папках из закладок учитываются только один раз.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} из {1} · Неполные результаты</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>Занято мест: {0} из {1}</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>Закладок пока нет</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Выберите файл или папку и нажмите Ctrl+M. Закладки сохраняются в этом окне до сканирования другого расположения.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>Показать в дереве (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Убрать закладку (Del). Файл или папка останется на диске.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Не найдено при сканировании</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>Часть содержимого пропущена</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>Входит в папку из закладок</value></data>
+  <data name="Map" xml:space="preserve"><value>Карта размеров</value></data>
+  <data name="MapHint" xml:space="preserve"><value>Сравнить размеры папок и файлов по площади на карте</value></data>
+  <data name="MapOther" xml:space="preserve"><value>Другие элементы ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>Эта область объединяет остальные элементы размером больше 0 Б.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>Нет элементов размером больше 0 Б</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>Открыть папку</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>Показать в дереве (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>Список</value></data>
+  <data name="MapChart" xml:space="preserve"><value>Карта</value></data>
+  <data name="MapFile" xml:space="preserve"><value>Файл</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>МБ</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>ОЗУ · {0:0.#} ГиБ</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 файлов</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>Найдено: 0</value></data>
+</root>

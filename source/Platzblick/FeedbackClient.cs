@@ -85,6 +85,7 @@ internal sealed class FeedbackClient
         {
             value = language == "tr" ? value.ToLower(CultureInfo.GetCultureInfo("tr-TR")) : value.ToLowerInvariant();
             if (language == "uk") value = Regex.Replace(value, @"(?<=[а-яіїєґ])['’ʼ](?=[а-яіїєґ])", "");
+            if (language == "ru") value = value.Replace('ё', 'е').Replace("е\u0308", "е");
             return Regex.Split(value, @"[^\p{L}\d]+").Where(w => w.Length >= 4 &&
                 w is not ("platzblick" or "nicht" or "einen" or "eine" or "einer" or "wird" or "with" or "that" or "when" or "this" or "from") &&
                 (language != "es" || w is not ("para" or "como" or "cuando" or "desde" or "esta" or "este" or
@@ -102,7 +103,10 @@ internal sealed class FeedbackClient
                     "перед" or "проте" or "тільки" or "тому" or "тоді" or "через" or "цього" or "якщо" or "який" or "яких")) &&
                 (language != "tr" || w is not ("platzblıck" or "ancak" or "bazen" or "benim" or "biraz" or "böyle" or "burada" or "çünkü" or "daha" or
                     "değil" or "diğer" or "eğer" or "gibi" or "hangi" or "kadar" or "nasıl" or "neden" or "önce" or "sadece" or
-                    "sonra" or "şimdi" or "şöyle" or "tekrar" or "veya" or "yine")));
+                    "sonra" or "şimdi" or "şöyle" or "tekrar" or "veya" or "yine")) &&
+                (language != "ru" || w is not ("более" or "было" or "если" or "есть" or "когда" or "который" or "меня" or "можно" or
+                    "нужно" or "очень" or "перед" or "после" or "потом" or "почему" or "сейчас" or "теперь" or
+                    "тогда" or "только" or "через" or "чтобы" or "этого" or "этом")));
         }
         var words = Words(text).ToHashSet();
         return issues.Select(i => (Issue: i, Score: Words(i.Title).Intersect(words).Count()))

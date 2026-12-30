@@ -1,5 +1,84 @@
 ﻿[
   {
+    "version": "0.32.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Platzblick auf Russisch",
+      "en": "Platzblick in Russian",
+      "fr": "Platzblick en russe",
+      "es": "Platzblick en ruso",
+      "pt": "Platzblick em russo",
+      "it": "Platzblick in russo",
+      "nl": "Platzblick in het Russisch",
+      "pl": "Platzblick po rosyjsku",
+      "uk": "Platzblick російською",
+      "tr": "Platzblick artık Rusça",
+      "ru": "Platzblick на русском языке"
+    },
+    "summary": {
+      "de": "Platzblick, das Setup und die Website sind jetzt auch auf Russisch verfügbar.",
+      "en": "Platzblick, the installer and the website are now available in Russian.",
+      "fr": "Platzblick, le programme d’installation et le site sont désormais disponibles en russe.",
+      "es": "Platzblick, el instalador y el sitio web ya están disponibles en ruso.",
+      "pt": "O Platzblick, o instalador e o site agora estão disponíveis em russo.",
+      "it": "Platzblick, il programma di installazione e il sito sono ora disponibili anche in russo.",
+      "nl": "Platzblick, het installatieprogramma en de website zijn nu ook beschikbaar in het Russisch.",
+      "pl": "Program Platzblick, instalator i strona internetowa są teraz dostępne po rosyjsku.",
+      "uk": "Програма Platzblick, інсталятор і сайт тепер доступні російською мовою.",
+      "tr": "Platzblick’i, kurulum programını ve web sitesini artık Rusça kullanabilirsiniz.",
+      "ru": "Программа, установщик и сайт Platzblick теперь доступны на русском языке."
+    },
+    "changes": [
+      {
+        "id": "russian-language",
+        "category": "view",
+        "de": "Ist Russisch Ihre Windows-Sprache, übernimmt Platzblick sie mit der Einstellung „System“. Sie können auch direkt „Русский“ wählen.",
+        "en": "If you use Windows in Russian, select System to use that language in Platzblick. You can also choose Русский in Settings.",
+        "fr": "Si Windows est en russe, choisissez « Système » pour utiliser cette langue dans Platzblick. Vous pouvez aussi sélectionner « Русский » dans les paramètres.",
+        "es": "Si Windows está en ruso, elija «Sistema» para usar ese idioma en Platzblick. También puede seleccionar «Русский» en la configuración.",
+        "pt": "Se o Windows estiver em russo, escolha Sistema para usar esse idioma no Platzblick. Você também pode selecionar Русский nas configurações.",
+        "it": "Se usi Windows in russo, scegli «Sistema» per usare la stessa lingua in Platzblick. Puoi anche selezionare «Русский» nelle impostazioni.",
+        "nl": "Gebruikt u Windows in het Russisch? Kies dan ‘Systeem’ om die taal ook in Platzblick te gebruiken. U kunt in de instellingen ook ‘Русский’ kiezen.",
+        "pl": "Jeśli używasz systemu Windows po rosyjsku, wybierz opcję „Systemowy”. W ustawieniach możesz też wybrać bezpośrednio „Русский”.",
+        "uk": "Якщо мова Windows російська, виберіть «Як у системі». У параметрах Platzblick також можна вибрати «Русский».",
+        "tr": "Windows’u Rusça kullanıyorsanız Platzblick’in dil ayarını “Sistem” olarak bırakın. Ayarlardan doğrudan “Русский” seçeneğini de seçebilirsiniz.",
+        "ru": "Если вы используете Windows на русском языке, оставьте настройку «Как в Windows». Можно также выбрать «Русский» в настройках Platzblick."
+      },
+      {
+        "id": "russian-feedback",
+        "category": "feedback",
+        "de": "Die Formulare für private Rückmeldungen und öffentliche Meldungen auf GitHub gibt es auf Russisch.",
+        "en": "The forms for private feedback and public GitHub issues are available in Russian.",
+        "fr": "Les formulaires de commentaires privés et de signalements publics sur GitHub sont disponibles en russe.",
+        "es": "Los formularios para enviar comentarios privados y publicar incidencias en GitHub están disponibles en ruso.",
+        "pt": "Os formulários de feedback privado e de relatos públicos no GitHub estão disponíveis em russo.",
+        "it": "Puoi usare i moduli in russo per inviare un commento privato o aprire una segnalazione pubblica su GitHub.",
+        "nl": "U kunt de formulieren voor privéfeedback en openbare meldingen op GitHub nu ook in het Russisch invullen.",
+        "pl": "Formularze do przesyłania prywatnych opinii i publicznych zgłoszeń w serwisie GitHub są dostępne po rosyjsku.",
+        "uk": "Форми для приватних відгуків і публічних звернень на GitHub доступні російською.",
+        "tr": "Özel geri bildirim ve herkese açık GitHub bildirimleri için Rusça formlar kullanabilirsiniz.",
+        "ru": "Формы для личных сообщений разработчику и публичных обращений на GitHub теперь доступны на русском языке."
+      },
+      {
+        "id": "russian-notes",
+        "category": "view",
+        "de": "Ab dieser Version erscheinen die Versionshinweise auch auf Russisch. Ältere Hinweise sind als englische Originale gekennzeichnet.",
+        "en": "Starting with this release, the notes are available in Russian. Earlier notes are marked as English originals.",
+        "fr": "À partir de cette version, les notes de version sont aussi disponibles en russe. Les notes précédentes sont signalées comme étant en anglais.",
+        "es": "A partir de esta versión, las notas también están disponibles en ruso. Las anteriores se identifican como originales en inglés.",
+        "pt": "A partir desta versão, as notas também estão disponíveis em russo. As anteriores são identificadas como originais em inglês.",
+        "it": "Da questa versione le note di rilascio sono disponibili anche in russo. Le precedenti sono contrassegnate come originali in inglese.",
+        "nl": "Vanaf deze versie zijn de versienotities ook in het Russisch beschikbaar. Eerdere versienotities zijn als Engelse originelen gemarkeerd.",
+        "pl": "Od tej wersji opis zmian jest dostępny również po rosyjsku. Starsze opisy są oznaczone jako oryginały w języku angielskim.",
+        "uk": "Починаючи з цієї версії, описи змін доступні російською. Біля попередніх описів зазначено, що це англійські оригінали.",
+        "tr": "Bu sürümden itibaren sürüm notlarını Rusça okuyabilirsiniz. Önceki sürümlerin notları İngilizce olarak işaretlenmiştir.",
+        "ru": "Начиная с этой версии, список изменений доступен на русском языке. Описания предыдущих версий помечены как английские оригиналы."
+      }
+    ],
+    "reviewed": "398764f6e5b6e0fed93617b9b5552ffe0e3d4f462526495165f350772739dc75"
+  },
+  {
     "version": "0.31.0",
     "date": "2026-12-30",
     "status": "release",
