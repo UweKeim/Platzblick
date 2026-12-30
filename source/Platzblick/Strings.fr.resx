@@ -196,6 +196,10 @@
   <data name="ErrorConfirmation" xml:space="preserve"><value>Windows n’a pas confirmé le déplacement vers la Corbeille.</value></data>
   <data name="ErrorDeleteAccess" xml:space="preserve"><value>Vous n’avez pas l’autorisation de supprimer cet élément.</value></data>
   <data name="ErrorReadonly" xml:space="preserve"><value>Impossible de supprimer définitivement les éléments en lecture seule.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows transfère ici une partie des données de la mémoire vive.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows enregistre ici le contenu de la mémoire pour la veille prolongée.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows transfère ici des données d’applications suspendues.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Fichier système protégé.</value></data>
   <data name="ErrorDeleteLink" xml:space="preserve"><value>Impossible de supprimer définitivement les liens et les éléments disponibles uniquement en ligne.</value></data>
   <data name="ErrorDelete" xml:space="preserve"><value>Windows n’a pas pu supprimer définitivement l’élément.</value></data>
   <data name="ErrorPartial" xml:space="preserve"><value>Le dossier n’a été supprimé qu’en partie. Vérifiez ce qu’il contient encore.</value></data>

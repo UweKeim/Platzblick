@@ -198,6 +198,10 @@
   <data name="ErrorConfirmation" xml:space="preserve"><value>Система Windows не підтвердила переміщення до кошика.</value></data>
   <data name="ErrorDeleteAccess" xml:space="preserve"><value>У вас немає дозволу на видалення цього елемента.</value></data>
   <data name="ErrorReadonly" xml:space="preserve"><value>Елементи, доступні лише для читання, не можна видалити назавжди.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows вивантажує сюди частину даних з оперативної пам’яті.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows зберігає тут вміст пам’яті для режиму гібернації.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows вивантажує сюди дані призупинених програм.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Захищений системний файл.</value></data>
   <data name="ErrorDeleteLink" xml:space="preserve"><value>Посилання й заповнювачі хмарних файлів не можна видалити назавжди.</value></data>
   <data name="ErrorDelete" xml:space="preserve"><value>Системі Windows не вдалося видалити елемент назавжди.</value></data>
   <data name="ErrorPartial" xml:space="preserve"><value>Папку видалено лише частково. Перевірте, що в ній залишилося.</value></data>

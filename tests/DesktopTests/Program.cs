@@ -63,6 +63,7 @@ static partial class Program
                     await FileTypeTests(temp);
                     await ReadModeStorage(temp);
                     await ReadModeTests(temp);
+                    await SystemFileTests(temp);
                 }
                 else if (args is ["--measure", var exe, var runs]) Environment.ExitCode = await LaunchMetrics(temp, exe, int.Parse(runs));
                 else if (args is ["--processes", var appPath]) await ProcessStarts(temp, appPath);
@@ -82,6 +83,7 @@ static partial class Program
                 else if (args is ["--largest-during", var reference]) await LargestDuringScan(temp, reference);
                 else if (args is ["--largest"]) await LargestFiles(temp);
                 else if (args is ["--read-mode"]) await ReadModeTests(temp);
+                else if (args is ["--system-files"]) await SystemFileTests(temp);
                 else if (args is ["--read-storage"]) await ReadModeStorage(temp);
                 else if (args is ["--types"]) await FileTypeTests(temp);
                 else if (args is ["--group"]) { await GroupedJump(temp); await GroupingTests(temp); }

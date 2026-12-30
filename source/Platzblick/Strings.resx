@@ -196,6 +196,10 @@
   <data name="ErrorConfirmation" xml:space="preserve"><value>Windows hat das Verschieben in den Papierkorb nicht bestätigt.</value></data>
   <data name="ErrorDeleteAccess" xml:space="preserve"><value>Die Berechtigung zum Löschen fehlt.</value></data>
   <data name="ErrorReadonly" xml:space="preserve"><value>Schreibgeschützte Einträge können nicht endgültig gelöscht werden.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows lagert hier Teile des Arbeitsspeichers aus.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows speichert hier den Speicherinhalt für den Ruhezustand.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows lagert hier Daten pausierter Apps aus.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Geschützte Systemdatei.</value></data>
   <data name="ErrorDeleteLink" xml:space="preserve"><value>Umleitungen und Cloud-Platzhalter können nicht endgültig gelöscht werden.</value></data>
   <data name="ErrorDelete" xml:space="preserve"><value>Windows konnte den Eintrag nicht endgültig löschen.</value></data>
   <data name="ErrorPartial" xml:space="preserve"><value>Der Ordner wurde nur teilweise gelöscht. Bitte den verbleibenden Inhalt prüfen.</value></data>

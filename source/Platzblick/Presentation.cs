@@ -147,6 +147,21 @@ public class Display : IValueConverter
 
     internal static string Band(double fraction) => fraction >= .5 ? "Hot" : fraction >= .2 ? "Warm" : "Fill";
 
+    static WindowsFile SystemFile(Row row) => row.IsGroup || row.Page != null
+        ? WindowsFile.None : RecycleTarget.Classify(row.FullPath, row.IsFolder);
+
+    internal static string? Protection(Row row)
+    {
+        string? key = SystemFile(row) switch
+        {
+            WindowsFile.PageFile => "SystemPageFile",
+            WindowsFile.Hibernate => "SystemHibernate",
+            WindowsFile.SwapFile => "SystemSwapFile",
+            _ => null
+        };
+        return key == null ? null : TextExtension.T("ErrorSystemProtected") + " " + TextExtension.T(key);
+    }
+
     public object Convert(object value, Type type, object parameter, CultureInfo culture)
     {
         if (value is not Row row) return DependencyProperty.UnsetValue;
@@ -156,6 +171,8 @@ public class Display : IValueConverter
             "pageIndent" => new Thickness(6 + Math.Min(3, row.Depth) * 9, 0, 0, 0),
             "indent" => new Thickness(6 + Math.Min(8, row.Depth) * 18, 0, 0, 0),
             "toggle" => row.Expanded ? "\uE70D" : "\uE76C",
+            "protected" => SystemFile(row) != WindowsFile.None,
+            "path" or "range" when Protection(row) is string reason => FileLabel(row.FullPath) + "\n" + reason,
             "pagePath" when row.Page is { } page => FileLabel(page.Parent.TrimStart('\0')),
             "name" or "path" or "range" when row.IsGroup => Language.Profile is UiLanguage.Polish or UiLanguage.Ukrainian or UiLanguage.Russian
                 ? $"{FileLabel(row.Name)}: {row.FileCount.ToString("N0", Culture)}"

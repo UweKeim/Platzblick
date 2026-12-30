@@ -4,6 +4,8 @@ using System.Text;
 
 namespace Platzblick.Core;
 
+public enum WindowsFile { None, PageFile, Hibernate, SwapFile }
+
 public sealed partial class RecycleTarget
 {
     private readonly string path;
@@ -16,6 +18,19 @@ public sealed partial class RecycleTarget
         this.path = path;
         this.isFolder = isFolder;
         original = Identify();
+    }
+
+    // Nur vollständige Pfade im Laufwerksstamm. Keine Dateizugriffe beim Zeichnen einer Zeile.
+    public static WindowsFile Classify(string path, bool isFolder)
+    {
+        if (isFolder || path.Length < 4 || !char.IsAsciiLetter(path[0]) || path[1] != ':' || path[2] != '\\')
+            return WindowsFile.None;
+
+        var name = path.AsSpan(3);
+        if (name.Equals("pagefile.sys", StringComparison.OrdinalIgnoreCase)) return WindowsFile.PageFile;
+        if (name.Equals("hiberfil.sys", StringComparison.OrdinalIgnoreCase)) return WindowsFile.Hibernate;
+        if (name.Equals("swapfile.sys", StringComparison.OrdinalIgnoreCase)) return WindowsFile.SwapFile;
+        return WindowsFile.None;
     }
 
     public static Task<RecycleTarget> PrepareAsync(string root, string path, bool isFolder) =>
@@ -35,6 +50,8 @@ public sealed partial class RecycleTarget
 
         if (parts[0].Equals("$Recycle.Bin", StringComparison.OrdinalIgnoreCase))
             throw new IOException("Der Papierkorb und sein Inhalt sind geschützt.");
+        if (Classify(path, isFolder) != WindowsFile.None)
+            throw new IOException("Geschützte Systemdatei.");
         return new RecycleTarget(path, isFolder);
     }
 

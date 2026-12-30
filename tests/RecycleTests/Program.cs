@@ -90,6 +90,40 @@ static async Task SimilarNames(string root, bool folder, bool permanent, bool ma
     Console.WriteLine(scenario + " geprüft.");
 }
 
+static async Task SystemFiles(string root)
+{
+    foreach (var (name, kind) in new[] { ("pagefile.sys", WindowsFile.PageFile),
+        ("hiberfil.sys", WindowsFile.Hibernate), ("swapfile.sys", WindowsFile.SwapFile) })
+    {
+        foreach (var path in new[] { @"Q:\" + name, @"z:\" + name.ToUpperInvariant() })
+        {
+            Check(RecycleTarget.Classify(path, false) == kind, path);
+            Check(RecycleTarget.Classify(path, true) == WindowsFile.None, "Gleichnamiger Ordner");
+            foreach (var task in new[] { RecycleTarget.PrepareAsync(path[..3], path, false),
+                RecycleTarget.PreparePermanentAsync(path[..3], path, false) })
+            {
+                try { await task; }
+                catch (IOException ex) when (ex.Message == "Geschützte Systemdatei.")
+                {
+                    continue;
+                }
+                throw new InvalidOperationException("Systemdatei zur Löschung zugelassen.");
+            }
+        }
+
+        // Nur selbst angelegte Kopien im temporären Unterordner tatsächlich löschen.
+        var copy = Path.Join(root, name);
+        await RoundTrip(root, copy, false);
+        var target = await RecycleTarget.PreparePermanentAsync(root, copy, false);
+        await target.DeletePermanentlyAsync();
+        Check(!File.Exists(copy), "Testkopie blieb bestehen.");
+    }
+    foreach (var path in new[] { "", @"Q:\", @"9:\pagefile.sys", @"Q:pagefile.sys", @"Q:\pagefile.sys.bak",
+        @"Q:\other.sys", @"\\server\share\pagefile.sys", @"Q:\Fotos\hiberfil.sys", @"Q:\swapfile.sys\Inhalt" })
+        Check(RecycleTarget.Classify(path, false) == WindowsFile.None, "Kein geschützter Pfad " + path);
+    Console.WriteLine("Systemdateien und gleichnamige Kopien geprüft.");
+}
+
 static async Task Boundaries(string root)
 {
     var volume = Path.GetPathRoot(root)!;
@@ -167,6 +201,7 @@ try
         await SimilarNames(root, folder, permanent, marked);
     await PermanentTests.Run(root);
     await Boundaries(root);
+    await SystemFiles(root);
     var file = Path.Join(root, "Prüfung 你好.txt");
     await RoundTrip(root, file, false);
     await RoundTrip(root, file, false);

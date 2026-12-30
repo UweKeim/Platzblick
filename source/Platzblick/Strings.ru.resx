@@ -198,6 +198,10 @@
   <data name="ErrorConfirmation" xml:space="preserve"><value>Windows не подтвердила перемещение в корзину.</value></data>
   <data name="ErrorDeleteAccess" xml:space="preserve"><value>У вас нет прав на удаление этого элемента.</value></data>
   <data name="ErrorReadonly" xml:space="preserve"><value>Элементы с атрибутом «Только чтение» нельзя удалить безвозвратно.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows выгружает сюда часть данных из оперативной памяти.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows сохраняет здесь содержимое памяти для режима гибернации.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows выгружает сюда данные приостановленных приложений.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Защищённый системный файл.</value></data>
   <data name="ErrorDeleteLink" xml:space="preserve"><value>Ссылки и облачные файлы без локальной копии нельзя удалить безвозвратно.</value></data>
   <data name="ErrorDelete" xml:space="preserve"><value>Windows не удалось удалить элемент безвозвратно.</value></data>
   <data name="ErrorPartial" xml:space="preserve"><value>Папка удалена частично. Проверьте оставшееся содержимое.</value></data>

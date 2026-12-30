@@ -1,5 +1,84 @@
 ﻿[
   {
+    "version": "0.33.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Schutz für Windows-Systemdateien",
+      "en": "Protection for Windows system files",
+      "fr": "Protection des fichiers système de Windows",
+      "es": "Protección de archivos del sistema de Windows",
+      "pt": "Proteção de arquivos do sistema do Windows",
+      "it": "Protezione dei file di sistema di Windows",
+      "nl": "Bescherming van Windows-systeembestanden",
+      "pl": "Ochrona plików systemowych Windows",
+      "uk": "Захист системних файлів Windows",
+      "tr": "Windows sistem dosyaları için koruma",
+      "ru": "Защита системных файлов Windows"
+    },
+    "summary": {
+      "de": "Platzblick schützt drei Windows-Systemdateien vor dem Löschen in der App. Ihre Größen bleiben sichtbar.",
+      "en": "Platzblick protects three Windows system files from deletion within the app. You can still see their sizes.",
+      "fr": "Platzblick protège trois fichiers système de Windows contre la suppression dans l’application. Leur taille reste visible.",
+      "es": "Platzblick protege tres archivos del sistema de Windows contra el borrado en la aplicación. Su tamaño sigue visible.",
+      "pt": "O Platzblick protege três arquivos do sistema do Windows contra exclusão no aplicativo. Seus tamanhos continuam visíveis.",
+      "it": "Platzblick protegge tre file di sistema di Windows dall’eliminazione all’interno dell’app. Le loro dimensioni restano visibili.",
+      "nl": "Platzblick beschermt drie Windows-systeembestanden tegen verwijdering in de app. U blijft zien hoe groot ze zijn.",
+      "pl": "Program Platzblick chroni trzy pliki systemowe Windows przed usunięciem z poziomu aplikacji. Ich rozmiary są nadal widoczne.",
+      "uk": "Platzblick захищає три системні файли Windows від видалення в програмі. Їхні розміри й далі відображаються.",
+      "tr": "Platzblick, üç Windows sistem dosyasının uygulama içinden silinmesini engeller. Dosya boyutları görünmeye devam eder.",
+      "ru": "Platzblick защищает три системных файла Windows от удаления в приложении. Их размеры по-прежнему видны."
+    },
+    "changes": [
+      {
+        "id": "system-files",
+        "category": "files",
+        "de": "Platzblick schützt pagefile.sys, hiberfil.sys und swapfile.sys direkt im Stamm eines Laufwerks mit Laufwerksbuchstaben.",
+        "en": "Platzblick protects pagefile.sys, hiberfil.sys and swapfile.sys when they are in the root of a drive with a drive letter.",
+        "fr": "Platzblick protège pagefile.sys, hiberfil.sys et swapfile.sys lorsqu’ils se trouvent à la racine d’un lecteur doté d’une lettre.",
+        "es": "Platzblick protege pagefile.sys, hiberfil.sys y swapfile.sys cuando están en la raíz de una unidad con letra asignada.",
+        "pt": "O Platzblick protege pagefile.sys, hiberfil.sys e swapfile.sys quando estão na raiz de uma unidade com letra atribuída.",
+        "it": "Platzblick protegge pagefile.sys, hiberfil.sys e swapfile.sys quando si trovano nella radice di un’unità con una lettera assegnata.",
+        "nl": "Platzblick beschermt pagefile.sys, hiberfil.sys en swapfile.sys in de hoofdmap van een station met een stationsletter.",
+        "pl": "Platzblick chroni pliki pagefile.sys, hiberfil.sys i swapfile.sys znajdujące się bezpośrednio w katalogu głównym dysku oznaczonego literą.",
+        "uk": "Platzblick захищає pagefile.sys, hiberfil.sys і swapfile.sys, якщо вони розташовані безпосередньо в кореневій папці диска з призначеною літерою.",
+        "tr": "Platzblick, sürücü harfi atanmış bir sürücünün kök dizinindeki pagefile.sys, hiberfil.sys ve swapfile.sys dosyalarını korur.",
+        "ru": "Platzblick защищает файлы pagefile.sys, hiberfil.sys и swapfile.sys, если они находятся в корне диска, которому присвоена буква."
+      },
+      {
+        "id": "system-files-label",
+        "category": "view",
+        "de": "Ein Schloss kennzeichnet geschützte Dateien. Der Hinweis erklärt, wofür Windows die jeweilige Datei verwendet.",
+        "en": "A padlock marks protected files. Its tooltip explains what Windows uses each file for.",
+        "fr": "Un cadenas indique les fichiers protégés. Son info-bulle explique à quoi sert chaque fichier dans Windows.",
+        "es": "Un candado identifica los archivos protegidos. Su descripción emergente explica para qué utiliza Windows cada archivo.",
+        "pt": "Um cadeado identifica os arquivos protegidos. A dica explica para que o Windows usa cada arquivo.",
+        "it": "Un lucchetto contrassegna i file protetti. La descrizione che appare al passaggio del mouse spiega a cosa serve ogni file in Windows.",
+        "nl": "Een hangslot markeert beschermde bestanden. De bijbehorende helptip legt uit waarvoor Windows elk bestand gebruikt.",
+        "pl": "Kłódka oznacza chronione pliki. Jej podpowiedź wyjaśnia, do czego Windows używa każdego z nich.",
+        "uk": "Захищені файли позначено замком. Підказка пояснює, для чого Windows використовує кожен файл.",
+        "tr": "Kilit simgesi korunan dosyaları gösterir. İpucu, Windows’un her dosyayı ne için kullandığını açıklar.",
+        "ru": "Защищённые файлы отмечены значком замка. Всплывающая подсказка объясняет, для чего Windows использует каждый файл."
+      },
+      {
+        "id": "system-files-deletion",
+        "category": "files",
+        "de": "Geschützte Dateien können in Platzblick weder in den Papierkorb verschoben noch endgültig gelöscht werden. Gleichnamige Dateien in Unterordnern lassen sich wie gewohnt löschen.",
+        "en": "You can’t move protected files to the Recycle Bin or permanently delete them in Platzblick. You can still delete files with the same names in subfolders as usual.",
+        "fr": "Dans Platzblick, les fichiers protégés ne peuvent être ni déplacés dans la Corbeille ni supprimés définitivement. Les fichiers du même nom dans les sous-dossiers restent supprimables comme d’habitude.",
+        "es": "En Platzblick no se pueden mover los archivos protegidos a la papelera de reciclaje ni eliminarlos definitivamente. Los archivos con el mismo nombre en subcarpetas se pueden eliminar como de costumbre.",
+        "pt": "No Platzblick, não é possível enviar arquivos protegidos para a Lixeira nem excluí-los permanentemente. Arquivos com os mesmos nomes em subpastas podem ser excluídos normalmente.",
+        "it": "In Platzblick non puoi spostare nel Cestino né eliminare definitivamente i file protetti. Puoi eliminare come sempre i file con lo stesso nome nelle sottocartelle.",
+        "nl": "In Platzblick kunt u beschermde bestanden niet naar de Prullenbak verplaatsen of definitief verwijderen. Bestanden met dezelfde naam in submappen kunt u zoals gewoonlijk verwijderen.",
+        "pl": "W Platzblick nie można przenieść chronionych plików do Kosza ani usunąć ich trwale. Pliki o tych samych nazwach w podfolderach można usuwać jak zwykle.",
+        "uk": "У Platzblick захищені файли не можна перемістити до Кошика чи видалити назавжди. Однойменні файли у вкладених папках можна видаляти як завжди.",
+        "tr": "Platzblick’te korunan dosyaları Geri Dönüşüm Kutusu’na taşıyamaz veya kalıcı olarak silemezsiniz. Alt klasörlerdeki aynı adlı dosyaları her zamanki gibi silebilirsiniz.",
+        "ru": "В Platzblick защищённые файлы нельзя переместить в корзину или удалить безвозвратно. Одноимённые файлы во вложенных папках можно удалять как обычно."
+      }
+    ],
+    "reviewed": "948fbb4c45780b399dad744d613406d3d3453889d9c5dea6e34bd690a9e36c9b"
+  },
+  {
     "version": "0.32.0",
     "date": "2026-12-30",
     "status": "release",

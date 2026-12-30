@@ -321,6 +321,7 @@
                 <ListBox.ContextMenu><ContextMenu/></ListBox.ContextMenu>
                 <ListBox.Resources>
                     <Style TargetType="ScrollBar" BasedOn="{StaticResource Scroll}"/>
+                    <Geometry x:Key="LockIcon">M1,7 H15 V17 H1 Z M4,7 V4 A4,4 0 0 1 12,4 V7 M8,11 V14</Geometry>
                     <DataTemplate x:Key="Paging">
                         <Border Background="{DynamicResource Bar}" Padding="9,4" ToolTip="{Binding Converter={StaticResource Display}, ConverterParameter=pagePath}">
                             <DockPanel Margin="{Binding Converter={StaticResource Display}, ConverterParameter=pageIndent}">
@@ -358,12 +359,19 @@
                             </Button>
                             <TextBlock x:Name="RowSize" DockPanel.Dock="Right" Style="{StaticResource Numeric}" FontWeight="SemiBold"
                                        Text="{Binding Converter={StaticResource Display}, ConverterParameter=bytes}"/>
+                            <Path x:Name="FileIcon" Visibility="Collapsed" Data="{StaticResource LockIcon}" Margin="0,0,10,0"
+                                  VerticalAlignment="Center" Stroke="{DynamicResource Caution}" StrokeThickness="1.5" StrokeLineJoin="Round"/>
                             <StackPanel Margin="0,5,10,5">
                                 <TextBlock Text="{Binding Converter={StaticResource Display}, ConverterParameter=name}" TextTrimming="CharacterEllipsis"/>
                                 <TextBlock x:Name="ParentName" FontSize="13" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis"
                                            Text="{Binding Converter={StaticResource Display}, ConverterParameter=parent}"/>
                             </StackPanel>
                         </DockPanel>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Converter={StaticResource Display}, ConverterParameter=protected}" Value="True">
+                                <Setter TargetName="FileIcon" Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
                     </DataTemplate>
                     <DataTemplate x:Key="Entry">
                         <Grid MinHeight="38" ToolTip="{Binding Converter={StaticResource Display}, ConverterParameter=path}">
@@ -448,6 +456,11 @@
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Converter={StaticResource Display}, ConverterParameter=band}" Value="Warm">
                                 <Setter TargetName="ShareBar" Property="Background" Value="{DynamicResource Warm}"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Converter={StaticResource Display}, ConverterParameter=protected}" Value="True">
+                                <Setter TargetName="FileIcon" Property="Data" Value="{StaticResource LockIcon}"/>
+                                <Setter TargetName="FileIcon" Property="Stroke" Value="{DynamicResource Caution}"/>
+                                <Setter TargetName="FileIcon" Property="StrokeThickness" Value="1.5"/>
                             </DataTrigger>
                             <DataTrigger Binding="{Binding IsFolder}" Value="True">
                                 <Setter TargetName="FileName" Property="FontWeight" Value="SemiBold"/>

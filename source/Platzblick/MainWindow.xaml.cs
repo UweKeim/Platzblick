@@ -763,15 +763,16 @@ public partial class MainWindow : Window
         AddItem(menu, T(marked ? "BookmarkForget" : "BookmarkAdd"), () => SetBookmark(row, !marked),
             shortcut: T("BookmarkKey")).IsEnabled = CanBookmark;
         menu.Items.Add(new Separator());
+        var blocked = Display.Protection(row) ?? (preferences.ReadOnly ? T("ReadModeBlocked") : null);
         AddRemoval("RecycleMenu", "DeleteKey", false);
         AddRemoval("PermanentMenu", "PermanentKey", true);
 
         void AddRemoval(string label, string key, bool permanent)
         {
             var item = AddItem(menu, T(label), () => BeginRecycle(row, permanent), shortcut: T(key));
-            item.IsEnabled = !moving && !installing && !preferences.ReadOnly;
-            if (!preferences.ReadOnly) return;
-            item.ToolTip = T("ReadModeBlocked");
+            item.IsEnabled = !moving && !installing && blocked == null;
+            if (blocked == null) return;
+            item.ToolTip = blocked;
             ToolTipService.SetShowOnDisabled(item, true);
         }
         return true;

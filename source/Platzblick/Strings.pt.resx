@@ -196,6 +196,10 @@
   <data name="ErrorConfirmation" xml:space="preserve"><value>O Windows não confirmou a transferência para a Lixeira.</value></data>
   <data name="ErrorDeleteAccess" xml:space="preserve"><value>Você não tem permissão para excluir este item.</value></data>
   <data name="ErrorReadonly" xml:space="preserve"><value>Não é possível excluir permanentemente itens marcados como somente leitura.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>O Windows transfere para cá parte dos dados da memória RAM.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>O Windows salva aqui o conteúdo da memória para a hibernação.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>O Windows transfere para cá dados de aplicativos suspensos.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Arquivo de sistema protegido.</value></data>
   <data name="ErrorDeleteLink" xml:space="preserve"><value>Não é possível excluir permanentemente links nem itens disponíveis apenas na nuvem.</value></data>
   <data name="ErrorDelete" xml:space="preserve"><value>O Windows não conseguiu excluir o item permanentemente.</value></data>
   <data name="ErrorPartial" xml:space="preserve"><value>Só parte da pasta foi excluída. Confira o conteúdo restante.</value></data>

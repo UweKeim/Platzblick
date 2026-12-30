@@ -196,6 +196,10 @@
   <data name="ErrorConfirmation" xml:space="preserve"><value>Windows heeft de verplaatsing naar de Prullenbak niet bevestigd.</value></data>
   <data name="ErrorDeleteAccess" xml:space="preserve"><value>U bent niet gemachtigd om dit item te verwijderen.</value></data>
   <data name="ErrorReadonly" xml:space="preserve"><value>U kunt items met het kenmerk ‘Alleen-lezen’ niet definitief verwijderen.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows verplaatst een deel van de gegevens uit het werkgeheugen naar dit bestand.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows slaat hier de inhoud van het geheugen op voor de sluimerstand.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows verplaatst gegevens van onderbroken apps naar dit bestand.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Beveiligd systeembestand.</value></data>
   <data name="ErrorDeleteLink" xml:space="preserve"><value>U kunt koppelingen en tijdelijke aanduidingen voor cloudbestanden niet definitief verwijderen.</value></data>
   <data name="ErrorDelete" xml:space="preserve"><value>Windows kon het item niet definitief verwijderen.</value></data>
   <data name="ErrorPartial" xml:space="preserve"><value>De map is slechts gedeeltelijk verwijderd. Controleer de resterende inhoud.</value></data>

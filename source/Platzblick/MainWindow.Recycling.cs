@@ -67,6 +67,11 @@ public partial class MainWindow
     {
         if (row.Page != null || moving || row.FullPath == "" || !Browser.IsVisible || !Selected(row)) return;
         if (launching || installing) return;
+        if (Display.Protection(row) is string reason)
+        {
+            Notify(reason, warning: true);
+            return;
+        }
         if (preferences.ReadOnly)
         {
             Notify(T("ReadModeBlocked"));

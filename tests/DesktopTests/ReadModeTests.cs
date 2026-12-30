@@ -4,9 +4,11 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
 using Platzblick;
 using Platzblick.Core;
+using ShapePath = System.Windows.Shapes.Path;
 
 static partial class Program
 {
@@ -183,6 +185,174 @@ static partial class Program
         await ReadModeScreenshots(restarted);
         restarted.Close();
         Console.WriteLine("Lesemodus, Menü, Tastatur, Bestätigungen, Ansichten, Fenster und Neustart geprüft.");
+    }
+
+    static async Task SystemFileTests(string temp)
+    {
+        const long mb = 1 << 20;
+        const string output = "artifacts/screenshots/system-files";
+        const string protectionKey = "ErrorSystemProtected";
+        var mounted = Directory.GetLogicalDrives();
+        var drive = Enumerable.Range('D', 'Z' - 'D' + 1).Reverse().Select(letter => $@"{(char)letter}:\")
+            .First(candidate => !mounted.Contains(candidate, StringComparer.OrdinalIgnoreCase));
+        var protectedFiles = new[]
+        {
+            (File: new DiskFile("pagefile.sys", 8192 * mb), Key: "SystemPageFile"),
+            (File: new DiskFile("hiberfil.sys", 4608 * mb), Key: "SystemHibernate"),
+            (File: new DiskFile("swapfile.sys", 256 * mb), Key: "SystemSwapFile")
+        };
+        var video = new DiskFile("Projektvideo.mp4", 190 * mb);
+        var copy = new DiskFile("pagefile.sys", 32 * mb);
+        var backup = new Folder("Sicherung", [], [copy], copy.Bytes, 1, 0);
+        var files = protectedFiles.Select(entry => entry.File).Append(video).ToArray();
+        var demo = new Folder(drive, [backup], files, files.Sum(file => file.Bytes) + backup.Bytes, files.Length + 1, 0);
+        var empty = Directory.CreateDirectory(Path.Join(temp, nameof(SystemFileTests))).FullName;
+        var profile = Path.Join(temp, nameof(SystemFileTests) + ".txt");
+        var launches = 0;
+        var light = new Preferences(Scheme.Light, 100, UiLanguage.German);
+
+        foreach (bool elevated in new[] { false, true })
+        {
+            var w = new MainWindow(empty, Prepared(profile), profile)
+            {
+                Elevated = elevated, ShowActivated = false, Launch = _ => Interlocked.Increment(ref launches)
+            };
+            w.Show();
+            await Until(() => w.Current is { Scanning: false, Watching: true } && w.Largest.IsEnabled, "Leerer Testordner");
+            var rows = w.Rows;
+            var lockIcon = (Geometry)rows.Resources["LockIcon"];
+            w.Apply(light);
+            Check(w.Title.Contains("Administrator", StringComparison.Ordinal) == elevated, "Simulierte Administratorrechte");
+
+            void Show(bool scanning = false, bool watching = true, FileFilter? filter = null)
+            {
+                var view = Views.Build(demo, [], w.Search.Text, Order.Size, true, default, filter: filter);
+                w.ShowFrame(new(1, new(demo, scanning, watching), view, 0));
+                Check(w.Current?.Root == demo && rows.Items.Count == view.Rows.Length && w.Bytes.Text == Display.Size(demo.Bytes),
+                    "Unveränderte Zeilen und Größen");
+                if (w.Search.Text == "" && filter == null)
+                    Check(w.Count.Text == Display.Files(demo.FileCount), "Systemdateien in der Gesamtzahl");
+                else
+                    Check(w.Count.Text == TextExtension.T("Matches", view.Matches), "Systemdateien in der Trefferzahl");
+            }
+
+            (Row Row, ShapePath? Icon, ListBoxItem Container) Select(string path, bool locked, string? hint = null)
+            {
+                var row = rows.Items.Cast<Row>().Single(item => item.FullPath == path);
+                rows.SelectedItem = row;
+                rows.ScrollIntoView(row);
+                w.UpdateLayout();
+                var container = rows.ItemContainerGenerator.ContainerFromItem(row) as ListBoxItem;
+                var icon = Child<ShapePath>(container, "FileIcon");
+                Check(container != null && w.PrepareRowMenu(), "Zeile und Menü für " + path);
+                Check(Child<TextBlock>(container, "RowSize")?.Text == Display.Size(row.Bytes), "Größe der Zeile für " + path);
+                var commands = rows.ContextMenu!.Items.OfType<MenuItem>().ToArray();
+                MenuItem Command(string key) => commands.Single(item => Equals(item.Header, TextExtension.T(key)));
+                Check(Command("Go").IsEnabled && Command("Copy").IsEnabled, "Explorer und Kopieren verfügbar");
+                foreach (var item in new[] { Command("RecycleMenu"), Command("PermanentMenu") })
+                    Check(item.IsEnabled == !locked && (!locked ||
+                        Equals(item.ToolTip, hint) && ToolTipService.GetShowOnDisabled(item)), "Löschmenü für " + path);
+                return (row, icon, container!);
+            }
+
+            void Protected(string name, string key, bool keyboard = true)
+            {
+                var path = Path.Join(drive, name);
+                var hint = TextExtension.T(protectionKey) + " " + TextExtension.T(key);
+                var (row, icon, container) = Select(path, true, hint);
+                var description = path + "\n" + hint;
+                Check(icon is { IsVisible: true, ActualWidth: > 0, ActualHeight: > 0, Data: not null } &&
+                    icon.Data.ToString() == lockIcon.ToString(), "Schloss für " + path);
+                var tooltip = VisualTreeHelper.GetParent(icon!);
+                while (tooltip != null && tooltip != container && tooltip is not FrameworkElement { ToolTip: string })
+                    tooltip = VisualTreeHelper.GetParent(tooltip);
+                Check(tooltip is FrameworkElement element && Equals(element.ToolTip, description) &&
+                    AutomationProperties.GetName(container) == description, "Pfad und zugängliche Erklärung für " + path);
+
+                void Attempt(Action action)
+                {
+                    w.Status.Text = "";
+                    action();
+                    Check(w.Status.Text == hint && !w.RecyclePanel.IsVisible && !w.ConfirmRecycle.IsEnabled &&
+                        ReferenceEquals(rows.SelectedItem, row), "Sperrmeldung ohne Löschdialog für " + path);
+                }
+
+                if (keyboard)
+                {
+                    Attempt(() => Check(KeyDown(rows, Key.Delete), "Entf für " + path));
+                    Attempt(() => ShiftDelete(w));
+                }
+                Attempt(() => w.BeginRecycle(row));
+                Attempt(() => w.BeginRecycle(row, true));
+            }
+
+            void Exercise(string regular, FileFilter? filter = null)
+            {
+                foreach (var (scanning, watching) in new[] { (true, false), (true, true), (false, true) })
+                foreach (bool readOnly in new[] { false, true })
+                {
+                    w.Apply(light with { ReadOnly = readOnly });
+                    Show(scanning, watching, filter);
+                    var regularHint = readOnly ? TextExtension.T("ReadModeBlocked") : null;
+                    var (_, icon, _) = Select(regular, readOnly, regularHint);
+                    Check((icon?.IsVisible == true) == (filter == null) &&
+                        (icon?.IsVisible != true || icon.Data?.ToString() != lockIcon.ToString()), "Normales Dateisymbol in " + rows.Tag);
+                    foreach (var (file, key) in protectedFiles)
+                        Protected(file.Name, key);
+                    Select(regular, readOnly, regularHint);
+                    Protected(protectedFiles[0].File.Name, protectedFiles[0].Key);
+                }
+            }
+
+            Exercise(Path.Join(drive, video.Name));
+            KeyDown(rows, Key.Escape);
+            Check(!w.RecyclePanel.IsVisible, "Escape nach der Schutzmeldung");
+            w.Search.Text = ".sys";
+            await Until(() => Equals(rows.Tag, "Search") && rows.Items.Count == 0, "Suchansicht bereit");
+            Exercise(Path.Join(drive, backup.Name, copy.Name));
+            Check(KeyDown(rows, Key.Escape) && w.Search.Text == "", "Escape aus der Suche");
+            await Until(() => Equals(rows.Tag, "") && rows.Items.Count == 0, "Zurück aus der Suche");
+            Show();
+            Press(w.Largest);
+            await Until(() => Equals(rows.Tag, "Largest") && rows.Items.Count == 0, "Dateiansicht bereit");
+            Exercise(Path.Join(drive, backup.Name, copy.Name), new(drive));
+            Check(KeyDown(rows, Key.Escape) && !w.FileSummary.IsVisible, "Escape aus den größten Dateien");
+            await Until(() => Equals(rows.Tag, "") && rows.Items.Count == 0, "Zurück zum Baum");
+
+            if (!elevated)
+            {
+                Show();
+                foreach (var language in LanguageCatalog.Current.Options)
+                {
+                    w.Apply(light with { Language = language.Profile });
+                    await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                    Check(Display.Language == language && w.TryFindResource("Text." + protectionKey) is string { Length: > 0 },
+                        "Lokalisierte Sperre für " + language.Code);
+                    foreach (var (file, key) in protectedFiles)
+                    {
+                        Check(w.TryFindResource("Text." + key) is string { Length: > 0 }, "Lokalisierte Funktion für " + language.Code);
+                        Protected(file.Name, key, keyboard: false);
+                    }
+                }
+
+                foreach (var (theme, zoom, name) in new[]
+                {
+                    (Scheme.Light, 100, "Hell"), (Scheme.Dark, 100, "Dunkel"), (Scheme.Dark, 160, "Schmal")
+                })
+                {
+                    w.Width = zoom == 100 ? 1050 : w.MinWidth;
+                    w.Height = 650;
+                    w.Apply(light with { Theme = theme, Zoom = zoom });
+                    await Until(() => Math.Abs(w.ActualWidth - w.Width) < 2 && Math.Abs(w.ActualHeight - w.Height) < 2,
+                        "Fenstergröße für " + name);
+                    Protected(protectedFiles[0].File.Name, protectedFiles[0].Key, keyboard: false);
+                    Snapshot(w.Body, name, Math.Max(VisualTreeHelper.GetDpi(w).DpiScaleX, zoom == 160 ? 2 : 1), output);
+                }
+            }
+            w.Close();
+        }
+        Check(launches == 0, "Keine Explorer-Aufrufe mit synthetischen Zielen");
+        Console.WriteLine("Systemdateien in Baum, Suche und größten Dateien geschützt. Menü, Tastatur, Hinweise und Layout geprüft.");
     }
 
     static async Task ReadModeScreenshots(MainWindow w)

@@ -197,6 +197,10 @@
   <data name="ErrorConfirmation" xml:space="preserve"><value>System Windows nie potwierdził przeniesienia do Kosza.</value></data>
   <data name="ErrorDeleteAccess" xml:space="preserve"><value>Nie masz uprawnień do usunięcia tego elementu.</value></data>
   <data name="ErrorReadonly" xml:space="preserve"><value>Nie można trwale usuwać elementów tylko do odczytu.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows przenosi tu część danych z pamięci RAM.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows zapisuje tu zawartość pamięci na potrzeby hibernacji.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows przenosi tu dane wstrzymanych aplikacji.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Chroniony plik systemowy.</value></data>
   <data name="ErrorDeleteLink" xml:space="preserve"><value>Nie można trwale usuwać dowiązań ani elementów dostępnych tylko online.</value></data>
   <data name="ErrorDelete" xml:space="preserve"><value>System Windows nie mógł trwale usunąć elementu.</value></data>
   <data name="ErrorPartial" xml:space="preserve"><value>Folder usunięto tylko częściowo. Sprawdź pozostałą zawartość.</value></data>
