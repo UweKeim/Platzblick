@@ -232,6 +232,11 @@ static partial class Program
         PublicIssue[] apostrophe = [new(1, "Об’єкт не знайдено", "open", null)];
         foreach (var word in new[] { "Об’єкт", "ОБ'ЄКТ", "обʼєкт" })
             Check(FeedbackClient.Similar(apostrophe, word, "uk").Single().Number == 1, "Ukrainischer Apostroph");
+        PublicIssue[] tr = [new(1, "PLATZBLICK NASIL kaydedilir?", "open", null), new(2, "IŞIK ayarı", "open", null),
+            new(3, "İZİN hatası", "open", null)];
+        Check(FeedbackClient.Similar(tr, "Nasıl ışık kullanılır?", "tr").Single().Number == 2 &&
+            FeedbackClient.Similar(tr, "Nasıl izin verilir?", "tr").Single().Number == 3 &&
+            !FeedbackClient.Similar(tr, "PLATZBLICK NASIL işik ızın", "tr").Any(), "Türkische Groß- und Kleinschreibung und Füllwörter");
         var root = Directory.CreateDirectory(Path.Join(temp, "Eigene Daten")).FullName;
         var path = Path.Join(root, "Lokales Bild.png");
         File.WriteAllText(path, "kein Bild");
@@ -277,7 +282,7 @@ static partial class Program
             {
                 if (lang != UiLanguage.German) return;
                 int sent = handler.Posts.Count;
-                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian })
+                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish })
                 {
                     Press(w.Back);
                     w.Apply(new(Scheme.Light, 100, target));

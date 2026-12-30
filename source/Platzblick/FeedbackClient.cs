@@ -1,4 +1,5 @@
-﻿using System.Net;
+﻿using System.Globalization;
+using System.Net;
 using System.Net.Http;
 using System.Net.Mail;
 using System.Security.Cryptography;
@@ -82,7 +83,7 @@ internal sealed class FeedbackClient
     {
         IEnumerable<string> Words(string value)
         {
-            value = value.ToLowerInvariant();
+            value = language == "tr" ? value.ToLower(CultureInfo.GetCultureInfo("tr-TR")) : value.ToLowerInvariant();
             if (language == "uk") value = Regex.Replace(value, @"(?<=[а-яіїєґ])['’ʼ](?=[а-яіїєґ])", "");
             return Regex.Split(value, @"[^\p{L}\d]+").Where(w => w.Length >= 4 &&
                 w is not ("platzblick" or "nicht" or "einen" or "eine" or "einer" or "wird" or "with" or "that" or "when" or "this" or "from") &&
@@ -98,7 +99,10 @@ internal sealed class FeedbackClient
                     "która" or "które" or "których" or "który" or "mimo" or "mojej" or "mojego" or "można" or "oraz" or "podczas" or
                     "ponieważ" or "przed" or "przez" or "tego" or "teraz" or "tylko" or "wtedy")) &&
                 (language != "uk" || w is not ("дуже" or "зараз" or "коли" or "лише" or "мені" or "можна" or "після" or
-                    "перед" or "проте" or "тільки" or "тому" or "тоді" or "через" or "цього" or "якщо" or "який" or "яких")));
+                    "перед" or "проте" or "тільки" or "тому" or "тоді" or "через" or "цього" or "якщо" or "який" or "яких")) &&
+                (language != "tr" || w is not ("platzblıck" or "ancak" or "bazen" or "benim" or "biraz" or "böyle" or "burada" or "çünkü" or "daha" or
+                    "değil" or "diğer" or "eğer" or "gibi" or "hangi" or "kadar" or "nasıl" or "neden" or "önce" or "sadece" or
+                    "sonra" or "şimdi" or "şöyle" or "tekrar" or "veya" or "yine")));
         }
         var words = Words(text).ToHashSet();
         return issues.Select(i => (Issue: i, Score: Words(i.Title).Intersect(words).Count()))

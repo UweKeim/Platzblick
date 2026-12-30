@@ -1,0 +1,34 @@
+name: "Yavaşlama bildir · Türkçe"
+description: "Bir işlem çok uzun sürüyor veya Platzblick yanıt vermiyor."
+body:
+  - type: markdown
+    attributes:
+      value: "**Bu bildirim herkese açıktır.** Kişisel bilgileri, dosya adlarını ve yollarını kaldırın. Görselleri de kontrol edin. [Mevcut bildirimlere göz atın](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Hangi işlem yavaş?"
+      description: "Örneğin, bir klasörü genişletmek veya arama yapmak."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "İşlem yaklaşık ne kadar sürüyor?"
+      description: "Platzblick yanıt vermiyorsa ne kadar beklediğinizi yazın."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "Sorun ne zaman tekrarlanıyor?"
+      description: "Örneğin, yalnızca ilk taramada veya her denemede."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Teknik bilgiler (isteğe bağlı)"
+      description: "Göndermeden önce bu bilgileri kontrol edin. Platzblick ve Windows sürümlerini belirtmeniz yardımcı olur."
+    validations:
+      required: false

@@ -135,6 +135,21 @@
         "feedback": "/uk/vidhuk/",
         "legal": "/uk/pravova-informatsiia/"
       }
+    },
+    {
+      "code": "tr",
+      "name": "Türkçe",
+      "culture": "tr-TR",
+      "profile": "Turkish",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/tr/",
+        "history": "/tr/surumler/",
+        "feedback": "/tr/geri-bildirim/",
+        "legal": "/tr/yasal-bilgiler/"
+      }
     }
   ]
 }

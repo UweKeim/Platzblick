@@ -1,0 +1,25 @@
+name: "Diğer geri bildirimler · Türkçe"
+description: "Platzblick hakkında bir soru veya yorum."
+body:
+  - type: markdown
+    attributes:
+      value: "**Bu bildirim herkese açıktır.** Kişisel bilgileri, dosya adlarını ve yollarını kaldırın. Görselleri de kontrol edin. [Mevcut bildirimlere göz atın](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Bize ne söylemek istersiniz?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Bunu ne zaman fark ettiniz?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Teknik bilgiler (isteğe bağlı)"
+      description: "Göndermeden önce bu bilgileri kontrol edin. Platzblick ve Windows sürümlerini belirtmeniz yardımcı olur."
+    validations:
+      required: false

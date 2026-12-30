@@ -1,5 +1,79 @@
 ﻿[
   {
+    "version": "0.31.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Platzblick auf Türkisch",
+      "en": "Platzblick in Turkish",
+      "fr": "Platzblick en turc",
+      "es": "Platzblick en turco",
+      "pt": "Platzblick em turco",
+      "it": "Platzblick in turco",
+      "nl": "Platzblick in het Turks",
+      "pl": "Platzblick po turecku",
+      "uk": "Platzblick турецькою",
+      "tr": "Platzblick artık Türkçe"
+    },
+    "summary": {
+      "de": "Platzblick, das Setup und die Website sind jetzt auch auf Türkisch verfügbar.",
+      "en": "Platzblick, the installer and the website are now available in Turkish.",
+      "fr": "Platzblick, le programme d’installation et le site sont désormais disponibles en turc.",
+      "es": "Platzblick, el instalador y el sitio web ya están disponibles en turco.",
+      "pt": "O Platzblick, o instalador e o site agora estão disponíveis em turco.",
+      "it": "Platzblick, il programma di installazione e il sito sono ora disponibili anche in turco.",
+      "nl": "Platzblick, het installatieprogramma en de website zijn nu ook beschikbaar in het Turks.",
+      "pl": "Program Platzblick, instalator i strona internetowa są teraz dostępne po turecku.",
+      "uk": "Програма Platzblick, інсталятор і сайт тепер доступні турецькою мовою.",
+      "tr": "Platzblick’i, kurulum programını ve web sitesini artık Türkçe kullanabilirsiniz."
+    },
+    "changes": [
+      {
+        "id": "turkish-language",
+        "category": "view",
+        "de": "Ist Türkisch Ihre Windows-Sprache, übernimmt Platzblick sie mit der Einstellung „System“. Sie können auch direkt „Türkçe“ wählen.",
+        "en": "If you use Windows in Turkish, select System to use that language in Platzblick. You can also choose Türkçe in Settings.",
+        "fr": "Si Windows est en turc, choisissez « Système » pour utiliser cette langue dans Platzblick. Vous pouvez aussi sélectionner « Türkçe » dans les paramètres.",
+        "es": "Si Windows está en turco, elija «Sistema» para usar ese idioma en Platzblick. También puede seleccionar «Türkçe» en la configuración.",
+        "pt": "Se o Windows estiver em turco, escolha Sistema para usar esse idioma no Platzblick. Você também pode selecionar Türkçe nas configurações.",
+        "it": "Se usi Windows in turco, scegli «Sistema» per usare la stessa lingua in Platzblick. Puoi anche selezionare «Türkçe» nelle impostazioni.",
+        "nl": "Gebruikt u Windows in het Turks? Kies dan ‘Systeem’ om die taal ook in Platzblick te gebruiken. U kunt in de instellingen ook ‘Türkçe’ kiezen.",
+        "pl": "Jeśli używasz systemu Windows po turecku, wybierz opcję „Systemowy”. W ustawieniach możesz też wybrać bezpośrednio „Türkçe”.",
+        "uk": "Якщо мова Windows турецька, виберіть «Як у системі». У параметрах Platzblick також можна вибрати «Türkçe».",
+        "tr": "Windows’u Türkçe kullanıyorsanız Platzblick’in dil ayarını “Sistem” olarak bırakın. Ayarlardan doğrudan “Türkçe” seçeneğini de seçebilirsiniz."
+      },
+      {
+        "id": "turkish-feedback",
+        "category": "feedback",
+        "de": "Die Formulare für private Rückmeldungen und öffentliche Meldungen auf GitHub gibt es auf Türkisch.",
+        "en": "The forms for private feedback and public GitHub issues are available in Turkish.",
+        "fr": "Les formulaires de commentaires privés et de signalements publics sur GitHub sont disponibles en turc.",
+        "es": "Los formularios para enviar comentarios privados y publicar incidencias en GitHub están disponibles en turco.",
+        "pt": "Os formulários de feedback privado e de relatos públicos no GitHub estão disponíveis em turco.",
+        "it": "Puoi usare i moduli in turco per inviare un commento privato o aprire una segnalazione pubblica su GitHub.",
+        "nl": "U kunt de formulieren voor privéfeedback en openbare meldingen op GitHub nu ook in het Turks invullen.",
+        "pl": "Formularze do przesyłania prywatnych opinii i publicznych zgłoszeń w serwisie GitHub są dostępne po turecku.",
+        "uk": "Форми для приватних відгуків і публічних звернень на GitHub доступні турецькою.",
+        "tr": "Özel geri bildirim ve herkese açık GitHub bildirimleri için Türkçe formlar kullanabilirsiniz."
+      },
+      {
+        "id": "turkish-notes",
+        "category": "view",
+        "de": "Ab dieser Version erscheinen die Versionshinweise auch auf Türkisch. Ältere Hinweise sind als englische Originale gekennzeichnet.",
+        "en": "Starting with this release, the notes are available in Turkish. Earlier notes are marked as English originals.",
+        "fr": "À partir de cette version, les notes de version sont aussi disponibles en turc. Les notes précédentes sont signalées comme étant en anglais.",
+        "es": "A partir de esta versión, las notas también están disponibles en turco. Las anteriores se identifican como originales en inglés.",
+        "pt": "A partir desta versão, as notas também estão disponíveis em turco. As anteriores são identificadas como originais em inglês.",
+        "it": "Da questa versione le note di rilascio sono disponibili anche in turco. Le precedenti sono contrassegnate come originali in inglese.",
+        "nl": "Vanaf deze versie zijn de versienotities ook in het Turks beschikbaar. Eerdere versienotities zijn als Engelse originelen gemarkeerd.",
+        "pl": "Od tej wersji opis zmian jest dostępny również po turecku. Starsze opisy są oznaczone jako oryginały w języku angielskim.",
+        "uk": "Починаючи з цієї версії, описи змін доступні турецькою. Біля попередніх описів зазначено, що це англійські оригінали.",
+        "tr": "Bu sürümden itibaren sürüm notlarını Türkçe okuyabilirsiniz. Önceki sürümlerin notları İngilizce olarak işaretlenmiştir."
+      }
+    ],
+    "reviewed": "c1f6e472dc7b2c965359d37cc14a61873ff79e048c046c9e003ceccbaa5730ce"
+  },
+  {
     "version": "0.30.0",
     "date": "2026-12-30",
     "status": "release",

@@ -1,0 +1,281 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Drive" xml:space="preserve"><value>Sürücü</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Sürücü seç</value></data>
+  <data name="Folder" xml:space="preserve"><value>Klasör</value></data>
+  <data name="Choose" xml:space="preserve"><value>Klasör seç</value></data>
+  <data name="Stop" xml:space="preserve"><value>Durdur</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Yenile</value></data>
+  <data name="Largest" xml:space="preserve"><value>En büyük dosyalar</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>Bu klasör ve alt klasörlerindeki en büyük dosyaları göster</value></data>
+  <data name="Compare" xml:space="preserve"><value>Şu andan itibaren karşılaştır</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Taranan klasördeki boyut değişikliklerini bu andan itibaren izle. Taramanın tamamlanmış ve canlı izlemenin açık olması gerekir.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Boyut karşılaştırması</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>{0:G} sonrası değişiklikler</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>Karşılaştırmayı bitir ve listeye dön (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Net değişim</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Klasörler adlarına göre karşılaştırılır. Klasörü yeniden adlandırırsanız eski ad kaldırılmış, yeni ad eklenmiş sayılır.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Önce</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Şimdi</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Değişim</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>Bu klasördeki dosyalar</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>Yeni</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Kaldırıldı</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Bazı öğeler atlandı. Değeri bilinmeyen yerlerde uzun çizgi (—) görünür.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>Klasörler yeniden taranıyor. Tarama bitince karşılaştırma devam edecek.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Canlı izleme durdu. Yeniden taramak için F5 tuşuna basın.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>Karşılaştırılan klasöre erişilemiyor.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>Karşılaştırılacak çok fazla öğe var. Daha küçük bir klasör seçin.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Önceki görünüme dön (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>Dosya adına göre ara</value></data>
+  <data name="FileHint" xml:space="preserve"><value>Dosya adı (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>Uzantı</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>Dosya uzantısı, örneğin .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>En az</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>MB cinsinden en küçük boyut (1 MB = 1.024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>0 MB veya daha büyük geçerli bir boyut girin.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>Tek bir dosya uzantısı girin, örneğin .zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Dosya bulunamadı</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>Boyut ↓</value></data>
+  <data name="All" xml:space="preserve"><value>Tümü</value></data>
+  <data name="Folders" xml:space="preserve"><value>Klasörler</value></data>
+  <data name="KindHint" xml:space="preserve"><value>Sonuçları türe göre filtrele</value></data>
+  <data name="Search" xml:space="preserve"><value>Dosya ve klasörlerde ara</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Ara (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>Aramayı temizle</value></data>
+  <data name="Smaller" xml:space="preserve"><value>Yazıyı küçült (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>Yazıyı büyüt (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>Varsayılan yazı boyutuna dön (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="Auto" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Dark" xml:space="preserve"><value>Koyu</value></data>
+  <data name="Light" xml:space="preserve"><value>Açık</value></data>
+  <data name="Name" xml:space="preserve"><value>Ad</value></data>
+  <data name="Size" xml:space="preserve"><value>Boyut</value></data>
+  <data name="Share" xml:space="preserve"><value>Pay</value></data>
+  <data name="Files" xml:space="preserve"><value>Dosya</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>Uzantı</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>Boy.</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>Pay</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>Adet</value></data>
+  <data name="Total" xml:space="preserve"><value>Toplam boyut</value></data>
+  <data name="Details" xml:space="preserve"><value>Dosya boyutlarının toplamı (1 KB = 1.024 bayt). Diskte kaplanan alan farklı olabilir. Sabit bağlantılar her yol için bir kez sayılır.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Üst klasör veya grup içindeki pay. %20’den itibaren turuncu, %50’den itibaren kırmızı.</value></data>
+  <data name="Go" xml:space="preserve"><value>Dosya Gezgini’nde göster</value></data>
+  <data name="Copy" xml:space="preserve"><value>Yolu kopyala</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>Tarama konumu olarak aç</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>Klasörü yenile</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>Bu klasörü ve alt klasörlerini yeniden tara. Tarama bittikten sonra canlı izleme açıkken kullanılabilir.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>“{0}” yenileniyor…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>“{0}” yenilendi</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>“{0}” yenilenirken bazı öğeler atlandı.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>“{0}” artık tarama kapsamında değil.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>“{0}” klasörü okunamıyor</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>“{0}” yenilenemedi</value></data>
+  <data name="Expand" xml:space="preserve"><value>Klasörü genişlet veya daralt</value></data>
+  <data name="Searching" xml:space="preserve"><value>Aranıyor…</value></data>
+  <data name="Loading" xml:space="preserve"><value>Taranıyor…</value></data>
+  <data name="Live" xml:space="preserve"><value>Değişiklikler izleniyor</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Durduruldu · Kısmi sonuçlar</value></data>
+  <data name="Offline" xml:space="preserve"><value>Otomatik yenileme kapalı</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Atlanan öğeler</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>İlgili klasörleri ve nedenleri göster</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Listeye dön (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>Başka ayrıntı yok.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>Gösterilen boyutlara bu öğeler dahil değil.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>Örnek olarak {0:N0} satır gösteriliyor. Toplam sayıya atlanan tüm öğeler dahil.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>Şu anda atlanan öğe yok.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Sayı</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Neden</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Yalnızca çevrimiçi veya çevrimdışı olarak işaretli</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Bağlantı veya birleşim noktası</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Erişim engellendi</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>Artık erişilemiyor</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Okuma hatası</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>Ağaçta göster</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>Öğe ağaçta aranıyor…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Klasör ağacında bu klasöre git (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Tümünü yeniden tara</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>Tarama konumunun tamamını yeniden tara (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>{0:N0} öğe atlandı</value></data>
+  <data name="Why" xml:space="preserve"><value>Okunamayan öğeler, bağlantılar ve bulut yer tutucuları atlanır.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Eşleşme yok</value></data>
+  <data name="Empty" xml:space="preserve"><value>Bu klasör boş.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>Okunabilir öğe yok</value></data>
+  <data name="Failed" xml:space="preserve"><value>Klasör okunamadı.</value></data>
+  <data name="Matches" xml:space="preserve"><value>{0:N0} eşleşme</value></data>
+  <data name="Limited" xml:space="preserve"><value>{0:N0}/{1:N0} eşleşme</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Geçerli bir klasör seçin.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Yol kopyalandı</value></data>
+  <data name="ShellError" xml:space="preserve"><value>Dosya Gezgini açılamadı.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>Pano meşgul.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Ayar kaydedilemedi.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} dosya</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 dosya</value></data>
+  <data name="Root" xml:space="preserve"><value>Taranan klasör</value></data>
+  <data name="Busy" xml:space="preserve"><value>Güncelleniyor…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Henüz öğe yok</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>bayt|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>Kısmi sonuçlar</value></data>
+  <data name="List" xml:space="preserve"><value>Klasörler ve dosyalar</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>Kullanılabilir sürücü yok</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>Klasöre erişilemiyor. Başka bir konum seçin.</value></data>
+  <data name="Free" xml:space="preserve"><value>{0} boş / {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>Bellek yetersizliği nedeniyle tarama durdu. Daha küçük bir klasör seçin.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Tarama kesintiye uğradı. Yeniden başlatın.</value></data>
+  <data name="Up" xml:space="preserve"><value>Üst klasörü aç (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>Menü</value></data>
+  <data name="Settings" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="About" xml:space="preserve"><value>Platzblick hakkında</value></data>
+  <data name="Back" xml:space="preserve"><value>Geri</value></data>
+  <data name="Exit" xml:space="preserve"><value>Çıkış</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Yönetici olarak çalıştır…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>Yönetici olarak çalışıyor</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>Platzblick yönetici olarak başlatılamadı.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Yönetici olarak başlatma iptal edildi.</value></data>
+  <data name="Version" xml:space="preserve"><value>Sürüm {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>Projenin web sitesini aç</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>Projenin web sitesi açılamadı.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick, en çok yer kaplayan klasörleri ve dosyaları gösterir.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>Yazı boyutu</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + Artı veya Eksi  ·  %100 için Ctrl + 0</value></data>
+  <data name="FileRange" xml:space="preserve"><value>{0:N0}–{1:N0} / {2:N0} dosya</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>{0:N0}–{1:N0} / {2:N0} öğe</value></data>
+  <data name="Others" xml:space="preserve"><value>{0:N0} öğe daha · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>İlk sayfa</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Önceki sayfa</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Sonraki sayfa</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Son sayfa</value></data>
+  <data name="Opening" xml:space="preserve"><value>Klasör açılıyor…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>Geri Dönüşüm Kutusu’na taşı</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>Geri Dönüşüm Kutusu’na taşı…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>“{0}” öğesini taşı</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>“{0}” klasörünü tüm içeriğiyle taşı</value></data>
+  <data name="Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="Moving" xml:space="preserve"><value>Geri Dönüşüm Kutusu’na taşınıyor…</value></data>
+  <data name="Moved" xml:space="preserve"><value>Geri Dönüşüm Kutusu’na taşındı</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>Öğe taşınamadı. Görünümü yenileyin.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>Önce F5 tuşuna basarak görünümü yenileyin.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Öğe denetleniyor…</value></data>
+  <data name="Selected" xml:space="preserve"><value>Seçili</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>Ara</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>Dil ara</value></data>
+  <data name="Language" xml:space="preserve"><value>Dil</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>1 eşleşme</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 bayt</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>İzlenemeyecek kadar çok değişiklik var. Yeniden tarayın.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>Bir klasör veya sürücü seçin.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>Bağlantılar ve bulut yer tutucuları atlanır.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>Değişiklikleri izleme durdu. Klasörü yeniden açın.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>Canlı izleme kullanılamıyor. Yenilemek için F5 tuşuna basın.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>Bu klasörü okuma izniniz yok.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>Yerel bir sürücüden öğe seçin.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>Taranan konumdan bir dosya veya alt klasör seçin.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>Geri Dönüşüm Kutusu ve içeriği koruma altında.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>Öğenin yerini başka bir öğe aldı. Yeniden seçim yapın.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>Geri Dönüşüm Kutusu yalnızca yerel sabit sürücülerde kullanılabilir.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>Yol bir yönlendirmeden veya bulut yer tutucusundan geçiyor.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>Bağlantılar ve bulut yer tutucuları taşınamaz.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>Öğenin türü değişti. Yeniden seçin.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows seçilen yolu doğrulayamadı.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows öğenin kimliğini doğrulayamadı.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>Öğe zaten taşınmış veya kaldırılmış.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>Bu öğeyi taşıma izniniz yok.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>Bir dosya veya klasör kilitli. Önce kapatın.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>Sürücüde Geri Dönüşüm Kutusu için yeterli alan yok.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>Bu sürücüde Geri Dönüşüm Kutusu kullanılamıyor.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>Öğe Geri Dönüşüm Kutusu için çok büyük.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>Yol Geri Dönüşüm Kutusu için çok uzun.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows bu öğeyi Geri Dönüşüm Kutusu’na taşıyamıyor.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows seçilenden farklı bir yol bildirdi.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows öğenin Geri Dönüşüm Kutusu’na taşındığını doğrulamadı.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>Bu öğeyi silme izniniz yok.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>Salt okunur öğeler kalıcı olarak silinemez.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>Bağlantılar ve bulut yer tutucuları kalıcı olarak silinemez.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows öğeyi kalıcı olarak silemedi.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>Klasörün yalnızca bir bölümü silindi. Kalan içeriği kontrol edin.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>Erişim engellendi.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>İşlem başarısız oldu. Görünümü yenileyin.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>Bu sürümdeki yenilikler</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Birden fazla öğe aynı dosyaya işaret ediyor. Öğeleri tek tek silin.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Yerel hata günlüğü tut</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>Bu pencere son sekiz hatayı dosya ve klasör adları olmadan bellekte tutar. Ayarı kapatınca veya pencereyi kapatınca günlük temizlenir. Günlüğü özel olarak paylaşmadan önce “Geri bildirim gönder” bölümünde inceleyebilirsiniz.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Hata günlüğü (isteğe bağlı)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Bu kayıtları özel mesaja ekle</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Başlatma</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Tarama</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Güncelleme</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Silme</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Geri Dönüşüm Kutusu</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Görsel</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Geri bildirim</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Küçük dosyaları grupla</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Bir klasörde bu boyutun altında en az iki dosya varsa dosyalar açılabilir bir grupta gösterilir. Arama sonuçlarında her dosya ayrı görünür.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>dosya (&lt; {0})</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>Dosya türleri</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Alt klasörler dahil, uzantıya göre dosya boyutu ve sayısı</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Dosyaları göster</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>Uzantısız</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>Bu klasöre artık erişilemiyor.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>Tarama sürüyor. Değerler henüz kesinleşmedi.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Atlanan öğeler · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Ayrı satırı olmayan diğer dosyalar · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} / {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>Dosyalar · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Salt okunur mod</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Bu pencerede ve yeni açılacak tüm Platzblick pencerelerinde silmeyi kapatır. Diğer açık pencereler ve Dosya Gezgini etkilenmez.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>Salt okunur mod açık. Dosya silmek için Ayarlar’dan bu modu kapatın.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Seçiminiz kaydedilemedi. Yalnızca bu pencere için geçerli.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Yer işaretleri</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Tablo olarak kopyala</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Tüm yer işaretlerini yolları ve boyutlarıyla kopyala (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Yer işaretleri tablo olarak kopyalandı.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Yol</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Tür</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Boyut (bayt)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Toplama dahil (bayt)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Not</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Yer işaretlerini aç (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Yer işaretlerine ekle</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Listeden kaldır</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>“{0}” yer işaretlerine eklendi.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>“{0}” yer işaretlerinden kaldırıldı.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>Yer işareti listesi dolu. Önce {0} yer işaretinden birini kaldırın.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Toplam boyut</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>Yer işareti eklenen klasörlerdeki dosyalar yalnızca bir kez sayılır.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0}/{1} · Kısmi sonuçlar</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>{0}/{1} yer dolu</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>Henüz yer işareti yok</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Bir dosya veya klasör seçip Ctrl+M tuşlarına basın. Yer işaretleri, başka bir konum taranana kadar bu pencerede kalır.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>Ağaçta göster (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Yer işaretini kaldır (Del). Dosya veya klasör diskte kalır.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Taramada bulunamadı</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>İçeriğin bir bölümü atlandı</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>Yer işareti eklenen bir klasörde</value></data>
+  <data name="Map" xml:space="preserve"><value>Alan haritası</value></data>
+  <data name="MapHint" xml:space="preserve"><value>Dosya ve klasör boyutlarını haritadaki alanlara göre karşılaştır</value></data>
+  <data name="MapOther" xml:space="preserve"><value>Diğer öğeler ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>Bu alan, boyutu 0 bayttan büyük olan diğer öğeleri bir araya getirir.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>Boyutu 0 bayttan büyük öğe yok</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>Klasörü aç</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>Ağaçta göster (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>Liste</value></data>
+  <data name="MapChart" xml:space="preserve"><value>Grafik</value></data>
+  <data name="MapFile" xml:space="preserve"><value>Dosya</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 dosya</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 eşleşme</value></data>
+</root>

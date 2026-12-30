@@ -1,0 +1,25 @@
+name: "Özellik öner · Türkçe"
+description: "Bir özellik eksik veya kullanımı kolaylaştırılabilir."
+body:
+  - type: markdown
+    attributes:
+      value: "**Bu bildirim herkese açıktır.** Kişisel bilgileri, dosya adlarını ve yollarını kaldırın. Görselleri de kontrol edin. [Mevcut bildirimlere göz atın](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Platzblick’te ne yapmak istiyorsunuz?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Bunu yapmanızı ne kolaylaştırırdı?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Teknik bilgiler (isteğe bağlı)"
+      description: "Göndermeden önce bu bilgileri kontrol edin. Platzblick ve Windows sürümlerini belirtmeniz yardımcı olur."
+    validations:
+      required: false

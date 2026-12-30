@@ -78,6 +78,7 @@ static partial class Program
                 $"Text beim Neustart in {language}");
             if (language == UiLanguage.Polish) Snapshot(original, "AdminRestartPolish");
             if (language == UiLanguage.Ukrainian) Snapshot(original, "AdminRestartUkrainian");
+            if (language == UiLanguage.Turkish) Snapshot(original, "AdminRestartTurkish");
             if (language == UiLanguage.Dutch) Snapshot(original, "AdminRestartDutch");
         }
         original.Apply(new(Scheme.Dark, 100));

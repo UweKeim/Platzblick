@@ -23,6 +23,7 @@ static partial class Program
             (UiLanguage.Italian, Scheme.Dark, 160, "Italiano"),
             (UiLanguage.Polish, Scheme.Dark, 160, "Polski"),
             (UiLanguage.Ukrainian, Scheme.Dark, 160, "Ukrainian"),
+            (UiLanguage.Turkish, Scheme.Dark, 160, "Turkish"),
             (UiLanguage.Dutch, Scheme.Dark, 160, "Nederlands"),
             (UiLanguage.German, Scheme.Dark, 90, "Klein")
         })

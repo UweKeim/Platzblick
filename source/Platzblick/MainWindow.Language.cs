@@ -74,7 +74,8 @@ public partial class MainWindow
 
     void FilterLanguages(object sender, TextChangedEventArgs e)
     {
-        string query = LanguageFilter.Text.Trim();
+        // Auch „ıtaliano“ von einer türkischen Tastatur findet „Italiano“.
+        string query = LanguageFilter.Text.Trim().Replace('ı', 'i');
         LanguageHint.Visibility = LanguageFilter.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         var code = LanguageCatalog.Current.Options.FirstOrDefault(o =>
             o.Code.Equals(query, StringComparison.OrdinalIgnoreCase))?.Profile.ToString();
