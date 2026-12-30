@@ -1,0 +1,32 @@
+name: "Повідомити про помилку · Українська"
+description: "Щось працює не так, як ви очікували."
+body:
+  - type: markdown
+    attributes:
+      value: "**Це звернення буде загальнодоступним.** Видаліть особисті дані, назви файлів і шляхи до них, зокрема й на зображеннях. [Переглянути наявні звернення](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Як відтворити помилку?"
+      description: "Опишіть свої дії, починаючи із запуску Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Що сталося?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Якого результату ви очікували?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Технічні дані (необов’язково)"
+      description: "Перевірте дані перед надсиланням. Корисно вказати версії Platzblick і Windows."
+    validations:
+      required: false

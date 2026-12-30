@@ -57,7 +57,8 @@ static partial class Program
             (UiLanguage.PortugueseBR, "pt", "Enviar feedback…", "Enviar feedback", "Unidade", "conta do GitHub", "público"),
             (UiLanguage.Italian, "it", "Invia feedback…", "Invia feedback", "Unità", "account GitHub", "pubblica"),
             (UiLanguage.Dutch, "nl", "Feedback geven…", "Feedback geven", "Station", "GitHub-account", "openbaar"),
-            (UiLanguage.Polish, "pl", "Przekaż opinię…", "Przekaż opinię", "Dysk", "potrzebujesz konta GitHub", "zgłoszenie będzie publiczne")
+            (UiLanguage.Polish, "pl", "Przekaż opinię…", "Przekaż opinię", "Dysk", "potrzebujesz konta GitHub", "zgłoszenie będzie publiczne"),
+            (UiLanguage.Ukrainian, "uk", "Залишити відгук…", "Залишити відгук", "Диск", "обліковий запис GitHub", "звернення стане загальнодоступним")
         })
         foreach (bool narrow in new[] { false, true })
         {
@@ -78,7 +79,7 @@ static partial class Program
             Check(boxes.All(b => b.IsChecked == false) && buttons.Length == 4, "Keine Vorauswahl");
             Check((string)boxes[0].Content == "Platzblick " + MainWindow.CurrentVersion &&
                 (string)boxes[1].Content == "Windows " + Environment.OSVersion.Version &&
-                ((string)boxes[^3].Content).EndsWith("1") && ((string)boxes[^2].Content).EndsWith(" s"), "Scanwerte");
+                ((string)boxes[^3].Content).EndsWith("1") && ((string)boxes[^2].Content).EndsWith(language == "uk" ? " с" : " s"), "Scanwerte");
             foreach (var control in boxes.Cast<Control>().Concat(buttons).Append(w.ExistingIssues))
             {
                 var right = control.TranslatePoint(new Point(control.ActualWidth, 0), w.PageContent).X;
@@ -121,6 +122,6 @@ static partial class Program
             "Feedback auch ohne Updateprüfung");
         local.Close();
         await local.Saving;
-        Console.WriteLine("Feedback DE/EN/FR/ES/PT/IT/NL/PL, Formulare, Datenschutz, Browserfehler, Zoom, Tab und laufender Scan geprüft.");
+        Console.WriteLine("Feedback DE/EN/FR/ES/PT/IT/NL/PL/UK, Formulare, Datenschutz, Browserfehler, Zoom, Tab und laufender Scan geprüft.");
     }
 }

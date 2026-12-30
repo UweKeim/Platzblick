@@ -1,0 +1,34 @@
+name: "Повідомити про повільну роботу · Українська"
+description: "Виконання дії триває надто довго або Platzblick перестає відповідати."
+body:
+  - type: markdown
+    attributes:
+      value: "**Це звернення буде загальнодоступним.** Видаліть особисті дані, назви файлів і шляхи до них, зокрема й на зображеннях. [Переглянути наявні звернення](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Яка дія займає надто багато часу?"
+      description: "Наприклад, розгортання папки або пошук."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Скільки приблизно часу це займає?"
+      description: "Якщо Platzblick перестає відповідати, вкажіть, скільки часу ви чекали."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "Коли проблема повторюється?"
+      description: "Наприклад, лише під час першого сканування або за кожної спроби."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Технічні дані (необов’язково)"
+      description: "Перевірте дані перед надсиланням. Корисно вказати версії Platzblick і Windows."
+    validations:
+      required: false

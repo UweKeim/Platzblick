@@ -77,6 +77,7 @@ static partial class Program
                 message.TranslatePoint(new Point(0, message.ActualHeight), original.Body).Y < original.Body.ActualHeight,
                 $"Text beim Neustart in {language}");
             if (language == UiLanguage.Polish) Snapshot(original, "AdminRestartPolish");
+            if (language == UiLanguage.Ukrainian) Snapshot(original, "AdminRestartUkrainian");
             if (language == UiLanguage.Dutch) Snapshot(original, "AdminRestartDutch");
         }
         original.Apply(new(Scheme.Dark, 100));

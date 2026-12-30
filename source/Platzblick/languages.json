@@ -120,6 +120,21 @@
         "feedback": "/pl/opinie/",
         "legal": "/pl/informacje-prawne/"
       }
+    },
+    {
+      "code": "uk",
+      "name": "Українська",
+      "culture": "uk-UA",
+      "profile": "Ukrainian",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/uk/",
+        "history": "/uk/versii/",
+        "feedback": "/uk/vidhuk/",
+        "legal": "/uk/pravova-informatsiia/"
+      }
     }
   ]
 }

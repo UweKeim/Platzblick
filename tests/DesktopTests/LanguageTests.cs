@@ -128,7 +128,8 @@ static partial class Program
         foreach (var (language, theme, name) in new[] {
             (UiLanguage.German, Scheme.Dark, "Start"), (UiLanguage.English, Scheme.Light, "English"),
             (UiLanguage.Italian, Scheme.Light, "Italiano"), (UiLanguage.Dutch, Scheme.Light, "Nederlands"),
-            (UiLanguage.Polish, Scheme.Light, "Polski"), (UiLanguage.Polish, Scheme.Dark, "Polski-Dark") })
+            (UiLanguage.Polish, Scheme.Light, "Polski"), (UiLanguage.Polish, Scheme.Dark, "Polski-Dark"),
+            (UiLanguage.Ukrainian, Scheme.Light, "Ukrainian"), (UiLanguage.Ukrainian, Scheme.Dark, "Ukrainian-Dark") })
         {
             w.Apply(new(theme, 100, language));
             w.ShowFrame(new(1, new(demo, false, true), Views.Build(demo, [], "", Order.Size, true, default), 0));
@@ -209,6 +210,9 @@ static partial class Program
         Check(!w.NoLanguage.IsVisible && w.LanguageOptions.Children.OfType<Button>().Single(b => b.IsVisible) == french &&
             KeyDown(filter, Key.Down) && french.IsKeyboardFocused && KeyDown(french, Key.Down) && french.IsKeyboardFocused &&
             KeyDown(french, Key.Up) && filter.IsKeyboardFocused, "Teilsuche und Tastatur bis zu beiden Grenzen");
+        filter.Text = "УкРаЇн";
+        Check(w.LanguageOptions.Children.OfType<Button>().Single(b => b.IsVisible) == LanguageButton(w, UiLanguage.Ukrainian),
+            "Kyrillische Teilsuche");
         filter.Text = "PT";
         Check(LanguageButton(w, UiLanguage.PortugueseBR).IsVisible, "Sprachkennung");
         Check(KeyDown(filter, Key.Escape) && !w.LanguageList.IsVisible && w.Settings.IsVisible &&
@@ -226,17 +230,18 @@ static partial class Program
     static void CheckLanguageCatalog()
     {
         var languages = LanguageCatalog.Current;
-        Check(languages.Options.Select(o => o.Code).SequenceEqual(["de", "en", "fr", "es", "pt", "it", "nl", "pl"]), "Alle Sprachdateien geladen");
-        foreach (var culture in new[] { "de-DE", "de-AT", "de-CH", "en-GB", "en-US", "fr-FR", "fr-CA", "es-ES", "es-AR", "es-MX", "pt-BR", "pt-PT", "pt", "it-IT", "it-CH", "it", "nl-NL", "nl-BE", "nl", "pl-PL", "pl", "ja-JP", "" })
+        Check(languages.Options.Select(o => o.Code).SequenceEqual(["de", "en", "fr", "es", "pt", "it", "nl", "pl", "uk"]), "Alle Sprachdateien geladen");
+        foreach (var culture in new[] { "de-DE", "de-AT", "de-CH", "en-GB", "en-US", "fr-FR", "fr-CA", "es-ES", "es-AR", "es-MX", "pt-BR", "pt-PT", "pt", "it-IT", "it-CH", "it", "nl-NL", "nl-BE", "nl", "pl-PL", "pl", "uk-UA", "uk", "ja-JP", "" })
         {
             var system = CultureInfo.GetCultureInfo(culture);
             Check(languages.Resolve(UiLanguage.Auto, system).Culture.Name ==
-                (system.TwoLetterISOLanguageName switch { "de" => "de-DE", "fr" => "fr-FR", "es" => "es-ES", "pt" => "pt-BR", "it" => "it-IT", "nl" => "nl-NL", "pl" => "pl-PL", _ => "en-US" }), "Windows-Sprache " + culture);
+                (system.TwoLetterISOLanguageName switch { "de" => "de-DE", "fr" => "fr-FR", "es" => "es-ES", "pt" => "pt-BR", "it" => "it-IT", "nl" => "nl-NL", "pl" => "pl-PL", "uk" => "uk-UA", _ => "en-US" }), "Windows-Sprache " + culture);
             Check(languages.Resolve(UiLanguage.German, system).Code == "de" &&
                 languages.Resolve(UiLanguage.English, system).Code == "en" &&
                 languages.Resolve(UiLanguage.Italian, system).Code == "it" &&
                 languages.Resolve(UiLanguage.Dutch, system).Code == "nl" &&
-                languages.Resolve(UiLanguage.Polish, system).Code == "pl", "Manuelle Wahl " + culture);
+                languages.Resolve(UiLanguage.Polish, system).Code == "pl" &&
+                languages.Resolve(UiLanguage.Ukrainian, system).Code == "uk", "Manuelle Wahl " + culture);
         }
 
         using var sample = JsonDocument.Parse("""{"en":"Fallback","de":"Übersetzung"}""");
@@ -254,6 +259,9 @@ static partial class Program
         var polish = languages.Resolve(UiLanguage.Polish, CultureInfo.InvariantCulture);
         Check(polish.Name == "Polski" && polish.Direction == FlowDirection.LeftToRight &&
             languages.ReleaseText(old.RootElement, polish) == "Fallback", "Polnisch und englische ältere Hinweise");
+        var ukrainian = languages.Resolve(UiLanguage.Ukrainian, CultureInfo.InvariantCulture);
+        Check(ukrainian.Name == "Українська" && ukrainian.Direction == FlowDirection.LeftToRight &&
+            languages.ReleaseText(old.RootElement, ukrainian) == "Fallback", "Ukrainisch und englische ältere Hinweise");
 
         using var stream = typeof(MainWindow).Assembly.GetManifestResourceStream("Platzblick.languages.json")!;
         var source = System.Text.Json.Nodes.JsonNode.Parse(stream)!;
@@ -455,6 +463,7 @@ static partial class Program
         await VerifyFallback(temp, expected, "it-IT", "Italian");
         await VerifyFallback(temp, expected, "nl-BE", "Dutch");
         await VerifyFallback(temp, expected, "pl-PL", "Polish");
+        await VerifyFallback(temp, expected, "uk-UA", "Ukrainian");
     }
 
     static async Task VerifyFallback(string temp, string expected, string culture, string profile)
@@ -506,11 +515,14 @@ static partial class Program
             UiLanguage.Polish => new LanguageSample("pl-PL", "0 plików", "1 plik", " plików", "1 B", "MB", "KB",
                 "Wyniki: 0", "Wyniki: 1", "Ustawienia", "Esc", "Wybrano", "Anuluj",
                 "Przenieś do Kosza", "Usuń trwale", "/pl/", "/pl/wersje/"),
+            UiLanguage.Ukrainian => new LanguageSample("uk-UA", "0 файлів", "1 файл", " файлів", "1 Б", "МБ", "КБ",
+                "Знайдено: 0", "Знайдено: 1", "Параметри", "Esc", "Вибрано", "Скасувати",
+                "До кошика", "Видалити назавжди", "/uk/", "/uk/versii/"),
             _ => throw new ArgumentOutOfRangeException(nameof(language))
         };
         var settings = Path.Join(temp, language.Code + ".txt");
         var root = Directory.CreateDirectory(Path.Join(temp, language.Code + "-Änderungen")).FullName;
-        var path = Path.Join(root, "Łódź 2026 – été 資料 " + new string('W', 112) + ".dat");
+        var path = Path.Join(root, "Київ і Кам’янець · Łódź 2026 – été 資料 " + new string('W', 112) + ".dat");
         var original = CultureInfo.CurrentUICulture;
         try
         {
@@ -531,11 +543,29 @@ static partial class Program
                     Check(Equals(new Display().Convert(group, typeof(string), column, Display.Culture), "Pliki poniżej 1 MB: 12"),
                         "Polnische Dateigruppe · " + column);
             }
+            if (profile == UiLanguage.Ukrainian)
+            {
+                foreach (int n in new[] { 1, 21, 31, 101, 121, 1001, 1021 })
+                    Check(Display.Files(n) == n.ToString("N0", Display.Culture) + " файл", "Ukrainische Einzahl · " + n);
+                foreach (int n in new[] { 2, 3, 4, 22, 23, 24, 102, 124, 1003 })
+                    Check(Display.Files(n) == n.ToString("N0", Display.Culture) + " файли", "Ukrainische Dateizahl · " + n);
+                foreach (int n in new[] { 0, 5, 10, 11, 12, 13, 14, 15, 25, 100, 111, 112, 113, 114, 1011 })
+                    Check(Display.Files(n) == n.ToString("N0", Display.Culture) + " файлів", "Ukrainische Mehrzahl · " + n);
+                var group = new Row(TextExtension.T("GroupName", "1 МБ"), "", true, 600, 12, 0, 1, .2, true, true, GroupParent: root);
+                foreach (var column in new[] { "name", "path", "range" })
+                    Check(Equals(new Display().Convert(group, typeof(string), column, Display.Culture), "Файли менші за 1 МБ: 12"),
+                        "Ukrainische Dateigruppe · " + column);
+            }
             File.WriteAllBytes(path, new byte[1536]);
             await Until(() => window.Rows.Items.Count == 1 && window.Count.Text == sample.One, "Neue Datei nach dem Start");
             window.Search.Text = "absent";
             await Until(() => window.Count.Text == sample.NoMatch, "Suche ohne Treffer");
-            window.Search.Text = profile == UiLanguage.Polish ? "łódź" : "été";
+            window.Search.Text = profile switch
+            {
+                UiLanguage.Polish => "łódź",
+                UiLanguage.Ukrainian => "кам’янець",
+                _ => "été"
+            };
             await Until(() => window.Count.Text == sample.Match && window.Rows.Items.Count == 1, "Akzente in der Suche");
             window.Rows.SelectedIndex = 0;
             var worker = window.WorkerId;
@@ -554,6 +584,8 @@ static partial class Program
                 Check((string)window.SystemLanguage.Content == "Systeem", "Niederländische Windows-Vorgabe");
             if (profile == UiLanguage.Polish)
                 Check((string)window.SystemLanguage.Content == "Systemowy", "Polnische Windows-Vorgabe");
+            if (profile == UiLanguage.Ukrainian)
+                Check((string)window.SystemLanguage.Content == "Як у системі", "Ukrainische Windows-Vorgabe");
             Snapshot(window, "Settings" + profile);
             Press(window.Back);
             Check(window.WorkerId == worker && window.Bytes.Text == "1,5 " + sample.KB &&
@@ -577,7 +609,7 @@ static partial class Program
                 var confirm = window.ConfirmRecycle;
                 Check(cancel.IsFocused && cancel.MoveFocus(new(FocusNavigationDirection.Previous)) && confirm.IsFocused &&
                     confirm.MoveFocus(new(FocusNavigationDirection.Previous)) && cancel.IsFocused, "Rückwärts zwischen beiden Schaltflächen");
-                if (profile is UiLanguage.Italian or UiLanguage.Dutch or UiLanguage.Polish)
+                if (profile is UiLanguage.Italian or UiLanguage.Dutch or UiLanguage.Polish or UiLanguage.Ukrainian)
                     Snapshot(window.ActionCard, (permanent ? "Delete" : "Recycle") + profile, 1.5);
                 var info = window.RecycleInfo;
                 Check(info.ScrollableHeight > 0 && info.VerticalOffset == 0, "Langer Zielpfad beginnt oben");

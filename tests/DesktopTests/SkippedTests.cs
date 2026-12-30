@@ -306,6 +306,7 @@ static partial class Program
         await Capture("Português", Scheme.Light, 100, UiLanguage.PortugueseBR);
         await Capture("Italiano", Scheme.Light, 160, UiLanguage.Italian);
         await Capture("Polski", Scheme.Light, 160, UiLanguage.Polish);
+        await Capture("Ukrainian", Scheme.Light, 160, UiLanguage.Ukrainian);
         await Capture("Nederlands", Scheme.Light, 160, UiLanguage.Dutch);
         await Capture("Narrow", Scheme.Dark, 160, UiLanguage.English);
         Sample(limited: true);

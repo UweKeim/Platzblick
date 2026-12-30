@@ -358,6 +358,12 @@ static partial class Program
         Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("pl").GetString()!) &&
             MainWindow.NotesUrl == "https://platzblick.uwe.co/pl/wersje/#v" + MainWindow.CurrentVersion, "Polnische Versionshinweise");
         Snapshot(w, "WhatsNewPolish", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.Ukrainian));
+        w.UpdateLayout();
+        CheckHeadings(w, "uk", "Що нового в цій версії");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("uk").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/uk/versii/#v" + MainWindow.CurrentVersion, "Ukrainische Versionshinweise");
+        Snapshot(w, "WhatsNewUkrainian", 1.5);
         w.Apply(new(Scheme.Dark, 160, UiLanguage.English));
         Press(w.Continue);
         client.Check = _ => Task.FromResult<Version?>(next);
@@ -366,7 +372,7 @@ static partial class Program
         Check(w.InstallUpdate.IsVisible && client.Installs == 0 && standard.Installs == 0, "Angebot ohne Installation");
         Snapshot(w, "AdminUpdate", 1.5);
         var selectedLanguage = new Preferences(Scheme.Dark, 160, UiLanguage.English);
-        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.English })
+        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.English })
         {
             w.Apply(selectedLanguage with { Language = language });
             w.Body.UpdateLayout();

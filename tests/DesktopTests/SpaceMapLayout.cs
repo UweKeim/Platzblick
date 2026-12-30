@@ -22,6 +22,7 @@ static partial class Program
             (UiLanguage.English, Scheme.Dark, 160, "Narrow"),
             (UiLanguage.Italian, Scheme.Dark, 160, "Italiano"),
             (UiLanguage.Polish, Scheme.Dark, 160, "Polski"),
+            (UiLanguage.Ukrainian, Scheme.Dark, 160, "Ukrainian"),
             (UiLanguage.Dutch, Scheme.Dark, 160, "Nederlands"),
             (UiLanguage.German, Scheme.Dark, 90, "Klein")
         })
@@ -45,7 +46,7 @@ static partial class Program
                     FontFamily = w.Count.FontFamily, FontSize = w.Count.FontSize };
                 count.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
                 foreach (double height in new[] { 760, w.MinHeight })
-                foreach (double width in new[] { w.MinWidth, 798, 802, 878, 882, 1070, 1074, 1150, 1154, w.MinWidth })
+                foreach (double width in new[] { w.MinWidth, 798, 802, 878, 880, 882, 1070, 1074, 1150, 1154, w.MinWidth })
                 {
                     w.Height = height;
                     w.Width = width;

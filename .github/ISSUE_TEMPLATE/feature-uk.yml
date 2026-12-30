@@ -1,0 +1,25 @@
+name: "Запропонувати функцію · Українська"
+description: "Бракує певної функції або нею можна було б користуватися простіше."
+body:
+  - type: markdown
+    attributes:
+      value: "**Це звернення буде загальнодоступним.** Видаліть особисті дані, назви файлів і шляхи до них, зокрема й на зображеннях. [Переглянути наявні звернення](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Що ви хочете зробити в Platzblick?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Що допомогло б вам це зробити?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Технічні дані (необов’язково)"
+      description: "Перевірте дані перед надсиланням. Корисно вказати версії Platzblick і Windows."
+    validations:
+      required: false

@@ -194,6 +194,7 @@ static partial class Program
             (UiLanguage.English, Scheme.Light, 100, "English"),
             (UiLanguage.Italian, Scheme.Light, 100, "Italiano"),
             (UiLanguage.Polish, Scheme.Light, 100, "Polski"),
+            (UiLanguage.Ukrainian, Scheme.Light, 100, "Ukrainian"),
             (UiLanguage.Dutch, Scheme.Light, 100, "Nederlands"),
             (UiLanguage.German, Scheme.Dark, 160, "Schmal") })
         {
@@ -203,6 +204,7 @@ static partial class Program
                 UiLanguage.German => ("Lesemodus", "Explorer"),
                 UiLanguage.Italian => ("Modalità di sola lettura", "Esplora file"),
                 UiLanguage.Polish => ("Tryb tylko do odczytu", "Eksplorator"),
+                UiLanguage.Ukrainian => ("Режим лише для читання", "Провідник"),
                 UiLanguage.Dutch => ("Alleen-lezen", "Verkenner"),
                 _ => ("Read-only mode", "Explorer")
             };

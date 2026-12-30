@@ -1,5 +1,74 @@
 ﻿[
   {
+    "version": "0.30.0",
+    "date": "2026-12-30",
+    "status": "release",
+    "title": {
+      "de": "Platzblick auf Ukrainisch",
+      "en": "Platzblick in Ukrainian",
+      "fr": "Platzblick en ukrainien",
+      "es": "Platzblick en ucraniano",
+      "pt": "Platzblick em ucraniano",
+      "it": "Platzblick in ucraino",
+      "nl": "Platzblick in het Oekraïens",
+      "pl": "Platzblick po ukraińsku",
+      "uk": "Platzblick українською"
+    },
+    "summary": {
+      "de": "Platzblick, das Setup und die Website sind jetzt auch auf Ukrainisch verfügbar.",
+      "en": "Platzblick, the installer and the website are now available in Ukrainian.",
+      "fr": "Platzblick, le programme d’installation et le site sont désormais disponibles en ukrainien.",
+      "es": "Platzblick, el instalador y el sitio web ya están disponibles en ucraniano.",
+      "pt": "O Platzblick, o instalador e o site agora estão disponíveis em ucraniano.",
+      "it": "Platzblick, il programma di installazione e il sito sono ora disponibili anche in ucraino.",
+      "nl": "Platzblick, het installatieprogramma en de website zijn nu ook beschikbaar in het Oekraïens.",
+      "pl": "Program Platzblick, instalator i strona internetowa są teraz dostępne po ukraińsku.",
+      "uk": "Програма Platzblick, інсталятор і сайт тепер доступні українською мовою."
+    },
+    "changes": [
+      {
+        "id": "ukrainian-language",
+        "category": "view",
+        "de": "Wenn Sie Windows auf Ukrainisch verwenden, übernimmt Platzblick mit „System“ diese Sprache. Sie können in den Einstellungen auch direkt „Українська“ wählen.",
+        "en": "If you use Windows in Ukrainian, select System to use that language in Platzblick. You can also choose Українська in Settings.",
+        "fr": "Si Windows est en ukrainien, choisissez « Système » pour utiliser cette langue dans Platzblick. Vous pouvez aussi sélectionner « Українська » dans les paramètres.",
+        "es": "Si Windows está en ucraniano, elija «Sistema» para usar ese idioma en Platzblick. También puede seleccionar «Українська» en la configuración.",
+        "pt": "Se o Windows estiver em ucraniano, escolha Sistema para usar esse idioma no Platzblick. Você também pode selecionar Українська nas configurações.",
+        "it": "Se usi Windows in ucraino, scegli «Sistema» per usare la stessa lingua in Platzblick. Puoi anche selezionare «Українська» nelle impostazioni.",
+        "nl": "Gebruikt u Windows in het Oekraïens? Kies dan ‘Systeem’ om die taal ook in Platzblick te gebruiken. U kunt in de instellingen ook ‘Українська’ kiezen.",
+        "pl": "Jeśli używasz systemu Windows po ukraińsku, wybierz opcję „Systemowy”, aby używać tego języka w programie Platzblick. W ustawieniach możesz też wybrać „Українська”.",
+        "uk": "Якщо мова Windows українська, виберіть «Як у системі». У параметрах Platzblick також можна вибрати «Українська»."
+      },
+      {
+        "id": "ukrainian-feedback",
+        "category": "feedback",
+        "de": "Die Formulare für private Rückmeldungen und öffentliche Meldungen auf GitHub gibt es auf Ukrainisch.",
+        "en": "The forms for private feedback and public GitHub issues are available in Ukrainian.",
+        "fr": "Les formulaires de commentaires privés et de signalements publics sur GitHub sont disponibles en ukrainien.",
+        "es": "Los formularios para enviar comentarios privados y publicar incidencias en GitHub están disponibles en ucraniano.",
+        "pt": "Os formulários de feedback privado e de relatos públicos no GitHub estão disponíveis em ucraniano.",
+        "it": "Puoi usare i moduli in ucraino per inviare un commento privato o aprire una segnalazione pubblica su GitHub.",
+        "nl": "U kunt de formulieren voor privéfeedback en openbare meldingen op GitHub nu ook in het Oekraïens invullen.",
+        "pl": "Formularze do przesyłania prywatnych opinii i publicznych zgłoszeń w serwisie GitHub są dostępne po ukraińsku.",
+        "uk": "Форми для приватних відгуків і публічних звернень на GitHub доступні українською."
+      },
+      {
+        "id": "ukrainian-notes",
+        "category": "view",
+        "de": "Ab dieser Version erscheinen die Versionshinweise auch auf Ukrainisch. Ältere Hinweise sind als englische Originale gekennzeichnet.",
+        "en": "Starting with this release, the notes are available in Ukrainian. Earlier notes are marked as English originals.",
+        "fr": "À partir de cette version, les notes de version sont aussi disponibles en ukrainien. Les notes précédentes sont signalées comme étant en anglais.",
+        "es": "A partir de esta versión, las notas también están disponibles en ucraniano. Las anteriores se identifican como originales en inglés.",
+        "pt": "A partir desta versão, as notas também estão disponíveis em ucraniano. As anteriores são identificadas como originais em inglês.",
+        "it": "Da questa versione le note di rilascio sono disponibili anche in ucraino. Le precedenti sono contrassegnate come originali in inglese.",
+        "nl": "Vanaf deze versie zijn de versienotities ook in het Oekraïens beschikbaar. Eerdere versienotities zijn als Engelse originelen gemarkeerd.",
+        "pl": "Od tej wersji opis zmian jest dostępny również po ukraińsku. Starsze opisy są oznaczone jako oryginały w języku angielskim.",
+        "uk": "Починаючи з цієї версії, описи змін доступні українською. Біля попередніх описів зазначено, що це англійські оригінали."
+      }
+    ],
+    "reviewed": "e76f81a3ac627b97dde475bc1bdec63760f4c7cdacb4455995f032eb293e557c"
+  },
+  {
     "version": "0.29.0",
     "date": "2026-12-30",
     "status": "release",

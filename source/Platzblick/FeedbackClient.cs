@@ -80,8 +80,11 @@ internal sealed class FeedbackClient
 
     internal static IEnumerable<PublicIssue> Similar(PublicIssue[] issues, string text, string language)
     {
-        IEnumerable<string> Words(string value) =>
-            Regex.Split(value.ToLowerInvariant(), @"[^\p{L}\d]+").Where(w => w.Length >= 4 &&
+        IEnumerable<string> Words(string value)
+        {
+            value = value.ToLowerInvariant();
+            if (language == "uk") value = Regex.Replace(value, @"(?<=[а-яіїєґ])['’ʼ](?=[а-яіїєґ])", "");
+            return Regex.Split(value, @"[^\p{L}\d]+").Where(w => w.Length >= 4 &&
                 w is not ("platzblick" or "nicht" or "einen" or "eine" or "einer" or "wird" or "with" or "that" or "when" or "this" or "from") &&
                 (language != "es" || w is not ("para" or "como" or "cuando" or "desde" or "esta" or "este" or
                     "esto" or "está" or "después" or "pero" or "sobre" or "tiene")) &&
@@ -93,7 +96,10 @@ internal sealed class FeedbackClient
                     "naar" or "niet" or "over" or "voor" or "wanneer" or "wordt" or "zijn")) &&
                 (language != "pl" || w is not ("albo" or "bardzo" or "chociaż" or "gdzie" or "jednak" or "jeszcze" or "jeśli" or "kiedy" or
                     "która" or "które" or "których" or "który" or "mimo" or "mojej" or "mojego" or "można" or "oraz" or "podczas" or
-                    "ponieważ" or "przed" or "przez" or "tego" or "teraz" or "tylko" or "wtedy")));
+                    "ponieważ" or "przed" or "przez" or "tego" or "teraz" or "tylko" or "wtedy")) &&
+                (language != "uk" || w is not ("дуже" or "зараз" or "коли" or "лише" or "мені" or "можна" or "після" or
+                    "перед" or "проте" or "тільки" or "тому" or "тоді" or "через" or "цього" or "якщо" or "який" or "яких")));
+        }
         var words = Words(text).ToHashSet();
         return issues.Select(i => (Issue: i, Score: Words(i.Title).Intersect(words).Count()))
             .Where(item => item.Score > 0).OrderByDescending(item => item.Score).Take(3).Select(item => item.Issue);
