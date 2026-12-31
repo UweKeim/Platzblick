@@ -1,5 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
+  <data name="DiskSpace" xml:space="preserve"><value>Розмір на диску</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Розмір і спосіб сканування</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Швидке сканування NTFS</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Стандартне сканування</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Стандартне сканування · Швидке сканування NTFS недоступне</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>Назви з жорсткими посиланнями · {0:N0}</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Жорсткі посилання враховано один раз у межах вибору. Метадані папок і системні області виключено. Видалення може звільнити менше місця.</value></data>
   <data name="Drive" xml:space="preserve"><value>Диск</value></data>
   <data name="DriveHint" xml:space="preserve"><value>Вибрати диск</value></data>
   <data name="Folder" xml:space="preserve"><value>Папка</value></data>
@@ -294,4 +301,26 @@
   <data name="TipUnavailable" xml:space="preserve"><value>Дати недоступні</value></data>
   <data name="TipReading" xml:space="preserve"><value>Завантаження дат…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} Б</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Збережені сканування</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Зберегти поточне сканування</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Відкрити</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Порівняти з поточним скануванням</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Видалити збережене сканування</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Сканування від {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>Порівняння зі скануванням від {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Зайняте місце на цьому пристрої: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Загальний розмір: {0} · Зайняте місце: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Знімок одного рівня папок, доступний лише для читання. Підсумки для кожної підпапки та файлів безпосередньо в папці. Логічні розміри файлів. Посилання й автономні файли пропущено.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Проскановане розташування: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>Збережене сканування відсутнє або пошкоджене.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>Це сканування має інший формат, спосіб вимірювання розміру або правила сканування.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Щоб порівняти, проскануйте те саме розташування, що й у збереженому скануванні.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Для цієї дії потрібно завершити сканування та продовжувати спостереження за папкою.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Збережених сканувань ще немає.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Дію скасовано.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>Не вдалося виконати дію. Перевірте доступ і наявність вільного місця.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Сканування збережено.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Збережене сканування видалено.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>Понад 100 000 підпапок або понад 32 МБ. Виберіть меншу папку.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Видалити це збережене сканування?</value></data>
 </root>

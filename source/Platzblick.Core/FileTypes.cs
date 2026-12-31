@@ -17,10 +17,10 @@ public static class FileTypes
         public long Files;
     }
 
-    internal static ReadOnlySpan<char> Extension(string name)
+    internal static ReadOnlySpan<char> Extension(ReadOnlySpan<char> name)
     {
         int dot = name.LastIndexOf('.');
-        return dot > 0 && dot < name.Length - 1 ? name.AsSpan(dot) : default;
+        return dot > 0 && dot < name.Length - 1 ? name[dot..] : default;
     }
 
     private static bool CanStore(ReadOnlySpan<char> extension, int remaining)
@@ -63,7 +63,7 @@ public static class FileTypes
             foreach (var file in folder.Files)
             {
                 token.ThrowIfCancellationRequested();
-                var extension = Extension(file.Name);
+                var extension = Extension(file.NameSpan);
                 if (!lookup.TryGetValue(extension, out var totals))
                 {
                     if (groups.Count == GroupLimit || !CanStore(extension, remaining))

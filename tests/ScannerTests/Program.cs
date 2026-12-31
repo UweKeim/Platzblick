@@ -6,12 +6,16 @@ using Platzblick.Core;
 
 static class Program
 {
+    static bool _fastNtfs;
+
     static async Task Main(string[] args)
     {
+        _fastNtfs = args.Contains("--fast-ntfs");
         string temp = Directory.CreateTempSubdirectory("Platzblick Prüflauf ").FullName;
         try
         {
             await InvalidTargets(temp);
+            await CompactNames(Directory.CreateDirectory(Path.Join(temp, "Blöcke")).FullName);
             await Contents(Directory.CreateDirectory(Path.Join(temp, "Inhalt")).FullName);
             await RepeatedNames(Directory.CreateDirectory(Path.Join(temp, "Namen")).FullName);
             await SkippedLimit(Directory.CreateDirectory(Path.Join(temp, "Auslassungen")).FullName);
@@ -39,6 +43,52 @@ static class Program
         var report = SkippedReport.Build(snapshot.Root, default);
         Check(!report.Truncated && report.Total == snapshot.Root.Skipped && report.Total == expected.Sum(r => r.Count)
             && report.Rows.SequenceEqual(expected), $"Auslassungen falsch: {string.Join(", ", report.Rows.AsEnumerable())}");
+    }
+
+    static async Task CompactNames(string root)
+    {
+        // Mehr als ein nativer Leseblock. Die Namenslängen wechseln von Eintrag zu Eintrag.
+        for (int i = 0; i < 800; i++)
+            File.WriteAllBytes(Path.Join(root, $"Größe {i:D4} 🚲 {new string('a', i % 200)}.dat"), new byte[i % 17]);
+        var sub = Directory.CreateDirectory(Path.Join(root, "Unterordner")).FullName;
+        await using var standard = new Scan(root, fastNtfs: false);
+        var original = await standard.Match(root);
+        await using var native = new Scan(root, fastNtfs: true);
+        var current = await native.Match(root);
+        Check(!original.FastNtfs && current.FastNtfs && original.Root.Files.SequenceEqual(current.Root.Files),
+            "NTFS-Lesepfad oder Reihenfolge weicht ab.");
+        foreach (var file in current.Root.Files)
+        {
+            var (name, bytes) = file;
+            var expected = new DiskFile(name, bytes);
+            Check(file == expected && file.GetHashCode() == expected.GetHashCode() &&
+                (file with { Bytes = long.MaxValue }) == new DiskFile(name, long.MaxValue) &&
+                (file with { Name = "Neu" }) == new DiskFile("Neu", bytes), "Dateiname oder Größe verändert.");
+        }
+        var view = Views.Build(current.Root, [], "GRÖßE", Order.Name, false, default,
+            filter: new(root, ExactExtension: ".DAT"));
+        Check(view.Matches == 800 && view.Rows.Select(r => r.Name).SequenceEqual(
+            original.Root.Files.Select(f => f.Name).Order(StringComparer.OrdinalIgnoreCase)), "Suche oder Sortierung falsch.");
+        var fileName = current.Root.Files[^1].Name;
+        var bookmarks = BookmarkReport.Build(current.Root, [new(Path.Join(root, fileName), false)], default);
+        Check(bookmarks.Rows.Single().Bytes == current.Root.Files[^1].Bytes &&
+            FileTypes.Build(current.Root, new(root), default).Rows.Single().FileCount == 800 &&
+            SpaceMap.Build(current.Root, root, default).Items.Take(12).All(i => i.Bytes == 16), "Folgeansichten falsch.");
+
+        using (var locked = CreateFileW(sub, 1, FileShare.None, 0, FileMode.Open, 0x02000000, 0))
+        {
+            Check(!locked.IsInvalid, "Sperre fehlt.");
+            var denied = await native.Refresh(sub, RefreshStatus.Unavailable);
+            Check(!denied.FastNtfs, "Standardrückfall fehlt.");
+            CheckSkipped(denied, new SkippedRow(sub, SkipReason.Other, 1));
+        }
+        var refreshed = await native.Refresh(sub, RefreshStatus.Complete);
+        Check(!refreshed.FastNtfs && Matches(refreshed.Root, new(root)), "Fehler nach dem Rückfall.");
+        await using var extended = new Scan(@"\\?\" + root, fastNtfs: true);
+        var fallback = await extended.Until(s => !s.Scanning);
+        Check(!fallback.FastNtfs && fallback.Error == null && fallback.Root.Files.SequenceEqual(current.Root.Files),
+            "Erweiterter Pfad ohne Standardrückfall.");
+        Console.WriteLine("Namensblöcke, Such- und Sortierfolge, NTFS-Vergleich, Sperre und Rückfall geprüft.");
     }
 
     static async Task RepeatedNames(string root)
@@ -118,7 +168,7 @@ static class Program
         foreach (var target in new[] { file, "", Path.Join(root, "fehlt"), "ungültig\0" })
         {
             Snapshot? result = null;
-            await Scanner.RunAsync(target, s => result = s, default).WaitAsync(TimeSpan.FromSeconds(5));
+            await Scanner.RunAsync(target, s => result = s, default, fastNtfs: _fastNtfs).WaitAsync(TimeSpan.FromSeconds(5));
             Check(result is { Scanning: false, Watching: false, Error.Length: > 0, Root.Skipped: 1 }, "Fehler nicht gemeldet.");
         }
         Console.WriteLine("Ungültiges Ziel, Datei, fehlender Ordner geprüft.");
@@ -187,7 +237,7 @@ static class Program
             }
             Check(folder.Files.Single() == new DiskFile("groß.bin", size), "Gesperrte Datei fehlt.");
             Snapshot? error = null;
-            await Scanner.RunAsync(loop, s => error = s, default).WaitAsync(TimeSpan.FromSeconds(5));
+            await Scanner.RunAsync(loop, s => error = s, default, fastNtfs: _fastNtfs).WaitAsync(TimeSpan.FromSeconds(5));
             Check(error is { Error: not null, Watching: false, Root.Skipped: 1 }, "Junction als Ziel verfolgt.");
             CheckSkipped(error!, new SkippedRow(loop, SkipReason.Link, 1));
             Check(File.GetAttributes(offline).HasFlag(FileAttributes.Offline), "Offline-Attribut verändert.");
@@ -501,7 +551,7 @@ static class Program
         {
             try
             {
-                await Scanner.RunAsync(root, _ => { count++; stop.Cancel(); }, stop.Token).WaitAsync(TimeSpan.FromSeconds(5));
+                await Scanner.RunAsync(root, _ => { count++; stop.Cancel(); }, stop.Token, fastNtfs: _fastNtfs).WaitAsync(TimeSpan.FromSeconds(5));
                 throw new InvalidOperationException("Abbruch nicht erkannt.");
             }
             catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
@@ -526,7 +576,7 @@ static class Program
                 {
                     started.SetResult();
                     return new(1, Path.Join(root, "0"));
-                }).WaitAsync(TimeSpan.FromSeconds(5));
+                }, _fastNtfs).WaitAsync(TimeSpan.FromSeconds(5));
             throw new InvalidOperationException("Abbruch beim Aktualisieren nicht erkannt.");
         }
         catch (OperationCanceledException) when (branchStop.IsCancellationRequested) { }
@@ -556,7 +606,7 @@ static class Program
         long _id;
         Func<RefreshRequest>? _next;
 
-        public Scan(string path, Action<Snapshot>? onSnapshot = null)
+        public Scan(string path, Action<Snapshot>? onSnapshot = null, bool? fastNtfs = null)
         {
             _task = Task.Run(() => Scanner.RunAsync(path, s =>
             {
@@ -564,7 +614,7 @@ static class Program
                 onSnapshot?.Invoke(s);
                 _snapshots.Writer.TryWrite(s);
                 Interlocked.Exchange(ref _publishing, 0);
-            }, _stop.Token, () => Interlocked.Exchange(ref _next, null)?.Invoke()));
+            }, _stop.Token, () => Interlocked.Exchange(ref _next, null)?.Invoke(), fastNtfs ?? _fastNtfs));
         }
 
         public async Task<Snapshot> Refresh(string scope, RefreshStatus status, Action? start = null)

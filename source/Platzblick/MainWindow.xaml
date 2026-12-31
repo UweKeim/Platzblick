@@ -181,10 +181,16 @@
                         </Button>
                     </StackPanel>
                 </Border>
-                <StackPanel x:Name="SummarySize" Grid.Column="3" VerticalAlignment="Center" ToolTip="{DynamicResource Text.Details}">
-                    <TextBlock x:Name="Bytes" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Right" Foreground="{DynamicResource Focus}"/>
-                    <TextBlock x:Name="SizeLabel" Text="{DynamicResource Text.Total}" Foreground="{DynamicResource Muted}" HorizontalAlignment="Right" Margin="0,2,0,0"/>
-                </StackPanel>
+                <Button x:Name="SummarySize" Grid.Column="3" VerticalAlignment="Center" Click="SizeMenu" Padding="3,0"
+                        AutomationProperties.Name="{DynamicResource Text.MeasureMenu}" ToolTip="{DynamicResource Text.MeasureMenu}">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel>
+                            <TextBlock x:Name="Bytes" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Right" Foreground="{DynamicResource Focus}"/>
+                            <TextBlock x:Name="SizeLabel" Text="{DynamicResource Text.Total}" Foreground="{DynamicResource Muted}" HorizontalAlignment="Right" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE70D;" FontSize="11" Margin="7,0,0,0"/>
+                    </StackPanel>
+                </Button>
             </Grid>
             <Grid x:Name="FileSummary" Grid.Row="1" Visibility="Collapsed" Margin="{Binding Margin, ElementName=Summary}">
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
@@ -793,6 +799,7 @@
             </Border>
         </Grid>
         <Grid x:Name="Comparison" Visibility="Collapsed" IsEnabled="{Binding IsEnabled, ElementName=Browser}">
+          <Grid x:Name="CompareTable">
             <Grid.Resources>
                 <local:ChangeText x:Key="ChangeText"/>
             </Grid.Resources>
@@ -814,8 +821,12 @@
                                ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                 </StackPanel>
             </DockPanel>
-            <TextBlock x:Name="CompareMessage" Grid.Row="1" Visibility="Collapsed" Margin="15,3,15,7" TextWrapping="Wrap"
-                       AutomationProperties.LiveSetting="Polite" Foreground="{DynamicResource Caution}"/>
+            <StackPanel Grid.Row="1" Margin="15,0,15,7">
+                <Button x:Name="HistoryForScope" Click="HistoryScopeClick" HorizontalAlignment="Left"
+                        Content="{DynamicResource Text.SavedScans}"/>
+                <TextBlock x:Name="CompareMessage" Visibility="Collapsed" Margin="0,3,0,0" TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Polite" Foreground="{DynamicResource Caution}"/>
+            </StackPanel>
             <Border Grid.Row="2" BorderBrush="{DynamicResource Line}" BorderThickness="0,1" Background="{DynamicResource Bar}"
                     TextElement.FontSize="14" TextElement.FontWeight="SemiBold" TextElement.Foreground="{DynamicResource Muted}">
                 <DockPanel Margin="3,0,0,0">
@@ -893,6 +904,90 @@
                                AutomationProperties.LiveSetting="Polite" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                 </DockPanel>
             </Border>
+          </Grid>
+          <Grid x:Name="ScanHistoryPane" Visibility="Collapsed">
+            <Grid.Resources>
+                <local:HistoryText x:Key="HistoryText"/>
+            </Grid.Resources>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DockPanel Margin="{Binding Margin, ElementName=Summary}">
+                <Button x:Name="HistoryBack" Click="HistoryBackClick" Style="{StaticResource DetailBack}"
+                        ToolTip="{DynamicResource Text.BackToList}" AutomationProperties.Name="{DynamicResource Text.BackToList}"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="HistoryTitle" FontWeight="SemiBold" FontSize="{Binding FontSize, ElementName=Location}"
+                               TextWrapping="Wrap"/>
+                    <TextBlock x:Name="HistoryPath" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                </StackPanel>
+            </DockPanel>
+            <StackPanel Grid.Row="1" Margin="15,0,15,8">
+                <WrapPanel>
+                    <Button x:Name="HistorySave" Click="HistorySaveClick" Content="{DynamicResource Text.HistorySave}"
+                            ToolTip="{DynamicResource Text.HistoryRules}" Margin="0,0,6,4"/>
+                    <Button x:Name="HistoryOpen" Click="HistoryOpenClick" Content="{DynamicResource Text.HistoryOpen}" Margin="0,0,6,4"/>
+                    <Button x:Name="HistoryCompare" Click="HistoryCompareClick" Content="{DynamicResource Text.HistoryCompare}" Margin="0,0,6,4"/>
+                    <Button x:Name="HistoryRemove" Click="HistoryRemoveClick" Content="{DynamicResource Text.HistoryRemove}" Margin="0,0,6,4"/>
+                    <Button x:Name="HistoryCancel" Click="HistoryCancelClick" Content="{DynamicResource Text.Cancel}" Margin="0,0,6,4"
+                            Visibility="Collapsed"/>
+                </WrapPanel>
+                <TextBlock x:Name="HistorySummary" Foreground="{DynamicResource Muted}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                <TextBlock x:Name="HistoryReason" Visibility="Collapsed" Foreground="{DynamicResource Caution}" Margin="0,3,0,0"
+                           TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+            <ListBox x:Name="HistoryList" Grid.Row="2" Background="{DynamicResource Surface}" BorderThickness="0,1,0,0"
+                     BorderBrush="{DynamicResource Line}" Padding="0" SelectionChanged="HistorySelectionChanged"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{DynamicResource Text.SavedScans}">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Converter={StaticResource HistoryText}, ConverterParameter=description}"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="12,6" ToolTip="{Binding Converter={StaticResource HistoryText}, ConverterParameter=description}">
+                            <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"
+                                       Text="{Binding Converter={StaticResource HistoryText}, ConverterParameter=storage}"/>
+                            <StackPanel>
+                                <TextBlock FontWeight="SemiBold" Text="{Binding Converter={StaticResource HistoryText}, ConverterParameter=title}"/>
+                                <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding Converter={StaticResource HistoryText}, ConverterParameter=path}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <ListBox x:Name="HistoryEntries" Grid.Row="2" Visibility="Collapsed" Background="{DynamicResource Surface}" BorderThickness="0,1,0,0"
+                     BorderBrush="{DynamicResource Line}" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     AutomationProperties.Name="{DynamicResource Text.CompareNames}">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Converter={StaticResource HistoryText}, ConverterParameter=description}"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="12,6" ToolTip="{Binding Converter={StaticResource HistoryText}, ConverterParameter=description}">
+                            <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"
+                                       Text="{Binding Converter={StaticResource HistoryText}, ConverterParameter=size}"/>
+                            <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding Converter={StaticResource HistoryText}, ConverterParameter=name}"/>
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel Grid.Row="3" Margin="15,0">
+                <StackPanel x:Name="HistoryConfirmation" Margin="0,6,0,9" Visibility="Collapsed">
+                    <TextBlock Text="{DynamicResource Text.HistoryConfirmRemove}" TextWrapping="Wrap"
+                               AutomationProperties.LiveSetting="Polite"/>
+                    <WrapPanel Margin="0,4,0,0">
+                        <Button x:Name="HistoryKeep" Click="HistoryKeepClick" Content="{DynamicResource Text.Cancel}" Margin="0,0,6,0"/>
+                        <Button x:Name="HistoryConfirm" Click="HistoryConfirmClick" Content="{DynamicResource Text.HistoryRemove}"/>
+                    </WrapPanel>
+                </StackPanel>
+                <TextBlock x:Name="HistoryNotice" Margin="0,6,0,9" Visibility="Collapsed" TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+          </Grid>
         </Grid>
         <Grid x:Name="BookmarkDetails" Visibility="Collapsed" IsEnabled="{Binding IsEnabled, ElementName=Browser}">
             <Grid.Resources>
@@ -1416,6 +1511,27 @@
                 <TextBlock x:Name="Status" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" TextTrimming="CharacterEllipsis"
                            AutomationProperties.LiveSetting="Polite" FontSize="13"/>
             </DockPanel>
+        </Border>
+        <Border x:Name="UsagePanel" Grid.RowSpan="3" Visibility="Collapsed" Background="#85070D19" Padding="12" KeyboardNavigation.TabNavigation="Cycle">
+            <Border MaxWidth="530" VerticalAlignment="Center" Background="{DynamicResource Bar}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10">
+                <DockPanel Margin="18">
+                    <Button DockPanel.Dock="Bottom" x:Name="UsageClose" Margin="0,14,0,0" HorizontalAlignment="Right" Click="CloseUsage"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Text.DiskSpace}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="UsagePath" Margin="0,6,0,14" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" FlowDirection="LeftToRight" MaxHeight="90" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                            <StackPanel x:Name="UsageNumbers">
+                                <TextBlock Text="{DynamicResource Text.Total}"/>
+                                <TextBlock x:Name="UsageLogical" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,10"/>
+                                <TextBlock Text="{DynamicResource Text.DiskSpace}"/>
+                                <TextBlock x:Name="UsagePhysical" FontWeight="SemiBold" Foreground="{DynamicResource Focus}" TextWrapping="Wrap" Margin="0,2,0,10"/>
+                            </StackPanel>
+                            <TextBlock x:Name="UsageStatus" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap"/>
+                            <TextBlock Text="{DynamicResource Text.UsageHint}" Foreground="{DynamicResource Muted}" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
         </Border>
         <Border x:Name="ColumnsPanel" Grid.RowSpan="3" Visibility="Collapsed" Background="#77070D19" Padding="8"
                 KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle">

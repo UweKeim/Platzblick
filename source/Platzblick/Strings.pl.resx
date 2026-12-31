@@ -1,5 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
+  <data name="DiskSpace" xml:space="preserve"><value>Rozmiar na dysku</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Rozmiar i metoda skanowania</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Szybkie skanowanie NTFS</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Skanowanie standardowe</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Skanowanie standardowe · Szybkie skanowanie NTFS niedostępne</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>Nazwy z dowiązaniami twardymi · {0:N0}</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Dowiązania twarde liczą się raz w obrębie wyboru. Pomijamy metadane folderów i obszary systemowe. Usunięcie może zwolnić mniej miejsca.</value></data>
   <data name="Drive" xml:space="preserve"><value>Dysk</value></data>
   <data name="DriveHint" xml:space="preserve"><value>Wybierz dysk</value></data>
   <data name="Folder" xml:space="preserve"><value>Folder</value></data>
@@ -293,4 +300,26 @@
   <data name="TipUnavailable" xml:space="preserve"><value>Daty niedostępne</value></data>
   <data name="TipReading" xml:space="preserve"><value>Wczytywanie dat…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} B</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Zapisane skany</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Zapisz bieżący skan</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Otwórz</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Porównaj z bieżącym skanem</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Usuń zapisany skan</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Skan z {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>Porównanie ze skanem z {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Miejsce zajęte na tym urządzeniu: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Rozmiar łączny: {0} · Zajęte miejsce: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Zapis jednego poziomu folderów tylko do odczytu. Sumy dla każdego podfolderu i plików bezpośrednio w folderze. Logiczne rozmiary plików. Łącza i pliki offline są pomijane.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Skanowana lokalizacja: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>Zapisany skan jest niedostępny lub uszkodzony.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>Skan używa innego formatu, sposobu pomiaru rozmiaru lub innych reguł skanowania.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Aby porównać, przeskanuj tę samą lokalizację co w zapisanym skanie.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Ta czynność wymaga ukończonego skanu z aktywnym monitorowaniem.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Brak zapisanych skanów.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Operacja anulowana.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>Operacja nie powiodła się. Sprawdź dostęp i wolne miejsce.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Zapisano skan.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Usunięto zapisany skan.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>Ponad 100 000 podfolderów lub ponad 32 MB. Wybierz mniejszy folder.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Usunąć ten zapisany skan?</value></data>
 </root>

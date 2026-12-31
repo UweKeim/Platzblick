@@ -132,7 +132,7 @@ public static class Views
             bytes += file.Bytes;
             count++;
         }
-        return count < 2 ? null : new Entry(name, bytes, count, Entry.Share(bytes, folder.Bytes), null);
+        return count < 2 ? null : new Entry(new(name, bytes), count, Entry.Share(bytes, folder.Bytes), null);
     }
 
     private static Entry[] GroupPage(DiskFile[] files, long below, Entry group, IComparer<Entry> comparer,
@@ -227,7 +227,7 @@ public static class Views
         foreach (var file in target.Files)
         {
             token.ThrowIfCancellationRequested();
-            if (!name.SequenceEqual(file.Name)) continue;
+            if (!name.SequenceEqual(file.NameSpan)) continue;
             pages.Add(path, PageOffset(target, new(file, target.Bytes)));
             return pages;
         }
@@ -334,10 +334,10 @@ public static class Views
                     token.ThrowIfCancellationRequested();
                     if (filter != null && (file.Bytes < filter.MinimumBytes ||
                         (filter.ExactExtension is { } exact
-                            ? !FileTypes.Extension(file.Name).Equals(exact, StringComparison.OrdinalIgnoreCase)
-                            : extension.Length != 0 && !file.Name.EndsWith(extension, StringComparison.OrdinalIgnoreCase))))
+                            ? !FileTypes.Extension(file.NameSpan).Equals(exact, StringComparison.OrdinalIgnoreCase)
+                            : extension.Length != 0 && !file.NameSpan.EndsWith(extension, StringComparison.OrdinalIgnoreCase))))
                         continue;
-                    if (search.Length == 0 || file.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
+                    if (search.Length == 0 || file.NameSpan.Contains(search, StringComparison.OrdinalIgnoreCase))
                         Keep(new(file, folder.Bytes), level);
                 }
             }
@@ -385,16 +385,16 @@ public static class Views
             Order.Files => left.FileCount.CompareTo(right.FileCount),
             Order.Share => left.Fraction.CompareTo(right.Fraction),
             Order.Skipped => left.Skipped.CompareTo(right.Skipped),
-            _ => StringComparer.OrdinalIgnoreCase.Compare(left.Name, right.Name)
+            _ => left.Item.NameSpan.CompareTo(right.Item.NameSpan, StringComparison.OrdinalIgnoreCase)
         };
         if (result != 0)
             return descending ? -Math.Sign(result) : result;
 
-        result = StringComparer.OrdinalIgnoreCase.Compare(left.Name, right.Name);
+        result = left.Item.NameSpan.CompareTo(right.Item.NameSpan, StringComparison.OrdinalIgnoreCase);
         if (result != 0)
             return result;
 
-        result = StringComparer.Ordinal.Compare(left.Name, right.Name);
+        result = left.Item.NameSpan.SequenceCompareTo(right.Item.NameSpan);
         if (result == 0) return left.IsGroup.CompareTo(right.IsGroup);
         return order == Order.Name && descending ? -Math.Sign(result) : result;
     }
@@ -411,14 +411,16 @@ public static class Views
 
     private readonly record struct SearchMatch(Entry Entry, long Sequence);
 
-    private readonly record struct Entry(string Name, long Bytes, long FileCount, double Fraction, Folder? Folder)
+    private readonly record struct Entry(DiskFile Item, long FileCount, double Fraction, Folder? Folder)
     {
         public Entry(Folder folder, long parentBytes)
-            : this(folder.Name, folder.Bytes, folder.FileCount, Share(folder.Bytes, parentBytes), folder) { }
+            : this(new(folder.Name, folder.Bytes), folder.FileCount, Share(folder.Bytes, parentBytes), folder) { }
 
         public Entry(DiskFile file, long parentBytes)
-            : this(file.Name, file.Bytes, 1, Share(file.Bytes, parentBytes), null) { }
+            : this(file, 1, Share(file.Bytes, parentBytes), null) { }
 
+        public string Name => Item.Name;
+        public long Bytes => Item.Bytes;
         public bool IsGroup => Folder == null && FileCount > 1;
         public int Skipped => Folder?.Skipped ?? 0;
 

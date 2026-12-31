@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.Reflection;
+using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
@@ -12,7 +13,8 @@ namespace Platzblick;
 internal record Request(long Revision, string Path, string[] Expanded, string Search, Order Sort, bool Descending, bool Stop,
     Dictionary<string, int>? Pages = null, FileFilter? Filter = null, SearchKind Kind = SearchKind.All,
     CompareRequest? Compare = null, RefreshRequest? Refresh = null, bool ShowSkipped = false, TreeTarget? Locate = null,
-    long GroupBelow = 0, string GroupName = "", TypeRequest? Types = null, TreeTarget[]? Bookmarks = null, string? MapScope = null);
+    long GroupBelow = 0, string GroupName = "", TypeRequest? Types = null, TreeTarget[]? Bookmarks = null, string? MapScope = null,
+    string? HistoryDirectory = null, bool HistoryOnly = false);
 internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes, ComparePage? Comparison = null,
     SkippedReport? Skipped = null, Dictionary<string, int>? Location = null, TypePage? Types = null, BookmarkReport? Bookmarks = null, SpaceMap? Map = null);
 
@@ -43,15 +45,20 @@ internal sealed class ScanSession : IDisposable
     sealed record TimeQuery(long Id, string Path);
     sealed record TimeReply(long Id, EntryTimes? Times);
     sealed record Pending(TimeQuery Query, TaskCompletionSource<EntryTimes?> Result);
+    sealed record HistoryQuery(long Id, string Directory, string Scope, bool Cancel = false);
+    sealed record HistoryReply(long Id, HistorySaveResult Result);
+    sealed record PendingHistory(HistoryQuery Query, TaskCompletionSource<HistorySaveResult> Result);
 
     static Channel<T> Latest<T>() => Channel.CreateBounded<T>(new BoundedChannelOptions(1)
     {
         FullMode = BoundedChannelFullMode.DropOldest
     });
     readonly Channel<bool> wake = Latest<bool>();
+    readonly ConcurrentQueue<HistoryQuery> historyCommands = new();
     Request? view;
     Pending? tooltip;
-    long nextTimeId;
+    PendingHistory? history;
+    long nextTimeId, nextHistoryId;
     volatile bool disposed;
     internal int ProcessId { get; private set; }
 
@@ -67,7 +74,7 @@ internal sealed class ScanSession : IDisposable
         });
     }
 
-    // Beide Auftragsarten wecken denselben Schreiber, verdrängen aber nur ihresgleichen.
+    // Änderungen der Ansicht können einen Speicherauftrag weder verdrängen noch wiederholen.
     internal void Send(Request request)
     {
         Interlocked.Exchange(ref view, request);
@@ -89,10 +96,32 @@ internal sealed class ScanSession : IDisposable
         finally { Interlocked.CompareExchange(ref tooltip, null, current); }
     }
 
+    internal async Task<HistorySaveResult> SaveHistoryAsync(string directory, string scope, CancellationToken token)
+    {
+        if (disposed) return new(HistorySaveStatus.Unavailable);
+        var current = new PendingHistory(new(Interlocked.Increment(ref nextHistoryId), directory, scope),
+            new(TaskCreationOptions.RunContinuationsAsynchronously));
+        if (Interlocked.CompareExchange(ref history, current, null) != null) return new(HistorySaveStatus.Unavailable);
+        try
+        {
+            if (token.IsCancellationRequested) return new(HistorySaveStatus.Canceled);
+            historyCommands.Enqueue(current.Query);
+            if (!wake.Writer.TryWrite(true)) return new(HistorySaveStatus.Unavailable);
+            using var cancel = token.Register(() =>
+            {
+                historyCommands.Enqueue(current.Query with { Cancel = true });
+                wake.Writer.TryWrite(true);
+            });
+            return await current.Result.Task.ConfigureAwait(false);
+        }
+        finally { Interlocked.CompareExchange(ref history, null, current); }
+    }
+
     void CompleteRequests()
     {
         wake.Writer.TryComplete();
         Interlocked.Exchange(ref tooltip, null)?.Result.TrySetResult(null);
+        Interlocked.Exchange(ref history, null)?.Result.TrySetResult(new(HistorySaveStatus.Unavailable));
     }
 
     public void Dispose()
@@ -128,16 +157,18 @@ internal sealed class ScanSession : IDisposable
         return LowMemory(worker.PrivateMemorySize64, status.Physical, status.FreePhysical, status.Commit, status.FreeCommit);
     }
 
+    internal static string WorkerExe => Assembly.GetEntryAssembly() == typeof(Bootstrap).Assembly &&
+            !string.Equals(Path.GetFileName(Environment.ProcessPath), "dotnet.exe", StringComparison.OrdinalIgnoreCase)
+                ? Environment.ProcessPath! : Path.Join(AppContext.BaseDirectory, "Platzblick.exe");
+    internal bool Fast { get; init; }
+
     internal async Task Run(Action<Frame> receive, Action<string> failed, Func<Process, bool> memoryLimit)
     {
         var error = "Interrupted";
-        string exe = Assembly.GetEntryAssembly() == typeof(Bootstrap).Assembly &&
-            !string.Equals(Path.GetFileName(Environment.ProcessPath), "dotnet.exe", StringComparison.OrdinalIgnoreCase)
-                ? Environment.ProcessPath! : Path.Join(AppContext.BaseDirectory, "Platzblick.exe");
         try
         {
             if (disposed) return;
-            using var worker = Process.Start(new ProcessStartInfo(exe, "--worker")
+            using var worker = Process.Start(new ProcessStartInfo(WorkerExe, Fast ? "--worker-fast" : "--worker")
             {
                 UseShellExecute = false, CreateNoWindow = true,
                 RedirectStandardInput = true, RedirectStandardOutput = true,
@@ -158,6 +189,8 @@ internal sealed class ScanSession : IDisposable
                         sent = current.Query.Id;
                         input.WriteLine("?" + JsonSerializer.Serialize(current.Query));
                     }
+                    while (historyCommands.TryDequeue(out var query))
+                        input.WriteLine("!" + JsonSerializer.Serialize(query));
                     input.Flush();
                 }
             });
@@ -185,6 +218,12 @@ internal sealed class ScanSession : IDisposable
                         if (Volatile.Read(ref tooltip) is { } current && current.Query.Id == reply.Id)
                             current.Result.TrySetResult(reply.Times);
                     }
+                    else if (line.StartsWith('!'))
+                    {
+                        var reply = JsonSerializer.Deserialize<HistoryReply>(line.AsSpan(1))!;
+                        if (Volatile.Read(ref history) is { } current && current.Query.Id == reply.Id)
+                            current.Result.TrySetResult(reply.Result);
+                    }
                     else receive(JsonSerializer.Deserialize<Frame>(line)!);
                     read = worker.StandardOutput.ReadLineAsync();
                 }
@@ -204,7 +243,7 @@ internal sealed class ScanSession : IDisposable
     }
 
     // EOF beendet den Prozess auch dann, wenn das Hauptfenster unerwartet verschwindet.
-    internal static int Work()
+    internal static int Work(bool fast = false)
     {
         using var input = new StreamReader(Console.OpenStandardInput(), Encoding.UTF8);
         var output = TextWriter.Synchronized(new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true });
@@ -263,7 +302,7 @@ internal sealed class ScanSession : IDisposable
                     Dictionary<string, int>? location = null;
                     BookmarkReport? bookmarks = null;
                     SpaceMap? map = null;
-                    if (command.ShowSkipped || command.Locate != null || command.Bookmarks != null || command.MapScope != null)
+                    if (command.HistoryOnly || command.ShowSkipped || command.Locate != null || command.Bookmarks != null || command.MapScope != null)
                     {
                         comparison = null;
                         if (command.ShowSkipped) report = SkippedReport.Build(snapshot.Root, token);
@@ -284,7 +323,7 @@ internal sealed class ScanSession : IDisposable
                     }
                     else if (command.Compare is { } compare)
                     {
-                        comparison ??= new();
+                        comparison ??= new(command.HistoryDirectory is { } directory ? new ScanHistory(directory) : null);
                         page = comparison.Build(command.Stop ? snapshot with { Watching = false } : snapshot, compare, token);
                         table = new([], 0);
                     }
@@ -320,9 +359,44 @@ internal sealed class ScanSession : IDisposable
         }
 
         Channel<TimeQuery>? times = null;
+        CancellationTokenSource? activeSave = null;
+        Task<HistorySaveResult>? saving = null;
+        long activeSaveId = 0;
+        void ReplyHistory(long id, HistorySaveResult result)
+        {
+            try { output.WriteLine("!" + JsonSerializer.Serialize(new HistoryReply(id, result))); }
+            catch (IOException) { }
+        }
+
         new Thread(Render) { IsBackground = true, Name = "Ansicht" }.Start();
         while (input.ReadLine() is { } line)
         {
+            if (line.StartsWith('!'))
+            {
+                var query = JsonSerializer.Deserialize<HistoryQuery>(line.AsSpan(1))!;
+                if (query.Cancel)
+                {
+                    if (query.Id == activeSaveId) activeSave?.Cancel();
+                    continue;
+                }
+                if (saving is { IsCompleted: false })
+                {
+                    ReplyHistory(query.Id, new(HistorySaveStatus.Unavailable));
+                    continue;
+                }
+                Snapshot? snapshot;
+                lock (gate)
+                    snapshot = request is { Stop: false } && (request.Refresh == null || request.Refresh.Id == latest?.Refresh?.Id)
+                        ? latest : null;
+                activeSave?.Dispose();
+                activeSave = CancellationTokenSource.CreateLinkedTokenSource(scan.Token);
+                activeSaveId = query.Id;
+                var token = activeSave.Token;
+                saving = Task.Run(() => new ScanHistory(query.Directory).Save(snapshot, query.Scope, token));
+                _ = saving.ContinueWith(done => ReplyHistory(query.Id, done.IsCompletedSuccessfully ? done.Result : new(HistorySaveStatus.Failed)),
+                    CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+                continue;
+            }
             if (line.StartsWith('?'))
             {
                 if (times == null)
@@ -345,7 +419,7 @@ internal sealed class ScanSession : IDisposable
                 path = next.Path;
                 _ = Task.Run(async () =>
                 {
-                    try { await Scanner.RunAsync(path, Publish, scan.Token, TakeRefresh); }
+                    try { await Scanner.RunAsync(path, Publish, scan.Token, TakeRefresh, fastNtfs: fast); }
                     catch (OperationCanceledException) when (scan.IsCancellationRequested) { }
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException or System.ComponentModel.Win32Exception)
                     {
@@ -357,6 +431,7 @@ internal sealed class ScanSession : IDisposable
         }
         lock (gate) active?.Cancel();
         scan.Cancel();
+        if (saving != null) Task.WaitAny([saving], 1000);
         return 0;
     }
 }

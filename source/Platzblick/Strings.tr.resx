@@ -1,5 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
+  <data name="DiskSpace" xml:space="preserve"><value>Diskteki boyut</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Boyut ve tarama yöntemi</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Hızlı NTFS taraması</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Standart tarama</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Standart tarama etkin · Hızlı NTFS taraması kullanılamıyor</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>Sabit bağlantılı adlar · {0:N0}</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Sabit bağlantılar seçim başına bir kez sayılır. Klasör meta verileri ve sistem alanları hariçtir. Silme işlemi daha az alan açabilir.</value></data>
   <data name="Drive" xml:space="preserve"><value>Sürücü</value></data>
   <data name="DriveHint" xml:space="preserve"><value>Sürücü seç</value></data>
   <data name="Folder" xml:space="preserve"><value>Klasör</value></data>
@@ -292,4 +299,26 @@
   <data name="TipUnavailable" xml:space="preserve"><value>Tarihler alınamadı</value></data>
   <data name="TipReading" xml:space="preserve"><value>Tarihler yükleniyor…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} bayt</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Kayıtlı taramalar</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Geçerli taramayı kaydet</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Aç</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Geçerli taramayla karşılaştır</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Kayıtlı taramayı kaldır</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>{0:G} tarihli tarama</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>{0:G} tarihli taramayla karşılaştırma</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Bu cihazda kullanılan alan: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Toplam boyut: {0} · Kullanılan alan: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Tek bir klasör düzeyinin salt okunur kaydı. Her alt klasör ve doğrudan klasörde bulunan dosyalar için toplamlar. Mantıksal dosya boyutları. Bağlantılar ve çevrimdışı dosyalar atlanır.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Taranan hedef: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>Kayıtlı tarama eksik veya bozuk.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>Bu tarama farklı bir biçim, boyut ölçümü veya tarama kuralları kullanıyor.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Karşılaştırmak için kayıtlı taramayla aynı hedefi tarayın.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Bu işlem için taramanın tamamlanmış ve izlemenin etkin olması gerekir.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Henüz kayıtlı tarama yok.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>İşlem iptal edildi.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>İşlem başarısız oldu. Erişimi ve kullanılabilir depolama alanını kontrol edin.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Tarama kaydedildi.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Kayıtlı tarama kaldırıldı.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>100.000’den fazla alt klasör veya 32 MB’den fazla veri. Daha küçük bir klasör seçin.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Bu kayıtlı tarama kaldırılsın mı?</value></data>
 </root>

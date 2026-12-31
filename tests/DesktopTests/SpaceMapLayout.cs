@@ -48,7 +48,7 @@ static partial class Program
                     FontFamily = w.Count.FontFamily, FontSize = w.Count.FontSize };
                 count.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
                 foreach (double height in new[] { 760, w.MinHeight })
-                foreach (double width in new[] { w.MinWidth, 798, 802, 878, 880, 882, 1070, 1074, 1150, 1154, w.MinWidth })
+                foreach (double width in new[] { w.MinWidth, 798, 802, 878, 880, 882, 958, 960, 962, 1070, 1074, 1150, 1154, w.MinWidth })
                 {
                     w.Height = height;
                     w.Width = width;

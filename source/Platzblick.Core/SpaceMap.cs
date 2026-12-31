@@ -20,21 +20,21 @@ public sealed record SpaceMap(MapItem[] Items, long Bytes, int Skipped, bool Mis
         if (Views.FindScope(root, scope, token) is not { } branch)
             return new([], 0, 0, true);
 
-        var largest = new (string Name, long Bytes, bool IsFolder)[ItemLimit];
+        var largest = new (DiskFile Entry, bool IsFolder)[ItemLimit];
         long total = 0;
         long count = 0;
         int selected = 0;
         foreach (var folder in branch.Folders)
-            Include(folder.Name, folder.Bytes, true);
+            Include(new(folder.Name, folder.Bytes), true);
         foreach (var file in branch.Files)
-            Include(file.Name, file.Bytes, false);
+            Include(file, false);
 
         var items = new MapItem[selected + (count > selected ? 1 : 0)];
         long remaining = total;
         for (int i = 0; i < selected; i++)
         {
-            var entry = largest[i];
-            items[i] = new(entry.Name, entry.Bytes, entry.IsFolder);
+            var (entry, isFolder) = largest[i];
+            items[i] = new(entry.Name, entry.Bytes, isFolder);
             remaining -= entry.Bytes;
         }
         if (count > selected)
@@ -43,14 +43,14 @@ public sealed record SpaceMap(MapItem[] Items, long Bytes, int Skipped, bool Mis
         token.ThrowIfCancellationRequested();
         return new(items, total, branch.Skipped, false);
 
-        void Include(string name, long bytes, bool isFolder)
+        void Include(DiskFile file, bool isFolder)
         {
             token.ThrowIfCancellationRequested();
-            if (bytes <= 0) return;
+            if (file.Bytes <= 0) return;
 
-            total += bytes;
+            total += file.Bytes;
             count++;
-            var item = (name, bytes, isFolder);
+            var item = (file, isFolder);
             int position = selected;
             if (position == ItemLimit)
             {
@@ -69,12 +69,12 @@ public sealed record SpaceMap(MapItem[] Items, long Bytes, int Skipped, bool Mis
         }
     }
 
-    private static int Compare((string Name, long Bytes, bool IsFolder) left,
-        (string Name, long Bytes, bool IsFolder) right)
+    private static int Compare((DiskFile Entry, bool IsFolder) left,
+        (DiskFile Entry, bool IsFolder) right)
     {
-        int comparison = right.Bytes.CompareTo(left.Bytes);
-        if (comparison == 0) comparison = StringComparer.OrdinalIgnoreCase.Compare(left.Name, right.Name);
-        if (comparison == 0) comparison = StringComparer.Ordinal.Compare(left.Name, right.Name);
+        int comparison = right.Entry.Bytes.CompareTo(left.Entry.Bytes);
+        if (comparison == 0) comparison = left.Entry.NameSpan.CompareTo(right.Entry.NameSpan, StringComparison.OrdinalIgnoreCase);
+        if (comparison == 0) comparison = left.Entry.NameSpan.SequenceCompareTo(right.Entry.NameSpan);
         return comparison == 0 ? right.IsFolder.CompareTo(left.IsFolder) : comparison;
     }
 

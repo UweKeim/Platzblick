@@ -117,6 +117,103 @@ static partial class Program
         await w.Saving;
         Check(!File.Exists(profile) || !File.ReadAllText(profile).Contains(root), "Kein Pfad im Profil");
         Console.WriteLine("Vergleich, parallele Änderungen, unabhängige Fenster, Sortierung, Rückkehr, Zielwechsel und Speichergrenze geprüft.");
+        await SavedComparisonTests(temp);
+    }
+
+    static async Task SavedComparisonTests(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Historie")).FullName;
+        var scope = Directory.CreateDirectory(Path.Join(root, "Prüfzweig")).FullName;
+        var empty = Directory.CreateDirectory(Path.Join(root, "Anderes Ziel")).FullName;
+        var photos = Directory.CreateDirectory(Path.Join(scope, "Fotos")).FullName;
+        var gone = Directory.CreateDirectory(Path.Join(scope, "Alt")).FullName;
+        var kept = Path.Join(photos, "Bild.bin");
+        var direct = Path.Join(scope, "Privater Dateiname.txt");
+        File.WriteAllBytes(kept, new byte[7]);
+        File.WriteAllBytes(Path.Join(gone, "Alt.bin"), new byte[3]);
+        File.WriteAllBytes(direct, new byte[5]);
+        var profile = Path.Join(temp, "Gespeichert.txt");
+        var history = new ScanHistory(profile + ".scans");
+
+        var first = Open(root, profile);
+        await Until(() => first.Compare.IsEnabled && first.Current?.Root.Bytes == 15, "Live-Stand vor dem Speichern");
+        Check(history.List(default).Length == 0 && !Directory.Exists(profile + ".scans"), "Kein automatischer Speicherstand");
+        first.ShowComparison(scope);
+        await Until(() => first.CompareRows.Items.Count == 3 && first.HistoryForScope.IsVisible, "Zweig für gespeicherten Stand");
+        Press(first.HistoryForScope);
+        await Until(() => first.HistorySave.IsEnabled && first.HistoryNotice.Text == TextExtension.T("HistoryEmpty"), "Leere Historie");
+        Press(first.HistorySave);
+        await Until(() => first.HistoryList.Items.Count == 1 && first.HistoryNotice.Text == TextExtension.T("HistorySaved"), "Stand gespeichert");
+        var original = (HistoryItem)first.HistoryList.SelectedItem;
+        var payload = Path.Join(profile + ".scans", original.Id.ToString("N") + ".scan");
+        Check(original.Info is { Total: 15, Count: 3 } info && info.Target == root && info.Scope == scope &&
+            original.StorageBytes == new FileInfo(payload).Length && !File.ReadAllText(payload).Contains(Path.GetFileName(direct)),
+            "Metadaten und gespeicherter Umfang");
+        Press(first.HistorySave);
+        await Until(() => first.HistoryList.Items.Count == 2 && first.HistorySave.IsEnabled, "Zwei getrennte Speicherstände");
+        var otherId = ((HistoryItem)first.HistoryList.SelectedItem).Id;
+        first.Close();
+        await first.Saving;
+
+        File.WriteAllBytes(kept, new byte[11]);
+        File.WriteAllBytes(direct, new byte[2]);
+        Directory.Delete(gone, recursive: true);
+        File.WriteAllBytes(Path.Join(Directory.CreateDirectory(Path.Join(scope, "Neu")).FullName, "Heute"), new byte[13]);
+        int launches = 0;
+        var second = new MainWindow(empty, Prepared(profile), profile) { ShowActivated = false, Launch = _ => launches++ };
+        second.Show();
+        await Until(() => second.Compare.IsEnabled, "Anderes Ziel nach erneutem Start");
+        Choose(MenuCommand(second, "SavedScans"));
+        await Until(() => second.HistoryList.Items.Count == 2, "Gespeicherte Stände nach erneutem Start");
+        void Select(Guid id) => second.HistoryList.SelectedItem = second.HistoryList.Items.Cast<HistoryItem>().Single(item => item.Id == id);
+        Select(original.Id);
+        Check(second.HistoryOpen.IsEnabled && !second.HistoryCompare.IsEnabled && second.HistoryReason.Text == TextExtension.T("HistoryTarget"),
+            "Öffnen bei abweichendem Ziel, kein Abgleich mit fremdem Bestand");
+        Press(second.HistoryOpen);
+        await Until(() => second.HistoryEntries.IsVisible && second.HistoryEntries.Items.Count == 3, "Alter Stand schreibgeschützt geöffnet");
+        var entries = second.HistoryEntries.Items.Cast<KeyValuePair<string, long?>>().ToDictionary();
+        Check(entries["Fotos"] == 7 && entries["Alt"] == 3 && entries[""] == 5 && second.HistoryPath.Text == scope,
+            "Alte Größen trotz geändertem Bestand unverändert sichtbar");
+        second.HistoryEntries.SelectedIndex = 0;
+        KeyDown(second.HistoryEntries, Key.Delete);
+        KeyDown(second.HistoryEntries, Key.Enter);
+        Check(!second.Browser.IsVisible && !second.RecyclePanel.IsVisible && File.Exists(kept) && launches == 0 &&
+            second.HistoryEntries.ContextMenu == null, "Keine Dateiaktionen im gespeicherten Stand");
+        Press(second.HistoryBack);
+        await Until(() => second.HistoryList.IsVisible && second.HistoryList.Items.Count == 2 && second.HistorySave.IsEnabled, "Zurück zur Historie");
+        second.Start(root);
+        await Until(() => second.Compare.IsEnabled && second.Current?.Root.Bytes == 26, "Geänderter Live-Stand");
+        Choose(MenuCommand(second, "SavedScans"));
+        await Until(() => second.HistoryList.Items.Count == 2 && second.HistorySave.IsEnabled, "Gespeicherte Stände am passenden Ziel");
+        Select(original.Id);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Snapshot(second.Body, "staende", second.Scale.ScaleX, "artifacts/screenshots/usage");
+        Press(second.HistoryCompare);
+        await Until(() => second.CompareRows.Items.Count == 4, "Abgleich mit gespeichertem Stand");
+        var changes = second.CompareRows.Items.Cast<ChangeRow>().ToDictionary(row => row.Name);
+        Check(changes["Fotos"].Change == 4 && changes[""].Change == -3 && changes["Alt"] is { IsRemoved: true, Change: -3 } &&
+            changes["Neu"] is { IsNew: true, Change: 13 } && second.CompareTotal.Text == ChangeText.Signed(11), "Abgleich mit echtem Endzustand");
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Snapshot(second.Body, "vergleich", second.Scale.ScaleX, "artifacts/screenshots/usage");
+        Press(second.CompareBack);
+        await Until(() => second.HistoryList.IsVisible && second.HistorySave.IsEnabled, "Zurück aus historischem Vergleich");
+        Select(otherId);
+        var damaged = Path.Join(profile + ".scans", otherId.ToString("N") + ".scan");
+        File.WriteAllText(damaged, File.ReadLines(damaged).First() + "\n{}");
+        Press(second.HistoryOpen);
+        await Until(() => second.HistoryNotice.Text == TextExtension.T("HistoryInvalid"), "Beschädigter Stand wird abgefangen");
+        Check(second.HistoryList.IsVisible && !second.HistoryEntries.IsVisible, "Keine alten Daten nach Lesefehler");
+        Press(second.HistoryRemove);
+        Check(second.HistoryConfirmation.IsVisible && second.HistoryKeep.IsFocused && File.Exists(damaged), "Rückfrage mit sicherer Vorauswahl");
+        Check(KeyDown(second.HistoryKeep, Key.Escape) && File.Exists(damaged) && !second.HistoryConfirmation.IsVisible, "Entfernen abgebrochen");
+        Press(second.HistoryRemove);
+        Press(second.HistoryConfirm);
+        await Until(() => second.HistoryList.Items.Count == 1 && second.HistoryNotice.Text == TextExtension.T("HistoryRemoved"), "Gezielt entfernt");
+        Check(!File.Exists(damaged) && history.List(default) is [{ Id: var retained }] && retained == original.Id && File.Exists(direct),
+            "Nur der ausgewählte gespeicherte Stand ist entfernt");
+        second.Close();
+        await second.Saving;
+        Console.WriteLine("Gespeicherter Scanstand mit Neustart, Schutz bei Zielabweichung, Vergleich, Lesefehler und gezieltem Entfernen geprüft.");
     }
 
     static async Task ComparisonPaging(MainWindow w, string temp)

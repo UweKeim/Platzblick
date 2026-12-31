@@ -54,10 +54,11 @@ public sealed record BookmarkReport(BookmarkRow[] Rows, long Bytes)
             token.ThrowIfCancellationRequested();
             if (Views.FindScope(root, parent, token) is not { } folder) continue;
 
+            var lookup = names.GetAlternateLookup<ReadOnlySpan<char>>();
             foreach (var file in folder.Files)
             {
                 token.ThrowIfCancellationRequested();
-                if (!names.Remove(file.Name, out int index)) continue;
+                if (!lookup.Remove(file.NameSpan, out _, out int index)) continue;
                 rows[index] = rows[index] with { Bytes = file.Bytes };
                 if (names.Count == 0) break;
             }

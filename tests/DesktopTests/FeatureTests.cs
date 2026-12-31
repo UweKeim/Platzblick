@@ -66,7 +66,7 @@ static partial class Program
             await Until(() => window.Current?.Watching == true, "Menüfenster bereit");
 
             var admin = elevated ? "Elevated" : "OpenAdmin";
-            List<string?> keys = ["NewWindow", admin, null, "Settings"];
+            List<string?> keys = ["NewWindow", admin, "SavedScans", null, "Settings"];
             if (updates) keys.Add("CheckUpdates");
             keys.AddRange([null, "FeedbackMenu", "About", null, "Exit"]);
             foreach (var (theme, language, zoom, screenshot, rtl) in new[]

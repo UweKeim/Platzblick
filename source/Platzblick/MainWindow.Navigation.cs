@@ -49,6 +49,7 @@ public partial class MainWindow
         };
         AddItem(menu, T("NewWindow"), NewWindow, icon: "\uE78B", shortcut: T("NewWindowKey")).IsEnabled = !launching && !installing;
         AddItem(menu, T(Elevated ? "Elevated" : "OpenAdmin"), OpenElevated, icon: "\uEA18").IsEnabled = !Elevated && !launching && !installing;
+        AddItem(menu, T("SavedScans"), () => ShowHistory(), icon: "\uE81C").IsEnabled = !launching && !installing;
         menu.Items.Add(new Separator());
         AddItem(menu, T("Settings"), () => ShowPage(Settings), icon: "\uE713", shortcut: T("SettingsKey"));
         if (updateClient != null)
@@ -58,6 +59,8 @@ public partial class MainWindow
         AddItem(menu, T("About"), () => ShowPage(About), icon: "\uE946", shortcut: "F1");
         menu.Items.Add(new Separator());
         AddItem(menu, T("Exit"), Close, icon: "\uE711");
+        if (ActualHeight / Scale.ScaleX < 400)
+            foreach (var item in menu.Items.OfType<MenuItem>()) item.Padding = new Thickness(13, 4, 13, 4);
         menu.IsOpen = true;
     }
 
@@ -98,9 +101,11 @@ public partial class MainWindow
             return;
         }
         Details.Visibility = Visibility.Collapsed;
-        (mapScope != null ? MapDetails : bookmarking ? BookmarkDetails : inspecting ? SkipDetails : TypeOverview ? TypeDetails : comparison == null ? Browser : Comparison).Visibility = Visibility.Visible;
+        (mapScope != null ? MapDetails : bookmarking ? BookmarkDetails : inspecting ? SkipDetails : TypeOverview ? TypeDetails :
+            comparison != null || showingHistory ? Comparison : Browser).Visibility = Visibility.Visible;
         if (previousFocus is not UIElement { IsVisible: true } element || !element.Focus())
-            (mapScope != null ? MapBack : bookmarking ? BookmarkBack : inspecting ? SkipBack : TypeOverview ? TypeBack : comparison == null ? Hamburger : CompareBack).Focus();
+            (mapScope != null ? MapBack : bookmarking ? BookmarkBack : inspecting ? SkipBack : TypeOverview ? TypeBack :
+                comparison != null ? CompareBack : showingHistory ? HistoryBack : Hamburger).Focus();
         previousFocus = null;
     }
 

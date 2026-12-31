@@ -1,8 +1,8 @@
 ﻿namespace Platzblick.Core;
 
-public sealed record CompareRequest(long Id, string Scope, int Offset = 0, bool Descending = true);
+public sealed record CompareRequest(long Id, string Scope, int Offset = 0, bool Descending = true, Guid? SavedId = null);
 
-public enum CompareIssue { None, Scanning, Offline, Missing, TooLarge }
+public enum CompareIssue { None, Scanning, Offline, Missing, TooLarge, HistoryInvalid, HistoryRules, HistoryTarget }
 
 public sealed record ChangeRow(string Name, long? Before, long? Now, bool IsFiles, bool IsNew, bool IsRemoved)
 {
@@ -12,15 +12,16 @@ public sealed record ChangeRow(string Name, long? Before, long? Now, bool IsFile
 public sealed record ComparePage(DateTimeOffset Started, long? Change, int Offset, int Total,
     ChangeRow[] Rows, CompareIssue Issue, bool Incomplete);
 
-public sealed class FolderComparison
+public sealed class FolderComparison(ScanHistory? history = null)
 {
-    private const int FolderLimit = 100_000;
+    internal const int FolderLimit = 100_000;
     private Baseline? _start;
 
-    private sealed record Baseline(long Id, string Scope, DateTimeOffset Started, Level Values);
+    private sealed record Baseline(long Id, string Scope, DateTimeOffset Started, Level Values,
+        Guid? SavedId = null, string? Target = null);
 
     // Nur Namen und Größen behalten. Selbst ein einzelner Ordnerverweis könnte einen alten Teilbaum festhalten.
-    private sealed record Level(Dictionary<string, long?> Sizes, long? Total, bool DirectComplete)
+    internal sealed record Level(IReadOnlyDictionary<string, long?> Sizes, long? Total, bool DirectComplete)
     {
         public long? Absent => DirectComplete ? 0 : null;
 
@@ -51,7 +52,7 @@ public sealed class FolderComparison
     public ComparePage Build(Snapshot state, CompareRequest request, CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
-        if (_start?.Id != request.Id || _start.Scope != request.Scope)
+        if (_start?.Id != request.Id || _start.Scope != request.Scope || _start.SavedId != request.SavedId)
             _start = null;
 
         ComparePage Unavailable(CompareIssue issue) =>
@@ -60,6 +61,21 @@ public sealed class FolderComparison
         if (state.Error == "PathMissing") return Unavailable(CompareIssue.Missing);
         if (!state.Watching || state.Error != null) return Unavailable(CompareIssue.Offline);
         if (state.Scanning) return Unavailable(CompareIssue.Scanning);
+        if (request.SavedId is Guid id)
+        {
+            if (_start == null)
+            {
+                var (issue, saved) = history?.Open(id, token) ?? (HistoryIssue.Invalid, null);
+                if (saved == null)
+                    return Unavailable(issue == HistoryIssue.Incompatible ? CompareIssue.HistoryRules : CompareIssue.HistoryInvalid);
+                var info = saved.Info;
+                if (info.Target != state.Root.Name || info.Scope != request.Scope)
+                    return Unavailable(CompareIssue.HistoryTarget);
+                _start = new(request.Id, request.Scope, info.Captured,
+                    new(saved.Sizes, info.Total, info.DirectComplete), id, info.Target);
+            }
+            if (_start.Target != state.Root.Name) return Unavailable(CompareIssue.HistoryTarget);
+        }
         if (Views.FindScope(state.Root, request.Scope, token) is not { } folder)
             return Unavailable(CompareIssue.Missing);
         if (folder.Folders.Length > FolderLimit) return Unavailable(CompareIssue.TooLarge);

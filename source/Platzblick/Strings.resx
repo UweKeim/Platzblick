@@ -1,5 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
+  <data name="DiskSpace" xml:space="preserve"><value>Belegt auf Datenträger</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Größe und Scanverfahren</value></data>
+  <data name="FastScan" xml:space="preserve"><value>NTFS-Schnellscan starten</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Standardscan starten</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Standardscan aktiv · NTFS-Schnellscan nicht verfügbar</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>{0:N0} Namen mit Hardlinks</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Hardlinks zählen einmal pro Auswahl. Ordnerdaten und Systembereiche fehlen. Beim Löschen kann weniger Platz frei werden.</value></data>
   <data name="Drive" xml:space="preserve"><value>Laufwerk</value></data>
   <data name="DriveHint" xml:space="preserve"><value>Laufwerk auswählen</value></data>
   <data name="Folder" xml:space="preserve"><value>Ordner</value></data>
@@ -292,4 +299,26 @@
   <data name="TipUnavailable" xml:space="preserve"><value>Zeitangaben nicht verfügbar</value></data>
   <data name="TipReading" xml:space="preserve"><value>Zeitangaben werden geladen …</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} Byte</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Gespeicherte Stände</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Aktuellen Stand speichern</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Mit aktuellem Scan vergleichen</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Stand entfernen</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Stand vom {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>Vergleich mit dem Stand vom {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Speicherbedarf auf diesem Gerät: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Gesamtgröße: {0} · Speicherbedarf: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Schreibgeschützter Stand einer Ordnerebene. Unterordner einschließlich Inhalt und direkt enthaltene Dateien als Summe. Logische Dateigrößen. Verknüpfungen und Offline-Dateien werden ausgelassen.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Gescanntes Ziel: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>Der gespeicherte Stand fehlt oder ist beschädigt.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>Dieser Stand verwendet ein anderes Format, Größenmaß oder andere Scanregeln.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Wählen Sie für den Vergleich das gescannte Ziel des gespeicherten Stands.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Für diese Aktion muss der Scan abgeschlossen sein und das Ziel weiter überwacht werden.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Noch keine Stände gespeichert.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Vorgang abgebrochen.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>Der Vorgang ist fehlgeschlagen. Prüfen Sie den Zugriff und den freien Speicherplatz.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Stand gespeichert.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Stand entfernt.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>Mehr als 100.000 Unterordner oder über 32 MB. Wählen Sie einen kleineren Zweig.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Diesen gespeicherten Stand entfernen?</value></data>
 </root>

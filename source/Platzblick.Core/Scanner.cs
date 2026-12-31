@@ -2,14 +2,17 @@
 
 namespace Platzblick.Core;
 
-public static class Scanner
+public static partial class Scanner
 {
     // Windows FILE_ATTRIBUTE_RECALL_ON_OPEN und FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS.
     private const FileAttributes Offline = FileAttributes.Offline | (FileAttributes)0x40000 | (FileAttributes)0x400000;
     private const FileAttributes Skip = FileAttributes.ReparsePoint | Offline;
 
+    public static Task RunAsync(string path, Action<Snapshot> publish, CancellationToken token,
+        Func<RefreshRequest?>? nextRefresh) => RunAsync(path, publish, token, nextRefresh, false);
+
     public static async Task RunAsync(string path, Action<Snapshot> publish, CancellationToken token,
-        Func<RefreshRequest?>? nextRefresh = null)
+        Func<RefreshRequest?>? nextRefresh = null, bool fastNtfs = false)
     {
         token.ThrowIfCancellationRequested();
         try
@@ -23,10 +26,12 @@ public static class Scanner
             return;
         }
 
+        fastNtfs = fastNtfs && IsLocalNtfs(path);
         var changes = new Changes();
         using var watcher = changes.Start(path);
         // Pro Scan höchstens 4.096 Namen mit jeweils bis zu 96 UTF-16-Codeeinheiten behalten.
         var names = new string?[4096];
+        using var buffers = new ThreadLocal<NameBuffer>(() => new());
         var root = new Node(path, null);
         var dirty = new HashSet<Node>();
         var nextUpdate = 0L;
@@ -53,28 +58,29 @@ public static class Scanner
                 refresh = new(request.Id, status);
             }
             token.ThrowIfCancellationRequested();
-            publish(new(root.View, scanning, error == null, error, refresh));
+            publish(new(root.View, scanning, error == null, error, refresh) { FastNtfs = fastNtfs });
             nextUpdate = Environment.TickCount64 + 250;
         }
 
-        var options = new ParallelOptions
-        {
-            MaxDegreeOfParallelism = Math.Clamp(Environment.ProcessorCount / 3, 2, 6),
-            CancellationToken = token
-        };
+        var options = new ParallelOptions { CancellationToken = token };
 
         async Task Scan(List<Job> jobs, Batch batch, bool partials = false)
         {
             long reconcileAt = Environment.TickCount64 + 750;
             while (jobs.Count > 0)
             {
+                options.MaxDegreeOfParallelism = fastNtfs
+                    ? Math.Clamp(Environment.ProcessorCount / 2, 2, 10)
+                    : Math.Clamp(Environment.ProcessorCount / 3, 2, 6);
                 var next = new List<Job>();
                 await Parallel.ForEachAsync(jobs, options, (job, ct) =>
                 {
-                    var listing = Read(job.Path, partials ? job.Path.Length : path.Length, names, ct);
+                    var listing = Read(job.Path, partials ? job.Path.Length : path.Length, names, buffers.Value!,
+                        Volatile.Read(ref fastNtfs), ct);
                     lock (dirty)
                     {
                         ct.ThrowIfCancellationRequested();
+                        if (listing.Fallback) Volatile.Write(ref fastNtfs, false);
                         if (job.Target == root)
                             rootError = listing.Error;
                         job.Target.Apply(job.Path, listing, batch, next, dirty);
@@ -232,13 +238,29 @@ public static class Scanner
     private static bool FileError(Exception ex) =>
         ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException;
 
-    private sealed class Listing
+    private sealed class Listing(string?[] names, NameBuffer buffer)
     {
         public readonly List<string> Folders = [];
         public readonly List<DiskFile> Files = [];
         public long Bytes;
         public int[]? DirectSkipped;
         public string? Error;
+        public bool Fallback;
+        private int _sinceHit;
+
+        public void Add(ReadOnlySpan<char> name, long bytes, FileAttributes attributes)
+        {
+            if ((attributes & Skip) != 0)
+                Omit(Reason(attributes));
+            else if ((attributes & FileAttributes.Directory) != 0)
+                Folders.Add(Remember(names, name, ref _sinceHit) ?? name.ToString());
+            else
+            {
+                var shared = Remember(names, name, ref _sinceHit);
+                Files.Add(shared == null ? buffer.Store(name, bytes) : new(shared, bytes));
+                Bytes += bytes;
+            }
+        }
 
         public void Omit(SkipReason reason) =>
             (DirectSkipped ??= new int[(int)SkipReason.Other + 1])[(int)reason]++;
@@ -253,12 +275,12 @@ public static class Scanner
 
     // Die Leser teilen nur unveränderliche Namen innerhalb eines Scans. Bei Kollisionen
     // und parallelem Ersetzen entscheidet immer der exakte Vergleich mit dem Original.
-    private static string Remember(string?[] names, ReadOnlySpan<char> name, ref int sinceHit)
+    private static string? Remember(string?[] names, ReadOnlySpan<char> name, ref int sinceHit)
     {
         // Nach acht erfolglosen Vergleichen nur jeden 32. Namen im Ordner prüfen, bis einer übereinstimmt.
-        if (name.Length > 96) return name.ToString();
+        if (name.Length > 96) return null;
         sinceHit++;
-        if (sinceHit > 8 && sinceHit % 32 != 0) return name.ToString();
+        if (sinceHit > 8 && sinceHit % 32 != 0) return null;
         ref var slot = ref names[string.GetHashCode(name) & (names.Length - 1)];
         var match = Volatile.Read(ref slot);
         if (match != null && name.SequenceEqual(match))
@@ -271,29 +293,51 @@ public static class Scanner
         return copy;
     }
 
-    private static Listing Read(string path, int rootLength, string?[] names, CancellationToken token)
+    // Je Leser nur an das freie Ende schreiben. Veröffentlichte Zeichen bleiben unverändert.
+    private sealed class NameBuffer
     {
-        var result = new Listing();
+        private char[] _block = [];
+        private int _next;
+
+        public DiskFile Store(ReadOnlySpan<char> name, long bytes)
+        {
+            const int capacity = 4096;
+            if ((ulong)bytes > DiskFile.SizeMask || name.Length >= capacity)
+                return new(name.ToString(), bytes);
+            if (_block.Length - _next <= name.Length)
+            {
+                _block = GC.AllocateUninitializedArray<char>(capacity);
+                _next = 0;
+            }
+            int start = _next;
+            _block[start] = (char)name.Length;
+            name.CopyTo(_block.AsSpan(start + 1));
+            _next += 1 + name.Length;
+            return new(_block, start, bytes);
+        }
+    }
+
+    private static Listing Read(string path, int rootLength, string?[] names, NameBuffer buffer,
+        bool fastNtfs, CancellationToken token)
+    {
+        var result = new Listing(names, buffer);
         try
         {
             CheckPath(path, rootLength, token, out _);
-            int sinceHit = 0;
-            var entries = new FileSystemEnumerable<(string? Name, long Bytes, FileAttributes Attributes)>(path,
-                (ref FileSystemEntry e) => (e.Attributes & Skip) != 0
-                    ? (null, 0, e.Attributes) : (Remember(names, e.FileName, ref sinceHit), e.Length, e.Attributes), Enumeration);
-            foreach (var entry in entries)
+            if (fastNtfs)
+            {
+                if (TryReadNtfs(path, result, token)) return result;
+                // Auch nach einem Fehler mitten im Ordner keine Einträge doppelt zählen.
+                result = new(names, buffer) { Fallback = true };
+                CheckPath(path, rootLength, token, out _);
+            }
+            var entries = new FileSystemEnumerable<bool>(path, (ref FileSystemEntry entry) =>
             {
                 token.ThrowIfCancellationRequested();
-                if (entry.Name == null)
-                    result.Omit(Reason(entry.Attributes));
-                else if ((entry.Attributes & FileAttributes.Directory) != 0)
-                    result.Folders.Add(entry.Name);
-                else
-                {
-                    result.Files.Add(new(entry.Name, entry.Bytes));
-                    result.Bytes += entry.Bytes;
-                }
-            }
+                result.Add(entry.FileName, entry.Length, entry.Attributes);
+                return true;
+            }, Enumeration);
+            foreach (var _ in entries) { }
         }
         catch (Exception ex) when (FileError(ex))
         {

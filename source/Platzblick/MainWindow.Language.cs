@@ -173,6 +173,12 @@ public partial class MainWindow
             RenderComparison(comparePage);
             CompareRows.Items.Refresh();
         }
+        else if (showingHistory)
+        {
+            RenderHistory();
+            HistoryList.Items.Refresh();
+            HistoryEntries.Items.Refresh();
+        }
         else if (Current != null) UpdateSummary(Current, Rows.Items.Count);
         else EmptyMessage.Text = T(stopped ? "Incomplete" : "Loading");
         if (Free.Text != "")

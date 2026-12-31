@@ -1,5 +1,69 @@
 ﻿[
   {
+    "version": "0.35.0",
+    "date": "2026-12-31",
+    "status": "release",
+    "title": {
+      "de": "Speicherplatz und Änderungen vergleichen",
+      "en": "Compare disk usage and changes",
+      "fr": "Comparer l’espace utilisé et suivre les changements",
+      "es": "Comparar el uso del disco y los cambios",
+      "pt": "Compare o uso do disco e as alterações",
+      "it": "Confronta lo spazio occupato e le modifiche",
+      "nl": "Schijfgebruik en wijzigingen vergelijken",
+      "pl": "Porównywanie zajętego miejsca i zmian",
+      "uk": "Порівняння використання диска та змін",
+      "tr": "Disk kullanımını ve değişiklikleri karşılaştırın",
+      "ru": "Сравнение занятого места и изменений"
+    },
+    "summary": {
+      "de": "Speichern Sie die Größen einer Ordnerebene lokal und vergleichen Sie sie später mit einem neuen Scan.",
+      "en": "Save sizes for one folder level locally and compare them with a later scan.",
+      "fr": "Enregistrez localement les tailles d’un niveau de dossiers pour les comparer à une analyse ultérieure.",
+      "es": "Guarde localmente los tamaños de un nivel de carpetas y compárelos con un análisis posterior.",
+      "pt": "Salve localmente os tamanhos de um nível de pastas e compare-os com uma verificação posterior.",
+      "it": "Salva in locale le dimensioni di un livello di cartelle e confrontale con una scansione successiva.",
+      "nl": "Sla de groottes van één mapniveau lokaal op en vergelijk ze met een latere scan.",
+      "pl": "Zapisz lokalnie rozmiary z jednego poziomu folderów i porównaj je z późniejszym skanem.",
+      "uk": "Збережіть розміри одного рівня папок локально та порівняйте їх із наступним скануванням.",
+      "tr": "Bir klasör düzeyindeki boyutları yerel olarak kaydedin ve sonraki taramayla karşılaştırın.",
+      "ru": "Сохраните размеры одного уровня папок локально и сравните их с результатами следующего сканирования."
+    },
+    "changes": [
+      {
+        "id": "disk-usage",
+        "category": "view",
+        "de": "Klicken Sie oben auf die Größe, um die Belegung zu messen. Mehrere Hardlinks auf dieselbe Datei zählen innerhalb der Auswahl nur einmal.",
+        "en": "Click the size at the top to measure disk usage. Multiple hard links to the same file count only once within the selection.",
+        "fr": "Cliquez sur la taille en haut pour mesurer l’espace occupé. Les liens physiques vers un même fichier ne comptent qu’une fois dans la sélection.",
+        "es": "Pulse el tamaño en la parte superior para medir el espacio ocupado. Los enlaces físicos al mismo archivo solo se cuentan una vez dentro de la selección.",
+        "pt": "Clique no tamanho na parte superior para medir o espaço ocupado. Links físicos para o mesmo arquivo contam uma única vez na seleção.",
+        "it": "Fai clic sulle dimensioni in alto per misurare lo spazio occupato. I collegamenti fisici allo stesso file vengono conteggiati una sola volta nella selezione.",
+        "nl": "Klik bovenaan op de grootte om het schijfgebruik te meten. Harde koppelingen naar hetzelfde bestand tellen binnen de selectie maar één keer mee.",
+        "pl": "Kliknij rozmiar u góry, aby zmierzyć zajęte miejsce. Dowiązania twarde do tego samego pliku są liczone tylko raz w obrębie zaznaczenia.",
+        "uk": "Натисніть розмір угорі, щоб виміряти зайняте місце. Жорсткі посилання на той самий файл у межах вибраних даних враховуються лише один раз.",
+        "tr": "Kaplanan alanı ölçmek için üstteki boyuta tıklayın. Seçim içinde aynı dosyaya ait sabit bağlantılar yalnızca bir kez sayılır.",
+        "ru": "Нажмите на размер вверху, чтобы измерить занятое место. Жёсткие ссылки на один файл в пределах выбранных данных учитываются только один раз."
+      },
+      {
+        "id": "ntfs-fast",
+        "category": "view",
+        "de": "Platzblick speichert Dateinamen im Arbeitsspeicher kompakter. Über die Größe oben können Sie auf lokalen NTFS-Laufwerken den Schnellscan ausprobieren.",
+        "en": "File names take up less memory. Click the size at the top to try a fast scan on local NTFS drives.",
+        "fr": "Les noms de fichiers occupent moins de mémoire. Cliquez sur la taille en haut pour essayer l’analyse rapide sur un disque NTFS local.",
+        "es": "Los nombres de archivo ocupan menos memoria. Pulse el tamaño en la parte superior para probar el análisis rápido en unidades NTFS locales.",
+        "pt": "Os nomes de arquivos ocupam menos memória. Clique no tamanho na parte superior para experimentar a verificação rápida em unidades NTFS locais.",
+        "it": "I nomi dei file occupano meno memoria. Fai clic sulle dimensioni in alto per provare la scansione rapida sulle unità NTFS locali.",
+        "nl": "Bestandsnamen nemen minder geheugen in beslag. Klik bovenaan op de grootte om de snelle scan op lokale NTFS-stations te proberen.",
+        "pl": "Nazwy plików zajmują mniej pamięci. Kliknij rozmiar u góry, aby wypróbować szybkie skanowanie lokalnych dysków NTFS.",
+        "uk": "Назви файлів займають менше пам’яті. Натисніть розмір угорі, щоб спробувати швидке сканування локальних дисків NTFS.",
+        "tr": "Dosya adları daha az bellek kullanır. Yerel NTFS sürücülerinde hızlı taramayı denemek için üstteki boyuta tıklayın.",
+        "ru": "Имена файлов занимают меньше памяти. Нажмите на размер вверху, чтобы попробовать быстрое сканирование локальных дисков NTFS."
+      }
+    ],
+    "reviewed": "37df07d76d2d83c8ac1eb04792e3f8b2f080de65babc8dbd983721a68a5a772a"
+  },
+  {
     "version": "0.34.2",
     "date": "2026-12-30",
     "status": "release",

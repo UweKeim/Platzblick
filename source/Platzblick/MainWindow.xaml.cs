@@ -126,6 +126,7 @@ public partial class MainWindow : Window
             feedbackSend?.Cancel();
             updateRequest?.Cancel();
             SystemEvents.UserPreferenceChanged -= OnSystemChanged;
+            ClearHistory();
             CancelScan();
         };
     }
@@ -138,7 +139,9 @@ public partial class MainWindow : Window
         return null;
     }
 
-    internal void Start(string path)
+    internal void Start(string path) => Start(path, false);
+
+    void Start(string path, bool fast)
     {
         if (installing) return;
         DismissRecycle();
@@ -169,7 +172,8 @@ public partial class MainWindow : Window
         SetRunning(true);
         UpdateColumns();
         elapsed.Restart();
-        var session = scan = new();
+        requestFast = fast;
+        var session = scan = new() { Fast = fast };
         BookmarkButton.IsEnabled = true;
         SendRequest();
         _ = Task.Run(() => session.Run(value => session.Post(value, Dispatcher, frame =>
@@ -238,6 +242,7 @@ public partial class MainWindow : Window
 
     void CancelScan()
     {
+        HideUsage();
         scan?.Dispose();
         scan = null;
         BookmarkButton.IsEnabled = false;
@@ -334,7 +339,10 @@ public partial class MainWindow : Window
         else if (TypeOverview)
             scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, Types: typeRequest));
         else if (comparison != null)
-            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Compare: comparison, Refresh: folderRefresh));
+            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Compare: comparison, Refresh: folderRefresh,
+                HistoryDirectory: HistoryDirectory));
+        else if (showingHistory)
+            scan?.Send(new(revision, target, [], "", sort, descending, stopped, Refresh: folderRefresh, HistoryOnly: true));
         else if (fileFilter != null)
             scan?.Send(new(revision, target, [], Search.Text.Trim(), Order.Size, true, stopped, Filter: fileFilter, Refresh: folderRefresh));
         else
@@ -348,6 +356,11 @@ public partial class MainWindow : Window
         updating = null;
         if (frame.State.Error != null && frame.State.Error != Current?.Error) RecordError(ErrorArea.Scan);
         var snapshot = Current = frame.State;
+        if (requestFast && !snapshot.Scanning)
+        {
+            requestFast = false;
+            if (!snapshot.FastNtfs && snapshot.Error == null) Notify(T("FastFallback"));
+        }
         if (!snapshot.Scanning || stopped) elapsed.Stop();
         else if (!elapsed.IsRunning) elapsed.Start();
         bool loading = snapshot.Scanning && !stopped;
@@ -404,6 +417,11 @@ public partial class MainWindow : Window
                 RequestView();
             }
             RenderComparison(frame.Comparison);
+            return;
+        }
+        if (showingHistory)
+        {
+            RenderHistory();
             return;
         }
         matches = frame.Table.Matches;
@@ -757,6 +775,7 @@ public partial class MainWindow : Window
             ToolTipService.SetShowOnDisabled(refresh, true);
             AddItem(menu, T("ScanHere"), () => Start(row.FullPath)).IsEnabled = !installing;
         }
+        AddItem(menu, T("DiskSpace"), () => MeasureSpace(row.FullPath)).IsEnabled = !installing && !moving;
         AddItem(menu, T("Go"), () => OpenInExplorer(row));
         AddItem(menu, T("Copy"), () => CopyPath(row));
         bool marked = bookmarks.Contains(new(row.FullPath, row.IsFolder));
@@ -862,6 +881,11 @@ public partial class MainWindow : Window
 
     void KeyPressed(object sender, KeyEventArgs e)
     {
+        if (UsagePanel.IsVisible)
+        {
+            if (e.Key == Key.Escape) { HideUsage(); e.Handled = true; }
+            return;
+        }
         if (draft != null)
         {
             if (e.Key == Key.Escape) { CloseColumns(CancelColumns, e); e.Handled = true; }
@@ -906,6 +930,13 @@ public partial class MainWindow : Window
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.OemMinus or Key.Subtract) SetZoom(preferences.Zoom - 10);
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.D0 or Key.NumPad0) SetZoom(100);
         else if (Details.IsVisible) return;
+        else if (showingHistory && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
+        {
+            if (comparison != null) CompareBackClick(this, e);
+            else if (historyWork != null) HistoryCancelClick(this, e);
+            else HistoryBackClick(this, e);
+        }
+        else if (showingHistory) return;
         else if (bookmarking && e.Key == Key.C && Keyboard.Modifiers == ModifierKeys.Control)
         {
             if (!e.IsRepeat) BookmarkCopyClick(this, e);
@@ -1089,7 +1120,7 @@ public partial class MainWindow : Window
         if (Body == null) return;
         double width = ActualWidth / Scale.ScaleX;
         bool compact = ActualHeight / Scale.ScaleY < 430;
-        bool narrow = width < 550;
+        bool narrow = width < 600;
         bool icons = narrow || compact && width < 670;
         Hint.Text = T(width < 445 && compact ? "SearchShort" : fileFilter == null ? "SearchHint" : "FileHint");
         Grid.SetRow(AnalysisGroup, narrow ? 1 : 0);

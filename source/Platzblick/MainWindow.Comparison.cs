@@ -23,24 +23,36 @@ public partial class MainWindow
         if (!LiveReady || !Browser.IsVisible || fileFilter != null || installing || moving ||
             draft != null || resizing != null || RecyclePanel.IsVisible) return;
         previousList ??= new(Search.Text, Rows.SelectedItem as Row, scroll?.VerticalOffset ?? 0);
-        comparison = new(++nextComparison, scope);
-        ComparePath.Text = Display.FileLabel(scope);
-        Browser.Visibility = Visibility.Hidden;
-        Comparison.Visibility = Visibility.Visible;
         selection = null;
         ClearResults();
+        OpenComparison(new(++nextComparison, scope));
+    }
+
+    void OpenComparison(CompareRequest request)
+    {
+        comparison = request;
+        ComparePath.Text = Display.FileLabel(request.Scope);
+        Browser.Visibility = Visibility.Hidden;
+        Comparison.Visibility = CompareTable.Visibility = Visibility.Visible;
+        ScanHistoryPane.Visibility = Visibility.Collapsed;
         RenderComparison(null);
         CompareBack.Focus();
         RequestView();
     }
 
-    void ClearComparison()
+    void ResetComparison()
     {
-        if (comparison == null) return;
         comparison = null;
         comparePage = null;
         CompareRows.ItemsSource = null;
         ComparePath.Text = "";
+    }
+
+    void ClearComparison()
+    {
+        if (comparison == null && !showingHistory) return;
+        ResetComparison();
+        ClearHistory();
         Comparison.Visibility = Visibility.Collapsed;
         if (!Details.IsVisible) Browser.Visibility = Visibility.Visible;
     }
@@ -48,6 +60,14 @@ public partial class MainWindow
     void CompareBackClick(object sender, RoutedEventArgs e)
     {
         if (comparison == null) return;
+        if (showingHistory)
+        {
+            ResetComparison();
+            ShowHistoryList();
+            RequestView();
+            ReloadHistory();
+            return;
+        }
         ClearComparison();
         if (!Compare.Focus()) Restart.Focus();
         RequestView();
@@ -72,14 +92,18 @@ public partial class MainWindow
     void RenderComparison(ComparePage? page)
     {
         if (comparison == null) return;
+        HistoryForScope.Visibility = comparison.SavedId.HasValue ? Visibility.Collapsed : Visibility.Visible;
         CompareSince.Text = page == null || page.Started == default ? T("CompareTitle") :
-            T("CompareSince", page.Started.LocalDateTime);
+            T(comparison.SavedId.HasValue ? "HistorySince" : "CompareSince", page.Started.LocalDateTime);
         CompareTotal.Text = ChangeText.Signed(page?.Change);
         ByChange.Content = T("CompareChange") + (comparison.Descending ? "  ↓" : "  ↑");
         ByChange.IsEnabled = page is { Issue: CompareIssue.None, Total: > 1 };
         string? message = page switch
         {
             null => "Busy",
+            { Issue: CompareIssue.HistoryInvalid } => "HistoryInvalid",
+            { Issue: CompareIssue.HistoryRules } => "HistoryIncompatible",
+            { Issue: CompareIssue.HistoryTarget } => "HistoryTarget",
             { Issue: not CompareIssue.None } => "Compare" + page.Issue,
             { Incomplete: true } => "CompareIncomplete",
             { Total: 0 } => "Empty",

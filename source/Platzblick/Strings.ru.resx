@@ -1,5 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
+  <data name="DiskSpace" xml:space="preserve"><value>Размер на диске</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Размер и способ сканирования</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Быстрое сканирование NTFS</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Стандартное сканирование</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Стандартное сканирование · Быстрое сканирование NTFS недоступно</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>Имена с жёсткими ссылками · {0:N0}</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Жёсткие ссылки учитываются один раз в пределах выбора. Метаданные папок и системные области исключены. При удалении может освободиться меньше места.</value></data>
   <data name="Drive" xml:space="preserve"><value>Диск</value></data>
   <data name="DriveHint" xml:space="preserve"><value>Выбрать диск</value></data>
   <data name="Folder" xml:space="preserve"><value>Папка</value></data>
@@ -294,4 +301,26 @@
   <data name="TipUnavailable" xml:space="preserve"><value>Даты недоступны</value></data>
   <data name="TipReading" xml:space="preserve"><value>Загрузка дат…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} Б</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Сохранённые сканирования</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Сохранить текущее сканирование</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Открыть</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Сравнить с текущим сканированием</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Удалить сохранённое сканирование</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Сканирование от {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>Сравнение со сканированием от {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Занято на этом устройстве: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Общий размер: {0} · Занято места: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Снимок одного уровня папок, доступный только для чтения. Итоги по каждой подпапке и по файлам непосредственно в папке. Логические размеры файлов. Ссылки и автономные файлы пропускаются.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Просканированное расположение: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>Сохранённое сканирование отсутствует или повреждено.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>В этом сканировании используется другой формат, способ измерения размера или правила сканирования.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Для сравнения просканируйте то же расположение, что и при сохранённом сканировании.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Для этого действия нужно завершить сканирование и продолжать наблюдение за папкой.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Сохранённых сканирований пока нет.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Операция отменена.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>Операция не выполнена. Проверьте доступ и свободное место.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Сканирование сохранено.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Сохранённое сканирование удалено.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>Более 100 000 подпапок или более 32 МБ. Выберите папку меньшего размера.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Удалить это сохранённое сканирование?</value></data>
 </root>

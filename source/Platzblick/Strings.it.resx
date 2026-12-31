@@ -1,5 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
+  <data name="DiskSpace" xml:space="preserve"><value>Dimensioni su disco</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Dimensioni e tipo di scansione</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Scansione NTFS rapida</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Scansione standard</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Scansione standard · Scansione NTFS rapida non disponibile</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>{0:N0} nomi con collegamenti fisici</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>I collegamenti fisici contano una volta per selezione. Sono esclusi i metadati delle cartelle e le aree di sistema. Eliminando si può liberare meno spazio.</value></data>
   <data name="Drive" xml:space="preserve"><value>Unità</value></data>
   <data name="DriveHint" xml:space="preserve"><value>Scegli un’unità</value></data>
   <data name="Folder" xml:space="preserve"><value>Cartella</value></data>
@@ -292,4 +299,26 @@
   <data name="TipUnavailable" xml:space="preserve"><value>Date non disponibili</value></data>
   <data name="TipReading" xml:space="preserve"><value>Caricamento delle date…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} byte</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Analisi salvate</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Salva analisi attuale</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Apri</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Confronta con l’analisi attuale</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Rimuovi analisi salvata</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Analisi del {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>Confronto con l’analisi del {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Spazio usato sul dispositivo: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Dimensione totale: {0} · Spazio usato: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Riepilogo in sola lettura di un livello di cartelle. Totali per sottocartella e per i file direttamente nella cartella. Dimensioni logiche. I collegamenti e i file offline vengono ignorati.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Percorso analizzato: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>L’analisi salvata è mancante o danneggiata.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>Questa analisi usa un altro formato, un’altra misura delle dimensioni o altre regole.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Per il confronto, analizza lo stesso percorso dell’analisi salvata.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Questa azione richiede un’analisi completata con monitoraggio attivo.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Nessuna analisi salvata.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Operazione annullata.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>Operazione non riuscita. Controlla l’accesso e lo spazio disponibile.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Analisi salvata.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Analisi salvata rimossa.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>Più di 100.000 sottocartelle o più di 32 MB. Scegli una cartella più piccola.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Rimuovere questa analisi salvata?</value></data>
 </root>

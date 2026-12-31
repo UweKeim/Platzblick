@@ -15,6 +15,8 @@ internal static class Bootstrap
     public static int Main(string[] args)
     {
         if (args is ["--worker"]) return ScanSession.Work();
+        if (args is ["--worker-fast"]) return ScanSession.Work(true);
+        if (args is ["--usage"]) return MainWindow.UsageWorker();
         if (args is ["--install-update", ..])
         {
             if (args is not [_, var key] || !Guid.TryParseExact(key, "N", out var job) ||

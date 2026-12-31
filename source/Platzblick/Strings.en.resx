@@ -1,5 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
+  <data name="DiskSpace" xml:space="preserve"><value>Size on disk</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Size and scan method</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Start fast NTFS scan</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Start standard scan</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Standard scan active · Fast NTFS scan unavailable</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>{0:N0} names with hard links</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Hard links count once per selection. Folder metadata and system areas are excluded. Deleting may free less space.</value></data>
   <data name="Drive" xml:space="preserve"><value>Drive</value></data>
   <data name="DriveHint" xml:space="preserve"><value>Choose a drive</value></data>
   <data name="Folder" xml:space="preserve"><value>Folder</value></data>
@@ -292,4 +299,26 @@
   <data name="TipUnavailable" xml:space="preserve"><value>Timestamps unavailable</value></data>
   <data name="TipReading" xml:space="preserve"><value>Loading timestamps…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} bytes</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Saved scans</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Save current scan</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Compare with current scan</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Remove saved scan</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Scan from {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>Compared with the scan from {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Storage used on this device: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Total size: {0} · Storage used: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Read-only record of one folder level. Totals for each subfolder and for files directly in the folder. Logical file sizes. Links and offline files are skipped.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Scan target: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>The saved scan is missing or damaged.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>This scan uses a different format, size measure, or scan rules.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>To compare, scan the same target as the saved scan.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>This action requires a completed scan with live monitoring.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>No saved scans yet.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Operation canceled.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>The operation failed. Check access and available storage.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Scan saved.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Saved scan removed.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>More than 100,000 subfolders or over 32 MB. Choose a smaller branch.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Remove this saved scan?</value></data>
 </root>

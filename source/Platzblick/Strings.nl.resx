@@ -1,5 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
+  <data name="DiskSpace" xml:space="preserve"><value>Grootte op schijf</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Grootte en scanmethode</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Snelle NTFS-scan starten</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Standaardscan starten</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Standaardscan actief · Snelle NTFS-scan niet beschikbaar</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>{0:N0} namen met harde koppelingen</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Harde koppelingen tellen één keer per selectie. Mapgegevens en systeemgebieden tellen niet mee. Verwijderen kan minder ruimte vrijmaken.</value></data>
   <data name="Drive" xml:space="preserve"><value>Station</value></data>
   <data name="DriveHint" xml:space="preserve"><value>Station kiezen</value></data>
   <data name="Folder" xml:space="preserve"><value>Map</value></data>
@@ -292,4 +299,26 @@
   <data name="TipUnavailable" xml:space="preserve"><value>Tijdstippen niet beschikbaar</value></data>
   <data name="TipReading" xml:space="preserve"><value>Tijdstippen laden…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} bytes</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Opgeslagen scans</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Huidige scan opslaan</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Openen</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Met huidige scan vergelijken</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Opgeslagen scan verwijderen</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Scan van {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>Vergelijking met de scan van {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Gebruikte opslag op dit apparaat: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Totale grootte: {0} · Gebruikte opslag: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Alleen-lezen overzicht van één mapniveau. Totalen per submap en voor bestanden rechtstreeks in de map. Logische bestandsgrootten. Koppelingen en offlinebestanden worden overgeslagen.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Scandoel: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>De opgeslagen scan ontbreekt of is beschadigd.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>Deze scan gebruikt een andere indeling, groottemaat of scanregels.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Scan voor de vergelijking hetzelfde doel als in de opgeslagen scan.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Voor deze actie is een voltooide scan met livebewaking nodig.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Nog geen scans opgeslagen.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Bewerking geannuleerd.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>De bewerking is mislukt. Controleer de toegang en beschikbare opslagruimte.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Scan opgeslagen.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Opgeslagen scan verwijderd.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>Meer dan 100.000 submappen of meer dan 32 MB. Kies een kleinere map.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Deze opgeslagen scan verwijderen?</value></data>
 </root>

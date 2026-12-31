@@ -20,6 +20,7 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Vergleich nach Namen, Zuwachs, Bereinigung und Neustart", VerifyComparison),
     ("Vergleich mit Unterbrechungen, fehlenden Rechten und unvollständigen Summen", VerifyComparisonIssues),
     ("Vergleich mit Seiten, sehr breiten Ebenen und Abbruch", VerifyComparisonPages),
+    ("Gespeicherte Scans, Vergleich, fehlerhafte Stände und sicherer Wiederanlauf", ScanHistoryTests.Run),
     ("Viele Geschwister, alle Treffer und die besten 1000 in jeder Sortierung", VerifyWide),
     ("Seitenwechsel, Grenzwerte und Summen", VerifyPages),
     ("Gezielter Ordnersprung über mehrere Seiten und Ebenen", VerifyLocateFolder),

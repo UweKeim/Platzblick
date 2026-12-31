@@ -109,11 +109,12 @@
         </Setter>
     </Style>
     <Style TargetType="MenuItem">
+        <Setter Property="Padding" Value="13,8"/>
         <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuItem">
-                    <Border x:Name="B" Background="Transparent" Padding="13,8" CornerRadius="4">
+                    <Border x:Name="B" Background="Transparent" Padding="{TemplateBinding Padding}" CornerRadius="4">
                         <DockPanel>
                             <ContentPresenter DockPanel.Dock="Left" ContentSource="Icon" VerticalAlignment="Center"/>
                             <TextBlock DockPanel.Dock="Right" FlowDirection="LeftToRight" Text="{TemplateBinding InputGestureText}" Margin="20,0,0,0"
