@@ -74,9 +74,7 @@ public static class Views
             int offset = 0;
             if (total > PageInfo.Limit && pages != null && pages.TryGetValue(key, out int requested))
                 offset = Math.Clamp(requested, 0, total - 1) / PageInfo.Limit * PageInfo.Limit;
-            var children = inside is { } opened
-                ? GroupPage(parent.Files, groupBelow, opened, comparer, token, offset)
-                : SortChildren(parent, comparer, token, offset, total, group, groupBelow);
+            var children = SelectPage(parent, group, inside != null, groupBelow, comparer, token, offset, total);
             if (total > PageInfo.Limit)
             {
                 var other = (inside?.Bytes ?? parent.Bytes) - children.Sum(c => c.Bytes);
@@ -135,63 +133,69 @@ public static class Views
         return count < 2 ? null : new Entry(new(name, bytes), count, Entry.Share(bytes, folder.Bytes), null);
     }
 
-    private static Entry[] GroupPage(DiskFile[] files, long below, Entry group, IComparer<Entry> comparer,
-        CancellationToken token, int offset)
+    private static Entry[] SelectPage(Folder parent, Entry? group, bool inside, long below,
+        IComparer<Entry> comparer, CancellationToken token, int offset, int total)
     {
-        // Nur Positionen bis zum näheren Listenende behalten. Keine zweite Dateiliste für große Gruppen.
-        int remaining = (int)group.FileCount - offset;
+        // Negative Positionen bezeichnen Ordner, int.MinValue die Dateigruppe.
+        var bytes = inside ? group!.Value.Bytes : parent.Bytes;
+        Entry At(int i) => i == int.MinValue ? group!.Value :
+            i < 0 ? new(parent.Folders[~i], bytes) : new(parent.Files[i], bytes);
+
+        IEnumerable<int> Positions()
+        {
+            if (!inside)
+            {
+                if (group != null) yield return int.MinValue;
+                for (int i = 0; i < parent.Folders.Length; i++)
+                {
+                    token.ThrowIfCancellationRequested();
+                    yield return ~i;
+                }
+            }
+            for (int i = 0; i < parent.Files.Length; i++)
+            {
+                token.ThrowIfCancellationRequested();
+                if (group == null || (parent.Files[i].Bytes < below) == inside) yield return i;
+            }
+        }
+
+        int remaining = total - offset;
         int length = Math.Min(remaining, PageInfo.Limit);
         bool fromEnd = remaining < offset + length;
         int keep = fromEnd ? remaining : offset + length;
-        Entry At(int index) => new(files[index], group.Bytes);
-        var selected = new PriorityQueue<int, int>(keep, Comparer<int>.Create((left, right) =>
-            fromEnd ? comparer.Compare(At(left), At(right)) : comparer.Compare(At(right), At(left))));
-        for (int i = 0; i < files.Length; i++)
-        {
-            token.ThrowIfCancellationRequested();
-            if (files[i].Bytes >= below) continue;
-            if (selected.Count < keep)
-                selected.Enqueue(i, i);
-            else
-                selected.EnqueueDequeue(i, i);
-        }
-
-        var page = new Entry[length];
-        for (int i = 0; i < length; i++)
-            page[fromEnd ? i : length - 1 - i] = At(selected.Dequeue());
-        return page;
-    }
-
-    private static Entry[] SortChildren(Folder folder, IComparer<Entry> comparer, CancellationToken token,
-        int offset, int total, Entry? group, long groupBelow)
-    {
-        var entries = new Entry[total];
-        var index = 0;
-        if (group is { } small) entries[index++] = small;
-        foreach (var child in folder.Folders)
-        {
-            token.ThrowIfCancellationRequested();
-            entries[index++] = new(child, folder.Bytes);
-        }
-        foreach (var file in folder.Files)
-        {
-            token.ThrowIfCancellationRequested();
-            if (group == null || file.Bytes >= groupBelow)
-                entries[index++] = new(file, folder.Bytes);
-        }
-
         try
         {
-            if (entries.Length > PageInfo.Limit)
-                return entries.Order(comparer).Skip(offset).Take(PageInfo.Limit).ToArray();
-            Array.Sort(entries, comparer);
+            if (total <= PageInfo.Limit)
+            {
+                var entries = new Entry[total];
+                int index = 0;
+                foreach (var i in Positions()) entries[index++] = At(i);
+                Array.Sort(entries, comparer);
+                return entries;
+            }
+
+            // In der Mitte ist eine Teilsortierung günstiger als eine sehr große Warteschlange.
+            if (keep > 4096)
+                return Positions().Order(Comparer<int>.Create((a, b) => comparer.Compare(At(a), At(b))))
+                    .Skip(offset).Take(length).Select(At).ToArray();
+
+            var selected = new PriorityQueue<int, int>(keep, Comparer<int>.Create((a, b) =>
+                fromEnd ? comparer.Compare(At(a), At(b)) : comparer.Compare(At(b), At(a))));
+            foreach (var i in Positions())
+            {
+                if (selected.Count < keep) selected.Enqueue(i, i);
+                else selected.EnqueueDequeue(i, i);
+            }
+            var page = new Entry[length];
+            for (int i = 0; i < length; i++)
+                page[fromEnd ? i : length - 1 - i] = At(selected.Dequeue());
+            return page;
         }
         catch (InvalidOperationException exception) when (exception.InnerException is OperationCanceledException)
         {
             token.ThrowIfCancellationRequested();
             throw;
         }
-        return entries;
     }
 
     public static Dictionary<string, int>? LocateFolder(Folder root, string scope, Order order,

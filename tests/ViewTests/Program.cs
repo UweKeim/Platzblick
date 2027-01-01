@@ -661,6 +661,21 @@ static void VerifyComparisonPages()
 
 static void VerifyWide()
 {
+    var million = new DiskFile[1_000_017];
+    for (int i = 0; i < million.Length; i++) million[i] = new("Probe", i);
+    var wide = MakeFolder(RootPath, [], million);
+    foreach (var offset in new[] { 0, 500_000, 1_000_000 })
+    {
+        var request = new Dictionary<string, int> { [RootPath] = offset };
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        var result = Views.Build(wide, [], "", Order.Size, true, default, request);
+        var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        Check(allocated < (offset == 500_000 ? 18_000_000 : 100_000), $"Seitenspeicher {offset}: {allocated}");
+        Check(result.Rows.Length == (offset == 1_000_000 ? 18 : 101) &&
+            result.Rows.Skip(1).Select((row, i) => row.Bytes == million.Length - offset - i - 1).All(ok => ok) &&
+            result.Rows[0].Page!.OtherBytes + result.Rows.Sum(r => r.Bytes) == wide.Bytes, "Seitensumme und Restseite");
+    }
+
     const int width = 30000;
     var files = new DiskFile[width];
     var folders = new Folder[1200];
@@ -704,16 +719,13 @@ static void VerifyWide()
                 "Trefferzahl und Listenlimit sind unabhängig voneinander.");
             Check(search.Rows.Select(row => row.Name).SequenceEqual(reference.Take(1000).Select(row => row.Name)),
                 $"Die besten Treffer stimmen mit der Referenz überein ({order}, absteigend {descending}).");
-            if (order == Order.Skipped)
+            foreach (var offset in new[] { 100, 3900, 4000, all.Length / 2, all.Length - PageInfo.Limit })
             {
-                foreach (var offset in new[] { all.Length / 2, all.Length - PageInfo.Limit })
-                {
-                    var requested = new Dictionary<string, int> { [root.Name] = offset };
-                    var result = Views.Build(root, [], "", order, descending, default, requested);
-                    Check(result.Rows[0].Page?.Offset == offset &&
-                        result.Rows.Skip(1).Select(row => row.Name).SequenceEqual(reference.Skip(offset).Take(PageInfo.Limit).Select(row => row.Name)),
-                        $"Die Seite ab {offset} stimmt mit der Referenz überein ({order}, absteigend {descending}).");
-                }
+                var requested = new Dictionary<string, int> { [root.Name] = offset };
+                var result = Views.Build(root, [], "", order, descending, default, requested);
+                Check(result.Rows[0].Page?.Offset == offset &&
+                    result.Rows.Skip(1).Select(row => row.Name).SequenceEqual(reference.Skip(offset).Take(PageInfo.Limit).Select(row => row.Name)),
+                    $"Die Seite ab {offset} stimmt mit der Referenz überein ({order}, absteigend {descending}).");
             }
         }
     }

@@ -1,5 +1,57 @@
 ﻿[
   {
+    "version": "0.40.0",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Weniger Speicher für große Ordner",
+      "en": "Less memory for large folders",
+      "fr": "Moins de mémoire pour les grands dossiers",
+      "es": "Menos memoria para carpetas grandes",
+      "pt": "Menos memória para pastas grandes",
+      "it": "Meno memoria per le cartelle grandi",
+      "nl": "Minder geheugen voor grote mappen",
+      "pl": "Mniej pamięci dla dużych folderów",
+      "ru": "Меньше памяти для больших папок",
+      "tr": "Büyük klasörler için daha az bellek",
+      "uk": "Менше пам’яті для великих папок",
+      "sv": "Mindre minne för stora mappar"
+    },
+    "summary": {
+      "de": "Platzblick braucht beim Öffnen sehr großer Ordner weniger Arbeitsspeicher.",
+      "en": "Platzblick uses less memory when opening very large folders.",
+      "fr": "Platzblick utilise moins de mémoire à l’ouverture des très grands dossiers.",
+      "es": "Platzblick usa menos memoria al abrir carpetas muy grandes.",
+      "pt": "O Platzblick usa menos memória ao abrir pastas muito grandes.",
+      "it": "Platzblick usa meno memoria quando apre cartelle molto grandi.",
+      "nl": "Platzblick gebruikt minder geheugen bij het openen van zeer grote mappen.",
+      "pl": "Platzblick zużywa mniej pamięci podczas otwierania bardzo dużych folderów.",
+      "ru": "Platzblick использует меньше памяти при открытии очень больших папок.",
+      "tr": "Platzblick çok büyük klasörleri açarken daha az bellek kullanır.",
+      "uk": "Platzblick використовує менше пам’яті під час відкриття дуже великих папок.",
+      "sv": "Platzblick använder mindre minne när du öppnar mycket stora mappar."
+    },
+    "changes": [
+      {
+        "id": "wide-folder-pages",
+        "category": "view",
+        "de": "Für die ersten und letzten Seiten merkt sich Platzblick beim Sortieren nur die benötigten Positionen. Alle Dateien bleiben erreichbar.",
+        "en": "For the first and last pages, Platzblick only keeps the positions it needs while sorting. All files remain accessible.",
+        "fr": "Pour les premières et dernières pages, le tri ne conserve que les positions nécessaires. Tous les fichiers restent accessibles.",
+        "es": "Al ordenar las primeras y últimas páginas, solo se guardan las posiciones necesarias. Todos los archivos siguen accesibles.",
+        "pt": "Ao ordenar as primeiras e últimas páginas, só são mantidas as posições necessárias. Todos os arquivos continuam acessíveis.",
+        "it": "Per le prime e le ultime pagine, durante l’ordinamento vengono conservate solo le posizioni necessarie. Tutti i file restano accessibili.",
+        "nl": "Voor de eerste en laatste pagina’s onthoudt Platzblick tijdens het sorteren alleen de benodigde posities. Alle bestanden blijven bereikbaar.",
+        "pl": "Przy sortowaniu pierwszych i ostatnich stron program zachowuje tylko potrzebne pozycje. Wszystkie pliki pozostają dostępne.",
+        "ru": "Для первых и последних страниц при сортировке сохраняются только нужные позиции. Все файлы остаются доступны.",
+        "tr": "İlk ve son sayfalar için sıralama sırasında yalnızca gerekli konumlar tutulur. Tüm dosyalara erişilebilir.",
+        "uk": "Для перших і останніх сторінок під час сортування зберігаються лише потрібні позиції. Усі файли залишаються доступними.",
+        "sv": "För de första och sista sidorna sparas bara de positioner som behövs vid sorteringen. Alla filer är fortfarande tillgängliga."
+      }
+    ],
+    "reviewed": "a94244a9cd6a1d782f6e451161dfdbaf060c9d0db2c842a2419a20df6734e93d"
+  },
+  {
     "version": "0.39.3",
     "date": "2027-01-01",
     "status": "release",
