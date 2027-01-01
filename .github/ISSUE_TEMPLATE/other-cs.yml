@@ -1,0 +1,25 @@
+name: "Jiná zpětná vazba · Čeština"
+description: "Otázka nebo připomínka k aplikaci Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**Toto hlášení je veřejné.** Odstraňte osobní údaje, názvy souborů a cesty, a to i z obrázků. [Procházet stávající hlášení](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Co nám chcete sdělit?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Kdy jste si toho všimli?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technické údaje (nepovinné)"
+      description: "Před odesláním zkontrolujte údaje. Pomůže nám verze aplikace Platzblick a systému Windows."
+    validations:
+      required: false

@@ -1,0 +1,374 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="DiskSpace" xml:space="preserve"><value>Velikost na disku</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Velikost a způsob prohledávání</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Spustit rychlé prohledávání NTFS</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Spustit běžné prohledávání</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Probíhá běžné prohledávání · Rychlé prohledávání NTFS není dostupné</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>Názvy s pevnými odkazy: {0:N0}</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Pevné odkazy se v rámci výběru počítají jen jednou. Metadata složek a systémové oblasti se nezapočítávají. Odstraněním se může uvolnit méně místa.</value></data>
+  <data name="Drive" xml:space="preserve"><value>Jednotka</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Jednotky a připnuté složky</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Připnout složku</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Připnout aktuální umístění</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Odepnout aktuální umístění</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Připnuto do nabídky jednotek.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Odebráno z nabídky jednotek.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Všech osm míst je obsazeno. Nejprve některé umístění odepněte.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Připnutá umístění nejsou dostupná.</value></data>
+  <data name="Folder" xml:space="preserve"><value>Složka</value></data>
+  <data name="Choose" xml:space="preserve"><value>Vyberte složku</value></data>
+  <data name="Stop" xml:space="preserve"><value>Zastavit</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="Largest" xml:space="preserve"><value>Největší soubory</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>Zobrazit největší soubory v této složce a jejích podsložkách</value></data>
+  <data name="Compare" xml:space="preserve"><value>Porovnávat odteď</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Sledovat změny velikosti prohledávané složky od tohoto okamžiku. Vyžaduje dokončené prohledávání a aktivní sledování změn.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Porovnání velikostí</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>Změny od {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>Ukončit porovnání a vrátit se k seznamu (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Čistá změna</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Složky se porovnávají podle názvu. Přejmenování složky se počítá jako odebrání původního názvu a přidání nového.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Předtím</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Nyní</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Změna</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>Soubory v této složce</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>Nové</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Odebráno</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Některé položky byly přeskočeny. Pomlčka (—) označuje neznámou hodnotu.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>Složky se znovu prohledávají. Po dokončení bude porovnávání pokračovat.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Sledování změn bylo zastaveno. Stisknutím F5 spusťte nové prohledávání.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>Porovnávaná složka není dostupná.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>Příliš mnoho položek k porovnání. Vyberte menší složku.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Zpět na předchozí zobrazení (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>Hledat podle názvu souboru</value></data>
+  <data name="FileHint" xml:space="preserve"><value>Název souboru (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>Přípona</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>Přípona souboru, např. .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Min.</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>Minimální velikost v MB (1 MB = 1 024 kB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>Zadejte platnou velikost alespoň 0 MB.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>Zadejte jedinou příponu souboru, např. .zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Nenalezeny žádné soubory</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>Velikost ↓</value></data>
+  <data name="All" xml:space="preserve"><value>Vše</value></data>
+  <data name="Folders" xml:space="preserve"><value>Složky</value></data>
+  <data name="KindHint" xml:space="preserve"><value>Filtrovat podle typu výsledku</value></data>
+  <data name="Search" xml:space="preserve"><value>Hledat soubory a složky</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Hledat (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>Vymazat hledání</value></data>
+  <data name="Smaller" xml:space="preserve"><value>Zmenšit písmo (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>Zvětšit písmo (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>Výchozí velikost písma (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>Vzhled</value></data>
+  <data name="Auto" xml:space="preserve"><value>Systém</value></data>
+  <data name="Dark" xml:space="preserve"><value>Tmavý</value></data>
+  <data name="Light" xml:space="preserve"><value>Světlý</value></data>
+  <data name="Name" xml:space="preserve"><value>Název</value></data>
+  <data name="Size" xml:space="preserve"><value>Velikost</value></data>
+  <data name="Share" xml:space="preserve"><value>Podíl</value></data>
+  <data name="Files" xml:space="preserve"><value>Soubory</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>Přípona</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>Velikost</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>Podíl</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>Soubory</value></data>
+  <data name="Total" xml:space="preserve"><value>Celková velikost souborů</value></data>
+  <data name="Details" xml:space="preserve"><value>Součet velikostí souborů (1 kB = 1 024 bajtů). Velikost na disku se může lišit. U pevných odkazů se započítává každá cesta zvlášť.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Podíl na velikosti nadřazené složky nebo skupiny. Oranžová od 20 %, červená od 50 %.</value></data>
+  <data name="Go" xml:space="preserve"><value>Zobrazit v Průzkumníku</value></data>
+  <data name="Copy" xml:space="preserve"><value>Kopírovat cestu</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>Otevřít jako cíl prohledávání</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>Obnovit složku</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>Znovu prohledat tuto složku a její podsložky. Dostupné po dokončení prohledávání při aktivním sledování změn.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>Obnovuje se „{0}“…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>Obnoveno „{0}“</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>Při obnovení složky „{0}“ byly některé položky přeskočeny.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>„{0}“ už není součástí prohledávaného umístění.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>Složku „{0}“ nelze přečíst</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>„{0}“ se nepodařilo obnovit</value></data>
+  <data name="Expand" xml:space="preserve"><value>Rozbalit nebo sbalit složku</value></data>
+  <data name="Searching" xml:space="preserve"><value>Hledání…</value></data>
+  <data name="Loading" xml:space="preserve"><value>Prohledávání…</value></data>
+  <data name="Live" xml:space="preserve"><value>Sledování změn</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Zastaveno · Dílčí výsledky</value></data>
+  <data name="Offline" xml:space="preserve"><value>Automatické obnovování vypnuto</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Přeskočené položky</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>Zobrazit dotčené složky a důvody</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Zpět k seznamu (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>Další podrobnosti nejsou dostupné.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>Tyto položky nejsou do uvedených velikostí započítány.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>Zobrazený vzorek obsahuje {0:N0} řádků. Celkový počet zahrnuje všechny přeskočené položky.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>Žádné položky nejsou přeskočeny.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Počet</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Důvod</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Pouze online nebo označeno jako offline</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Odkaz nebo přípojný bod</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Přístup odepřen</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>Již není dostupné</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Chyba čtení</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>Zobrazit ve stromu</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>Hledání položky ve stromu…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Přejít na složku ve stromu (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Prohledat vše znovu</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>Znovu prohledat celé umístění (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>Přeskočeno: {0:N0}</value></data>
+  <data name="Why" xml:space="preserve"><value>Nečitelné položky, odkazy a zástupné soubory v cloudu se přeskakují.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Žádné výsledky</value></data>
+  <data name="Empty" xml:space="preserve"><value>Tato složka je prázdná.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>Žádné čitelné položky</value></data>
+  <data name="Failed" xml:space="preserve"><value>Složku se nepodařilo přečíst.</value></data>
+  <data name="Matches" xml:space="preserve"><value>Počet výsledků: {0:N0}</value></data>
+  <data name="Limited" xml:space="preserve"><value>Výsledky: {0:N0} z {1:N0}</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Vyberte platnou složku.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Cesta zkopírována</value></data>
+  <data name="ShellError" xml:space="preserve"><value>Průzkumníka se nepodařilo otevřít.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>Schránka je zaneprázdněná.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Nastavení se nepodařilo uložit.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} souborů</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 soubor</value></data>
+  <data name="Root" xml:space="preserve"><value>Prohledávaná složka</value></data>
+  <data name="Busy" xml:space="preserve"><value>Obnovování…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Zatím žádné položky</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>B|kB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>Dílčí výsledky</value></data>
+  <data name="List" xml:space="preserve"><value>Složky a soubory</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>Žádná dostupná jednotka</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>Složka není dostupná. Vyberte jiné umístění.</value></data>
+  <data name="Free" xml:space="preserve"><value>Volné místo: {0} z {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>Prohledávání bylo zastaveno kvůli nedostatku paměti. Vyberte menší složku.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Prohledávání bylo přerušeno. Spusťte ho znovu.</value></data>
+  <data name="Up" xml:space="preserve"><value>Otevřít nadřazenou složku (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>Nabídka</value></data>
+  <data name="Settings" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="About" xml:space="preserve"><value>O aplikaci Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>Zpět</value></data>
+  <data name="Exit" xml:space="preserve"><value>Ukončit</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Spustit jako správce…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>Spuštěno jako správce</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>Spuštění jako správce se nezdařilo.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Spuštění jako správce bylo zrušeno.</value></data>
+  <data name="Version" xml:space="preserve"><value>Verze {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>Otevřít web projektu</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>Web projektu se nepodařilo otevřít.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick ukazuje, které složky a soubory zabírají nejvíce místa.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>Velikost písma</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + plus nebo minus  ·  Ctrl + 0 pro 100 %</value></data>
+  <data name="FileRange" xml:space="preserve"><value>Soubory {0:N0}–{1:N0} z {2:N0}</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>Položky {0:N0}–{1:N0} z {2:N0}</value></data>
+  <data name="Others" xml:space="preserve"><value>Další: {0:N0} · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>První stránka</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Předchozí stránka</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Další stránka</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Poslední stránka</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>Stránka {0:N0} z {1:N0}</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>Skupina souborů</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>Položky {0:N0}–{1:N0} z {2:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>Soubory {0:N0}–{1:N0} z {2:N0}</value></data>
+  <data name="Opening" xml:space="preserve"><value>Otevírání složky…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>Přesunout do koše</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>Přesunout do koše…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>Přesunout „{0}“</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>Přesunout „{0}“ včetně veškerého obsahu</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Moving" xml:space="preserve"><value>Přesouvání do koše…</value></data>
+  <data name="Moved" xml:space="preserve"><value>Přesunuto do koše</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>Položku nelze přesunout. Obnovte zobrazení.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>Nejdříve obnovte zobrazení klávesou F5.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Kontrola položky…</value></data>
+  <data name="Selected" xml:space="preserve"><value>Vybráno</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>Hledat</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>Hledat jazyk</value></data>
+  <data name="Language" xml:space="preserve"><value>Jazyk</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>1 výsledek</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 bajt</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>Příliš mnoho změn pro spolehlivé sledování. Spusťte nové prohledávání.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>Vyberte složku nebo jednotku.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>Odkazy a zástupné soubory v cloudu se přeskakují.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>Sledování změn bylo zastaveno. Otevřete složku znovu.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>Sledování změn není dostupné. Zobrazení obnovíte klávesou F5.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>Nemáte oprávnění ke čtení této složky.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>Vyberte položku na místní jednotce.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>Vyberte soubor nebo podsložku v prohledávaném umístění.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>Koš a jeho obsah jsou chráněny.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>Položka byla nahrazena. Vyberte ji znovu.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>Koš je dostupný jen na místních pevných discích.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>Cesta vede přes odkaz nebo zástupný soubor v cloudu.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>Odkazy a zástupné soubory v cloudu nelze přesouvat.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>Typ položky se změnil. Vyberte ji znovu.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows nemohl ověřit vybranou cestu.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows nemohl ověřit identitu položky.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>Položka již byla přesunuta nebo odstraněna.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>Nemáte oprávnění přesunout tuto položku.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>Soubor nebo složka jsou uzamčeny. Nejprve je zavřete.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>Na jednotce není dost místa pro koš.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>Koš není na této jednotce dostupný.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>Položka je pro koš příliš velká.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>Cesta je pro koš příliš dlouhá.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows nemůže přesunout tuto položku do koše.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows ohlásil jinou cestu, než byla vybrána.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows nepotvrdil přesunutí do koše.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>Nemáte oprávnění odstranit tuto položku.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>Položky jen pro čtení nelze trvale odstranit.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows přesouvá do tohoto souboru část dat z operační paměti.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows sem ukládá obsah paměti při přechodu do režimu hibernace.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Windows může tento soubor potřebovat ke spuštění.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows sem přesouvá data pozastavených aplikací.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Chráněný systémový soubor.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>Odkazy a zástupné soubory v cloudu nelze trvale odstranit.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows nemohl položku trvale odstranit.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>Složka byla odstraněna jen částečně. Zkontrolujte zbývající obsah.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>Přístup odepřen.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>Operace se nezdařila. Obnovte zobrazení.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>Novinky v této verzi</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Na stejný soubor odkazuje více položek. Odstraňte je jednotlivě.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Vést místní protokol chyb</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>Toto okno si v paměti uchovává posledních osm chyb bez názvů souborů a složek. Vypnutím této možnosti nebo zavřením okna se protokol vymaže. Před soukromým odesláním ho můžete zkontrolovat v části „Odeslat zpětnou vazbu“.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Protokol chyb (nepovinné)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Připojit tyto záznamy k soukromé zprávě</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Spuštění</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Prohledávání</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Aktualizace</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Odstranění</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Koš</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Obrázek</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Zpětná vazba</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Seskupit malé soubory</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Pokud složka obsahuje alespoň dva soubory menší než tato velikost, zobrazí se v rozbalitelné skupině. Ve výsledcích hledání se nadále zobrazují jednotlivě.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>Soubory menší než {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Vypnuto</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 kB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>Typy souborů</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Velikost a počet podle přípony včetně podsložek</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Zobrazit soubory</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>Bez přípony</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>Tato složka už není dostupná.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>Prohledávání pokračuje. Údaje jsou předběžné.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Přeskočené položky · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Další soubory bez samostatného řádku · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} z {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>Soubory · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Režim jen pro čtení</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Zakázat odstraňování v tomto okně i ve všech nových oknech aplikace Platzblick. Ostatní otevřená okna a Průzkumník zůstanou beze změny.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>Je zapnutý režim jen pro čtení. Chcete-li odstraňovat soubory, vypněte ho v nastavení.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Volbu se nepodařilo uložit. Platí jen pro toto okno.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Záložky</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Kopírovat jako tabulku</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Kopírovat všechny záložky s cestami a velikostmi (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Záložky byly zkopírovány jako tabulka.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Cesta</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Typ</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Velikost (bajty)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Započítáno do součtu (bajty)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Poznámka</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Otevřít záložky (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Přidat do záložek</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Odebrat ze seznamu</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>Položka „{0}“ byla přidána do záložek.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>Položka „{0}“ byla odebrána ze záložek.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>Záložky jsou plné. Nejprve odeberte jednu z {0} položek.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Celková velikost</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>Soubory ve složkách přidaných do záložek se počítají jen jednou.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} z {1} · Dílčí výsledky</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>Obsazeno {0} z {1} míst</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>Zatím žádné záložky</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Vyberte soubor nebo složku a stiskněte Ctrl+M. Záložky zůstanou v tomto okně do prohledání jiného umístění.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>Zobrazit ve stromu (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Odebrat tuto záložku (Del). Soubor nebo složka zůstane na disku.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Nenalezeno při prohledávání</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>Část obsahu byla přeskočena</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>Zahrnuto ve složce v záložkách</value></data>
+  <data name="Map" xml:space="preserve"><value>Mapa využití místa</value></data>
+  <data name="MapHint" xml:space="preserve"><value>Porovnat velikosti složek a souborů podle plochy</value></data>
+  <data name="MapOther" xml:space="preserve"><value>Ostatní položky ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>Tato oblast zahrnuje zbývající položky větší než 0 bajtů.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>Žádné položky větší než 0 bajtů</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>Otevřít složku</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>Zobrazit ve stromu (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>Seznam</value></data>
+  <data name="MapChart" xml:space="preserve"><value>Graf</value></data>
+  <data name="MapFile" xml:space="preserve"><value>Soubor</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 souborů</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 výsledků</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>Vytvořeno</value></data>
+  <data name="TipModified" xml:space="preserve"><value>Změněno</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>Poslední přístup</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>Časové údaje nejsou dostupné</value></data>
+  <data name="TipReading" xml:space="preserve"><value>Načítání časových údajů…</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>{0:N0} B</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Uložená prohledávání</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Složky jako CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Exportovat aktuální výsledky do nového souboru CSV</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Relativní cesty</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Úplné cesty</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 úroveň</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 úrovně</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>Všechny úrovně</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>Soubor CSV byl uložen.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Export se nezdařil. Zvolte nový název souboru a zkontrolujte oprávnění k zápisu a volné místo.</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Uložit aktuální výsledky</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Otevřít</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Porovnat s aktuálními výsledky</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Odebrat uložené výsledky</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Prohledávání z {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>Porovnání s výsledky z {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Místo využité na tomto zařízení: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Celková velikost: {0} · Využité místo: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Záznam jedné úrovně složek jen pro čtení. Součty pro každou podsložku a pro soubory přímo ve složce. Uvádí se logická velikost souborů. Odkazy a soubory offline se přeskakují.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Cíl prohledávání: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>Uložené výsledky chybí nebo jsou poškozené.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>Toto prohledávání má jiný formát, měřítko velikosti nebo pravidla prohledávání.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Pro porovnání prohledejte stejné umístění jako v uložených výsledcích.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Tato akce vyžaduje dokončené prohledávání a aktivní sledování změn.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Zatím žádné uložené výsledky.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Operace byla zrušena.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>Operace se nezdařila. Zkontrolujte přístup a volné místo.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Výsledky byly uloženy.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Uložené výsledky byly odebrány.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>Více než 100 000 podsložek nebo přes 32 MB. Vyberte menší větev.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Odebrat tyto uložené výsledky?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Trvalý index NTFS</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Pokud zapnete index, Platzblick na tomto zařízení uloží názvy souborů a složek, strukturu složek a velikosti pro vybrané umístění. Index zabere až 1 GiB na umístění. Platzblick ho může při dalším prohledávání znovu použít, pokud dokáže přečíst žurnál změn NTFS a ověřit uložená data. Zapnutím nebo vypnutím indexu se prohledávání spustí znovu.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Umístění úložiště na tomto zařízení</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Zapnout index</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Vypnout a odstranit index</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Index zapnutý</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Index vypnutý</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>Změna se nezdařila. Zkontrolujte přístup a volné místo na disku a zkuste to znovu.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Vytváření indexu</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Index znovu použit</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Index uložen</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Index není dostupný. Platzblick umístění znovu prohledá.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Index se nepodařilo uložit. Výsledky prohledávání jsou dostupné.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>Rozbaleno</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>Sbaleno</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>Úroveň {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Tato složka obsahuje chráněný spouštěcí soubor Windows.</value></data>
+  <data name="FileCountFew" xml:space="preserve"><value>{0:N0} soubory</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Změřit velikost na disku ve stromu</value></data>
+  <data name="Allocated" xml:space="preserve"><value>Na disku</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>Velikost na disku · Jen pro čtení · Klávesou F5 změříte znovu</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Pevný odkaz · Místo se započítává pouze zde.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Pevný odkaz · Již započítáno u položky {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Vyloučit složky</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Vyloučit z prohledávání…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Uložit a prohledat</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Pro toto umístění zadejte jedno pravidlo na řádek. Pravidlo \Fotky\Cache platí jen pro danou cestu. Cache nebo Build* odpovídá složkám na kterékoli úrovni. Chcete-li znovu prohledat vše, smažte všechna pravidla.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Pravidla pozastaví index a zablokují odstraňování složek, aby byl vyloučený obsah chráněn.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Nejvýše 64 pravidel a 8 192 znaků. Použijte relativní cesty nebo názvy složek se znaky * a ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Výjimky se nepodařilo načíst. Prohledávání bylo zastaveno.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Pravidla vyloučení: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Vyloučeno pravidlem</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Index pozastaven</value></data>
+</root>

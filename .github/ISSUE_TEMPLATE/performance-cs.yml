@@ -1,0 +1,34 @@
+name: "Nahlásit zpomalení · Čeština"
+description: "Akce trvá příliš dlouho nebo Platzblick přestane reagovat."
+body:
+  - type: markdown
+    attributes:
+      value: "**Toto hlášení je veřejné.** Odstraňte osobní údaje, názvy souborů a cesty, a to i z obrázků. [Procházet stávající hlášení](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Která akce je pomalá?"
+      description: "Například rozbalení složky nebo hledání."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Jak dlouho přibližně trvá?"
+      description: "Pokud Platzblick přestane reagovat, uveďte, jak dlouho jste čekali."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "Kdy se problém opakuje?"
+      description: "Například jen při prvním prohledávání nebo při každém pokusu."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technické údaje (nepovinné)"
+      description: "Před odesláním zkontrolujte údaje. Pomůže nám verze aplikace Platzblick a systému Windows."
+    validations:
+      required: false

@@ -1,0 +1,32 @@
+name: "Nahlásit chybu · Čeština"
+description: "Něco nefunguje podle očekávání."
+body:
+  - type: markdown
+    attributes:
+      value: "**Toto hlášení je veřejné.** Odstraňte osobní údaje, názvy souborů a cesty, a to i z obrázků. [Procházet stávající hlášení](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Jak můžeme problém zopakovat?"
+      description: "Popište jednotlivé kroky od spuštění aplikace Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Co se stalo?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Co jste očekávali?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technické údaje (nepovinné)"
+      description: "Před odesláním zkontrolujte údaje. Pomůže nám verze aplikace Platzblick a systému Windows."
+    validations:
+      required: false

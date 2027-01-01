@@ -85,6 +85,11 @@ internal sealed class FeedbackClient
         {
             value = language == "tr" ? value.ToLower(CultureInfo.GetCultureInfo("tr-TR")) : value.ToLowerInvariant();
             if (language == "uk") value = Regex.Replace(value, @"(?<=[а-яіїєґ])['’ʼ](?=[а-яіїєґ])", "");
+            if (language == "cs")
+            {
+                try { value = value.Normalize(NormalizationForm.FormC); }
+                catch (ArgumentException) { return []; } // Unvollständige UTF-16-Eingabe beim Tippen.
+            }
             if (language == "sv") value = value.Replace("a\u030A", "å").Replace("a\u0308", "ä").Replace("o\u0308", "ö");
             if (language == "ru") value = value.Replace('ё', 'е').Replace("е\u0308", "е");
             return Regex.Split(value, @"[^\p{L}\d]+").Where(w => w.Length >= 4 &&
@@ -105,6 +110,8 @@ internal sealed class FeedbackClient
                 (language != "tr" || w is not ("platzblıck" or "ancak" or "bazen" or "benim" or "biraz" or "böyle" or "burada" or "çünkü" or "daha" or
                     "değil" or "diğer" or "eğer" or "gibi" or "hangi" or "kadar" or "nasıl" or "neden" or "önce" or "sadece" or
                     "sonra" or "şimdi" or "şöyle" or "tekrar" or "veya" or "yine")) &&
+                (language != "cs" || w is not ("bylo" or "chci" or "jako" or "jsem" or "jsou" or "když" or "která" or "které" or "který" or
+                    "může" or "nebo" or "není" or "potom" or "proč" or "před" or "tato" or "tedy" or "tento" or "toto" or "také" or "vždy")) &&
                 (language != "sv" || w is not ("alla" or "bara" or "blev" or "blir" or "från" or "efter" or "eller" or "finns" or "före" or "genom" or
                     "göra" or "inte" or "kunna" or "mina" or "mitt" or "måste" or "några" or "något" or "också" or "sedan" or
                     "till" or "utan" or "vara" or "varför" or "vilken")) &&

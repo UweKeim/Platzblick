@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · Správce</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Vždy spouštět jako správce</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>Při spuštění požádá Windows o oprávnění. Pokud žádost odmítnete, Platzblick se otevře s běžnými oprávněními.</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>Aktualizace se nezdařila. Zkuste to znovu s běžnými oprávněními.</value></data>
+  <data name="AdminWaiting" xml:space="preserve"><value>Spouštění aplikace Platzblick jako správce…</value></data>
+  <data name="AdminTimeout" xml:space="preserve"><value>Nové okno nereaguje. Toto okno zůstane otevřené.</value></data>
+  <data name="PermanentMenu" xml:space="preserve"><value>Trvale odstranit…</value></data>
+  <data name="Permanent" xml:space="preserve"><value>Trvale odstranit</value></data>
+  <data name="PermanentFile" xml:space="preserve"><value>Trvale odstranit „{0}“?</value></data>
+  <data name="PermanentFolder" xml:space="preserve"><value>Trvale odstranit „{0}“ a veškerý obsah?</value></data>
+  <data name="NoUndo" xml:space="preserve"><value>Položka se nepřesune do koše. Tuto akci nelze vrátit zpět.</value></data>
+  <data name="RecycleHint" xml:space="preserve"><value>Položku můžete obnovit z koše Windows.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>Trvale odstraněno</value></data>
+  <data name="Deleting" xml:space="preserve"><value>Trvalé odstraňování…</value></data>
+  <data name="IncompleteFolder" xml:space="preserve"><value>Některé položky v této složce byly přeskočeny. Před odstraněním zkontrolujte obsah v Průzkumníku.</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>Zdrojový kód na GitHubu</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Poznámky k vydání</value></data>
+  <data name="PermanentFailure" xml:space="preserve"><value>Odstranění se nezdařilo. Zkontrolujte zbývající obsah.</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Vítejte</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Co zabírá místo na disku?</value></data>
+  <data name="WelcomeDrive" xml:space="preserve"><value>Vyberte jednotku nebo složku. Platzblick zobrazí největší položky jako první.</value></data>
+  <data name="WelcomeFolders" xml:space="preserve"><value>Kliknutím na šipku rozbalíte složku. Pruh ukazuje, jakou část nadřazené složky položka zabírá.</value></data>
+  <data name="WelcomeSearch" xml:space="preserve"><value>Stisknutím Ctrl+F můžete hledat ve všech podsložkách. Kliknutím pravým tlačítkem na výsledek ho můžete zobrazit v Průzkumníku.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Zobrazit výsledky</value></data>
+  <data name="WhatsNew" xml:space="preserve"><value>Novinky ve verzi {0}</value></data>
+  <data name="ReleaseDetails" xml:space="preserve"><value>Všechny změny v této verzi</value></data>
+  <data name="HideNews" xml:space="preserve"><value>Po dalších aktualizacích nezobrazovat novinky</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>Po aktualizaci zobrazit novinky</value></data>
+  <data name="AutomaticUpdates" xml:space="preserve"><value>Denně kontrolovat aktualizace</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Vyhledat aktualizace</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>Vyhledávání aktualizací…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Platzblick je aktuální.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Je dostupná verze {0}.</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>Při restartu požádá Windows znovu o oprávnění správce.</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Nainstalovat a restartovat</value></data>
+  <data name="DismissUpdate" xml:space="preserve"><value>Skrýt</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Stahování aktualizace… {0} %</value></data>
+  <data name="Installing" xml:space="preserve"><value>Instalace aktualizace…</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>Rušení stahování…</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>Stahování bylo zrušeno.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Aktualizace se nepodařilo vyhledat. Zkuste to později.</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Aktualizace se nezdařila.</value></data>
+  <data name="RetryUpdate" xml:space="preserve"><value>Zkusit znovu</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>Odeslat zpětnou vazbu…</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Odeslat zpětnou vazbu</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>Veřejně na GitHubu</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>K odeslání hlášení potřebujete účet na GitHubu. Po odeslání bude hlášení veřejné. Neuvádějte osobní údaje.</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>Zobrazit stávající hlášení</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>Technické údaje (nepovinné)</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>Při otevření formuláře obdrží GitHub vybrané údaje v adrese URL. Názvy souborů a složek zůstanou v zařízení.</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>Prohledané soubory · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>Doba prohledávání · {0:N1} s</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>Jednotka · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Pevná</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>Vyměnitelná</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Síťová</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>Disk RAM</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>Otevřít formulář na GitHubu</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>Chyba</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>Návrh funkce</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>Výkon</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>Jiné</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>Soukromě</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>Účet není potřeba. Server aplikace Platzblick přepošle vaši zprávu e-mailem vývojáři. Zpráva zůstane soukromá.</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>Zpráva (10 až 4 000 znaků)</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>E-mail pro odpověď (nepovinný)</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>Podobná hlášení na GitHubu</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>Otevřeno</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>Uzavřeno</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>Opraveno ve verzi {0}</value></data>
+  <data name="AddImage" xml:space="preserve"><value>Přidat obrázek…</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>Odebrat obrázek</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>Přetažením obdélníku zakryjte soukromé údaje. Před odesláním zkontrolujte zakrytá místa.</value></data>
+  <data name="Preview" xml:space="preserve"><value>Náhled obrázku</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>Načítání obrázku…</value></data>
+  <data name="ImageError" xml:space="preserve"><value>Obrázek se nepodařilo načíst. Vyberte PNG nebo JPEG do 32 MB a 64 megapixelů.</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>Odeslat soukromě</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>Nová zpráva</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>Zadejte 10 až 4 000 znaků.</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>Zkontrolujte e-mailovou adresu nebo ponechte pole prázdné.</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>Odesílání zprávy…</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>Děkujeme. Vaši zprávu jsme přijali pod číslem {0}.</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>Zpráva nebyla přijata. Zkontrolujte údaje a obrázek.</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>Přijetí nelze potvrdit. Zkuste zprávu odeslat později beze změn, aby nevznikla kopie.</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>Zprávu se nepodařilo odeslat. Zkuste to později.</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>Příliš mnoho požadavků. Zkuste to později.</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>Příliš mnoho požadavků. Počkejte {0} s.</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>Zrušeno. Zpráva už mohla být doručena. Při dalším pokusu ji neměňte.</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>Kontrola složky a jejího obsahu…</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} B)</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>Pro další pokus zavřete tuto zprávu a vyberte položku znovu.</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>Zavřít</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Nové okno</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>Prohledávání se překrývají</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>Jiné prohledávání už zahrnuje tuto složku nebo její část. Další prohledávání spotřebuje více paměti.</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>Zobrazit okno</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>Prohledat zvlášť</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick je zaneprázdněn</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>V jiném okně se instaluje aktualizace. Zkuste to po dokončení instalace.</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>Jiné okno nereaguje. Zkuste to za chvíli.</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>Zavřete ostatní okna aplikace Platzblick a zkuste to znovu.</value></data>
+  <data name="Columns" xml:space="preserve"><value>Sloupce</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>Přizpůsobit sloupce</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>Název zůstává vlevo a vyplňuje zbývající prostor.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Přeskočeno</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>Tažením doleva nebo doprava změníte šířku.</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>Sloupec</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>Šířka</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>Pozice</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>Zvětšením šířky okna zobrazíte další sloupce.</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>Použít</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>Výchozí</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>Obnovit výchozí rozložení</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>Zúžit sloupec {0}</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>Rozšířit sloupec {0}</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>Posunout sloupec {0} doleva</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>Posunout sloupec {0} doprava</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>Řazení podle sloupce {0}</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>Skryté znaky jsou označeny jako &lt;U+…&gt;.</value></data>
+</root>

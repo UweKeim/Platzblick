@@ -243,6 +243,10 @@ static partial class Program
             FeedbackClient.Similar(ru, "Можно ли включить ЧЁРНЫЙ?", "ru").Single().Number == 3 &&
             FeedbackClient.Similar(ru, "Когда нужен УЧЕ\u0308Т?", "ru").Single().Number == 2 &&
             !FeedbackClient.Similar(ru, "Когда уже можно?", "ru").Any(), "Russische Groß- und Kleinschreibung, ё/е und Füllwörter");
+        PublicIssue[] cs = [new(1, "Proč není", "open", null), new(2, "Složka", "open", null)];
+        Check(FeedbackClient.Similar(cs, "Proč není SLOZ\u030CKA?", "cs").Single().Number == 2 &&
+            !FeedbackClient.Similar(cs, "\ud800", "cs").Any() &&
+            !FeedbackClient.Similar(cs, "Proč není", "cs").Any(), "Tschechische Akzente und Füllwörter");
         PublicIssue[] sv = [new(1, "Varför går det inte?", "open", null), new(2, "Återställ vyn", "open", null),
             new(3, "Ändra språk", "open", null), new(4, "Öppna mappen", "open", null)];
         Check(FeedbackClient.Similar(sv, "Varför inte ÅTERSTÄLL?", "sv").Single().Number == 2 &&
@@ -295,7 +299,7 @@ static partial class Program
             {
                 if (lang != UiLanguage.German) return;
                 int sent = handler.Posts.Count;
-                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish })
+                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech })
                 {
                     Press(w.Back);
                     w.Apply(new(Scheme.Light, 100, target));

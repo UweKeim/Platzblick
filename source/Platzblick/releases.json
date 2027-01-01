@@ -1,5 +1,60 @@
 ﻿[
   {
+    "version": "0.43.0",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Platzblick auf Tschechisch",
+      "en": "Platzblick in Czech",
+      "fr": "Platzblick en tchèque",
+      "es": "Platzblick en checo",
+      "pt": "Platzblick em tcheco",
+      "it": "Platzblick in ceco",
+      "nl": "Platzblick in het Tsjechisch",
+      "pl": "Platzblick po czesku",
+      "uk": "Platzblick чеською",
+      "tr": "Platzblick Çekçe olarak kullanılabilir",
+      "ru": "Platzblick на чешском языке",
+      "sv": "Platzblick på tjeckiska",
+      "cs": "Platzblick v češtině"
+    },
+    "summary": {
+      "de": "Mit der Einstellung „System“ übernimmt Platzblick die tschechische Sprache von Windows.",
+      "en": "With System selected, Platzblick uses Czech when Windows does.",
+      "fr": "Avec le réglage Système, Platzblick utilise le tchèque si Windows est en tchèque.",
+      "es": "Con la opción Sistema, Platzblick usa el checo si Windows está en checo.",
+      "pt": "Com a opção Sistema, o Platzblick usa o tcheco quando o Windows está nesse idioma.",
+      "it": "Con l’opzione Sistema, Platzblick usa il ceco se Windows è in ceco.",
+      "nl": "Met de instelling Systeem gebruikt Platzblick het Tsjechisch als Windows op die taal is ingesteld.",
+      "pl": "Jeśli wybierzesz język systemowy, Platzblick przejmie język czeski z systemu Windows.",
+      "uk": "З налаштуванням «Як у системі» Platzblick використовує чеську, якщо її вибрано у Windows.",
+      "tr": "Sistem seçeneğiyle Windows’un dili Çekçe ise Platzblick de Çekçe açılır.",
+      "ru": "С настройкой «Как в Windows» Platzblick использует чешский язык, если он выбран в Windows.",
+      "sv": "Med inställningen System använder Platzblick tjeckiska när Windows är inställt på tjeckiska.",
+      "cs": "Pokud používáte Windows v češtině, zvolte v nastavení jazyka možnost Systém a Platzblick se otevře česky."
+    },
+    "changes": [
+      {
+        "id": "czech-language",
+        "category": "view",
+        "de": "Sie können „Čeština“ auch direkt auswählen. Website, Setup und Feedbackformulare sind ebenfalls auf Tschechisch verfügbar.",
+        "en": "You can also select Čeština directly. The website, installer and feedback forms are available in Czech too.",
+        "fr": "Vous pouvez aussi choisir « Čeština ». Le site, le programme d’installation et les formulaires de commentaires sont également disponibles en tchèque.",
+        "es": "También puede seleccionar «Čeština». El sitio web, el instalador y los formularios de comentarios están disponibles en checo.",
+        "pt": "Você também pode selecionar “Čeština”. O site, o instalador e os formulários de feedback também estão disponíveis em tcheco.",
+        "it": "Puoi anche selezionare «Čeština». Il sito, il programma di installazione e i moduli per i commenti sono disponibili anche in ceco.",
+        "nl": "U kunt ook zelf ‘Čeština’ kiezen. De website, het installatieprogramma en de feedbackformulieren zijn ook in het Tsjechisch beschikbaar.",
+        "pl": "Możesz też wybrać opcję „Čeština”. Witryna, instalator i formularze opinii są również dostępne po czesku.",
+        "uk": "Ви також можете вибрати «Čeština». Сайт, інсталятор і форми зворотного зв’язку також доступні чеською.",
+        "tr": "“Čeština” seçeneğini doğrudan da seçebilirsiniz. Web sitesi, yükleyici ve geri bildirim formları da Çekçe olarak kullanılabilir.",
+        "ru": "Можно также выбрать «Čeština» вручную. Сайт, установщик и формы обратной связи тоже доступны на чешском языке.",
+        "sv": "Du kan också välja ”Čeština” direkt. Webbplatsen, installationsprogrammet och formulären för feedback finns också på tjeckiska.",
+        "cs": "Můžete také vybrat přímo možnost „Čeština“. V češtině je dostupný i web, instalační program a formuláře pro zpětnou vazbu."
+      }
+    ],
+    "reviewed": "ad98b15c276a843feff07a7f643018b80b987b638f2ce2ce196f1c0be21c128a"
+  },
+  {
     "version": "0.42.0",
     "date": "2027-01-01",
     "status": "release",

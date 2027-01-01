@@ -1,0 +1,25 @@
+name: "Navrhnout funkci · Čeština"
+description: "Chybí vám funkce nebo by její použití mohlo být jednodušší."
+body:
+  - type: markdown
+    attributes:
+      value: "**Toto hlášení je veřejné.** Odstraňte osobní údaje, názvy souborů a cesty, a to i z obrázků. [Procházet stávající hlášení](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Čeho se snažíte v aplikaci Platzblick dosáhnout?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Co by vám při tom pomohlo?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Technické údaje (nepovinné)"
+      description: "Před odesláním zkontrolujte údaje. Pomůže nám verze aplikace Platzblick a systému Windows."
+    validations:
+      required: false

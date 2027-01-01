@@ -180,6 +180,21 @@
         "feedback": "/sv/feedback/",
         "legal": "/sv/juridisk-information/"
       }
+    },
+    {
+      "code": "cs",
+      "name": "Čeština",
+      "culture": "cs-CZ",
+      "profile": "Czech",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/cs/",
+        "history": "/cs/verze/",
+        "feedback": "/cs/zpetna-vazba/",
+        "legal": "/cs/pravni-informace/"
+      }
     }
   ]
 }
