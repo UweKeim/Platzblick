@@ -1,5 +1,60 @@
 ﻿[
   {
+    "version": "0.43.3",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Weniger Speicher für die Suche",
+      "en": "Search uses less memory",
+      "fr": "La recherche utilise moins de mémoire",
+      "es": "Menos memoria para las búsquedas",
+      "pt": "Menos memória para pesquisas",
+      "it": "Meno memoria per la ricerca",
+      "nl": "Zoeken kost minder geheugen",
+      "pl": "Mniej pamięci podczas wyszukiwania",
+      "ru": "Поиск требует меньше памяти",
+      "tr": "Arama için daha az bellek",
+      "uk": "Пошук потребує менше пам’яті",
+      "sv": "Sökningen använder mindre minne",
+      "cs": "Méně paměti při hledání"
+    },
+    "summary": {
+      "de": "Bei der Suche in vielen Unterordnern benötigt Platzblick weniger zusätzlichen Arbeitsspeicher.",
+      "en": "Platzblick needs less additional memory when searching across many subfolders.",
+      "fr": "Platzblick utilise moins de mémoire supplémentaire pour rechercher dans de nombreux sous-dossiers.",
+      "es": "Platzblick necesita menos memoria adicional al buscar en muchas subcarpetas.",
+      "pt": "O Platzblick usa menos memória adicional ao pesquisar em muitas subpastas.",
+      "it": "Platzblick richiede meno memoria aggiuntiva per cercare in molte sottocartelle.",
+      "nl": "Platzblick heeft minder extra geheugen nodig om in veel submappen te zoeken.",
+      "pl": "Platzblick potrzebuje mniej dodatkowej pamięci podczas wyszukiwania w wielu podfolderach.",
+      "ru": "При поиске во множестве вложенных папок Platzblick использует меньше дополнительной памяти.",
+      "tr": "Platzblick çok sayıda alt klasörde arama yaparken daha az ek bellek kullanır.",
+      "uk": "Під час пошуку в багатьох вкладених папках Platzblick використовує менше додаткової пам’яті.",
+      "sv": "Platzblick behöver mindre extra minne när du söker i många undermappar.",
+      "cs": "Při hledání ve velkém počtu podsložek potřebuje Platzblick méně paměti navíc."
+    },
+    "changes": [
+      {
+        "id": "leaf-search-memory",
+        "category": "view",
+        "de": "Das gilt auch für die Liste der größten Dateien und die Suche in einem einzelnen Zweig.",
+        "en": "This also applies to the largest files list and to searches within a single branch.",
+        "fr": "Cela vaut aussi pour la liste des fichiers les plus volumineux et la recherche dans une seule branche.",
+        "es": "Esto también se aplica a la lista de archivos más grandes y a las búsquedas en una sola rama.",
+        "pt": "Isso também vale para a lista dos maiores arquivos e para a pesquisa em um único ramo.",
+        "it": "Il miglioramento riguarda anche l’elenco dei file più grandi e le ricerche in un singolo ramo.",
+        "nl": "Dit geldt ook voor de lijst met de grootste bestanden en voor zoeken binnen één tak.",
+        "pl": "Dotyczy to również listy największych plików i wyszukiwania w jednej gałęzi.",
+        "ru": "Это также касается списка самых больших файлов и поиска в отдельной ветви.",
+        "tr": "Bu iyileştirme en büyük dosyalar listesi ve tek bir dalda yapılan aramalar için de geçerlidir.",
+        "uk": "Це також стосується списку найбільших файлів і пошуку в окремій гілці.",
+        "sv": "Det gäller även listan över de största filerna och sökningar i en enskild gren.",
+        "cs": "To platí i pro seznam největších souborů a hledání v jedné větvi."
+      }
+    ],
+    "reviewed": "0e8e48bb3b89c4f26c04ce21c37ea148de037923fe9d1f74e941d76554697be5"
+  },
+  {
     "version": "0.43.2",
     "date": "2027-01-01",
     "status": "release",

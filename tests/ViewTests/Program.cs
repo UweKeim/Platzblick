@@ -8,6 +8,7 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Baumstruktur, lange Größen, ausgeklappte und wieder geschlossene Ordner", VerifyTree),
     ("Sortierrichtungen und unabhängige Sortierung je Ordnerebene", VerifySorting),
     ("Übersprungene Einträge und Gleichstände im Baum und in der Suche", VerifySkipped),
+    ("Gleichnamige Treffer und Suchspeicher in 50.000 Unterordnern", VerifyLeafSearch),
     ("Globale Suche nach Namen, Ordnern und Anteilen", VerifySearch),
     ("Datei- und Ordnertreffer vor der Ergebnisbegrenzung filtern", VerifySearchKind),
     ("Größte Dateien je Zweig, Mindestgröße, Dateiendung und Name", VerifyFileFilter),
@@ -179,6 +180,32 @@ static void VerifySearch()
     Check(sameNames.Rows.Select(row => row.FullPath).SequenceEqual(
         Read(root, search: "änderung", expanded: opened).Rows.Select(row => row.FullPath)),
         "Die Reihenfolge gleichnamiger Suchtreffer bleibt bei jeder Abfrage gleich.");
+}
+
+static void VerifyLeafSearch()
+{
+    var branches = Enumerable.Range(0, 50_000).Select(i =>
+        MakeFolder($"Fotos {i:D5}", [], [new("Bild.png", i)])).ToArray();
+    var scope = Path.Join(RootPath, "Archiv");
+    var root = MakeFolder(RootPath, [MakeFolder("Leer", [], []),
+        MakeFolder("Archiv", branches, [new("Bild.png", 50_000)])], [new("Bild.png", 50_001)]);
+
+    var before = GC.GetAllocatedBytesForCurrentThread();
+    var none = Read(root, search: "fehlt");
+    var all = Read(root, Order.Size, true, "Bild.png");
+    var scoped = Read(root, Order.Size, false, filter: new(scope, ".png"));
+    var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+    Check(allocated < 1_500_000, $"Suchspeicher für drei Abfragen: {allocated}");
+    Check(none.Matches == 0 && all.Matches == 50_002 && scoped.Matches == 50_001 &&
+        all.Rows.Length == 1000 && scoped.Rows.Length == 1000, "Suchumfang und Begrenzung");
+    Check(all.Rows[0].FullPath == Path.Join(RootPath, "Bild.png") &&
+        all.Rows[1].FullPath == Path.Join(scope, "Bild.png"), "Dateien höherer Ebenen");
+    string Expected(int index) => Path.Join(scope, branches[index].Name, "Bild.png");
+    for (int i = 0; i < scoped.Rows.Length; i++)
+    {
+        Check(scoped.Rows[i].FullPath == Expected(i), "Aufsteigende Treffer im Teilbaum");
+        if (i >= 2) Check(all.Rows[i].FullPath == Expected(50_001 - i), "Absteigende Treffer im ganzen Baum");
+    }
 }
 
 static void VerifySearchKind()

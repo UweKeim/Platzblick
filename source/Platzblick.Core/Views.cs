@@ -320,16 +320,32 @@ public static class Views
             var orderResult = Compare(right.Entry, left.Entry, order, descending);
             return orderResult == 0 ? right.Sequence.CompareTo(left.Sequence) : orderResult;
         });
-        var selected = new PriorityQueue<SearchLevel, SearchMatch>(SearchLimit, comparer);
+        var selected = new PriorityQueue<(SearchLevel Level, string? Leaf), SearchMatch>(SearchLimit, comparer);
         long matches = 0;
 
-        void Keep(Entry entry, SearchLevel parent)
+        void Keep(Entry entry, SearchLevel parent, string? leaf = null)
         {
             var match = new SearchMatch(entry, matches++);
             if (selected.Count < SearchLimit)
-                selected.Enqueue(parent, match);
+                selected.Enqueue((parent, leaf), match);
             else
-                selected.EnqueueDequeue(parent, match);
+                selected.EnqueueDequeue((parent, leaf), match);
+        }
+
+        void ReadFiles(Folder folder, SearchLevel parent, string? leaf)
+        {
+            if (kind == SearchKind.Folders) return;
+            foreach (var file in folder.Files)
+            {
+                token.ThrowIfCancellationRequested();
+                if (filter != null && (file.Bytes < filter.MinimumBytes ||
+                    (filter.ExactExtension is { } exact
+                        ? !FileTypes.Extension(file.NameSpan).Equals(exact, StringComparison.OrdinalIgnoreCase)
+                        : extension.Length != 0 && !file.NameSpan.EndsWith(extension, StringComparison.OrdinalIgnoreCase))))
+                    continue;
+                if (search.Length == 0 || file.NameSpan.Contains(search, StringComparison.OrdinalIgnoreCase))
+                    Keep(new(file, folder.Bytes), parent, leaf);
+            }
         }
 
         SearchLevel? level = new(root, null);
@@ -337,20 +353,7 @@ public static class Views
         {
             token.ThrowIfCancellationRequested();
             var folder = level.Folder;
-            if (level.NextFolder == 0 && kind != SearchKind.Folders)
-            {
-                foreach (var file in folder.Files)
-                {
-                    token.ThrowIfCancellationRequested();
-                    if (filter != null && (file.Bytes < filter.MinimumBytes ||
-                        (filter.ExactExtension is { } exact
-                            ? !FileTypes.Extension(file.NameSpan).Equals(exact, StringComparison.OrdinalIgnoreCase)
-                            : extension.Length != 0 && !file.NameSpan.EndsWith(extension, StringComparison.OrdinalIgnoreCase))))
-                        continue;
-                    if (search.Length == 0 || file.NameSpan.Contains(search, StringComparison.OrdinalIgnoreCase))
-                        Keep(new(file, folder.Bytes), level);
-                }
-            }
+            if (level.NextFolder == 0) ReadFiles(folder, level, null);
 
             if (level.NextFolder == folder.Folders.Length)
             {
@@ -361,23 +364,26 @@ public static class Views
             var child = folder.Folders[level.NextFolder++];
             if (kind != SearchKind.Files && child.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
                 Keep(new(child, folder.Bytes), level);
-            level = new(child, level);
+            // Ohne Unterordner genügt der Name im Treffer. Es gibt keine Ebene zum Zurückkehren.
+            if (child.Folders.Length == 0) ReadFiles(child, level, child.Name);
+            else level = new(child, level);
         }
 
         var rows = new Row[selected.Count];
         for (var index = rows.Length - 1; selected.TryDequeue(out var parent, out var match); index--)
         {
             token.ThrowIfCancellationRequested();
-            var path = ResolvePath(parent, match.Entry.Name, token);
+            var path = ResolvePath(parent.Level, parent.Leaf, match.Entry.Name, token);
             rows[index] = match.Entry.CreateRow(path, 0, false, false);
         }
         token.ThrowIfCancellationRequested();
         return new(rows, matches);
     }
 
-    private static string ResolvePath(SearchLevel parent, string name, CancellationToken token)
+    private static string ResolvePath(SearchLevel parent, string? leaf, string name, CancellationToken token)
     {
-        var parts = new string[parent.Depth + 2];
+        var parts = new string[parent.Depth + (leaf == null ? 2 : 3)];
+        if (leaf != null) parts[^2] = leaf;
         parts[^1] = name;
         for (SearchLevel? level = parent; level is not null; level = level.Parent)
         {
