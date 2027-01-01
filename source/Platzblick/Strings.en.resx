@@ -8,7 +8,14 @@
   <data name="SharedLinks" xml:space="preserve"><value>{0:N0} names with hard links</value></data>
   <data name="UsageHint" xml:space="preserve"><value>Hard links count once per selection. Folder metadata and system areas are excluded. Deleting may free less space.</value></data>
   <data name="Drive" xml:space="preserve"><value>Drive</value></data>
-  <data name="DriveHint" xml:space="preserve"><value>Choose a drive</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Drives and pinned folders</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Pin folder</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Pin current location</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Unpin current location</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Pinned to the drive menu.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Removed from the drive menu.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>All eight slots are full. Unpin a location first.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Pinned locations are unavailable.</value></data>
   <data name="Folder" xml:space="preserve"><value>Folder</value></data>
   <data name="Choose" xml:space="preserve"><value>Choose a folder</value></data>
   <data name="Stop" xml:space="preserve"><value>Stop</value></data>

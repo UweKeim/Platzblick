@@ -8,7 +8,14 @@
   <data name="SharedLinks" xml:space="preserve"><value>{0:N0} noms avec liens physiques</value></data>
   <data name="UsageHint" xml:space="preserve"><value>Les liens physiques comptent une fois par sélection. Hors métadonnées des dossiers et zones système. La suppression peut libérer moins d’espace.</value></data>
   <data name="Drive" xml:space="preserve"><value>Lecteur</value></data>
-  <data name="DriveHint" xml:space="preserve"><value>Choisir un lecteur</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Lecteurs et dossiers épinglés</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Épingler le dossier</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Épingler cet emplacement</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Détacher cet emplacement</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Épinglé au menu des lecteurs.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Retiré du menu des lecteurs.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Les huit places sont prises. Détachez d’abord un emplacement.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Les emplacements épinglés sont indisponibles.</value></data>
   <data name="Folder" xml:space="preserve"><value>Dossier</value></data>
   <data name="Choose" xml:space="preserve"><value>Choisir un dossier</value></data>
   <data name="Stop" xml:space="preserve"><value>Arrêter</value></data>

@@ -1,5 +1,57 @@
 ﻿[
   {
+    "version": "0.38.0",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Häufige Ziele anheften",
+      "en": "Pin frequent locations",
+      "fr": "Épingler des emplacements fréquents",
+      "es": "Anclar ubicaciones frecuentes",
+      "pt": "Fixe locais frequentes",
+      "it": "Fissa le posizioni frequenti",
+      "nl": "Veelgebruikte locaties vastmaken",
+      "pl": "Przypinanie częstych lokalizacji",
+      "ru": "Закрепление частых расположений",
+      "tr": "Sık kullanılan konumları sabitleyin",
+      "uk": "Закріплення частих розташувань",
+      "sv": "Fäst vanliga platser"
+    },
+    "summary": {
+      "de": "Im Menü „Laufwerk“ können Sie bis zu acht Ordner oder Laufwerke dauerhaft anheften.",
+      "en": "Keep up to eight folders or drives in the drive menu between sessions.",
+      "fr": "Le menu des lecteurs conserve jusqu’à huit dossiers ou lecteurs épinglés.",
+      "es": "El menú de unidades conserva hasta ocho carpetas o unidades ancladas.",
+      "pt": "O menu de unidades mantém até oito pastas ou unidades fixadas.",
+      "it": "Il menu delle unità conserva fino a otto cartelle o unità fissate.",
+      "nl": "Het stationsmenu onthoudt maximaal acht vastgemaakte mappen of stations.",
+      "pl": "Menu dysków zapamiętuje do ośmiu przypiętych folderów lub dysków.",
+      "ru": "В меню дисков можно закрепить до восьми папок или дисков.",
+      "tr": "Sürücü menüsünde en fazla sekiz klasör veya sürücü sabit kalır.",
+      "uk": "У меню дисків можна закріпити до восьми папок або дисків.",
+      "sv": "Enhetsmenyn sparar upp till åtta fästa mappar eller enheter."
+    },
+    "changes": [
+      {
+        "id": "pin-locations",
+        "category": "view",
+        "de": "Klicken Sie mit der rechten Maustaste auf einen Ordner und wählen Sie „Ordner anheften“. Zum Entfernen öffnen Sie das Ziel und wählen im Laufwerksmenü „Aktuelles Ziel lösen“.",
+        "en": "Right-click a folder and choose “Pin folder”. To remove it, open the location and choose “Unpin current location” in the drive menu.",
+        "fr": "Faites un clic droit sur un dossier et choisissez « Épingler le dossier ». Pour le retirer, ouvrez-le et choisissez « Détacher cet emplacement » dans le menu des lecteurs.",
+        "es": "Haga clic con el botón derecho en una carpeta y elija «Anclar carpeta». Para quitarla, ábrala y elija «Desanclar ubicación actual» en el menú de unidades.",
+        "pt": "Clique com o botão direito em uma pasta e escolha “Fixar pasta”. Para removê-la, abra a pasta e escolha “Desafixar local atual” no menu de unidades.",
+        "it": "Fai clic con il pulsante destro su una cartella e scegli «Fissa cartella». Per rimuoverla, aprila e scegli «Rimuovi posizione corrente dai preferiti» nel menu delle unità.",
+        "nl": "Klik met de rechtermuisknop op een map en kies ‘Map vastmaken’. Open de map en kies ‘Huidige locatie losmaken’ in het stationsmenu om de map los te maken.",
+        "pl": "Kliknij folder prawym przyciskiem myszy i wybierz „Przypnij folder”. Aby go odpiąć, otwórz go i wybierz „Odepnij bieżącą lokalizację” w menu dysków.",
+        "ru": "Нажмите правой кнопкой мыши на папку и выберите «Закрепить папку». Чтобы открепить её, откройте папку и выберите «Открепить текущее расположение» в меню дисков.",
+        "tr": "Bir klasöre sağ tıklayıp “Klasörü sabitle” seçeneğini belirleyin. Sabitlemeyi kaldırmak için klasörü açıp sürücü menüsünden “Geçerli konumu kaldır” seçeneğini belirleyin.",
+        "uk": "Клацніть папку правою кнопкою миші й виберіть «Закріпити папку». Щоб відкріпити її, відкрийте папку й виберіть «Відкріпити поточне розташування» в меню дисків.",
+        "sv": "Högerklicka på en mapp och välj ”Fäst mapp”. Öppna mappen och välj ”Lossa aktuell plats” i enhetsmenyn för att lossa den."
+      }
+    ],
+    "reviewed": "b1407d12a7cdce5164be8e76875d2893f1ea08db117742a13b2891bf1800a8a1"
+  },
+  {
     "version": "0.37.1",
     "date": "2027-01-01",
     "status": "release",

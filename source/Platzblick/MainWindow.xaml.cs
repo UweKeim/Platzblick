@@ -778,6 +778,7 @@ public partial class MainWindow : Window
             refresh.ToolTip = T("RefreshFolderHint");
             ToolTipService.SetShowOnDisabled(refresh, true);
             AddItem(menu, T("ScanHere"), () => Start(row.FullPath)).IsEnabled = !installing;
+            AddItem(menu, T("PinFolder"), () => PinFolder(row.FullPath, true)).IsEnabled = !installing;
         }
         AddItem(menu, T("DiskSpace"), () => MeasureSpace(row.FullPath)).IsEnabled = !installing && !moving;
         AddItem(menu, T("Go"), () => OpenInExplorer(row));
@@ -1027,19 +1028,6 @@ public partial class MainWindow : Window
         {
             PlacementTarget = button, Placement = PlacementMode.Bottom, FontSize = 15 * Scale.ScaleX
         };
-    }
-
-    async void DriveMenu(object sender, RoutedEventArgs e)
-    {
-        var menu = Menu(Drives);
-        try
-        {
-            var drives = await Task.Run(Directory.GetLogicalDrives);
-            if (closed) return;
-            foreach (var d in drives) AddItem(menu, d, () => Start(d), d == target);
-            menu.IsOpen = true;
-        }
-        catch (IOException) { Notify(T("NoDrives")); }
     }
 
     void OnSystemChanged(object sender, UserPreferenceChangedEventArgs e) => Dispatcher.BeginInvoke(() =>

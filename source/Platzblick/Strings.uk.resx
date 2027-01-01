@@ -8,7 +8,14 @@
   <data name="SharedLinks" xml:space="preserve"><value>Назви з жорсткими посиланнями · {0:N0}</value></data>
   <data name="UsageHint" xml:space="preserve"><value>Жорсткі посилання враховано один раз у межах вибору. Метадані папок і системні області виключено. Видалення може звільнити менше місця.</value></data>
   <data name="Drive" xml:space="preserve"><value>Диск</value></data>
-  <data name="DriveHint" xml:space="preserve"><value>Вибрати диск</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Диски й закріплені папки</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Закріпити папку</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Закріпити поточне розташування</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Відкріпити поточне розташування</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Закріплено в меню дисків.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Вилучено з меню дисків.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Усі вісім місць зайняті. Спочатку відкріпіть одне розташування.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Закріплені розташування недоступні.</value></data>
   <data name="Folder" xml:space="preserve"><value>Папка</value></data>
   <data name="Choose" xml:space="preserve"><value>Вибрати папку</value></data>
   <data name="Stop" xml:space="preserve"><value>Зупинити</value></data>

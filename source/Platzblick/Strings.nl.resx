@@ -8,7 +8,14 @@
   <data name="SharedLinks" xml:space="preserve"><value>{0:N0} namen met harde koppelingen</value></data>
   <data name="UsageHint" xml:space="preserve"><value>Harde koppelingen tellen één keer per selectie. Mapgegevens en systeemgebieden tellen niet mee. Verwijderen kan minder ruimte vrijmaken.</value></data>
   <data name="Drive" xml:space="preserve"><value>Station</value></data>
-  <data name="DriveHint" xml:space="preserve"><value>Station kiezen</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Stations en vastgemaakte mappen</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Map vastmaken</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Huidige locatie vastmaken</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Huidige locatie losmaken</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Vastgemaakt aan het stationsmenu.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Verwijderd uit het stationsmenu.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Alle acht plaatsen zijn bezet. Maak eerst een locatie los.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Vastgemaakte locaties zijn niet beschikbaar.</value></data>
   <data name="Folder" xml:space="preserve"><value>Map</value></data>
   <data name="Choose" xml:space="preserve"><value>Map kiezen</value></data>
   <data name="Stop" xml:space="preserve"><value>Stoppen</value></data>

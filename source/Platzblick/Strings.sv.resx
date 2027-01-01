@@ -1,7 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <data name="Drive" xml:space="preserve"><value>Enhet</value></data>
-  <data name="DriveHint" xml:space="preserve"><value>Välj en enhet</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Enheter och fästa mappar</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Fäst mapp</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Fäst aktuell plats</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Lossa aktuell plats</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Platsen har fästs i enhetsmenyn.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Platsen har tagits bort från enhetsmenyn.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Alla åtta platser är upptagna. Lossa en plats först.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Fästa platser är inte tillgängliga.</value></data>
   <data name="Folder" xml:space="preserve"><value>Mapp</value></data>
   <data name="Choose" xml:space="preserve"><value>Välj en mapp</value></data>
   <data name="Stop" xml:space="preserve"><value>Stoppa</value></data>

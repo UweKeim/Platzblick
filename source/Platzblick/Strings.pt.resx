@@ -8,7 +8,14 @@
   <data name="SharedLinks" xml:space="preserve"><value>{0:N0} nomes com links físicos</value></data>
   <data name="UsageHint" xml:space="preserve"><value>Links físicos contam uma vez por seleção. Metadados de pastas e áreas do sistema ficam de fora. A exclusão pode liberar menos espaço.</value></data>
   <data name="Drive" xml:space="preserve"><value>Unidade</value></data>
-  <data name="DriveHint" xml:space="preserve"><value>Escolher uma unidade</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Unidades e pastas fixadas</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Fixar pasta</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Fixar local atual</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Desafixar local atual</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Local fixado no menu de unidades.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Local removido do menu de unidades.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Os oito espaços estão ocupados. Desafixe um local primeiro.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Os locais fixados não estão disponíveis.</value></data>
   <data name="Folder" xml:space="preserve"><value>Pasta</value></data>
   <data name="Choose" xml:space="preserve"><value>Escolher uma pasta</value></data>
   <data name="Stop" xml:space="preserve"><value>Parar</value></data>

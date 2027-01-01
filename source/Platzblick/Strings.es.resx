@@ -8,7 +8,14 @@
   <data name="SharedLinks" xml:space="preserve"><value>{0:N0} nombres con enlaces físicos</value></data>
   <data name="UsageHint" xml:space="preserve"><value>Los enlaces físicos cuentan una vez por selección. Se excluyen los metadatos de carpetas y áreas del sistema. El borrado puede liberar menos espacio.</value></data>
   <data name="Drive" xml:space="preserve"><value>Unidad</value></data>
-  <data name="DriveHint" xml:space="preserve"><value>Elegir una unidad</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Unidades y carpetas ancladas</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Anclar carpeta</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Anclar ubicación actual</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Desanclar ubicación actual</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Se ha anclado al menú de unidades.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Se ha quitado del menú de unidades.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Ya hay ocho ubicaciones. Desancle una primero.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Las ubicaciones ancladas no están disponibles.</value></data>
   <data name="Folder" xml:space="preserve"><value>Carpeta</value></data>
   <data name="Choose" xml:space="preserve"><value>Elegir una carpeta</value></data>
   <data name="Stop" xml:space="preserve"><value>Detener</value></data>

@@ -291,7 +291,7 @@ internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLangua
     }
 
     // Unter Windows kann auch ein offener Leser den Austausch der Profildatei verhindern.
-    static FileStream? LockProfile(string file, bool allowReadWithoutLock = false)
+    internal static FileStream? LockProfile(string file, bool allowReadWithoutLock = false)
     {
         const int sharingViolation = unchecked((int)0x80070020);
         long start = Environment.TickCount64;

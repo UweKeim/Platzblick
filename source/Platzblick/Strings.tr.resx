@@ -8,7 +8,14 @@
   <data name="SharedLinks" xml:space="preserve"><value>Sabit bağlantılı adlar · {0:N0}</value></data>
   <data name="UsageHint" xml:space="preserve"><value>Sabit bağlantılar seçim başına bir kez sayılır. Klasör meta verileri ve sistem alanları hariçtir. Silme işlemi daha az alan açabilir.</value></data>
   <data name="Drive" xml:space="preserve"><value>Sürücü</value></data>
-  <data name="DriveHint" xml:space="preserve"><value>Sürücü seç</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Sürücüler ve sabitlenmiş klasörler</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Klasörü sabitle</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Geçerli konumu sabitle</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Geçerli konumu kaldır</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Sürücü menüsüne sabitlendi.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Sürücü menüsünden kaldırıldı.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Sekiz yer de dolu. Önce bir konumun sabitlemesini kaldırın.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Sabitlenmiş konumlar kullanılamıyor.</value></data>
   <data name="Folder" xml:space="preserve"><value>Klasör</value></data>
   <data name="Choose" xml:space="preserve"><value>Klasör seç</value></data>
   <data name="Stop" xml:space="preserve"><value>Durdur</value></data>

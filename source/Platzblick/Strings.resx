@@ -8,7 +8,14 @@
   <data name="SharedLinks" xml:space="preserve"><value>{0:N0} Namen mit Hardlinks</value></data>
   <data name="UsageHint" xml:space="preserve"><value>Hardlinks zählen einmal pro Auswahl. Ordnerdaten und Systembereiche fehlen. Beim Löschen kann weniger Platz frei werden.</value></data>
   <data name="Drive" xml:space="preserve"><value>Laufwerk</value></data>
-  <data name="DriveHint" xml:space="preserve"><value>Laufwerk auswählen</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Laufwerke und angeheftete Ordner</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Ordner anheften</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Aktuelles Ziel anheften</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Aktuelles Ziel lösen</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Im Laufwerksmenü angeheftet.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Aus dem Laufwerksmenü entfernt.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Alle acht Plätze sind belegt. Lösen Sie zuerst ein Ziel.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Angeheftete Ziele sind nicht verfügbar.</value></data>
   <data name="Folder" xml:space="preserve"><value>Ordner</value></data>
   <data name="Choose" xml:space="preserve"><value>Ordner auswählen</value></data>
   <data name="Stop" xml:space="preserve"><value>Anhalten</value></data>

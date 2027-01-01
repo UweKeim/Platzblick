@@ -8,7 +8,14 @@
   <data name="SharedLinks" xml:space="preserve"><value>{0:N0} nomi con collegamenti fisici</value></data>
   <data name="UsageHint" xml:space="preserve"><value>I collegamenti fisici contano una volta per selezione. Sono esclusi i metadati delle cartelle e le aree di sistema. Eliminando si può liberare meno spazio.</value></data>
   <data name="Drive" xml:space="preserve"><value>Unità</value></data>
-  <data name="DriveHint" xml:space="preserve"><value>Scegli un’unità</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Unità e cartelle fissate</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Fissa cartella</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Fissa posizione corrente</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Rimuovi posizione corrente dai preferiti</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Posizione fissata nel menu delle unità.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Posizione rimossa dal menu delle unità.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Tutti gli otto posti sono occupati. Rimuovi prima una posizione.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Le posizioni fissate non sono disponibili.</value></data>
   <data name="Folder" xml:space="preserve"><value>Cartella</value></data>
   <data name="Choose" xml:space="preserve"><value>Scegli una cartella</value></data>
   <data name="Stop" xml:space="preserve"><value>Interrompi</value></data>

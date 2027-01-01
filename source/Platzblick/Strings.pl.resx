@@ -8,7 +8,14 @@
   <data name="SharedLinks" xml:space="preserve"><value>Nazwy z dowiązaniami twardymi · {0:N0}</value></data>
   <data name="UsageHint" xml:space="preserve"><value>Dowiązania twarde liczą się raz w obrębie wyboru. Pomijamy metadane folderów i obszary systemowe. Usunięcie może zwolnić mniej miejsca.</value></data>
   <data name="Drive" xml:space="preserve"><value>Dysk</value></data>
-  <data name="DriveHint" xml:space="preserve"><value>Wybierz dysk</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Dyski i przypięte foldery</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Przypnij folder</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Przypnij bieżącą lokalizację</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Odepnij bieżącą lokalizację</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Przypięto do menu dysków.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Usunięto z menu dysków.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Wszystkie osiem miejsc jest zajętych. Najpierw odepnij lokalizację.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Przypięte lokalizacje są niedostępne.</value></data>
   <data name="Folder" xml:space="preserve"><value>Folder</value></data>
   <data name="Choose" xml:space="preserve"><value>Wybierz folder</value></data>
   <data name="Stop" xml:space="preserve"><value>Zatrzymaj</value></data>
