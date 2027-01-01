@@ -371,4 +371,6 @@
   <data name="ExclusionActive" xml:space="preserve"><value>Pravidla vyloučení: {0}</value></data>
   <data name="SkipExcluded" xml:space="preserve"><value>Vyloučeno pravidlem</value></data>
   <data name="IndexPaused" xml:space="preserve"><value>Index pozastaven</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>V tomto souboru Windows ukládá důležitá systémová nastavení.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>Tato složka obsahuje chráněný soubor registru Windows.</value></data>
 </root>

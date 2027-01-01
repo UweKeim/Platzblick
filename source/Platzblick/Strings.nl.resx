@@ -370,4 +370,6 @@
   <data name="ExclusionActive" xml:space="preserve"><value>Uitsluitingsregels: {0}</value></data>
   <data name="SkipExcluded" xml:space="preserve"><value>Uitgesloten door regel</value></data>
   <data name="IndexPaused" xml:space="preserve"><value>Index gepauzeerd</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>Windows bewaart belangrijke systeeminstellingen in dit bestand.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>Deze map bevat een beveiligd bestand van het Windows-register.</value></data>
 </root>

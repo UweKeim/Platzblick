@@ -370,4 +370,6 @@
   <data name="ExclusionActive" xml:space="preserve"><value>Hariç tutma kuralları: {0}</value></data>
   <data name="SkipExcluded" xml:space="preserve"><value>Kuralla hariç tutuldu</value></data>
   <data name="IndexPaused" xml:space="preserve"><value>Dizin duraklatıldı</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>Windows önemli sistem ayarlarını bu dosyada saklar.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>Bu klasör korumalı bir Windows kayıt defteri dosyası içeriyor.</value></data>
 </root>

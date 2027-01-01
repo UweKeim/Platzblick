@@ -1,5 +1,60 @@
 ﻿[
   {
+    "version": "0.43.2",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Schutz für die Windows-Registrierung",
+      "en": "Windows Registry protection",
+      "fr": "Protection du Registre Windows",
+      "es": "Protección del Registro de Windows",
+      "pt": "Proteção do Registro do Windows",
+      "it": "Protezione del Registro di sistema",
+      "nl": "Bescherming van het Windows-register",
+      "pl": "Ochrona rejestru systemu Windows",
+      "ru": "Защита реестра Windows",
+      "tr": "Windows kayıt defteri koruması",
+      "uk": "Захист реєстру Windows",
+      "sv": "Skydd för Windows-registret",
+      "cs": "Ochrana registru Windows"
+    },
+    "summary": {
+      "de": "Platzblick kennzeichnet fünf zentrale Registrierungsdateien an ihrem üblichen Speicherort mit einem Schloss.",
+      "en": "Platzblick marks five core Registry files with a lock in their standard location.",
+      "fr": "Platzblick signale par un cadenas cinq fichiers essentiels du Registre à leur emplacement habituel.",
+      "es": "Platzblick marca con un candado cinco archivos esenciales del Registro en su ubicación habitual.",
+      "pt": "O Platzblick marca com um cadeado cinco arquivos essenciais do Registro no local padrão.",
+      "it": "Platzblick mostra un lucchetto accanto a cinque file essenziali del Registro di Windows nella posizione standard.",
+      "nl": "Platzblick toont een slotje bij vijf belangrijke registerbestanden op hun standaardlocatie.",
+      "pl": "Platzblick oznacza kłódką pięć ważnych plików rejestru w ich standardowej lokalizacji.",
+      "ru": "Platzblick помечает значком замка пять основных файлов реестра в стандартном расположении.",
+      "tr": "Platzblick standart konumlarındaki beş temel kayıt defteri dosyasını kilit simgesiyle işaretler.",
+      "uk": "Platzblick позначає значком замка п’ять основних файлів реєстру в стандартному розташуванні.",
+      "sv": "Platzblick visar ett hänglås vid fem viktiga registerfiler på deras vanliga plats.",
+      "cs": "Platzblick označuje pět důležitých souborů registru ve standardním umístění zámkem."
+    },
+    "changes": [
+      {
+        "id": "protect-registry-files",
+        "category": "view",
+        "de": "Sie können diese Dateien auch über den übergeordneten Ordner weder in den Papierkorb verschieben noch endgültig löschen.",
+        "en": "You cannot move these files to the Recycle Bin or permanently delete them, even by deleting a parent folder.",
+        "fr": "Vous ne pouvez ni les placer dans la Corbeille ni les supprimer définitivement, même en supprimant un dossier parent.",
+        "es": "No puede enviarlos a la Papelera de reciclaje ni eliminarlos definitivamente, ni siquiera al eliminar una carpeta superior.",
+        "pt": "Você não pode movê-los para a Lixeira nem excluí-los permanentemente, mesmo ao excluir uma pasta superior.",
+        "it": "Non puoi spostarli nel Cestino o eliminarli definitivamente, nemmeno eliminando una cartella superiore.",
+        "nl": "U kunt deze bestanden niet naar de Prullenbak verplaatsen of definitief verwijderen, ook niet via een bovenliggende map.",
+        "pl": "Nie można przenieść ich do Kosza ani trwale usunąć, nawet przez usunięcie folderu nadrzędnego.",
+        "ru": "Их нельзя переместить в корзину или удалить безвозвратно, даже при удалении родительской папки.",
+        "tr": "Üst klasörü silerek bile bu dosyaları Geri Dönüşüm Kutusu’na taşıyamaz veya kalıcı olarak silemezsiniz.",
+        "uk": "Їх не можна перемістити до кошика чи видалити назавжди, навіть якщо видалити батьківську папку.",
+        "sv": "Du kan varken flytta filerna till papperskorgen eller ta bort dem permanent, inte heller genom att ta bort en överordnad mapp.",
+        "cs": "Nelze je přesunout do koše ani trvale odstranit, a to ani odstraněním nadřazené složky."
+      }
+    ],
+    "reviewed": "1f5669474a9e54bd8d8a126f15f715cfde0866b7e9f109994d2c5df4c0655c94"
+  },
+  {
     "version": "0.43.1",
     "date": "2027-01-01",
     "status": "release",

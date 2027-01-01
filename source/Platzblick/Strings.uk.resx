@@ -372,4 +372,6 @@
   <data name="ExclusionActive" xml:space="preserve"><value>Правила виключення: {0}</value></data>
   <data name="SkipExcluded" xml:space="preserve"><value>Виключено за правилом</value></data>
   <data name="IndexPaused" xml:space="preserve"><value>Індекс призупинено</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>У цьому файлі Windows зберігає важливі системні параметри.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>Ця папка містить захищений файл реєстру Windows.</value></data>
 </root>

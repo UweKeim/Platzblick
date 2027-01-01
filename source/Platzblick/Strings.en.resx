@@ -370,4 +370,6 @@
   <data name="ExclusionActive" xml:space="preserve"><value>Exclusion rules: {0}</value></data>
   <data name="SkipExcluded" xml:space="preserve"><value>Excluded by rule</value></data>
   <data name="IndexPaused" xml:space="preserve"><value>Index paused</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>Windows stores important system settings in this file.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>This folder contains a protected Windows Registry file.</value></data>
 </root>

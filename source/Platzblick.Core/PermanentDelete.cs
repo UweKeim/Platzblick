@@ -48,7 +48,7 @@ public sealed partial class RecycleTarget
             if (delete)
             {
                 Inspect(path, isFolder, original, preview, [], token);
-                if (isFolder) CheckBootFolder(path, 3);
+                if (isFolder) CheckSystemFolder(path, 3);
                 DeleteEntry(path, preview!, ref changed);
             }
             else preview = Inspect(path, isFolder, original, null, [], token);

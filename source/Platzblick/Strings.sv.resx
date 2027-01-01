@@ -370,4 +370,6 @@
   <data name="ExclusionActive" xml:space="preserve"><value>Undantagsregler: {0}</value></data>
   <data name="SkipExcluded" xml:space="preserve"><value>Undantaget av regel</value></data>
   <data name="IndexPaused" xml:space="preserve"><value>Index pausat</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>Windows sparar viktiga systeminställningar i den här filen.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>Den här mappen innehåller en skyddad fil i Windows-registret.</value></data>
 </root>

@@ -159,6 +159,7 @@ public class Display : IValueConverter
             WindowsFile.Hibernate => "SystemHibernate",
             WindowsFile.SwapFile => "SystemSwapFile",
             WindowsFile.Boot => "SystemBoot",
+            WindowsFile.Registry => "SystemRegistry",
             _ => null
         };
         return key == null ? null : TextExtension.T("ErrorSystemProtected") + " " + TextExtension.T(key);

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Platzblick.Core;
 
-public enum WindowsFile { None, PageFile, Hibernate, SwapFile, Boot }
+public enum WindowsFile { None, PageFile, Hibernate, SwapFile, Boot, Registry }
 
 public sealed partial class RecycleTarget
 {
@@ -20,7 +20,17 @@ public sealed partial class RecycleTarget
         original = Identify();
     }
 
-    private static readonly string[] BootPaths = [@"Boot\BCD", @"EFI\Microsoft\Boot\BCD", @"EFI\Microsoft\Boot\bootmgfw.efi"];
+    private static readonly (string Path, WindowsFile Kind)[] ProtectedPaths =
+    [
+        (@"Boot\BCD", WindowsFile.Boot),
+        (@"EFI\Microsoft\Boot\BCD", WindowsFile.Boot),
+        (@"EFI\Microsoft\Boot\bootmgfw.efi", WindowsFile.Boot),
+        (@"Windows\System32\config\DEFAULT", WindowsFile.Registry),
+        (@"Windows\System32\config\SAM", WindowsFile.Registry),
+        (@"Windows\System32\config\SECURITY", WindowsFile.Registry),
+        (@"Windows\System32\config\SOFTWARE", WindowsFile.Registry),
+        (@"Windows\System32\config\SYSTEM", WindowsFile.Registry)
+    ];
 
     // Nur vollständige Pfade ab Laufwerksstamm. Keine Dateizugriffe beim Zeichnen einer Zeile.
     public static WindowsFile Classify(string path, bool isFolder)
@@ -36,21 +46,21 @@ public sealed partial class RecycleTarget
             name.Equals("ntldr", StringComparison.OrdinalIgnoreCase) ||
             name.Equals("ntdetect.com", StringComparison.OrdinalIgnoreCase) ||
             name.Equals("boot.ini", StringComparison.OrdinalIgnoreCase)) return WindowsFile.Boot;
-        foreach (var boot in BootPaths)
-            if (name.Equals(boot, StringComparison.OrdinalIgnoreCase)) return WindowsFile.Boot;
+        foreach (var (relativePath, kind) in ProtectedPaths)
+            if (name.Equals(relativePath, StringComparison.OrdinalIgnoreCase)) return kind;
         return WindowsFile.None;
     }
 
     // Nur beim Löschversuch, auch für den Papierkorb und bei Teilscans.
-    internal static void CheckBootFolder(string folder, int rootLength)
+    internal static void CheckSystemFolder(string folder, int rootLength)
     {
         var relative = folder.AsSpan(rootLength);
-        foreach (var boot in BootPaths)
+        foreach (var (relativePath, kind) in ProtectedPaths)
         {
-            if (boot.Length <= relative.Length || boot[relative.Length] != '\\' ||
-                !boot.AsSpan().StartsWith(relative, StringComparison.OrdinalIgnoreCase)) continue;
+            if (relativePath.Length <= relative.Length || relativePath[relative.Length] != '\\' ||
+                !relativePath.AsSpan().StartsWith(relative, StringComparison.OrdinalIgnoreCase)) continue;
             var current = folder;
-            foreach (var part in boot[(relative.Length + 1)..].Split('\\'))
+            foreach (var part in relativePath[(relative.Length + 1)..].Split('\\'))
             {
                 current = Path.Join(current, part);
                 FileAttributes attributes;
@@ -60,8 +70,10 @@ public sealed partial class RecycleTarget
                     throw new IOException("Der Pfad führt über eine Umleitung oder einen Cloud-Platzhalter.");
                 if ((attributes & FileAttributes.Directory) == 0)
                 {
-                    if (current.Length == rootLength + boot.Length)
-                        throw new IOException("Dieser Ordner enthält eine geschützte Windows-Startdatei.");
+                    if (current.Length == rootLength + relativePath.Length)
+                        throw new IOException(kind == WindowsFile.Registry
+                            ? "Dieser Ordner enthält eine geschützte Datei der Windows-Registrierung."
+                            : "Dieser Ordner enthält eine geschützte Windows-Startdatei.");
                     break;
                 }
             }
@@ -124,7 +136,7 @@ public sealed partial class RecycleTarget
 
         using var handle = Open(path, 0, FileShare.ReadWrite | FileShare.Delete);
         var id = Identify(handle, path, isFolder, false);
-        if (isFolder) CheckBootFolder(path, 3);
+        if (isFolder) CheckSystemFolder(path, 3);
         return id;
     }
 

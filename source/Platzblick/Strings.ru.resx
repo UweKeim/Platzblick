@@ -372,4 +372,6 @@
   <data name="ExclusionActive" xml:space="preserve"><value>Правила исключения: {0}</value></data>
   <data name="SkipExcluded" xml:space="preserve"><value>Исключено по правилу</value></data>
   <data name="IndexPaused" xml:space="preserve"><value>Индекс приостановлен</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>В этом файле Windows хранит важные системные параметры.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>Эта папка содержит защищённый файл реестра Windows.</value></data>
 </root>

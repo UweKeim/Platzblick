@@ -100,6 +100,11 @@ static async Task SystemFiles(string root)
         (@"Boot\BCD", WindowsFile.Boot),
         (@"EFI\Microsoft\Boot\BCD", WindowsFile.Boot),
         (@"EFI\Microsoft\Boot\bootmgfw.efi", WindowsFile.Boot),
+        (@"Windows\System32\config\SYSTEM", WindowsFile.Registry),
+        (@"Windows\System32\config\SOFTWARE", WindowsFile.Registry),
+        (@"Windows\System32\config\SAM", WindowsFile.Registry),
+        (@"Windows\System32\config\SECURITY", WindowsFile.Registry),
+        (@"Windows\System32\config\DEFAULT", WindowsFile.Registry),
         ("boot.ini", WindowsFile.Boot) })
     {
         foreach (var path in new[] { @"Q:\" + name, @"z:\" + name.ToUpperInvariant() })
@@ -129,12 +134,14 @@ static async Task SystemFiles(string root)
             File.WriteAllText(copy, "Test");
             while (parent.Length > root.Length)
             {
-                try { RecycleTarget.CheckBootFolder(parent, root.Length + 1); throw new Exception("Startordner freigegeben"); }
-                catch (IOException ex) when (ex.Message == "Dieser Ordner enthält eine geschützte Windows-Startdatei.") { }
+                try { RecycleTarget.CheckSystemFolder(parent, root.Length + 1); throw new Exception("Systemordner freigegeben"); }
+                catch (IOException ex) when (ex.Message == (kind == WindowsFile.Registry
+                    ? "Dieser Ordner enthält eine geschützte Datei der Windows-Registrierung."
+                    : "Dieser Ordner enthält eine geschützte Windows-Startdatei.")) { }
                 parent = Path.GetDirectoryName(parent)!;
             }
             File.Delete(copy);
-            RecycleTarget.CheckBootFolder(Path.Join(root, name.Split('\\')[0]), root.Length + 1);
+            RecycleTarget.CheckSystemFolder(Path.Join(root, name.Split('\\')[0]), root.Length + 1);
         }
         await RoundTrip(root, copy, false);
         var target = await RecycleTarget.PreparePermanentAsync(root, copy, false);
@@ -142,6 +149,8 @@ static async Task SystemFiles(string root)
         Check(!File.Exists(copy), "Testkopie blieb bestehen.");
     }
     foreach (var path in new[] { "", @"Q:\", @"9:\pagefile.sys", @"Q:pagefile.sys", @"Q:\pagefile.sys.bak",
+        @"Q:\Windows\System32\config\SYSTEM.bak", @"Q:\Windows\System32\config\RegBack\DEFAULT",
+        @"Q:\Windows.old\System32\config\SAM", @"Q:\Windows\config\SECURITY", @"Q:\SOFTWARE",
         @"Q:\Boot\BCD.bak", @"Q:\EFI\Boot\BCD", @"Q:\bootmgfw.efi", @"Q:\bootmgr.bak", @"Q:\backup\boot.ini", @"\\server\share\NTLDR", @"Q:\other.sys", @"\\server\share\pagefile.sys", @"Q:\Fotos\hiberfil.sys", @"Q:\swapfile.sys\Inhalt" })
         Check(RecycleTarget.Classify(path, false) == WindowsFile.None, "Kein geschützter Pfad " + path);
     var testDrive = Directory.CreateDirectory(Path.Join(root, "Drive")).FullName;
@@ -155,7 +164,7 @@ static async Task SystemFiles(string root)
     Check(junction.ExitCode == 0, "Test-Junction im EFI-Ordner");
     try
     {
-        RecycleTarget.CheckBootFolder(efi, testDrive.Length + 1);
+        RecycleTarget.CheckSystemFolder(efi, testDrive.Length + 1);
         throw new Exception("Umleitung im EFI-Ordner zugelassen");
     }
     catch (IOException ex) when (ex.Message.Contains("Umleitung")) { }

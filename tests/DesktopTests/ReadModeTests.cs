@@ -210,7 +210,10 @@ static partial class Program
         var backup = new Folder("Sicherung", [], [copy], copy.Bytes, 1, 0);
         var files = protectedFiles.Select(entry => entry.File).Append(video).ToArray();
         var boot = new Folder("Boot", [], [new DiskFile("BCD", mb)], mb, 1, 0);
-        var demo = new Folder(drive, [backup, boot], files, files.Sum(file => file.Bytes) + backup.Bytes + mb, files.Length + 2, 0);
+        var config = new Folder("config", [], [new DiskFile("SOFTWARE", 12 * mb)], 12 * mb, 1, 0);
+        var system = new Folder("System32", [config], [], config.Bytes, 1, 0);
+        var windows = new Folder("Windows", [system], [], config.Bytes, 1, 0);
+        var demo = new Folder(drive, [backup, boot, windows], files, files.Sum(file => file.Bytes) + backup.Bytes + mb + config.Bytes, files.Length + 3, 0);
         var empty = Directory.CreateDirectory(Path.Join(temp, nameof(SystemFileTests))).FullName;
         var profile = Path.Join(temp, nameof(SystemFileTests) + ".txt");
         var launches = 0;
@@ -315,6 +318,12 @@ static partial class Program
             Exercise(Path.Join(drive, video.Name));
             KeyDown(rows, Key.Escape);
             Check(!w.RecyclePanel.IsVisible, "Escape nach der Schutzmeldung");
+            w.Search.Text = "SOFTWARE";
+            await Until(() => Equals(rows.Tag, "Search") && rows.Items.Count == 0, "Registrierungsdatei suchen");
+            Show();
+            Protected(@"Windows\System32\config\SOFTWARE", "SystemRegistry");
+            Check(KeyDown(rows, Key.Escape), "Registrierungssuche schließen");
+            await Until(() => Equals(rows.Tag, "") && rows.Items.Count == 0, "Registrierungssuche geschlossen");
             w.Search.Text = "BCD";
             await Until(() => Equals(rows.Tag, "Search") && rows.Items.Count == 0, "Startkonfiguration suchen");
             Show();
@@ -349,6 +358,8 @@ static partial class Program
                     await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
                     Check(Display.Language == language && w.TryFindResource("Text." + protectionKey) is string { Length: > 0 },
                         "Lokalisierte Sperre für " + language.Code);
+                    Check(Display.Error(new IOException("Dieser Ordner enthält eine geschützte Datei der Windows-Registrierung.")) ==
+                        TextExtension.T("ErrorRegistryFolder"), "Ordnerschutz für " + language.Code);
                     foreach (var (file, key) in protectedFiles)
                     {
                         Check(w.TryFindResource("Text." + key) is string { Length: > 0 }, "Lokalisierte Funktion für " + language.Code);
