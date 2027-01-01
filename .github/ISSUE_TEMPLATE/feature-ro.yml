@@ -1,0 +1,25 @@
+name: "Propune o funcție · Română"
+description: "O funcție lipsește sau ar putea fi mai ușor de folosit."
+body:
+  - type: markdown
+    attributes:
+      value: "**Sesizarea este publică.** Elimină datele cu caracter personal, numele fișierelor și căile, inclusiv din imagini. [Vezi sesizările existente](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Ce vrei să faci în Platzblick?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Ce te-ar ajuta?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Detalii tehnice (opțional)"
+      description: "Verifică aceste detalii înainte de trimitere. Versiunile Platzblick și Windows pot ajuta."
+    validations:
+      required: false

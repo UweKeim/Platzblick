@@ -263,6 +263,30 @@ static partial class Program
                 return (row, icon, container!);
             }
 
+            var sid = new Folder("S-1-5-18", [], [new DiskFile("data", mb)], mb, 1, 0);
+            var bin = new Folder("$RECYCLE.Bin", [sid], [], mb, 1, 0);
+            var similar = new Folder("$Recycle.Bin.old", [bin], [], mb, 1, 0);
+            var volume = new Folder(drive, [bin, similar], [], 2 * mb, 2, 0);
+            string binPath = drive + bin.Name;
+            string userBin = Path.Join(binPath, sid.Name);
+            string other = drive + similar.Name;
+            var binView = Views.Build(volume, [binPath, userBin, other], "", Order.Size, true, default);
+            w.ShowFrame(new(1, new(volume, false, true), binView, 0));
+            foreach (var path in new[] { binPath, userBin, Path.Join(userBin, "data") })
+            {
+                var reason = TextExtension.T("ErrorProtected");
+                Select(path, true, reason);
+                foreach (bool permanent in new[] { false, true })
+                {
+                    w.Status.Text = "";
+                    if (permanent) ShiftDelete(w);
+                    else Check(KeyDown(rows, Key.Delete), "Entf im Papierkorb");
+                    Check(!w.RecyclePanel.IsVisible && w.Status.Text == reason, "Papierkorb geschützt");
+                }
+            }
+            Select(other, false);
+            Select(Path.Join(other, bin.Name), false);
+
             void Protected(string name, string key, bool keyboard = true)
             {
                 var path = Path.Join(drive, name);
@@ -400,6 +424,8 @@ static partial class Program
             (UiLanguage.Turkish, Scheme.Light, 100, "Turkish"),
             (UiLanguage.Russian, Scheme.Light, 100, "Russian"),
             (UiLanguage.Swedish, Scheme.Light, 100, "Swedish"),
+            (UiLanguage.Romanian, Scheme.Light, 100, "Romanian"),
+            (UiLanguage.Greek, Scheme.Light, 100, "Greek"),
             (UiLanguage.Czech, Scheme.Light, 100, "Czech"),
             (UiLanguage.Dutch, Scheme.Light, 100, "Nederlands"),
             (UiLanguage.German, Scheme.Dark, 160, "Schmal") })
@@ -413,6 +439,8 @@ static partial class Program
                 UiLanguage.Ukrainian => ("Режим лише для читання", "Провідник"),
                 UiLanguage.Turkish => ("Salt okunur mod", "Dosya Gezgini"),
                 UiLanguage.Russian => ("Режим «Только чтение»", "Проводник"),
+                UiLanguage.Romanian => ("Mod doar în citire", "Explorer"),
+                UiLanguage.Greek => ("Λειτουργία μόνο για ανάγνωση", "Εξερεύνηση αρχείων"),
                 UiLanguage.Czech => ("Režim jen pro čtení", "Průzkumník"),
                 UiLanguage.Swedish => ("Skrivskyddat läge", "Utforskaren"),
                 UiLanguage.Dutch => ("Alleen-lezen", "Verkenner"),

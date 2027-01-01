@@ -376,12 +376,24 @@ static partial class Program
         Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("sv").GetString()!) &&
             MainWindow.NotesUrl == "https://platzblick.uwe.co/sv/versioner/#v" + MainWindow.CurrentVersion, "Schwedische Versionshinweise");
         Snapshot(w, "WhatsNewSwedish", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.Romanian));
+        w.UpdateLayout();
+        CheckHeadings(w, "ro", "Noutăți în această versiune");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("ro").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/ro/versiuni/#v" + MainWindow.CurrentVersion, "Rumänische Versionshinweise");
+        Snapshot(w, "WhatsNewRomanian", 1.5);
         w.Apply(new(Scheme.Dark, 160, UiLanguage.Czech));
         w.UpdateLayout();
         CheckHeadings(w, "cs", "Novinky v této verzi");
         Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("cs").GetString()!) &&
             MainWindow.NotesUrl == "https://platzblick.uwe.co/cs/verze/#v" + MainWindow.CurrentVersion, "Tschechische Versionshinweise");
         Snapshot(w, "WhatsNewCzech", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.Greek));
+        w.UpdateLayout();
+        CheckHeadings(w, "el", "Τι νέο υπάρχει σε αυτήν την έκδοση");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("el").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/el/ekdoseis/#v" + MainWindow.CurrentVersion, "Griechische Versionshinweise");
+        Snapshot(w, "WhatsNewGreek", 1.5);
         w.Apply(new(Scheme.Dark, 160, UiLanguage.Russian));
         w.UpdateLayout();
         CheckHeadings(w, "ru", "Что нового в этой версии");
@@ -396,7 +408,7 @@ static partial class Program
         Check(w.InstallUpdate.IsVisible && client.Installs == 0 && standard.Installs == 0, "Angebot ohne Installation");
         Snapshot(w, "AdminUpdate", 1.5);
         var selectedLanguage = new Preferences(Scheme.Dark, 160, UiLanguage.English);
-        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.English })
+        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.English })
         {
             w.Apply(selectedLanguage with { Language = language });
             w.Body.UpdateLayout();

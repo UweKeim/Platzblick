@@ -85,11 +85,17 @@ internal sealed class FeedbackClient
         {
             value = language == "tr" ? value.ToLower(CultureInfo.GetCultureInfo("tr-TR")) : value.ToLowerInvariant();
             if (language == "uk") value = Regex.Replace(value, @"(?<=[а-яіїєґ])['’ʼ](?=[а-яіїєґ])", "");
-            if (language == "cs")
+            if (language is "cs" or "ro" or "el")
             {
-                try { value = value.Normalize(NormalizationForm.FormC); }
+                try
+                {
+                    value = language == "el"
+                        ? value.Normalize(NormalizationForm.FormD).Replace("\u0301", "").Replace('ς', 'σ').Normalize(NormalizationForm.FormC)
+                        : value.Normalize(NormalizationForm.FormC);
+                }
                 catch (ArgumentException) { return []; } // Unvollständige UTF-16-Eingabe beim Tippen.
             }
+            if (language == "ro") value = value.Replace('ş', 'ș').Replace('ţ', 'ț');
             if (language == "sv") value = value.Replace("a\u030A", "å").Replace("a\u0308", "ä").Replace("o\u0308", "ö");
             if (language == "ru") value = value.Replace('ё', 'е').Replace("е\u0308", "е");
             return Regex.Split(value, @"[^\p{L}\d]+").Where(w => w.Length >= 4 &&
@@ -110,8 +116,14 @@ internal sealed class FeedbackClient
                 (language != "tr" || w is not ("platzblıck" or "ancak" or "bazen" or "benim" or "biraz" or "böyle" or "burada" or "çünkü" or "daha" or
                     "değil" or "diğer" or "eğer" or "gibi" or "hangi" or "kadar" or "nasıl" or "neden" or "önce" or "sadece" or
                     "sonra" or "şimdi" or "şöyle" or "tekrar" or "veya" or "yine")) &&
+                (language != "el" || w is not ("ακομα" or "αλλα" or "αυτο" or "αυτα" or "αυτη" or "αυτοσ" or "γιατι" or
+                    "ειμαι" or "ειναι" or "εδω" or "εκει" or "επειτα" or "ετσι" or "θελω" or "καθε" or "κατα" or "μεσα" or "μεχρι" or
+                    "μπορω" or "μονο" or "οταν" or "οπου" or "παντα" or "παλι" or "πριν" or "τοτε" or "τωρα" or "χωρισ")) &&
                 (language != "cs" || w is not ("bylo" or "chci" or "jako" or "jsem" or "jsou" or "když" or "která" or "které" or "který" or
                     "může" or "nebo" or "není" or "potom" or "proč" or "před" or "tato" or "tedy" or "tento" or "toto" or "také" or "vždy")) &&
+                (language != "ro" || w is not ("acum" or "atunci" or "aceea" or "acest" or "aceasta" or "aceste" or
+                    "care" or "ceea" or "cine" or "când" or "dacă" or "deoarece" or "doar" or "după" or "este" or "fost" or
+                    "înainte" or "încât" or "lângă" or "numai" or "pentru" or "peste" or "poate" or "prin" or "spre" or "sunt" or "toate" or "totuși" or "unde")) &&
                 (language != "sv" || w is not ("alla" or "bara" or "blev" or "blir" or "från" or "efter" or "eller" or "finns" or "före" or "genom" or
                     "göra" or "inte" or "kunna" or "mina" or "mitt" or "måste" or "några" or "något" or "också" or "sedan" or
                     "till" or "utan" or "vara" or "varför" or "vilken")) &&

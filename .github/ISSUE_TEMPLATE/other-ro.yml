@@ -1,0 +1,25 @@
+name: "Alt feedback · Română"
+description: "O întrebare sau un comentariu despre Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**Sesizarea este publică.** Elimină datele cu caracter personal, numele fișierelor și căile, inclusiv din imagini. [Vezi sesizările existente](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Ce ai vrea să ne spui?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Când ai observat acest lucru?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Detalii tehnice (opțional)"
+      description: "Verifică aceste detalii înainte de trimitere. Versiunile Platzblick și Windows pot ajuta."
+    validations:
+      required: false

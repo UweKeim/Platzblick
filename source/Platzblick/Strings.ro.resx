@@ -1,0 +1,376 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="DiskSpace" xml:space="preserve"><value>Dimensiune pe disc</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Dimensiune și metodă de scanare</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Pornește scanarea rapidă NTFS</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Pornește scanarea standard</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Scanare standard activă · Scanarea rapidă NTFS nu este disponibilă</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>{0:N0} nume cu legături fizice</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Legăturile fizice sunt contorizate o singură dată în selecție. Metadatele folderelor și zonele de sistem sunt excluse. Ștergerea poate elibera mai puțin spațiu.</value></data>
+  <data name="Drive" xml:space="preserve"><value>Unitate</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Unități și foldere fixate</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Fixează folderul</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Fixează locația curentă</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Anulează fixarea locației curente</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Locația a fost fixată în meniul unităților.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Locația a fost eliminată din meniul unităților.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Toate cele opt locuri sunt ocupate. Anulează mai întâi fixarea unei locații.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Locațiile fixate nu sunt disponibile.</value></data>
+  <data name="Folder" xml:space="preserve"><value>Folder</value></data>
+  <data name="Choose" xml:space="preserve"><value>Alege un folder</value></data>
+  <data name="Stop" xml:space="preserve"><value>Oprește</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Reîmprospătează</value></data>
+  <data name="Largest" xml:space="preserve"><value>Cele mai mari fișiere</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>Afișează cele mai mari fișiere din acest folder și din subfolderele sale</value></data>
+  <data name="Compare" xml:space="preserve"><value>Compară de acum înainte</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Urmărește de acum modificările de dimensiune în folderul scanat. Scanarea trebuie să fie finalizată, cu actualizările în timp real active.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Compararea dimensiunilor</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>Modificări din {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>Încheie comparația și revino la listă (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Diferență netă</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Folderele se compară după nume. Redenumirea unui folder este tratată ca eliminarea numelui vechi și adăugarea celui nou.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Înainte</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Acum</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Diferență</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>Fișiere din acest folder</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>Nou</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Eliminat</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Unele elemente au fost omise. Linia (—) indică o valoare necunoscută.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>Folderele sunt scanate din nou. Comparația se va relua la finalul scanării.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Actualizările în timp real s-au oprit. Apasă F5 pentru a scana din nou.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>Folderul comparat nu este disponibil.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>Prea multe elemente pentru comparație. Alege un folder mai mic.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Revino la vizualizarea anterioară (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>Caută după numele fișierului</value></data>
+  <data name="FileHint" xml:space="preserve"><value>Numele fișierului (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>Extensie</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>Extensia fișierului, de exemplu .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Min.</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>Dimensiunea minimă în MB (1 MB = 1.024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>Introdu o dimensiune validă de cel puțin 0 MB.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>Introdu o singură extensie de fișier, de exemplu .zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Nu s-au găsit fișiere</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>Dimensiune ↓</value></data>
+  <data name="All" xml:space="preserve"><value>Toate</value></data>
+  <data name="Folders" xml:space="preserve"><value>Foldere</value></data>
+  <data name="KindHint" xml:space="preserve"><value>Filtrează după tipul rezultatului</value></data>
+  <data name="Search" xml:space="preserve"><value>Caută fișiere și foldere</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Caută (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>Golește căutarea</value></data>
+  <data name="Smaller" xml:space="preserve"><value>Micșorează textul (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>Mărește textul (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>Dimensiune implicită a textului (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>Aspect</value></data>
+  <data name="Auto" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Dark" xml:space="preserve"><value>Întunecat</value></data>
+  <data name="Light" xml:space="preserve"><value>Luminos</value></data>
+  <data name="Name" xml:space="preserve"><value>Nume</value></data>
+  <data name="Size" xml:space="preserve"><value>Dimensiune</value></data>
+  <data name="Share" xml:space="preserve"><value>Pondere</value></data>
+  <data name="Files" xml:space="preserve"><value>Fișiere</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>Extensie</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>Dim.</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>%</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>Fișiere</value></data>
+  <data name="Total" xml:space="preserve"><value>Dimensiunea totală a fișierelor</value></data>
+  <data name="Details" xml:space="preserve"><value>Suma dimensiunilor fișierelor (1 KB = 1.024 de octeți). Spațiul ocupat pe disc poate fi diferit. Legăturile fizice se contorizează o dată pentru fiecare cale.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Pondere în folderul părinte sau în grup. Portocaliu de la 20%, roșu de la 50%.</value></data>
+  <data name="Go" xml:space="preserve"><value>Arată în Explorer</value></data>
+  <data name="Copy" xml:space="preserve"><value>Copiază calea</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>Deschide ca locație de scanare</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>Reîmprospătează folderul</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>Scanează din nou acest folder și subfolderele sale. Opțiunea este disponibilă după scanare, cât timp actualizările în timp real sunt active.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>Se reîmprospătează „{0}”…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>S-a reîmprospătat „{0}”</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>Unele elemente au fost omise la reîmprospătarea folderului „{0}”.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>„{0}” nu mai face parte din scanare.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>Folderul „{0}” nu poate fi citit</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>Folderul „{0}” nu a putut fi reîmprospătat</value></data>
+  <data name="Expand" xml:space="preserve"><value>Extinde sau restrânge folderul</value></data>
+  <data name="Searching" xml:space="preserve"><value>Se caută…</value></data>
+  <data name="Loading" xml:space="preserve"><value>Se scanează…</value></data>
+  <data name="Live" xml:space="preserve"><value>Se urmăresc modificările</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Scanare oprită · Rezultate parțiale</value></data>
+  <data name="Offline" xml:space="preserve"><value>Actualizări automate dezactivate</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Elemente omise</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>Arată folderele afectate și motivele</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Înapoi la listă (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>Nu sunt disponibile alte detalii.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>Dimensiunile afișate nu includ aceste elemente.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>Sunt afișate {0:N0} rânduri din listă. Totalul include toate elementele omise.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>Momentan nu există elemente omise.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Număr</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Motiv</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Disponibil doar online sau marcat ca offline</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Legătură sau joncțiune</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Acces refuzat</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>Nu mai este disponibil</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Eroare de citire</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>Arată în arbore</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>Se caută elementul în arbore…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Mergi la folderul din arbore (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Scanează totul din nou</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>Scanează din nou întreaga locație (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>Elemente omise: {0:N0}</value></data>
+  <data name="Why" xml:space="preserve"><value>Elementele care nu pot fi citite, legăturile și substituenții pentru fișierele din cloud sunt omiși.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Niciun rezultat</value></data>
+  <data name="Empty" xml:space="preserve"><value>Acest folder este gol.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>Niciun element accesibil</value></data>
+  <data name="Failed" xml:space="preserve"><value>Folderul nu a putut fi citit.</value></data>
+  <data name="Matches" xml:space="preserve"><value>Rezultate: {0:N0}</value></data>
+  <data name="Limited" xml:space="preserve"><value>{0:N0} din {1:N0} rezultate</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Alege un folder valid.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Calea a fost copiată</value></data>
+  <data name="ShellError" xml:space="preserve"><value>Explorer nu a putut fi deschis.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>Clipboardul este ocupat.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Setarea nu a putut fi salvată.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} de fișiere</value></data>
+  <data name="FileCountFew" xml:space="preserve"><value>{0:N0} fișiere</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 fișier</value></data>
+  <data name="Root" xml:space="preserve"><value>Folder scanat</value></data>
+  <data name="Busy" xml:space="preserve"><value>Se actualizează…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Încă nu există elemente</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>octeți|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>Rezultate parțiale</value></data>
+  <data name="List" xml:space="preserve"><value>Foldere și fișiere</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>Nicio unitate disponibilă</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>Folder indisponibil. Alege altă locație.</value></data>
+  <data name="Free" xml:space="preserve"><value>{0} liberi din {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>Scanarea s-a oprit din cauza memoriei insuficiente. Alege un folder mai mic.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Scanare întreruptă. Pornește scanarea din nou.</value></data>
+  <data name="Up" xml:space="preserve"><value>Deschide folderul părinte (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>Meniu</value></data>
+  <data name="Settings" xml:space="preserve"><value>Setări</value></data>
+  <data name="About" xml:space="preserve"><value>Despre Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>Înapoi</value></data>
+  <data name="Exit" xml:space="preserve"><value>Ieșire</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Rulează ca administrator…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>Rulează ca administrator</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>Aplicația nu a putut porni ca administrator.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Pornirea ca administrator a fost anulată.</value></data>
+  <data name="Version" xml:space="preserve"><value>Versiunea {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>Deschide site-ul proiectului</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>Site-ul proiectului nu a putut fi deschis.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick arată ce foldere și fișiere ocupă cel mai mult spațiu.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>Dimensiunea textului</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + Plus sau Minus  ·  Ctrl + 0 pentru 100%</value></data>
+  <data name="FileRange" xml:space="preserve"><value>{0:N0}–{1:N0} din {2:N0} fișiere</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>{0:N0}–{1:N0} din {2:N0} elemente</value></data>
+  <data name="Others" xml:space="preserve"><value>Încă {0:N0} · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>Prima pagină</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Pagina anterioară</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Pagina următoare</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Ultima pagină</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>Pagina {0:N0} din {1:N0}</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>Grup de fișiere</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>Elemente: {0:N0}–{1:N0} din {2:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>Fișiere: {0:N0}–{1:N0} din {2:N0}</value></data>
+  <data name="Opening" xml:space="preserve"><value>Se deschide folderul…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>Mută în Coșul de reciclare</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>Mută în Coșul de reciclare…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>Mută „{0}”</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>Mută „{0}” și tot conținutul său</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Anulează</value></data>
+  <data name="Moving" xml:space="preserve"><value>Se mută în Coșul de reciclare…</value></data>
+  <data name="Moved" xml:space="preserve"><value>Mutat în Coșul de reciclare</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>Elementul nu a putut fi mutat. Reîmprospătează vizualizarea.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>Apasă mai întâi F5 pentru a reîmprospăta vizualizarea.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Se verifică elementul…</value></data>
+  <data name="Selected" xml:space="preserve"><value>Selectat</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>Caută</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>Caută limbi</value></data>
+  <data name="Language" xml:space="preserve"><value>Limbă</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>1 rezultat</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 octet</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>Prea multe modificări pentru a fi urmărite corect. Scanează din nou.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>Alege un folder sau o unitate.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>Legăturile și substituenții pentru fișierele din cloud sunt omiși.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>Urmărirea modificărilor s-a oprit. Deschide folderul din nou.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>Actualizările în timp real nu sunt disponibile. Apasă F5 pentru a reîmprospăta.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>Nu ai permisiunea de a citi acest folder.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>Alege un element de pe o unitate locală.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>Alege un fișier sau un subfolder din locația scanată.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>Coșul de reciclare și conținutul său sunt protejate.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>Elementul a fost înlocuit. Selectează-l din nou.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>Coșul de reciclare este disponibil doar pe unitățile fixe locale.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>Calea trece printr-o legătură sau printr-un substituent pentru un fișier din cloud.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>Legăturile și substituenții pentru fișierele din cloud nu pot fi mutați.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>Tipul elementului s-a schimbat. Selectează-l din nou.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows nu a putut verifica calea selectată.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows nu a putut verifica identitatea elementului.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>Elementul a fost deja mutat sau eliminat.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>Nu ai permisiunea de a muta acest element.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>Un fișier sau folder este blocat. Închide-l mai întâi.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>Nu există suficient spațiu pe unitate pentru Coșul de reciclare.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>Coșul de reciclare nu este disponibil pe această unitate.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>Elementul este prea mare pentru Coșul de reciclare.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>Calea este prea lungă pentru Coșul de reciclare.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows nu poate muta acest element în Coșul de reciclare.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows a raportat o altă cale decât cea selectată.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows nu a confirmat mutarea în Coșul de reciclare.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>Nu ai permisiunea de a șterge acest element.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>Elementele doar în citire nu pot fi șterse definitiv.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows transferă o parte din datele din RAM în acest fișier.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Pentru hibernare, Windows salvează aici conținutul memoriei.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Windows poate avea nevoie de acest fișier pentru a porni.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows transferă aici datele aplicațiilor suspendate.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Fișier de sistem protejat.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>Legăturile și substituenții pentru fișierele din cloud nu pot fi șterși definitiv.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows nu a putut șterge definitiv elementul.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>Folderul a fost șters doar parțial. Verifică ce a rămas în el.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>Acces refuzat.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>Operațiunea a eșuat. Reîmprospătează vizualizarea.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>Noutăți în această versiune</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Mai multe elemente indică același fișier. Șterge-le pe rând.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Păstrează un jurnal local de erori</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>Această fereastră păstrează în memorie ultimele opt erori, fără nume de fișiere sau foldere. Dezactivarea opțiunii sau închiderea ferestrei golește jurnalul. Îl poți verifica în „Trimite feedback” înainte de a-l trimite în privat.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Jurnal de erori (opțional)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Include aceste înregistrări în mesajul privat</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Pornire</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Scanare</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Actualizare</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Ștergere</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Coș de reciclare</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Imagine</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Grupează fișierele mici</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Dacă un folder conține cel puțin două fișiere sub această dimensiune, ele apar într-un grup care se poate extinde. În căutare, fiecare fișier apare separat.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>Fișiere sub {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Dezactivat</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>Tipuri de fișiere</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Dimensiune și număr după extensie, inclusiv în subfoldere</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Arată fișierele</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>Fără extensie</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>Acest folder nu mai este disponibil.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>Se scanează. Valorile sunt provizorii.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Elemente omise · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Fișiere fără rând separat · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} din {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>Fișiere · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Mod doar în citire</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Dezactivează ștergerea în această fereastră și în toate ferestrele noi Platzblick. Celelalte ferestre deschise și Explorer nu sunt afectate.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>Modul doar în citire este activ. Pentru a șterge fișiere, dezactivează-l în Setări.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Alegerea nu a putut fi salvată. Se aplică doar acestei ferestre.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Marcaje</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Copiază ca tabel</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Copiază toate marcajele cu căile și dimensiunile lor (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Marcajele au fost copiate ca tabel.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Cale</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Tip</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Dimensiune (octeți)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Inclus în total (octeți)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Notă</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Deschide marcajele (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Adaugă la marcaje</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Elimină din listă</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>„{0}” a fost adăugat la marcaje.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>„{0}” a fost eliminat din marcaje.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>Lista de marcaje este plină. Elimină mai întâi unul dintre cele {0} elemente.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Dimensiune totală</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>Fișierele din folderele marcate se contorizează o singură dată.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} din {1} · Rezultate parțiale</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>{0} din {1} locuri ocupate</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>Încă nu există marcaje</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Selectează un fișier sau un folder și apasă Ctrl+M. Marcajele rămân în această fereastră până scanezi altă locație.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>Arată în arbore (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Elimină acest marcaj (Del). Fișierul sau folderul rămâne pe disc.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Nu apare în scanare</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>O parte din conținut a fost omisă</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>Inclus într-un folder marcat</value></data>
+  <data name="Map" xml:space="preserve"><value>Harta spațiului</value></data>
+  <data name="MapHint" xml:space="preserve"><value>Compară dimensiunile folderelor și fișierelor după suprafață</value></data>
+  <data name="MapOther" xml:space="preserve"><value>Alte elemente ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>Această zonă grupează elementele rămase, mai mari de 0 octeți.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>Niciun element mai mare de 0 octeți</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>Deschide folderul</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>Arată în arbore (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>Listă</value></data>
+  <data name="MapChart" xml:space="preserve"><value>Diagramă</value></data>
+  <data name="MapFile" xml:space="preserve"><value>Fișier</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 fișiere</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 rezultate</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>Creat</value></data>
+  <data name="TipModified" xml:space="preserve"><value>Modificat</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>Ultimul acces</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>Informațiile despre dată și oră nu sunt disponibile</value></data>
+  <data name="TipReading" xml:space="preserve"><value>Se încarcă informațiile despre dată și oră…</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>Octeți: {0:N0}</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Scanări salvate</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Foldere în format CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Exportă scanarea curentă într-un fișier CSV nou</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Căi relative</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Căi complete</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 nivel</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 niveluri</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>Toate nivelurile</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>Fișierul CSV a fost salvat.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Exportul a eșuat. Alege un nume de fișier nou și verifică permisiunile de scriere și spațiul liber.</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Salvează scanarea curentă</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Deschide</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Compară cu scanarea curentă</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Elimină scanarea salvată</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Scanare din {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>Comparație cu scanarea din {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Spațiu ocupat pe acest dispozitiv: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Dimensiune totală: {0} · Spațiu ocupat: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Raport doar în citire pentru un singur nivel al folderului. Totaluri pentru fiecare subfolder și pentru fișierele aflate direct în folder. Se afișează dimensiunile logice ale fișierelor. Legăturile și fișierele offline sunt omise.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Locație scanată: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>Scanarea salvată lipsește sau este deteriorată.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>Această scanare folosește un alt format, altă metodă de măsurare sau alte reguli de scanare.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Pentru comparație, scanează aceeași locație ca în scanarea salvată.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Această acțiune necesită o scanare finalizată, cu monitorizare în timp real.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Încă nu există scanări salvate.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Operațiune anulată.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>Operațiunea a eșuat. Verifică permisiunile de acces și spațiul disponibil.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Scanarea a fost salvată.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Scanarea salvată a fost eliminată.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>Peste 100.000 de subfoldere sau peste 32 MB. Alege o ramură mai mică.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Elimini această scanare salvată?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Index NTFS persistent</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Dacă activezi indexul, Platzblick salvează pe acest dispozitiv numele fișierelor și folderelor, structura folderelor și dimensiunile din locația scanată. Indexul ocupă cel mult 1 GiB pe locație. Platzblick îl poate reutiliza la următoarea scanare dacă poate citi jurnalul de modificări NTFS și verifica datele salvate. Activarea sau dezactivarea indexului repornește scanarea.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Locația de stocare pe acest dispozitiv</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Activează indexul</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Dezactivează și șterge indexul</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Index activat</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Index dezactivat</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>Modificarea a eșuat. Verifică permisiunile de acces și spațiul liber pe disc, apoi încearcă din nou.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Se creează indexul</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Index reutilizat</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Index salvat</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Indexul nu este disponibil. Platzblick scanează locația din nou.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Indexul nu a putut fi salvat. Rezultatele scanării sunt disponibile.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>Extins</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>Restrâns</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>Nivelul {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Acest folder conține un fișier protejat de pornire Windows.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Măsoară dimensiunea pe disc în arbore</value></data>
+  <data name="Allocated" xml:space="preserve"><value>Pe disc</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>Dimensiune pe disc · Doar în citire · Apasă F5 pentru a măsura din nou</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Legătură fizică · Spațiul este contorizat o singură dată, aici.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Legătură fizică · Contorizată deja în {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Exclude foldere</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Exclude din scanare…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Salvează și scanează</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Introdu câte o regulă pe rând pentru această locație. \Photos\Cache se aplică numai acelei căi. Cache sau Build* identifică foldere la orice nivel. Șterge toate regulile pentru a scana din nou totul.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Regulile suspendă indexul și împiedică ștergerea folderelor pentru a proteja conținutul exclus.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Cel mult 64 de reguli și 8.192 de caractere. Folosește căi relative sau nume de foldere cu * și ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Excluderile nu au putut fi încărcate. Scanarea s-a oprit.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Reguli de excludere: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Exclus printr-o regulă</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Index suspendat</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>Windows stochează setări importante de sistem în acest fișier.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>Acest folder conține un fișier protejat din registrul Windows.</value></data>
+</root>

@@ -1,0 +1,34 @@
+name: "Raportează o încetinire · Română"
+description: "O acțiune durează prea mult sau Platzblick nu mai răspunde."
+body:
+  - type: markdown
+    attributes:
+      value: "**Sesizarea este publică.** Elimină datele cu caracter personal, numele fișierelor și căile, inclusiv din imagini. [Vezi sesizările existente](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Care acțiune durează prea mult?"
+      description: "De exemplu, extinderea unui folder sau o căutare."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Cam cât durează?"
+      description: "Dacă Platzblick nu mai răspunde, spune-ne cât ai așteptat."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "În ce condiții se repetă?"
+      description: "De exemplu, doar la prima scanare sau de fiecare dată."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Detalii tehnice (opțional)"
+      description: "Verifică aceste detalii înainte de trimitere. Versiunile Platzblick și Windows pot ajuta."
+    validations:
+      required: false

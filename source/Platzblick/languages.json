@@ -1,4 +1,4 @@
-{
+﻿{
   "default": "en",
   "languages": [
     {
@@ -194,6 +194,36 @@
         "history": "/cs/verze/",
         "feedback": "/cs/zpetna-vazba/",
         "legal": "/cs/pravni-informace/"
+      }
+    },
+    {
+      "code": "ro",
+      "name": "Română",
+      "culture": "ro-RO",
+      "profile": "Romanian",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/ro/",
+        "history": "/ro/versiuni/",
+        "feedback": "/ro/feedback/",
+        "legal": "/ro/informatii-legale/"
+      }
+    },
+    {
+      "code": "el",
+      "name": "Ελληνικά",
+      "culture": "el-GR",
+      "profile": "Greek",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/el/",
+        "history": "/el/ekdoseis/",
+        "feedback": "/el/scholia/",
+        "legal": "/el/nomikes-plirofories/"
       }
     }
   ]

@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · Διαχειριστής</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Πάντα εκτέλεση ως διαχειριστής</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>Τα Windows θα ζητήσουν άδεια κατά την εκκίνηση. Αν αρνηθείτε, το Platzblick ανοίγει με τυπικά δικαιώματα.</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>Η ενημέρωση απέτυχε. Δοκιμάστε ξανά με τυπικά δικαιώματα.</value></data>
+  <data name="AdminWaiting" xml:space="preserve"><value>Άνοιγμα του Platzblick ως διαχειριστής…</value></data>
+  <data name="AdminTimeout" xml:space="preserve"><value>Το νέο παράθυρο δεν αποκρίθηκε. Αυτό το παράθυρο θα παραμείνει ανοιχτό.</value></data>
+  <data name="PermanentMenu" xml:space="preserve"><value>Οριστική διαγραφή…</value></data>
+  <data name="Permanent" xml:space="preserve"><value>Οριστική διαγραφή</value></data>
+  <data name="PermanentFile" xml:space="preserve"><value>Να διαγραφεί οριστικά το «{0}»;</value></data>
+  <data name="PermanentFolder" xml:space="preserve"><value>Να διαγραφεί οριστικά ο φάκελος «{0}» μαζί με όλα τα περιεχόμενά του;</value></data>
+  <data name="NoUndo" xml:space="preserve"><value>Αυτή η ενέργεια παρακάμπτει τον Κάδο Ανακύκλωσης και δεν μπορεί να αναιρεθεί.</value></data>
+  <data name="RecycleHint" xml:space="preserve"><value>Μπορείτε να επαναφέρετε αυτό το στοιχείο από τον Κάδο Ανακύκλωσης των Windows.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>Διαγράφηκε οριστικά</value></data>
+  <data name="Deleting" xml:space="preserve"><value>Οριστική διαγραφή…</value></data>
+  <data name="IncompleteFolder" xml:space="preserve"><value>Ορισμένα στοιχεία σε αυτόν τον φάκελο παραλείφθηκαν. Ελέγξτε τα περιεχόμενά του στην Εξερεύνηση αρχείων πριν από τη διαγραφή.</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>Πηγαίος κώδικας στο GitHub</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Σημειώσεις έκδοσης</value></data>
+  <data name="PermanentFailure" xml:space="preserve"><value>Η διαγραφή απέτυχε. Ελέγξτε τα περιεχόμενα που απομένουν.</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Καλώς ορίσατε</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Τι καταλαμβάνει χώρο;</value></data>
+  <data name="WelcomeDrive" xml:space="preserve"><value>Επιλέξτε μονάδα δίσκου ή φάκελο. Το Platzblick εμφανίζει πρώτα τα μεγαλύτερα στοιχεία.</value></data>
+  <data name="WelcomeFolders" xml:space="preserve"><value>Αναπτύξτε έναν φάκελο με το βέλος. Κάθε γραμμή δείχνει τι ποσοστό του γονικού φακέλου καταλαμβάνει το στοιχείο.</value></data>
+  <data name="WelcomeSearch" xml:space="preserve"><value>Πατήστε Ctrl+F για αναζήτηση σε όλους τους υποφακέλους. Κάντε δεξί κλικ σε ένα αποτέλεσμα για να το εμφανίσετε στην Εξερεύνηση αρχείων.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Προβολή αποτελεσμάτων</value></data>
+  <data name="WhatsNew" xml:space="preserve"><value>Τι νέο υπάρχει στην έκδοση {0}</value></data>
+  <data name="ReleaseDetails" xml:space="preserve"><value>Προβολή όλων των αλλαγών της έκδοσης</value></data>
+  <data name="HideNews" xml:space="preserve"><value>Απόκρυψη νέων δυνατοτήτων μετά τις επόμενες ενημερώσεις</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>Εμφάνιση νέων δυνατοτήτων μετά τις ενημερώσεις</value></data>
+  <data name="AutomaticUpdates" xml:space="preserve"><value>Καθημερινός έλεγχος για ενημερώσεις</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Έλεγχος για ενημερώσεις</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>Έλεγχος για ενημερώσεις…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Το Platzblick είναι ενημερωμένο.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Η έκδοση {0} είναι διαθέσιμη.</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>Τα Windows θα ζητήσουν ξανά άδεια διαχειριστή κατά την επανεκκίνηση.</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Εγκατάσταση και επανεκκίνηση</value></data>
+  <data name="DismissUpdate" xml:space="preserve"><value>Κλείσιμο</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Λήψη ενημέρωσης… {0}%</value></data>
+  <data name="Installing" xml:space="preserve"><value>Εγκατάσταση ενημέρωσης…</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>Ακύρωση λήψης…</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>Η λήψη ακυρώθηκε.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Ο έλεγχος για ενημερώσεις απέτυχε. Δοκιμάστε ξανά αργότερα.</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Η ενημέρωση απέτυχε.</value></data>
+  <data name="RetryUpdate" xml:space="preserve"><value>Δοκιμή ξανά</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>Αποστολή σχολίων…</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Αποστολή σχολίων</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>Δημόσια στο GitHub</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>Για να υποβάλετε αναφορά χρειάζεστε λογαριασμό στο GitHub. Με την υποβολή η αναφορά γίνεται δημόσια. Μην συμπεριλάβετε προσωπικά στοιχεία.</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>Προβολή υφιστάμενων αναφορών</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>Τεχνικά στοιχεία (προαιρετικά)</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>Όταν ανοίγετε τη φόρμα, το GitHub λαμβάνει τα επιλεγμένα στοιχεία στη διεύθυνση URL. Τα ονόματα αρχείων και φακέλων παραμένουν στη συσκευή σας.</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>Αρχεία που σαρώθηκαν · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>Χρόνος σάρωσης · {0:N1} δευτ.</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>Μονάδα δίσκου · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Σταθερή</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>Αφαιρούμενη</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Δικτύου</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>Δίσκος RAM</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>Άνοιγμα φόρμας στο GitHub</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>Σφάλμα</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>Πρόταση λειτουργίας</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>Απόδοση</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>Άλλο</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>Ιδιωτικά</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>Δεν χρειάζεται λογαριασμός. Ο διακομιστής του Platzblick προωθεί το μήνυμά σας στον προγραμματιστή μέσω email. Το μήνυμα παραμένει ιδιωτικό.</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>Μήνυμα (10 έως 4.000 χαρακτήρες)</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>Email για απάντηση (προαιρετικό)</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>Παρόμοιες αναφορές στο GitHub</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>Ανοιχτή</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>Κλειστή</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>Διορθώθηκε στην έκδοση {0}</value></data>
+  <data name="AddImage" xml:space="preserve"><value>Προσθήκη εικόνας…</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>Αφαίρεση εικόνας</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>Σύρετε ένα ορθογώνιο πάνω στα ιδιωτικά στοιχεία για να τα αποκρύψετε. Ελέγξτε την απόκρυψη πριν από την αποστολή.</value></data>
+  <data name="Preview" xml:space="preserve"><value>Προεπισκόπηση εικόνας</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>Φόρτωση εικόνας…</value></data>
+  <data name="ImageError" xml:space="preserve"><value>Η εικόνα δεν φορτώθηκε. Επιλέξτε PNG ή JPEG έως 32 MB και 64 megapixel.</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>Ιδιωτική αποστολή</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>Νέο μήνυμα</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>Εισαγάγετε 10 έως 4.000 χαρακτήρες.</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>Ελέγξτε τη διεύθυνση email ή αφήστε το πεδίο κενό.</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>Αποστολή μηνύματος…</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>Ευχαριστούμε. Λάβαμε το μήνυμά σας. Αριθμός αναφοράς: {0}.</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>Η υποβολή δεν έγινε δεκτή. Ελέγξτε τα στοιχεία και την εικόνα σας.</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>Η παραλαβή δεν επιβεβαιώθηκε. Δοκιμάστε ξανά αργότερα με το ίδιο μήνυμα για να αποφύγετε διπλή υποβολή.</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>Η αποστολή του μηνύματος απέτυχε. Δοκιμάστε ξανά αργότερα.</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>Πάρα πολλά αιτήματα. Δοκιμάστε ξανά αργότερα.</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>Πάρα πολλά αιτήματα. Περιμένετε {0} δευτ.</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>Η αποστολή ακυρώθηκε. Το μήνυμα ενδέχεται να έχει ήδη παραδοθεί. Αν δοκιμάσετε ξανά, κρατήστε το ίδιο κείμενο.</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>Έλεγχος του φακέλου και των περιεχομένων του…</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} byte)</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>Κλείστε αυτό το μήνυμα και επιλέξτε ξανά το στοιχείο.</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>Κλείσιμο</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Νέο παράθυρο</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>Αλληλοεπικάλυψη σαρώσεων</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>Μια άλλη σάρωση καλύπτει ήδη μέρος ή ολόκληρο αυτόν τον φάκελο. Η δεύτερη σάρωση χρησιμοποιεί περισσότερη μνήμη.</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>Εμφάνιση παραθύρου</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>Ξεχωριστή σάρωση</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Το Platzblick είναι απασχολημένο</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>Ένα άλλο παράθυρο εγκαθιστά ενημέρωση. Δοκιμάστε ξανά μετά την εγκατάσταση.</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>Ένα άλλο παράθυρο δεν αποκρίνεται. Δοκιμάστε ξανά σε λίγο.</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>Κλείστε τα άλλα παράθυρα του Platzblick και δοκιμάστε ξανά.</value></data>
+  <data name="Columns" xml:space="preserve"><value>Στήλες</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>Προσαρμογή στηλών</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>Η στήλη ονόματος παραμένει αριστερά και καταλαμβάνει τον υπόλοιπο χώρο.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Παραλείφθηκαν</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>Σύρετε αριστερά ή δεξιά για αλλαγή πλάτους.</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>Στήλη</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>Πλάτος</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>Θέση</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>Μεγαλώστε το πλάτος του παραθύρου για να δείτε περισσότερες στήλες.</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>Εφαρμογή</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>Προεπιλογές</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>Επαναφορά της προεπιλεγμένης διάταξης</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>Μείωση πλάτους της στήλης «{0}»</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>Αύξηση πλάτους της στήλης «{0}»</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>Μετακίνηση της στήλης «{0}» αριστερά</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>Μετακίνηση της στήλης «{0}» δεξιά</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>Ταξινόμηση κατά {0}</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>Οι κρυφοί χαρακτήρες σημειώνονται με &lt;U+…&gt;.</value></data>
+</root>

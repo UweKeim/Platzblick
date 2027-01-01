@@ -1,0 +1,25 @@
+name: "Πρόταση λειτουργίας · Ελληνικά"
+description: "Μια λειτουργία λείπει ή θα μπορούσε να είναι πιο εύχρηστη."
+body:
+  - type: markdown
+    attributes:
+      value: "**Αυτή η αναφορά είναι δημόσια.** Αφαιρέστε προσωπικά στοιχεία, ονόματα αρχείων και διαδρομές, ακόμη και από εικόνες. [Δείτε τις υπάρχουσες αναφορές](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Τι προσπαθείτε να κάνετε στο Platzblick;"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Τι θα σας βοηθούσε να το κάνετε;"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Τεχνικά στοιχεία (προαιρετικά)"
+      description: "Ελέγξτε τα στοιχεία πριν τα υποβάλετε. Οι εκδόσεις του Platzblick και των Windows μπορούν να βοηθήσουν."
+    validations:
+      required: false

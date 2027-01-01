@@ -80,6 +80,15 @@ public sealed partial class RecycleTarget
         }
     }
 
+    public static bool IsRecyclePath(string path)
+    {
+        const string bin = @":\$Recycle.Bin";
+        int end = 1 + bin.Length;
+        return path.Length >= end && char.IsAsciiLetter(path[0]) &&
+            path.AsSpan(1, bin.Length).Equals(bin, StringComparison.OrdinalIgnoreCase) &&
+            (path.Length == end || path[end] == '\\');
+    }
+
     public static Task<RecycleTarget> PrepareAsync(string root, string path, bool isFolder) =>
         Task.Run(() => Prepare(root, path, isFolder));
 
@@ -95,7 +104,7 @@ public sealed partial class RecycleTarget
             parts.Any(part => part.Length == 0 || part[^1] is '.' or ' ' || part.IndexOfAny(invalid) >= 0))
             throw new IOException("Bitte eine Datei oder einen Unterordner innerhalb des Scanbereichs auswählen.");
 
-        if (parts[0].Equals("$Recycle.Bin", StringComparison.OrdinalIgnoreCase))
+        if (IsRecyclePath(path))
             throw new IOException("Der Papierkorb und sein Inhalt sind geschützt.");
         if (Classify(path, isFolder) != WindowsFile.None)
             throw new IOException("Geschützte Systemdatei.");

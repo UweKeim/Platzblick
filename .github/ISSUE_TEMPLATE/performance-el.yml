@@ -1,0 +1,34 @@
+name: "Αναφορά καθυστέρησης · Ελληνικά"
+description: "Μια ενέργεια αργεί πολύ ή το Platzblick παύει να αποκρίνεται."
+body:
+  - type: markdown
+    attributes:
+      value: "**Αυτή η αναφορά είναι δημόσια.** Αφαιρέστε προσωπικά στοιχεία, ονόματα αρχείων και διαδρομές, ακόμη και από εικόνες. [Δείτε τις υπάρχουσες αναφορές](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Ποια ενέργεια αργεί;"
+      description: "Για παράδειγμα, η ανάπτυξη ενός φακέλου ή η αναζήτηση."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Περίπου πόσο διαρκεί;"
+      description: "Αν το Platzblick παύει να αποκρίνεται, πείτε μας πόσο περιμένατε."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "Πότε επαναλαμβάνεται το πρόβλημα;"
+      description: "Για παράδειγμα, μόνο στην πρώτη σάρωση ή σε κάθε προσπάθεια."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Τεχνικά στοιχεία (προαιρετικά)"
+      description: "Ελέγξτε τα στοιχεία πριν τα υποβάλετε. Οι εκδόσεις του Platzblick και των Windows μπορούν να βοηθήσουν."
+    validations:
+      required: false

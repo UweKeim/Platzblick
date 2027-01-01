@@ -243,7 +243,17 @@ static partial class Program
             FeedbackClient.Similar(ru, "Можно ли включить ЧЁРНЫЙ?", "ru").Single().Number == 3 &&
             FeedbackClient.Similar(ru, "Когда нужен УЧЕ\u0308Т?", "ru").Single().Number == 2 &&
             !FeedbackClient.Similar(ru, "Когда уже можно?", "ru").Any(), "Russische Groß- und Kleinschreibung, ё/е und Füllwörter");
+        PublicIssue[] el = [new(1, "Γιατί τώρα", "open", null), new(2, "Φάκελος", "open", null)];
+        Check(FeedbackClient.Similar(el, "Γιατί ΦΑΚΕΛΟΣ;", "el").Single().Number == 2 &&
+            FeedbackClient.Similar(el, "φα\u0301κελοσ", "el").Single().Number == 2 &&
+            !FeedbackClient.Similar(el, "\ud800", "el").Any() &&
+            !FeedbackClient.Similar(el, "ΓΙΑΤΙ τώρα", "el").Any(), "Griechische Akzente, Sigma und Füllwörter");
         PublicIssue[] cs = [new(1, "Proč není", "open", null), new(2, "Složka", "open", null)];
+        PublicIssue[] ro = [new(2, "Fișier", "open", null)];
+        Check(FeedbackClient.Similar(ro, "Când este FIS\u0326IER?", "ro").Single().Number == 2 &&
+            FeedbackClient.Similar(ro, "Fişier", "ro").Single().Number == 2 &&
+            !FeedbackClient.Similar(ro, "\ud800", "ro").Any() &&
+            !FeedbackClient.Similar(ro, "Când este", "ro").Any(), "Rumänische Diakritika und Füllwörter");
         Check(FeedbackClient.Similar(cs, "Proč není SLOZ\u030CKA?", "cs").Single().Number == 2 &&
             !FeedbackClient.Similar(cs, "\ud800", "cs").Any() &&
             !FeedbackClient.Similar(cs, "Proč není", "cs").Any(), "Tschechische Akzente und Füllwörter");
@@ -299,7 +309,7 @@ static partial class Program
             {
                 if (lang != UiLanguage.German) return;
                 int sent = handler.Posts.Count;
-                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech })
+                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek })
                 {
                     Press(w.Back);
                     w.Apply(new(Scheme.Light, 100, target));
@@ -316,7 +326,7 @@ static partial class Program
             w.FeedbackMessage.Clear();
             Press(w.SendFeedback);
             await CheckTranslation("FeedbackLength");
-            w.FeedbackMessage.Text = lang == UiLanguage.Swedish ? "  Suchfilter search filter – ÅÄÖ  " : lang == UiLanguage.Russian ? "  Suchfilter search filter – отчёт  " : "  Suchfilter search filter – приват  ";
+            w.FeedbackMessage.Text = lang == UiLanguage.Greek ? "  Suchfilter search filter – φάκελος  " : lang == UiLanguage.Swedish ? "  Suchfilter search filter – ÅÄÖ  " : lang == UiLanguage.Russian ? "  Suchfilter search filter – отчёт  " : "  Suchfilter search filter – приват  ";
             w.FeedbackEmail.Text = "ungültig";
             Press(w.SendFeedback);
             Check(handler.Posts.Count == 0 && w.FeedbackStatus.Text == TextExtension.T("FeedbackBadEmail"), "Keine ungültigen Daten senden");

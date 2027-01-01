@@ -1,0 +1,375 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="DiskSpace" xml:space="preserve"><value>Μέγεθος στον δίσκο</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Μέγεθος και τρόπος σάρωσης</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Έναρξη γρήγορης σάρωσης NTFS</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Έναρξη κανονικής σάρωσης</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Κανονική σάρωση σε εξέλιξη · Η γρήγορη σάρωση NTFS δεν είναι διαθέσιμη</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>{0:N0} ονόματα με σταθερούς συνδέσμους</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Οι σταθεροί σύνδεσμοι μετρούν μία φορά ανά επιλογή. Εξαιρούνται τα μεταδεδομένα φακέλων και οι περιοχές του συστήματος. Η διαγραφή μπορεί να ελευθερώσει λιγότερο χώρο.</value></data>
+  <data name="Drive" xml:space="preserve"><value>Μονάδα δίσκου</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Μονάδες δίσκου και καρφιτσωμένοι φάκελοι</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Καρφίτσωμα φακέλου</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Καρφίτσωμα τρέχουσας θέσης</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Ξεκαρφίτσωμα τρέχουσας θέσης</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Η θέση καρφιτσώθηκε στο μενού μονάδων δίσκου.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Η θέση αφαιρέθηκε από το μενού μονάδων δίσκου.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Και οι οκτώ θέσεις είναι κατειλημμένες. Ξεκαρφιτσώστε πρώτα μια θέση.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Οι καρφιτσωμένες θέσεις δεν είναι διαθέσιμες.</value></data>
+  <data name="Folder" xml:space="preserve"><value>Φάκελος</value></data>
+  <data name="Choose" xml:space="preserve"><value>Επιλογή φακέλου</value></data>
+  <data name="Stop" xml:space="preserve"><value>Διακοπή</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Ανανέωση</value></data>
+  <data name="Largest" xml:space="preserve"><value>Μεγαλύτερα αρχεία</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>Εμφάνιση των μεγαλύτερων αρχείων σε αυτόν τον φάκελο και τους υποφακέλους του</value></data>
+  <data name="Compare" xml:space="preserve"><value>Σύγκριση από τώρα</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Παρακολούθηση των μεταβολών μεγέθους στον φάκελο από αυτή τη στιγμή. Απαιτείται ολοκληρωμένη σάρωση με ενεργή παρακολούθηση.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Σύγκριση μεγεθών</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>Αλλαγές από {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>Λήξη σύγκρισης και επιστροφή στη λίστα (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Καθαρή μεταβολή</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Οι φάκελοι συγκρίνονται βάσει ονόματος. Η μετονομασία καταγράφεται ως αφαίρεση του παλιού ονόματος και προσθήκη του νέου.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Πριν</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Τώρα</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Μεταβολή</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>Αρχεία σε αυτόν τον φάκελο</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>Νέο</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Αφαιρέθηκε</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Ορισμένα στοιχεία παραλείφθηκαν. Η παύλα (—) δηλώνει άγνωστη τιμή.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>Εκτελείται νέα σάρωση φακέλων. Η σύγκριση θα συνεχιστεί όταν ολοκληρωθεί.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Η αυτόματη ενημέρωση σταμάτησε. Πατήστε F5 για νέα σάρωση.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>Ο φάκελος της σύγκρισης δεν είναι διαθέσιμος.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>Υπάρχουν πάρα πολλά στοιχεία για σύγκριση. Επιλέξτε μικρότερο φάκελο.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Επιστροφή στην προηγούμενη προβολή (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>Αναζήτηση βάσει ονόματος αρχείου</value></data>
+  <data name="FileHint" xml:space="preserve"><value>Όνομα αρχείου (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>Επέκταση</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>Επέκταση αρχείου, π.χ. .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Ελάχ.</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>Ελάχιστο μέγεθος σε MB (1 MB = 1.024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>Εισαγάγετε έγκυρο μέγεθος από 0 MB και πάνω.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>Εισαγάγετε μία μόνο επέκταση αρχείου, π.χ. .zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Δεν βρέθηκαν αρχεία</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>Μέγεθος ↓</value></data>
+  <data name="All" xml:space="preserve"><value>Όλα</value></data>
+  <data name="Folders" xml:space="preserve"><value>Φάκελοι</value></data>
+  <data name="KindHint" xml:space="preserve"><value>Φιλτράρισμα κατά τύπο αποτελέσματος</value></data>
+  <data name="Search" xml:space="preserve"><value>Αναζήτηση αρχείων και φακέλων</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Αναζήτηση (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>Εκκαθάριση αναζήτησης</value></data>
+  <data name="Smaller" xml:space="preserve"><value>Μείωση μεγέθους κειμένου (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>Αύξηση μεγέθους κειμένου (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>Προεπιλεγμένο μέγεθος κειμένου (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>Εμφάνιση</value></data>
+  <data name="Auto" xml:space="preserve"><value>Σύστημα</value></data>
+  <data name="Dark" xml:space="preserve"><value>Σκούρο</value></data>
+  <data name="Light" xml:space="preserve"><value>Ανοιχτό</value></data>
+  <data name="Name" xml:space="preserve"><value>Όνομα</value></data>
+  <data name="Size" xml:space="preserve"><value>Μέγεθος</value></data>
+  <data name="Share" xml:space="preserve"><value>Ποσοστό</value></data>
+  <data name="Files" xml:space="preserve"><value>Αρχεία</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>Τύπος</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>Μέγ.</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>%</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>Αρχεία</value></data>
+  <data name="Total" xml:space="preserve"><value>Συνολικό μέγεθος αρχείων</value></data>
+  <data name="Details" xml:space="preserve"><value>Άθροισμα μεγεθών αρχείων (1 KB = 1.024 byte). Ο χώρος στον δίσκο μπορεί να διαφέρει. Οι σταθεροί σύνδεσμοι μετρούν μία φορά ανά διαδρομή.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Ποσοστό επί του γονικού φακέλου ή της ομάδας. Πορτοκαλί από 20%, κόκκινο από 50%.</value></data>
+  <data name="Go" xml:space="preserve"><value>Εμφάνιση στην Εξερεύνηση αρχείων</value></data>
+  <data name="Copy" xml:space="preserve"><value>Αντιγραφή διαδρομής</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>Άνοιγμα ως θέση σάρωσης</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>Ανανέωση φακέλου</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>Νέα σάρωση του φακέλου και των υποφακέλων του. Διαθέσιμη μετά την ολοκλήρωση της σάρωσης όσο είναι ενεργή η παρακολούθηση.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>Ανανέωση του «{0}»…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>Ο φάκελος «{0}» ανανεώθηκε</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>Κατά την ανανέωση του «{0}» παραλείφθηκαν ορισμένα στοιχεία.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>Ο φάκελος «{0}» δεν περιλαμβάνεται πλέον στη σάρωση.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>Δεν είναι δυνατή η ανάγνωση του φακέλου «{0}»</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>Αποτυχία ανανέωσης του φακέλου «{0}»</value></data>
+  <data name="Expand" xml:space="preserve"><value>Ανάπτυξη ή σύμπτυξη φακέλου</value></data>
+  <data name="Searching" xml:space="preserve"><value>Αναζήτηση…</value></data>
+  <data name="Loading" xml:space="preserve"><value>Σάρωση…</value></data>
+  <data name="Live" xml:space="preserve"><value>Παρακολούθηση αλλαγών</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Η σάρωση σταμάτησε · Μερικά αποτελέσματα</value></data>
+  <data name="Offline" xml:space="preserve"><value>Η αυτόματη ενημέρωση είναι ανενεργή</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Στοιχεία που παραλείφθηκαν</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>Εμφάνιση φακέλων και αιτιών παράλειψης</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Επιστροφή στη λίστα (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>Δεν υπάρχουν περισσότερες λεπτομέρειες.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>Τα εμφανιζόμενα μεγέθη δεν περιλαμβάνουν αυτά τα στοιχεία.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>Εμφανίζεται δείγμα {0:N0} γραμμών. Το σύνολο περιλαμβάνει όλα τα στοιχεία που παραλείφθηκαν.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>Προς το παρόν δεν έχει παραλειφθεί κανένα στοιχείο.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Πλήθος</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Αιτία</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Μόνο online ή με σήμανση εκτός σύνδεσης</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Σύνδεσμος ή σημείο σύνδεσης</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Δεν επιτρέπεται η πρόσβαση</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>Δεν είναι πλέον διαθέσιμο</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Σφάλμα ανάγνωσης</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>Εμφάνιση στο δέντρο</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>Εντοπισμός στοιχείου στο δέντρο…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Μετάβαση στον φάκελο στο δέντρο (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Νέα πλήρης σάρωση</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>Νέα σάρωση ολόκληρης της θέσης (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>Παραλείφθηκαν: {0:N0}</value></data>
+  <data name="Why" xml:space="preserve"><value>Παραλείπονται μη αναγνώσιμα στοιχεία, σύνδεσμοι και σύμβολα κράτησης θέσης cloud.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Κανένα αποτέλεσμα</value></data>
+  <data name="Empty" xml:space="preserve"><value>Αυτός ο φάκελος είναι κενός.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>Κανένα αναγνώσιμο στοιχείο</value></data>
+  <data name="Failed" xml:space="preserve"><value>Αποτυχία ανάγνωσης του φακέλου.</value></data>
+  <data name="Matches" xml:space="preserve"><value>{0:N0} αποτελέσματα</value></data>
+  <data name="Limited" xml:space="preserve"><value>{0:N0} από {1:N0} αποτελέσματα</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Επιλέξτε έγκυρο φάκελο.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Η διαδρομή αντιγράφηκε</value></data>
+  <data name="ShellError" xml:space="preserve"><value>Δεν ήταν δυνατό το άνοιγμα της Εξερεύνησης αρχείων.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>Το πρόχειρο χρησιμοποιείται.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Αποτυχία αποθήκευσης της ρύθμισης.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} αρχεία</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 αρχείο</value></data>
+  <data name="Root" xml:space="preserve"><value>Φάκελος σάρωσης</value></data>
+  <data name="Busy" xml:space="preserve"><value>Ενημέρωση…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Κανένα στοιχείο ακόμη</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>byte|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>Μερικά αποτελέσματα</value></data>
+  <data name="List" xml:space="preserve"><value>Φάκελοι και αρχεία</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>Δεν υπάρχουν διαθέσιμες μονάδες δίσκου</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>Ο φάκελος δεν είναι διαθέσιμος. Επιλέξτε άλλη θέση.</value></data>
+  <data name="Free" xml:space="preserve"><value>Ελεύθερα {0} από {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>Η σάρωση σταμάτησε λόγω ανεπαρκούς μνήμης. Επιλέξτε μικρότερο φάκελο.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Η σάρωση διακόπηκε. Ξεκινήστε τη σάρωση ξανά.</value></data>
+  <data name="Up" xml:space="preserve"><value>Άνοιγμα γονικού φακέλου (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>Μενού</value></data>
+  <data name="Settings" xml:space="preserve"><value>Ρυθμίσεις</value></data>
+  <data name="About" xml:space="preserve"><value>Σχετικά με το Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>Πίσω</value></data>
+  <data name="Exit" xml:space="preserve"><value>Έξοδος</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Εκτέλεση ως διαχειριστής…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>Εκτέλεση ως διαχειριστής</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>Αποτυχία εκτέλεσης ως διαχειριστής.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Η εκτέλεση ως διαχειριστής ακυρώθηκε.</value></data>
+  <data name="Version" xml:space="preserve"><value>Έκδοση {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>Άνοιγμα ιστοτόπου του έργου</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>Δεν ήταν δυνατό το άνοιγμα του ιστοτόπου του έργου.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Το Platzblick δείχνει ποιοι φάκελοι και ποια αρχεία καταλαμβάνουν τον περισσότερο χώρο.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>Μέγεθος κειμένου</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + συν ή πλην  ·  Ctrl + 0 για 100%</value></data>
+  <data name="FileRange" xml:space="preserve"><value>{0:N0}–{1:N0}/{2:N0} αρχεία</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>{0:N0}–{1:N0}/{2:N0} στοιχεία</value></data>
+  <data name="Others" xml:space="preserve"><value>Άλλα {0:N0} · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>Πρώτη σελίδα</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Προηγούμενη σελίδα</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Επόμενη σελίδα</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Τελευταία σελίδα</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>Σελ. {0:N0}/{1:N0}</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>Ομάδα αρχείων</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>Στοιχεία {0:N0}–{1:N0}/{2:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>Αρχεία {0:N0}–{1:N0}/{2:N0}</value></data>
+  <data name="Opening" xml:space="preserve"><value>Άνοιγμα φακέλου…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>Στον Κάδο</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>Μετακίνηση στον Κάδο Ανακύκλωσης…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>Μετακίνηση του στοιχείου «{0}»</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>Μετακίνηση του «{0}» και όλων των περιεχομένων του</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Ακύρωση</value></data>
+  <data name="Moving" xml:space="preserve"><value>Μετακίνηση στον Κάδο Ανακύκλωσης…</value></data>
+  <data name="Moved" xml:space="preserve"><value>Μετακινήθηκε στον Κάδο Ανακύκλωσης</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>Δεν ήταν δυνατή η μετακίνηση του στοιχείου. Ανανεώστε την προβολή.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>Πατήστε πρώτα F5 για ανανέωση της προβολής.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Έλεγχος στοιχείου…</value></data>
+  <data name="Selected" xml:space="preserve"><value>Επιλεγμένο</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>Αναζήτηση</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>Αναζήτηση γλώσσας</value></data>
+  <data name="Language" xml:space="preserve"><value>Γλώσσα</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>1 αποτέλεσμα</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 byte</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>Υπάρχουν πάρα πολλές αλλαγές για αξιόπιστη παρακολούθηση. Εκτελέστε νέα σάρωση.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>Επιλέξτε φάκελο ή μονάδα δίσκου.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>Οι σύνδεσμοι και τα σύμβολα κράτησης θέσης cloud παραλείπονται.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>Η παρακολούθηση αλλαγών σταμάτησε. Ανοίξτε ξανά τον φάκελο.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>Η αυτόματη ενημέρωση δεν είναι διαθέσιμη. Πατήστε F5 για ανανέωση.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>Δεν έχετε δικαίωμα ανάγνωσης αυτού του φακέλου.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>Επιλέξτε ένα στοιχείο σε τοπική μονάδα δίσκου.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>Επιλέξτε αρχείο ή υποφάκελο μέσα στη θέση σάρωσης.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>Ο Κάδος Ανακύκλωσης και τα περιεχόμενά του προστατεύονται.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>Το στοιχείο αντικαταστάθηκε. Επιλέξτε το ξανά.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>Ο Κάδος Ανακύκλωσης είναι διαθέσιμος μόνο σε τοπικές σταθερές μονάδες δίσκου.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>Η διαδρομή περνά από σύνδεσμο ή σύμβολο κράτησης θέσης cloud.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>Δεν είναι δυνατή η μετακίνηση συνδέσμων ή συμβόλων κράτησης θέσης cloud.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>Ο τύπος του στοιχείου άλλαξε. Επιλέξτε το ξανά.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Τα Windows δεν μπόρεσαν να επαληθεύσουν την επιλεγμένη διαδρομή.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Τα Windows δεν μπόρεσαν να επαληθεύσουν την ταυτότητα του στοιχείου.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>Το στοιχείο έχει ήδη μετακινηθεί ή αφαιρεθεί.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>Δεν έχετε δικαίωμα μετακίνησης αυτού του στοιχείου.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>Ένα αρχείο ή ένας φάκελος είναι κλειδωμένος. Κλείστε τον πρώτα.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>Δεν υπάρχει αρκετός χώρος στη μονάδα δίσκου για τον Κάδο Ανακύκλωσης.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>Ο Κάδος Ανακύκλωσης δεν είναι διαθέσιμος σε αυτήν τη μονάδα δίσκου.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>Το στοιχείο είναι πολύ μεγάλο για τον Κάδο Ανακύκλωσης.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>Η διαδρομή είναι πολύ μεγάλη για τον Κάδο Ανακύκλωσης.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Τα Windows δεν μπορούν να μετακινήσουν αυτό το στοιχείο στον Κάδο Ανακύκλωσης.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Τα Windows ανέφεραν διαδρομή διαφορετική από την επιλεγμένη.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Τα Windows δεν επιβεβαίωσαν τη μετακίνηση στον Κάδο Ανακύκλωσης.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>Δεν έχετε δικαίωμα διαγραφής αυτού του στοιχείου.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>Δεν είναι δυνατή η οριστική διαγραφή στοιχείων μόνο για ανάγνωση.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Τα Windows μεταφέρουν σε αυτό το αρχείο μέρος των δεδομένων από τη RAM.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Τα Windows αποθηκεύουν εδώ τα περιεχόμενα της μνήμης για την αδρανοποίηση.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Τα Windows ενδέχεται να χρειάζονται αυτό το αρχείο για την εκκίνηση.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Τα Windows μεταφέρουν εδώ δεδομένα εφαρμογών που βρίσκονται σε αναστολή.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Προστατευμένο αρχείο συστήματος.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>Δεν είναι δυνατή η οριστική διαγραφή συνδέσμων ή συμβόλων κράτησης θέσης cloud.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Τα Windows δεν μπόρεσαν να διαγράψουν οριστικά το στοιχείο.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>Ο φάκελος διαγράφηκε μόνο εν μέρει. Ελέγξτε τα περιεχόμενα που απομένουν.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>Δεν επιτρέπεται η πρόσβαση.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>Η ενέργεια απέτυχε. Ανανεώστε την προβολή.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>Τι νέο υπάρχει σε αυτήν την έκδοση</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Περισσότερες καταχωρίσεις παραπέμπουν στο ίδιο αρχείο. Διαγράψτε τις μία προς μία.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Τήρηση τοπικού αρχείου σφαλμάτων</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>Σε αυτό το παράθυρο διατηρούνται στη μνήμη τα οκτώ τελευταία σφάλματα χωρίς ονόματα αρχείων ή φακέλων. Η απενεργοποίηση της ρύθμισης ή το κλείσιμο του παραθύρου διαγράφει το ιστορικό. Μπορείτε να το ελέγξετε στην ενότητα «Αποστολή σχολίων» πριν το στείλετε ιδιωτικά.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Ιστορικό σφαλμάτων (προαιρετικό)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Προσθήκη αυτών των καταχωρίσεων στο ιδιωτικό μήνυμα</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Εκκίνηση</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Σάρωση</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Ενημέρωση</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Διαγραφή</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Κάδος Ανακύκλωσης</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Εικόνα</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Σχόλια</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Ομαδοποίηση μικρών αρχείων</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Σε κάθε φάκελο με τουλάχιστον δύο αρχεία κάτω από αυτό το μέγεθος, τα αρχεία εμφανίζονται σε αναπτυσσόμενη ομάδα. Η αναζήτηση εξακολουθεί να εμφανίζει κάθε αρχείο χωριστά.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>αρχεία κάτω από {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Ανενεργή</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>Τύποι αρχείων</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Μέγεθος και πλήθος ανά επέκταση αρχείου, μαζί με τους υποφακέλους</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Εμφάνιση αρχείων</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>Χωρίς επέκταση</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>Αυτός ο φάκελος δεν είναι πλέον διαθέσιμος.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>Σάρωση σε εξέλιξη. Τα στοιχεία είναι προσωρινά.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Στοιχεία που παραλείφθηκαν · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Επιπλέον αρχεία χωρίς ξεχωριστή γραμμή · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0}/{2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>Αρχεία · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Λειτουργία μόνο για ανάγνωση</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Απενεργοποιεί τη διαγραφή σε αυτό το παράθυρο και σε κάθε νέο παράθυρο του Platzblick. Τα υπόλοιπα ανοιχτά παράθυρα και η Εξερεύνηση αρχείων δεν επηρεάζονται.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>Η λειτουργία μόνο για ανάγνωση είναι ενεργή. Για διαγραφή αρχείων, απενεργοποιήστε τη στις Ρυθμίσεις.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση της επιλογής σας. Ισχύει μόνο σε αυτό το παράθυρο.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Σελιδοδείκτες</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Αντιγραφή ως πίνακα</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Αντιγραφή όλων των σελιδοδεικτών με τις διαδρομές και τα μεγέθη (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Οι σελιδοδείκτες αντιγράφηκαν ως πίνακας.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Διαδρομή</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Τύπος</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Μέγεθος (byte)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Συμπεριλαμβάνεται στο σύνολο (byte)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Σημείωση</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Άνοιγμα σελιδοδεικτών (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Προσθήκη στους σελιδοδείκτες</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Αφαίρεση από τη λίστα</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>Το στοιχείο «{0}» προστέθηκε στους σελιδοδείκτες.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>Το στοιχείο «{0}» αφαιρέθηκε από τους σελιδοδείκτες.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>Η λίστα σελιδοδεικτών είναι πλήρης. Αφαιρέστε πρώτα ένα από τα {0} στοιχεία.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Συνολικό μέγεθος</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>Τα αρχεία στους φακέλους με σελιδοδείκτη μετρούν μόνο μία φορά.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} από {1} · Μερικά αποτελέσματα</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>{0} από {1} θέσεις σε χρήση</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>Δεν υπάρχουν ακόμη σελιδοδείκτες</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Επιλέξτε αρχείο ή φάκελο και πατήστε Ctrl+M. Οι σελιδοδείκτες παραμένουν στο παράθυρο έως ότου σαρώσετε άλλη θέση.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>Εμφάνιση στο δέντρο (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Αφαίρεση αυτού του σελιδοδείκτη (Del). Το αρχείο ή ο φάκελος παραμένει στον δίσκο.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Δεν βρέθηκε στη σάρωση</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>Κάποια περιεχόμενα παραλείφθηκαν</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>Περιλαμβάνεται σε φάκελο με σελιδοδείκτη</value></data>
+  <data name="Map" xml:space="preserve"><value>Χάρτης χώρου</value></data>
+  <data name="MapHint" xml:space="preserve"><value>Σύγκριση μεγεθών φακέλων και αρχείων μέσω του εμβαδού τους στον χάρτη</value></data>
+  <data name="MapOther" xml:space="preserve"><value>Άλλα στοιχεία ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>Σε αυτήν την περιοχή ομαδοποιούνται τα υπόλοιπα στοιχεία άνω των 0 byte.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>Κανένα στοιχείο άνω των 0 byte</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>Άνοιγμα φακέλου</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>Εμφάνιση στο δέντρο (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>Λίστα</value></data>
+  <data name="MapChart" xml:space="preserve"><value>Διάγραμμα</value></data>
+  <data name="MapFile" xml:space="preserve"><value>Αρχείο</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 αρχεία</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 αποτελέσματα</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>Δημιουργία</value></data>
+  <data name="TipModified" xml:space="preserve"><value>Τροποποίηση</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>Τελευταία πρόσβαση</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>Οι χρονικές σημάνσεις δεν είναι διαθέσιμες</value></data>
+  <data name="TipReading" xml:space="preserve"><value>Φόρτωση χρονικών σημάνσεων…</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>{0:N0} byte</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Αποθηκευμένες σαρώσεις</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Φάκελοι σε CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Εξαγωγή της τρέχουσας σάρωσης σε νέο αρχείο CSV</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Σχετικές διαδρομές</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Πλήρεις διαδρομές</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 επίπεδο</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 επίπεδα</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>Όλα τα επίπεδα</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>Το αρχείο CSV αποθηκεύτηκε.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Η εξαγωγή απέτυχε. Επιλέξτε νέο όνομα αρχείου και ελέγξτε τα δικαιώματα εγγραφής και τον ελεύθερο χώρο.</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Αποθήκευση τρέχουσας σάρωσης</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Άνοιγμα</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Σύγκριση με την τρέχουσα σάρωση</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Αφαίρεση αποθηκευμένης σάρωσης</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Σάρωση στις {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>Σύγκριση με τη σάρωση στις {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Χώρος που χρησιμοποιείται στη συσκευή: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Συνολικό μέγεθος: {0} · Χώρος που χρησιμοποιείται: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Καταγραφή ενός επιπέδου φακέλου, μόνο για ανάγνωση. Περιλαμβάνει τα σύνολα κάθε υποφακέλου και των αρχείων απευθείας στον φάκελο. Καταγράφονται τα λογικά μεγέθη αρχείων. Παραλείπονται σύνδεσμοι και αρχεία εκτός σύνδεσης.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Θέση σάρωσης: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>Η αποθηκευμένη σάρωση λείπει ή είναι κατεστραμμένη.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>Αυτή η σάρωση χρησιμοποιεί άλλη μορφή, τρόπο μέτρησης ή κανόνες σάρωσης.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Για σύγκριση, σαρώστε την ίδια θέση με την αποθηκευμένη σάρωση.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Η ενέργεια απαιτεί ολοκληρωμένη σάρωση με ενεργή παρακολούθηση.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Δεν υπάρχουν ακόμη αποθηκευμένες σαρώσεις.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Η ενέργεια ακυρώθηκε.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>Η ενέργεια απέτυχε. Ελέγξτε την πρόσβαση και τον ελεύθερο χώρο.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Η σάρωση αποθηκεύτηκε.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Η αποθηκευμένη σάρωση αφαιρέθηκε.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>Πάνω από 100.000 υποφάκελοι ή πάνω από 32 MB. Επιλέξτε μικρότερο κλάδο.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Να αφαιρεθεί αυτή η αποθηκευμένη σάρωση;</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Μόνιμο ευρετήριο NTFS</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Αν ενεργοποιήσετε το ευρετήριο, το Platzblick αποθηκεύει σε αυτήν τη συσκευή τα ονόματα αρχείων και φακέλων, τη δομή των φακέλων και τα μεγέθη για αυτήν τη θέση. Το ευρετήριο καταλαμβάνει έως 1 GiB ανά θέση. Το Platzblick μπορεί να το χρησιμοποιήσει στην επόμενη σάρωση, εφόσον μπορεί να διαβάσει το αρχείο καταγραφής αλλαγών NTFS και να επαληθεύσει τα αποθηκευμένα δεδομένα. Η ενεργοποίηση ή απενεργοποίηση ξεκινά νέα σάρωση.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Θέση αποθήκευσης σε αυτήν τη συσκευή</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Ενεργοποίηση ευρετηρίου</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Απενεργοποίηση και διαγραφή ευρετηρίου</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Το ευρετήριο είναι ενεργό</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Το ευρετήριο είναι ανενεργό</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>Η αλλαγή απέτυχε. Ελέγξτε την πρόσβαση και τον ελεύθερο χώρο στον δίσκο και δοκιμάστε ξανά.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Δημιουργία ευρετηρίου</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Χρησιμοποιήθηκε το αποθηκευμένο ευρετήριο</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Το ευρετήριο αποθηκεύτηκε</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Το ευρετήριο δεν είναι διαθέσιμο. Το Platzblick σαρώνει ξανά τη θέση.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Το ευρετήριο δεν αποθηκεύτηκε. Τα αποτελέσματα της σάρωσης είναι διαθέσιμα.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>Σε ανάπτυξη</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>Σε σύμπτυξη</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>Επίπεδο {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Αυτός ο φάκελος περιέχει προστατευμένο αρχείο εκκίνησης των Windows.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Μέτρηση μεγέθους στον δίσκο στο δέντρο</value></data>
+  <data name="Allocated" xml:space="preserve"><value>Στον δίσκο</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>Μέγεθος στον δίσκο · Μόνο για ανάγνωση · Πατήστε F5 για νέα μέτρηση</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Σταθερός σύνδεσμος · Ο χώρος υπολογίζεται μόνο εδώ.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Σταθερός σύνδεσμος · Έχει ήδη υπολογιστεί στη θέση {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Εξαίρεση φακέλων</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Εξαίρεση από τη σάρωση…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Αποθήκευση και σάρωση</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Ένας κανόνας ανά γραμμή για αυτήν τη θέση. Ο κανόνας \Photos\Cache ισχύει μόνο για αυτήν τη διαδρομή. Το Cache ή το Build* ταιριάζουν σε φακέλους κάθε επιπέδου. Διαγράψτε όλους τους κανόνες για να σαρωθούν ξανά όλα τα στοιχεία.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Οι κανόνες θέτουν το ευρετήριο σε παύση και εμποδίζουν τη διαγραφή φακέλων για προστασία του εξαιρούμενου περιεχομένου.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Έως 64 κανόνες και 8.192 χαρακτήρες. Χρησιμοποιήστε σχετικές διαδρομές ή ονόματα φακέλων με * και ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Δεν ήταν δυνατή η φόρτωση των εξαιρέσεων. Η σάρωση σταμάτησε.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Κανόνες εξαίρεσης: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Εξαιρέθηκε βάσει κανόνα</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Ευρετήριο σε παύση</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>Τα Windows αποθηκεύουν σε αυτό το αρχείο σημαντικές ρυθμίσεις του συστήματος.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>Αυτός ο φάκελος περιέχει προστατευμένο αρχείο του Μητρώου των Windows.</value></data>
+</root>

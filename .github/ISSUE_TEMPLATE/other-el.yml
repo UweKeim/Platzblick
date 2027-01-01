@@ -1,0 +1,25 @@
+name: "Άλλα σχόλια · Ελληνικά"
+description: "Ερώτηση ή σχόλιο για το Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**Αυτή η αναφορά είναι δημόσια.** Αφαιρέστε προσωπικά στοιχεία, ονόματα αρχείων και διαδρομές, ακόμη και από εικόνες. [Δείτε τις υπάρχουσες αναφορές](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Τι θα θέλατε να μας πείτε;"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Πότε το παρατηρήσατε;"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Τεχνικά στοιχεία (προαιρετικά)"
+      description: "Ελέγξτε τα στοιχεία πριν τα υποβάλετε. Οι εκδόσεις του Platzblick και των Windows μπορούν να βοηθήσουν."
+    validations:
+      required: false

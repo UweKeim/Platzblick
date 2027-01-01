@@ -302,6 +302,8 @@ static partial class Program
             ("Turkish", Scheme.Light, 160, UiLanguage.Turkish),
             ("Russian", Scheme.Light, 160, UiLanguage.Russian),
             ("Swedish", Scheme.Light, 160, UiLanguage.Swedish),
+            ("Romanian", Scheme.Light, 160, UiLanguage.Romanian),
+            ("Greek", Scheme.Light, 160, UiLanguage.Greek),
             ("Czech", Scheme.Light, 160, UiLanguage.Czech),
             ("Nederlands", Scheme.Light, 160, UiLanguage.Dutch),
             ("Schmal", Scheme.Dark, 160, UiLanguage.German) })

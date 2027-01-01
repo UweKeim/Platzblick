@@ -77,6 +77,7 @@ public partial class MainWindow
         bool startup = page == Welcome || page == WhatsNew;
         Back.Visibility = startup ? Visibility.Collapsed : Visibility.Visible;
         Continue.Visibility = startup ? Visibility.Visible : Visibility.Collapsed;
+        if (page == Settings && LanguageOptions.Children.Count == 1) AddLanguageOptions();
         Settings.Visibility = page == Settings ? Visibility.Visible : Visibility.Collapsed;
         About.Visibility = page == About ? Visibility.Visible : Visibility.Collapsed;
         Feedback.Visibility = page == Feedback ? Visibility.Visible : Visibility.Collapsed;

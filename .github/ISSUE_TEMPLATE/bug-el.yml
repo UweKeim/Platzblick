@@ -1,0 +1,32 @@
+name: "Αναφορά σφάλματος · Ελληνικά"
+description: "Κάτι δεν λειτουργεί όπως αναμένεται."
+body:
+  - type: markdown
+    attributes:
+      value: "**Αυτή η αναφορά είναι δημόσια.** Αφαιρέστε προσωπικά στοιχεία, ονόματα αρχείων και διαδρομές, ακόμη και από εικόνες. [Δείτε τις υπάρχουσες αναφορές](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Πώς μπορούμε να αναπαραγάγουμε το πρόβλημα;"
+      description: "Περιγράψτε τα βήματα από τη στιγμή που ανοίγετε το Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Τι συνέβη;"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Τι περιμένατε να συμβεί;"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Τεχνικά στοιχεία (προαιρετικά)"
+      description: "Ελέγξτε τα στοιχεία πριν τα υποβάλετε. Οι εκδόσεις του Platzblick και των Windows μπορούν να βοηθήσουν."
+    validations:
+      required: false

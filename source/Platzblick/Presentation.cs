@@ -126,6 +126,8 @@ public class Display : IValueConverter
         0 => TextExtension.T("ZeroFile"),
         1 => TextExtension.T("OneFile"),
         2 or 3 or 4 when Language.Profile == UiLanguage.Czech => TextExtension.T("FileCountFew", count),
+        _ when Language.Profile == UiLanguage.Romanian && count % 100 is >= 1 and <= 19
+            => TextExtension.T("FileCountFew", count),
         _ when Language.Profile is UiLanguage.Ukrainian or UiLanguage.Russian && count % 10 == 1 && count % 100 != 11
             => TextExtension.T("FileCountOne", count),
         _ when Language.Profile is UiLanguage.Polish or UiLanguage.Ukrainian or UiLanguage.Russian &&
@@ -153,6 +155,7 @@ public class Display : IValueConverter
 
     internal static string? Protection(Row row)
     {
+        if (RecycleTarget.IsRecyclePath(row.FullPath)) return TextExtension.T("ErrorProtected");
         string? key = SystemFile(row) switch
         {
             WindowsFile.PageFile => "SystemPageFile",
@@ -218,7 +221,7 @@ public class Display : IValueConverter
             "pageNumber" when row.Page is { } p => PageNumber(p),
             "pageRange" when row.Page is { } p => PageRange(p),
             "range" when row.Page is { } p => PageDescription(p, row.Name),
-            "name" or "path" or "range" when row.IsGroup => Language.Profile is UiLanguage.Czech or UiLanguage.Polish or UiLanguage.Ukrainian or UiLanguage.Russian
+            "name" or "path" or "range" when row.IsGroup => Language.Profile is UiLanguage.Czech or UiLanguage.Romanian or UiLanguage.Polish or UiLanguage.Ukrainian or UiLanguage.Russian
                 ? $"{FileLabel(row.Name)}: {row.FileCount.ToString("N0", Culture)}"
                 : $"{row.FileCount.ToString("N0", Culture)} {FileLabel(row.Name)}",
             "band" => Band(row.Fraction),
@@ -238,7 +241,7 @@ public class Display : IValueConverter
 
 internal enum Scheme { Auto, Light, Dark }
 
-internal enum UiLanguage { Auto, German, English, French, Spanish, PortugueseBR, Italian, Dutch, Polish, Ukrainian, Turkish, Russian, Swedish, Czech }
+internal enum UiLanguage { Auto, German, English, French, Spanish, PortugueseBR, Italian, Dutch, Polish, Ukrainian, Turkish, Russian, Swedish, Czech, Romanian, Greek }
 
 internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLanguage Language = UiLanguage.Auto, string? Columns = null,
     long GroupBelow = 0, bool ReadOnly = false)

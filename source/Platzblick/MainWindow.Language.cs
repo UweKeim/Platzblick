@@ -29,6 +29,7 @@ public partial class MainWindow
             button.Click += LanguageClick;
             LanguageOptions.Children.Add(button);
         }
+        ShowChoice(preferences.Language.ToString(), LanguageOptions.Children.OfType<Button>());
     }
 
     void ApplyLanguage(UiLanguage choice)

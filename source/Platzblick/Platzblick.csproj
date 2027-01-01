@@ -8,10 +8,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Platzblick.ico</ApplicationIcon>
-    <Version>0.43.4</Version>
+    <Version>0.44.0</Version>
     <Product>Platzblick</Product>
     <Description>Ordner und Dateien nach Größe durchsuchen</Description>
-    <SatelliteResourceLanguages>de;en;fr;es;pt;it;nl;pl;uk;tr;ru;sv;cs</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>de;en;fr;es;pt;it;nl;pl;uk;tr;ru;sv;cs;ro;el</SatelliteResourceLanguages>
     <NeutralLanguage>de</NeutralLanguage>
     <DebugType>embedded</DebugType>
     <EnableCompressionInSingleFile Condition="'$(PublishSingleFile)' == 'true'">true</EnableCompressionInSingleFile>

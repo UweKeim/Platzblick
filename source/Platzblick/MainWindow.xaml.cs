@@ -58,7 +58,6 @@ public partial class MainWindow : Window
         var loading = profile ?? Task.Run(() => Preferences.Read(settingsFile));
         var startup = Task.Run(ReadStartupSettings);
         InitializeComponent();
-        AddLanguageOptions();
         if (client == null) AutomaticUpdates.Visibility = Visibility.Collapsed;
         Width = Math.Min(Width, SystemParameters.WorkArea.Width * .95);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height * .94);
@@ -1145,7 +1144,7 @@ public partial class MainWindow : Window
         if (Body == null) return;
         double width = ActualWidth / Scale.ScaleX;
         bool compact = ActualHeight / Scale.ScaleY < 430;
-        bool narrow = width < 600;
+        bool narrow = width < 670;
         bool icons = narrow || compact && width < 670;
         Hint.Text = T(width < 445 && compact ? "SearchShort" : fileFilter == null ? "SearchHint" : "FileHint");
         Grid.SetRow(AnalysisGroup, narrow ? 1 : 0);
