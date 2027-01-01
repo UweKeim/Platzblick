@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Platzblick.ico</ApplicationIcon>
-    <Version>0.39.2</Version>
+    <Version>0.39.3</Version>
     <Product>Platzblick</Product>
     <Description>Ordner und Dateien nach Größe durchsuchen</Description>
     <SatelliteResourceLanguages>de;en;fr;es;pt;it;nl;pl;uk;tr;ru;sv</SatelliteResourceLanguages>

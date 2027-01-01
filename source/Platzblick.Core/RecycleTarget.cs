@@ -20,7 +20,9 @@ public sealed partial class RecycleTarget
         original = Identify();
     }
 
-    // Nur vollständige Pfade im Laufwerksstamm. Keine Dateizugriffe beim Zeichnen einer Zeile.
+    private static readonly string[] BootPaths = [@"Boot\BCD", @"EFI\Microsoft\Boot\BCD", @"EFI\Microsoft\Boot\bootmgfw.efi"];
+
+    // Nur vollständige Pfade ab Laufwerksstamm. Keine Dateizugriffe beim Zeichnen einer Zeile.
     public static WindowsFile Classify(string path, bool isFolder)
     {
         if (isFolder || path.Length < 4 || !char.IsAsciiLetter(path[0]) || path[1] != ':' || path[2] != '\\')
@@ -34,7 +36,36 @@ public sealed partial class RecycleTarget
             name.Equals("ntldr", StringComparison.OrdinalIgnoreCase) ||
             name.Equals("ntdetect.com", StringComparison.OrdinalIgnoreCase) ||
             name.Equals("boot.ini", StringComparison.OrdinalIgnoreCase)) return WindowsFile.Boot;
+        foreach (var boot in BootPaths)
+            if (name.Equals(boot, StringComparison.OrdinalIgnoreCase)) return WindowsFile.Boot;
         return WindowsFile.None;
+    }
+
+    // Nur beim Löschversuch, auch für den Papierkorb und bei Teilscans.
+    internal static void CheckBootFolder(string folder, int rootLength)
+    {
+        var relative = folder.AsSpan(rootLength);
+        foreach (var boot in BootPaths)
+        {
+            if (boot.Length <= relative.Length || boot[relative.Length] != '\\' ||
+                !boot.AsSpan().StartsWith(relative, StringComparison.OrdinalIgnoreCase)) continue;
+            var current = folder;
+            foreach (var part in boot[(relative.Length + 1)..].Split('\\'))
+            {
+                current = Path.Join(current, part);
+                FileAttributes attributes;
+                try { attributes = File.GetAttributes(current); }
+                catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { break; }
+                if ((attributes & Skip) != 0)
+                    throw new IOException("Der Pfad führt über eine Umleitung oder einen Cloud-Platzhalter.");
+                if ((attributes & FileAttributes.Directory) == 0)
+                {
+                    if (current.Length == rootLength + boot.Length)
+                        throw new IOException("Dieser Ordner enthält eine geschützte Windows-Startdatei.");
+                    break;
+                }
+            }
+        }
     }
 
     public static Task<RecycleTarget> PrepareAsync(string root, string path, bool isFolder) =>
@@ -92,7 +123,9 @@ public sealed partial class RecycleTarget
                 throw new IOException("Der Pfad führt über eine Umleitung oder einen Cloud-Platzhalter.");
 
         using var handle = Open(path, 0, FileShare.ReadWrite | FileShare.Delete);
-        return Identify(handle, path, isFolder, false);
+        var id = Identify(handle, path, isFolder, false);
+        if (isFolder) CheckBootFolder(path, 3);
+        return id;
     }
 
     private static SafeFileHandle Open(string path, uint access, FileShare share)

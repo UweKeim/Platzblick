@@ -356,4 +356,5 @@
   <data name="TreeExpanded" xml:space="preserve"><value>Развёрнуто</value></data>
   <data name="TreeCollapsed" xml:space="preserve"><value>Свёрнуто</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Уровень {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Эта папка содержит защищённый загрузочный файл Windows.</value></data>
 </root>

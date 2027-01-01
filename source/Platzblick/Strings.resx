@@ -354,4 +354,5 @@
   <data name="TreeExpanded" xml:space="preserve"><value>Aufgeklappt</value></data>
   <data name="TreeCollapsed" xml:space="preserve"><value>Zugeklappt</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Ebene {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Dieser Ordner enthält eine geschützte Windows-Startdatei.</value></data>
 </root>

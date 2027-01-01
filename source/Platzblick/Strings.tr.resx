@@ -354,4 +354,5 @@
   <data name="TreeExpanded" xml:space="preserve"><value>Genişletildi</value></data>
   <data name="TreeCollapsed" xml:space="preserve"><value>Daraltıldı</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Düzey {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Bu klasör korumalı bir Windows önyükleme dosyası içeriyor.</value></data>
 </root>

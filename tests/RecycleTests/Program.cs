@@ -97,14 +97,18 @@ static async Task SystemFiles(string root)
         ("bootmgr", WindowsFile.Boot),
         ("ntldr", WindowsFile.Boot),
         ("ntdetect.com", WindowsFile.Boot),
+        (@"Boot\BCD", WindowsFile.Boot),
+        (@"EFI\Microsoft\Boot\BCD", WindowsFile.Boot),
+        (@"EFI\Microsoft\Boot\bootmgfw.efi", WindowsFile.Boot),
         ("boot.ini", WindowsFile.Boot) })
     {
         foreach (var path in new[] { @"Q:\" + name, @"z:\" + name.ToUpperInvariant() })
         {
             Check(RecycleTarget.Classify(path, false) == kind, path);
             Check(RecycleTarget.Classify(path, true) == WindowsFile.None, "Gleichnamiger Ordner");
-            foreach (var task in new[] { RecycleTarget.PrepareAsync(path[..3], path, false),
-                RecycleTarget.PreparePermanentAsync(path[..3], path, false) })
+            foreach (var scope in new[] { path[..3], Path.GetDirectoryName(path)! }.Distinct())
+            foreach (var task in new[] { RecycleTarget.PrepareAsync(scope, path, false),
+                RecycleTarget.PreparePermanentAsync(scope, path, false) })
             {
                 try { await task; }
                 catch (IOException ex) when (ex.Message == "Geschützte Systemdatei.")
@@ -117,14 +121,45 @@ static async Task SystemFiles(string root)
 
         // Nur selbst angelegte Kopien im temporären Unterordner tatsächlich löschen.
         var copy = Path.Join(root, name);
+        Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
+        if (name.Contains('\\'))
+        {
+            Check(RecycleTarget.Classify(copy, false) == WindowsFile.None, "Kopie");
+            var parent = Path.GetDirectoryName(copy)!;
+            File.WriteAllText(copy, "Test");
+            while (parent.Length > root.Length)
+            {
+                try { RecycleTarget.CheckBootFolder(parent, root.Length + 1); throw new Exception("Startordner freigegeben"); }
+                catch (IOException ex) when (ex.Message == "Dieser Ordner enthält eine geschützte Windows-Startdatei.") { }
+                parent = Path.GetDirectoryName(parent)!;
+            }
+            File.Delete(copy);
+            RecycleTarget.CheckBootFolder(Path.Join(root, name.Split('\\')[0]), root.Length + 1);
+        }
         await RoundTrip(root, copy, false);
         var target = await RecycleTarget.PreparePermanentAsync(root, copy, false);
         await target.DeletePermanentlyAsync();
         Check(!File.Exists(copy), "Testkopie blieb bestehen.");
     }
     foreach (var path in new[] { "", @"Q:\", @"9:\pagefile.sys", @"Q:pagefile.sys", @"Q:\pagefile.sys.bak",
-        @"Q:\bootmgr.bak", @"Q:\backup\boot.ini", @"\\server\share\NTLDR", @"Q:\other.sys", @"\\server\share\pagefile.sys", @"Q:\Fotos\hiberfil.sys", @"Q:\swapfile.sys\Inhalt" })
+        @"Q:\Boot\BCD.bak", @"Q:\EFI\Boot\BCD", @"Q:\bootmgfw.efi", @"Q:\bootmgr.bak", @"Q:\backup\boot.ini", @"\\server\share\NTLDR", @"Q:\other.sys", @"\\server\share\pagefile.sys", @"Q:\Fotos\hiberfil.sys", @"Q:\swapfile.sys\Inhalt" })
         Check(RecycleTarget.Classify(path, false) == WindowsFile.None, "Kein geschützter Pfad " + path);
+    var testDrive = Directory.CreateDirectory(Path.Join(root, "Drive")).FullName;
+    var efi = Directory.CreateDirectory(Path.Join(testDrive, "EFI")).FullName;
+    Directory.CreateDirectory(Path.Join(testDrive, "Original"));
+    using var junction = Process.Start(new ProcessStartInfo("cmd.exe", @"/d /c mklink /J EFI\Microsoft Original")
+    {
+        WorkingDirectory = testDrive, CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true
+    })!;
+    await junction.WaitForExitAsync();
+    Check(junction.ExitCode == 0, "Test-Junction im EFI-Ordner");
+    try
+    {
+        RecycleTarget.CheckBootFolder(efi, testDrive.Length + 1);
+        throw new Exception("Umleitung im EFI-Ordner zugelassen");
+    }
+    catch (IOException ex) when (ex.Message.Contains("Umleitung")) { }
+    finally { Directory.Delete(Path.Join(efi, "Microsoft")); }
     Console.WriteLine("Systemdateien und gleichnamige Kopien geprüft.");
 }
 

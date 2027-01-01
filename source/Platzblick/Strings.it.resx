@@ -354,4 +354,5 @@
   <data name="TreeExpanded" xml:space="preserve"><value>Espanso</value></data>
   <data name="TreeCollapsed" xml:space="preserve"><value>Compresso</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Livello {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Questa cartella contiene un file di avvio protetto di Windows.</value></data>
 </root>

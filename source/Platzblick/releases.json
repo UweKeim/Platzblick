@@ -1,5 +1,57 @@
 ﻿[
   {
+    "version": "0.39.3",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Schutz für die Windows-Startkonfiguration",
+      "en": "Windows boot configuration protection",
+      "fr": "Protection de la configuration de démarrage de Windows",
+      "es": "Protección de la configuración de arranque de Windows",
+      "pt": "Proteção da configuração de inicialização do Windows",
+      "it": "Protezione della configurazione di avvio di Windows",
+      "nl": "Bescherming van de opstartconfiguratie van Windows",
+      "pl": "Ochrona konfiguracji rozruchowej systemu Windows",
+      "ru": "Защита конфигурации загрузки Windows",
+      "tr": "Windows önyükleme yapılandırması koruması",
+      "uk": "Захист конфігурації завантаження Windows",
+      "sv": "Skydd för startkonfigurationen i Windows"
+    },
+    "summary": {
+      "de": "Platzblick kennzeichnet die BCD-Datei und bootmgfw.efi an ihren üblichen Startpfaden mit einem Schloss.",
+      "en": "Platzblick marks the BCD file and bootmgfw.efi with a lock at their standard boot paths.",
+      "fr": "Un cadenas indique les fichiers BCD et bootmgfw.efi à leurs emplacements de démarrage habituels.",
+      "es": "Platzblick marca con un candado los archivos BCD y bootmgfw.efi en sus rutas de arranque habituales.",
+      "pt": "O Platzblick marca os arquivos BCD e bootmgfw.efi com um cadeado nos caminhos de inicialização padrão.",
+      "it": "Platzblick contrassegna con un lucchetto i file BCD e bootmgfw.efi nei percorsi di avvio standard.",
+      "nl": "Platzblick toont een slotje bij BCD en bootmgfw.efi op hun gebruikelijke opstartlocaties.",
+      "pl": "Platzblick oznacza kłódką pliki BCD i bootmgfw.efi w standardowych lokalizacjach rozruchowych.",
+      "ru": "Platzblick помечает значком замка файлы BCD и bootmgfw.efi в стандартных путях загрузки.",
+      "tr": "Platzblick, standart önyükleme yollarındaki BCD ve bootmgfw.efi dosyalarını kilit simgesiyle işaretler.",
+      "uk": "Platzblick позначає значком замка файли BCD і bootmgfw.efi у стандартних розташуваннях завантаження.",
+      "sv": "Platzblick visar ett hänglås vid BCD och bootmgfw.efi på deras vanliga startsökvägar."
+    },
+    "changes": [
+      {
+        "id": "protect-boot-configuration",
+        "category": "view",
+        "de": "Auch beim Löschen eines übergeordneten Ordners prüft Platzblick, ob er eine dieser Startdateien enthält. Kopien an anderen Orten bleiben löschbar.",
+        "en": "Before deleting a parent folder, Platzblick also checks whether it contains one of these boot files. Copies elsewhere can still be deleted.",
+        "fr": "Avant de supprimer un dossier parent, Platzblick vérifie aussi s’il contient l’un de ces fichiers. Les copies situées ailleurs restent supprimables.",
+        "es": "Antes de eliminar una carpeta superior, Platzblick comprueba si contiene alguno de estos archivos. Las copias en otras ubicaciones se pueden seguir eliminando.",
+        "pt": "Antes de excluir uma pasta superior, o Platzblick verifica se ela contém um desses arquivos. Ainda é possível excluir cópias em outros locais.",
+        "it": "Prima di eliminare una cartella superiore, Platzblick verifica se contiene uno di questi file. Le copie in altre posizioni restano eliminabili.",
+        "nl": "Voordat u een bovenliggende map verwijdert, controleert Platzblick of deze een van deze bestanden bevat. Kopieën op andere locaties kunt u nog steeds verwijderen.",
+        "pl": "Przed usunięciem folderu nadrzędnego Platzblick sprawdza, czy zawiera on któryś z tych plików. Kopie w innych lokalizacjach nadal można usuwać.",
+        "ru": "Перед удалением родительской папки Platzblick проверяет, есть ли в ней один из этих файлов. Копии в других местах по-прежнему можно удалить.",
+        "tr": "Platzblick, üst klasörü silmeden önce bu dosyalardan birini içerip içermediğini denetler. Diğer konumlardaki kopyaları silmeye devam edebilirsiniz.",
+        "uk": "Перед видаленням батьківської папки Platzblick перевіряє, чи містить вона один із цих файлів. Копії в інших місцях і далі можна видаляти.",
+        "sv": "Innan du tar bort en överordnad mapp kontrollerar Platzblick om den innehåller någon av dessa filer. Kopior på andra platser går fortfarande att ta bort."
+      }
+    ],
+    "reviewed": "dbfe29d099af55a08df45e3c047490dfbb7bb428b667b83f32853bda6c44ad6b"
+  },
+  {
     "version": "0.39.2",
     "date": "2027-01-01",
     "status": "release",

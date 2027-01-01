@@ -355,4 +355,5 @@
   <data name="TreeExpanded" xml:space="preserve"><value>Rozwinięto</value></data>
   <data name="TreeCollapsed" xml:space="preserve"><value>Zwinięto</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Poziom {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Ten folder zawiera chroniony plik rozruchowy systemu Windows.</value></data>
 </root>

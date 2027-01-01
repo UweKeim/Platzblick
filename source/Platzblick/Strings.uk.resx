@@ -356,4 +356,5 @@
   <data name="TreeExpanded" xml:space="preserve"><value>Розгорнуто</value></data>
   <data name="TreeCollapsed" xml:space="preserve"><value>Згорнуто</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Рівень {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Ця папка містить захищений завантажувальний файл Windows.</value></data>
 </root>

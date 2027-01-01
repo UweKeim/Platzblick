@@ -209,7 +209,8 @@ static partial class Program
         var copy = new DiskFile("pagefile.sys", 32 * mb);
         var backup = new Folder("Sicherung", [], [copy], copy.Bytes, 1, 0);
         var files = protectedFiles.Select(entry => entry.File).Append(video).ToArray();
-        var demo = new Folder(drive, [backup], files, files.Sum(file => file.Bytes) + backup.Bytes, files.Length + 1, 0);
+        var boot = new Folder("Boot", [], [new DiskFile("BCD", mb)], mb, 1, 0);
+        var demo = new Folder(drive, [backup, boot], files, files.Sum(file => file.Bytes) + backup.Bytes + mb, files.Length + 2, 0);
         var empty = Directory.CreateDirectory(Path.Join(temp, nameof(SystemFileTests))).FullName;
         var profile = Path.Join(temp, nameof(SystemFileTests) + ".txt");
         var launches = 0;
@@ -314,6 +315,12 @@ static partial class Program
             Exercise(Path.Join(drive, video.Name));
             KeyDown(rows, Key.Escape);
             Check(!w.RecyclePanel.IsVisible, "Escape nach der Schutzmeldung");
+            w.Search.Text = "BCD";
+            await Until(() => Equals(rows.Tag, "Search") && rows.Items.Count == 0, "Startkonfiguration suchen");
+            Show();
+            Protected(@"Boot\BCD", "SystemBoot");
+            Check(KeyDown(rows, Key.Escape), "Suche schließen");
+            await Until(() => Equals(rows.Tag, "") && rows.Items.Count == 0, "Suche geschlossen");
             w.Search.Text = "BOOT";
             await Until(() => Equals(rows.Tag, "Search") && rows.Items.Count == 0, "Startdateien suchen");
             Show();

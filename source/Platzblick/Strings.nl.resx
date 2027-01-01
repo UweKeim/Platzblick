@@ -354,4 +354,5 @@
   <data name="TreeExpanded" xml:space="preserve"><value>Uitgevouwen</value></data>
   <data name="TreeCollapsed" xml:space="preserve"><value>Samengevouwen</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Niveau {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Deze map bevat een beveiligd opstartbestand van Windows.</value></data>
 </root>

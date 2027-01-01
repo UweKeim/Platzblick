@@ -354,4 +354,5 @@
   <data name="TreeExpanded" xml:space="preserve"><value>Expandido</value></data>
   <data name="TreeCollapsed" xml:space="preserve"><value>Recolhido</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Nível {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Esta pasta contém um arquivo de inicialização protegido do Windows.</value></data>
 </root>

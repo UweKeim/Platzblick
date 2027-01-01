@@ -354,4 +354,5 @@
   <data name="TreeExpanded" xml:space="preserve"><value>Expanded</value></data>
   <data name="TreeCollapsed" xml:space="preserve"><value>Collapsed</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Level {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>This folder contains a protected Windows boot file.</value></data>
 </root>

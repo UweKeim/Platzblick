@@ -354,4 +354,5 @@
   <data name="TreeExpanded" xml:space="preserve"><value>Expanderad</value></data>
   <data name="TreeCollapsed" xml:space="preserve"><value>Minimerad</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Nivå {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Den här mappen innehåller en skyddad startfil för Windows.</value></data>
 </root>
