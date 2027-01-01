@@ -317,15 +317,50 @@ static class Palette
             @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
             "AppsUseLightTheme", 1) is 0);
 
-    internal static void Apply(Window window, bool dark)
+    internal sealed record Contrast(Color Canvas, Color Text, Color Highlight, Color HighlightText)
+    {
+        internal static Contrast? Current => SystemParameters.HighContrast
+            ? new(SystemColors.WindowColor, SystemColors.WindowTextColor,
+                SystemColors.HighlightColor, SystemColors.HighlightTextColor)
+            : null;
+
+        // A selected row has several text and icon brushes. Keep the system ink
+        // and tint its background instead of placing it directly on Highlight.
+        Color Tint(int percent)
+        {
+            byte Mix(byte back, byte front) => (byte)((back * (100 - percent) + front * percent) / 100);
+            return Color.FromRgb(Mix(Canvas.R, Text.R), Mix(Canvas.G, Text.G), Mix(Canvas.B, Text.B));
+        }
+
+        internal Color For(string key) => key switch
+        {
+            "Surface" or "Bar" or "Track" => Canvas,
+            "Primary" or "Danger" => Highlight,
+            "OnPrimary" => HighlightText,
+            "Hover" => Tint(9),
+            "Selected" => Tint(16),
+            "QuietLine" => Tint(38),
+            "Line" => Tint(60),
+            "ButtonHover" or "ButtonPressed" => Colors.Transparent,
+            _ => Text
+        };
+    }
+
+    internal static void Apply(Window window, bool dark, Contrast? contrast)
     {
         void Color(string name, string light, string night)
         {
-            var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? night : light));
+            var brush = new SolidColorBrush(contrast?.For(name) ?? (Color)ColorConverter.ConvertFromString(dark ? night : light));
             brush.Freeze();
             window.Resources[name] = brush;
         }
 
+        window.Resources["ColorMode"] = contrast == null ? "Standard" : "Contrast";
+        Color("Danger", "#B42636", "#B42636");
+        Color("FolderBack", "#D79417", "#D79417");
+        Color("FolderFront", "#FFC757", "#FFC757");
+        Color("ButtonHover", "#17658AC0", "#17658AC0");
+        Color("ButtonPressed", "#43658AC0", "#43658AC0");
         Color("OnPrimary", "#FFFFFF", "#FFFFFF");
         Color("Surface", "#FFFFFF", "#1B1F27");
         Color("Bar", "#F5F7FA", "#232933");
@@ -344,6 +379,8 @@ static class Palette
         Color("Live", "#108665", "#58CEAD");
         Color("Caution", "#995100", "#F4BD6F");
         Color("Page", "#657B96", "#9CB1CC");
+        if (contrast != null)
+            dark = 299 * contrast.Canvas.R + 587 * contrast.Canvas.G + 114 * contrast.Canvas.B < 128000;
         int enabled = dark ? 1 : 0;
         DwmSetWindowAttribute(new System.Windows.Interop.WindowInteropHelper(window).Handle, 20, ref enabled, sizeof(int));
     }

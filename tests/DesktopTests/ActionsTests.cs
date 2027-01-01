@@ -12,6 +12,106 @@ using Platzblick.Core;
 
 static partial class Program
 {
+    static async Task ContrastTests(string temp)
+    {
+        const string output = "artifacts/screenshots/contrast";
+        string root = Directory.CreateDirectory(Path.Join(temp, "Kontrast")).FullName;
+        var file = Path.Join(root, "Pläne.txt");
+        File.WriteAllBytes(file, new byte[900]);
+        File.WriteAllBytes(Path.Join(Directory.CreateDirectory(Path.Join(root, "Bilder")).FullName, "Ton"), new byte[100]);
+        var first = Open(root, Path.Join(temp, "contrast.txt"));
+        var second = Open(root, Path.Join(temp, "contrast-other.txt"));
+        static Color Paint(Brush value) => ((SolidColorBrush)value).Color;
+        Color BrushColor(string key) => Paint((Brush)first.FindResource(key));
+        static double Ratio(Color a, Color b)
+        {
+            static double Linear(double c) => c <= .04045 ? c / 12.92 : Math.Pow((c + .055) / 1.055, 2.4);
+            static double L(Color c) => .2126 * Linear(c.R / 255d) + .7152 * Linear(c.G / 255d) + .0722 * Linear(c.B / 255d);
+            return (Math.Max(L(a), L(b)) + .05) / (Math.Min(L(a), L(b)) + .05);
+        }
+        try
+        {
+            await Until(() => first.Current is { Scanning: false } && first.Rows.Items.Count == 2 &&
+                second.Current is { Scanning: false }, "Beide Kontrastfenster bereit");
+            var worker = first.WorkerId;
+            var other = second.Background;
+            var dark = new Palette.Contrast(Colors.Black, Colors.White, Colors.Yellow, Colors.Black);
+            var light = new Palette.Contrast(Colors.White, Colors.Black, Colors.Navy, Colors.White);
+            var tinted = new Palette.Contrast(Color.FromRgb(25, 30, 45), Colors.Ivory, Colors.PaleGreen, Colors.Black);
+            foreach (var scheme in new[] { Scheme.Auto, Scheme.Light, Scheme.Dark })
+            {
+                first.Apply(new(scheme, scheme == Scheme.Light ? 160 : 100, UiLanguage.German));
+                var original = Paint(first.Background);
+                var danger = BrushColor("Danger");
+                first.Rows.SelectedIndex = 0;
+                foreach (var colors in new[] { dark, light, tinted })
+                {
+                    first.ApplyColors(colors);
+                    await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                    Check(Paint(first.Background) == colors.Canvas && Paint(first.Search.Foreground) == colors.Text &&
+                        Paint(first.Drives.Foreground) == colors.HighlightText && Paint(first.Drives.Background) == colors.Highlight &&
+                        Paint(first.DriveLabel.Foreground) == colors.HighlightText, "Systemfarben im Hauptfenster");
+                    foreach (string ink in new[] { "Ink", "Muted", "Caution", "Focus", "Page", "Live", "Fill" })
+                    foreach (string surface in new[] { "Surface", "Bar", "Selected", "Hover" })
+                        Check(Ratio(BrushColor(ink), BrushColor(surface)) >= 4.5, ink + " auf " + surface);
+                    foreach (string ink in new[] { "Hot", "Warm", "Fill" })
+                        Check(Ratio(BrushColor(ink), BrushColor("Track")) >= 3, "Anteil " + ink);
+                    Check(first.Rows.SelectedIndex == 0 && first.WorkerId == worker && second.Background == other,
+                        "Farbwechsel ohne Neustart und ohne Eingriff in das zweite Fenster");
+                    if (scheme == Scheme.Light && colors == dark)
+                        Snapshot(first.Rows, "Baum", 1.6, output);
+                }
+                first.ApplyColors(null);
+                Check(Paint(first.Background) == original && BrushColor("Danger") == danger, "Farbauswahl wiederhergestellt");
+            }
+            first.ApplyColors(dark);
+            Check(first.Drives.Focus(), "Tastaturfokus auf der primären Aktion");
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            var face = (Border)first.Drives.Template.FindName("Face", first.Drives);
+            Check(Paint(face.BorderBrush) == dark.HighlightText, "Fokusrahmen auf hervorgehobener Fläche");
+            Press(first.Hamburger);
+            await Until(() => first.Hamburger.ContextMenu is { IsOpen: true, ActualHeight: > 0 }, "Kontrastmenü");
+            var menu = first.Hamburger.ContextMenu!;
+            Check(Paint(menu.Background) == dark.Canvas && Paint(menu.Foreground) == dark.Text, "Kontrastmenü lesbar");
+            var command = menu.Items.OfType<MenuItem>().First();
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            command.RaiseEvent(new KeyboardFocusChangedEventArgs(Keyboard.PrimaryDevice, 0, first.Drives, command)
+                { RoutedEvent = Keyboard.GotKeyboardFocusEvent });
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            var background = (Border)command.Template.FindName("B", command);
+            var shortcut = (TextBlock)command.Template.FindName("Shortcut", command);
+            Check(shortcut.Text.Length > 0 && Paint(shortcut.Foreground) == dark.HighlightText, "Kürzel auf der Auswahlfarbe");
+            Check(command.IsHighlighted && Paint(background.Background) == dark.Highlight &&
+                Paint(command.Foreground) == dark.HighlightText, "Menüfokus");
+            Snapshot(menu, "Menü", 1.25, output);
+            menu.IsOpen = false;
+            first.BeginRecycle((Row)first.Rows.SelectedItem, true);
+            await Until(() => first.ConfirmRecycle.IsEnabled, "Kontrastbestätigung");
+            Check(Paint(first.ConfirmRecycle.Foreground) == dark.HighlightText && Paint(first.ConfirmRecycle.Background) == dark.Highlight &&
+                first.CancelRecycle.IsDefault, "Kontrast bei endgültiger Aktion");
+            first.ApplyColors(light);
+            Check(Paint(first.ConfirmRecycle.Foreground) == light.HighlightText && Paint(first.ConfirmRecycle.Background) == light.Highlight,
+                "Kontrastwechsel bei offener Bestätigung");
+            Press(first.CancelRecycle);
+            Check(File.Exists(file), "Unveränderte Testdatei");
+            Press(first.Map);
+            await Until(() => first.MapChart.Children.Count == 2, "Kontrastkarte");
+            var tile = (Button)first.MapChart.Children[0];
+            Check(Paint(tile.Background) == BrushColor("Hover"), "Karte nutzt Kontrastfarben");
+            first.ApplyColors(dark);
+            Check(Paint(tile.Background) == BrushColor("Hover"), "Karte wechselt mit");
+            first.ApplyColors(null);
+            Check(Paint(tile.Background).A == 78 && first.WorkerId == worker, "Kartenfarben zurückgesetzt");
+        }
+        finally
+        {
+            first.Close();
+            second.Close();
+            await Task.WhenAll(first.Saving, second.Saving);
+        }
+        Console.WriteLine("Drei Kontrastpaletten, alle Designs, Farbrückkehr, Menü, Bestätigung und Karte geprüft.");
+    }
+
     static async Task StartSurface(string temp)
     {
         var root = Directory.CreateDirectory(Path.Join(temp, "Test")).FullName;

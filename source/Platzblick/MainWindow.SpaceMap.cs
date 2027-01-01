@@ -168,14 +168,13 @@ public partial class MainWindow
         {
             foreach (var item in page.Items)
             {
-                var shade = MapLabels.Swatch(item).Color;
                 var tile = new Button
                 {
                     Tag = item, Padding = new Thickness(0), Focusable = false, ClipToBounds = true,
                     HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Center,
-                    Background = new SolidColorBrush(Color.FromArgb(78, shade.R, shade.G, shade.B)),
                     ToolTip = MapLabels.Tip(item)
                 };
+                SetTileColor(tile);
                 AutomationProperties.SetName(tile, (string)tile.ToolTip);
                 tile.Click += MapTileClick;
                 tile.MouseDoubleClick += MapDoubleClick;
@@ -188,6 +187,17 @@ public partial class MainWindow
             ArrangeMap();
         }
         UpdateMapActions();
+    }
+
+    void SetTileColor(Button tile)
+    {
+        if (contrast != null)
+            tile.SetResourceReference(BackgroundProperty, "Hover");
+        else
+        {
+            var shade = MapLabels.Swatch((MapItem)tile.Tag).Color;
+            tile.Background = new SolidColorBrush(Color.FromArgb(78, shade.R, shade.G, shade.B));
+        }
     }
 
     void MapTileClick(object sender, RoutedEventArgs e)

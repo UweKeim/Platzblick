@@ -1030,10 +1030,22 @@ public partial class MainWindow : Window
         };
     }
 
+    Palette.Contrast? contrast;
+
     void OnSystemChanged(object sender, UserPreferenceChangedEventArgs e) => Dispatcher.BeginInvoke(() =>
     {
-        if (!closed && preferences.Theme == Scheme.Auto) Palette.Apply(this, Palette.IsDark(Scheme.Auto));
-    });
+        if (!closed && (preferences.Theme == Scheme.Auto || contrast != null || SystemParameters.HighContrast))
+            ApplyColors(Palette.Contrast.Current);
+    }, DispatcherPriority.Background);
+
+    internal void ApplyColors(Palette.Contrast? colors)
+    {
+        bool changed = contrast != colors;
+        contrast = colors;
+        Palette.Apply(this, Palette.IsDark(preferences.Theme), colors);
+        if (changed)
+            foreach (Button tile in MapChart.Children) SetTileColor(tile);
+    }
 
     internal void Apply(Preferences p)
     {
@@ -1052,7 +1064,7 @@ public partial class MainWindow : Window
         }
         ReadMode.IsChecked = p.ReadOnly;
         columns = ColumnSpec.Decode(p.Columns);
-        Palette.Apply(this, Palette.IsDark(p.Theme));
+        ApplyColors(Palette.Contrast.Current);
         ApplyLanguage(p.Language);
         UpdateTitle();
         ShowChoice(p.Theme.ToString(), AutoMode, LightMode, DarkMode);

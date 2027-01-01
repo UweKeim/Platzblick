@@ -52,7 +52,7 @@ static partial class Program
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             Check(menu.IsOpen && menu.IsVisible, "Kontextmenü geöffnet");
             var commandItem = menu.Items.OfType<MenuItem>().Single(i => Equals(i.Header, TextExtension.T("RefreshFolder")));
-            var key = Child<TextBlock>(commandItem, "")!;
+            var key = Child<TextBlock>(commandItem, "Shortcut")!;
             Check(key.Text == commandItem.InputGestureText && key.FontSize == commandItem.FontSize &&
                 key.ActualWidth + 26 < commandItem.ActualWidth && menu.ActualWidth <= w.ActualWidth,
                 "Tastenkürzel folgt der Menüschrift und passt ins Fenster");

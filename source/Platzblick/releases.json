@@ -1,5 +1,57 @@
 ﻿[
   {
+    "version": "0.39.1",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Windows-Kontrastdesigns",
+      "en": "Windows contrast themes",
+      "fr": "Thèmes de contraste Windows",
+      "es": "Temas de contraste de Windows",
+      "pt": "Temas de contraste do Windows",
+      "it": "Temi a contrasto di Windows",
+      "nl": "Contrastthema’s van Windows",
+      "pl": "Motywy kontrastu systemu Windows",
+      "ru": "Контрастные темы Windows",
+      "tr": "Windows karşıtlık temaları",
+      "uk": "Контрастні теми Windows",
+      "sv": "Kontrastteman i Windows"
+    },
+    "summary": {
+      "de": "Platzblick übernimmt die Kontrastfarben von Windows auch bei geöffnetem Fenster.",
+      "en": "Platzblick follows Windows contrast colors even while the window is open.",
+      "fr": "Platzblick reprend les couleurs de contraste de Windows même lorsque la fenêtre est ouverte.",
+      "es": "Platzblick adopta los colores de contraste de Windows incluso con la ventana abierta.",
+      "pt": "O Platzblick usa as cores de contraste do Windows mesmo com a janela aberta.",
+      "it": "Platzblick adotta i colori del tema a contrasto di Windows anche con la finestra aperta.",
+      "nl": "Platzblick neemt de contrastkleuren van Windows over, ook als het venster al open is.",
+      "pl": "Platzblick stosuje kolory motywu kontrastu systemu Windows także przy otwartym oknie.",
+      "ru": "Platzblick использует цвета контрастной темы Windows даже в уже открытом окне.",
+      "tr": "Platzblick, pencere açıkken de Windows karşıtlık temasının renklerini kullanır.",
+      "uk": "Platzblick застосовує кольори контрастної теми Windows навіть у вже відкритому вікні.",
+      "sv": "Platzblick använder kontrastfärgerna i Windows även när fönstret redan är öppet."
+    },
+    "changes": [
+      {
+        "id": "windows-contrast",
+        "category": "view",
+        "de": "Text, Größenbalken, Menüs und Schaltflächen passen sich an. Wenn Sie das Kontrastdesign ausschalten, gilt wieder Ihre bisherige Einstellung.",
+        "en": "Text, size bars, menus and buttons adapt to the contrast theme. Turning it off restores your previous appearance setting.",
+        "fr": "Le texte, les barres de taille, les menus et les boutons s’adaptent. Désactivez le thème de contraste pour retrouver votre réglage précédent.",
+        "es": "El texto, las barras de tamaño, los menús y los botones se adaptan al tema. Al desactivarlo, se recupera el ajuste de apariencia anterior.",
+        "pt": "O texto, as barras de tamanho, os menus e os botões se adaptam ao tema. Ao desativá-lo, você volta à configuração de aparência anterior.",
+        "it": "Il testo, le barre delle dimensioni, i menu e i pulsanti si adattano al tema. Disattivandolo, si torna all’impostazione precedente.",
+        "nl": "Tekst, groottebalken, menu’s en knoppen passen zich aan. Als u het contrastthema uitschakelt, geldt uw eerdere instelling weer.",
+        "pl": "Tekst, paski rozmiaru, menu i przyciski dostosowują się do motywu. Po jego wyłączeniu wraca poprzednie ustawienie wyglądu.",
+        "ru": "Текст, полосы размера, меню и кнопки меняют цвета. При отключении контрастной темы восстанавливается прежняя настройка оформления.",
+        "tr": "Metin, boyut çubukları, menüler ve düğmeler temaya uyarlanır. Karşıtlık temasını kapattığınızda önceki görünüm ayarınız geri gelir.",
+        "uk": "Текст, смуги розміру, меню та кнопки змінюють кольори. Після вимкнення контрастної теми відновлюється попереднє налаштування вигляду.",
+        "sv": "Text, storleksstaplar, menyer och knappar anpassas till temat. När du stänger av kontrasttemat används din tidigare inställning igen."
+      }
+    ],
+    "reviewed": "4a942155869a85fedb7360b0533c0e8e2a5cc15d4cb5b22f6502443b4ad4877a"
+  },
+  {
     "version": "0.39.0",
     "date": "2027-01-01",
     "status": "release",
