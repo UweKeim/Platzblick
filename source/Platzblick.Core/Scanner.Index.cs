@@ -141,8 +141,11 @@ public static partial class Scanner
                     using var chain = new IndexFile.DirectoryChain(dir, create: false);
                     ScanIndex.CleanTemporary(dir);
                     string file = Path.Join(dir, "tree.bin");
-                    return unchanged && File.Exists(file) ||
-                        IndexFile.Save(file, Header(path, journal), Entries(), token);
+                    if (unchanged && File.Exists(file)) return true;
+                    var header = Header(path, journal);
+                    if (root.View.FileCount >= 1_000_000 && !IndexFile.Fits(header, Entries(), token))
+                        return false;
+                    return IndexFile.Save(file, header, Entries(), token);
                 });
         }
         finally

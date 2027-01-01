@@ -1,5 +1,57 @@
 ﻿[
   {
+    "version": "0.37.1",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Weniger Schreibzugriffe bei großen Scans",
+      "en": "Fewer writes during large scans",
+      "fr": "Moins d’écritures lors des grandes analyses",
+      "es": "Menos escrituras en análisis grandes",
+      "pt": "Menos gravações em análises grandes",
+      "it": "Meno scritture nelle scansioni di grandi dimensioni",
+      "nl": "Minder schrijfacties bij grote scans",
+      "pl": "Mniej zapisów podczas dużych skanów",
+      "ru": "Меньше операций записи при больших проверках",
+      "tr": "Büyük taramalarda daha az yazma işlemi",
+      "uk": "Менше операцій запису під час великих сканувань",
+      "sv": "Färre skrivningar vid stora genomsökningar"
+    },
+    "summary": {
+      "de": "Bei mindestens einer Million Dateien prüft Platzblick vor dem Speichern, ob der NTFS-Index in 1 GiB passt.",
+      "en": "For scans with at least one million files, Platzblick checks whether the NTFS index fits within 1 GiB before saving it.",
+      "fr": "À partir d’un million de fichiers, Platzblick vérifie avant l’enregistrement que l’index NTFS ne dépasse pas 1 Gio.",
+      "es": "A partir de un millón de archivos, Platzblick comprueba antes de guardar si el índice NTFS cabe en 1 GiB.",
+      "pt": "A partir de um milhão de arquivos, o Platzblick verifica se o índice NTFS cabe em 1 GiB antes de salvá-lo.",
+      "it": "A partire da un milione di file, Platzblick verifica prima del salvataggio che l’indice NTFS non superi 1 GiB.",
+      "nl": "Vanaf één miljoen bestanden controleert Platzblick vóór het opslaan of de NTFS-index binnen 1 GiB past.",
+      "pl": "Od miliona plików Platzblick przed zapisem sprawdza, czy indeks NTFS mieści się w limicie 1 GiB.",
+      "ru": "Если файлов не менее миллиона, перед сохранением Platzblick проверяет, не превышает ли индекс NTFS 1 ГиБ.",
+      "tr": "En az bir milyon dosya varsa Platzblick, kaydetmeden önce NTFS dizininin 1 GiB sınırını aşıp aşmadığını kontrol eder.",
+      "uk": "Якщо файлів щонайменше мільйон, перед збереженням Platzblick перевіряє, чи не перевищує індекс NTFS 1 ГіБ.",
+      "sv": "Vid minst en miljon filer kontrollerar Platzblick att NTFS-indexet ryms inom 1 GiB innan det sparas."
+    },
+    "changes": [
+      {
+        "id": "ntfs-index-size-check",
+        "category": "view",
+        "de": "Ist der Index zu groß, entfällt das Schreiben der temporären Indexdatei. Das Scanergebnis bleibt sichtbar.",
+        "en": "If the index is too large, Platzblick skips writing the temporary index file. The scan results remain visible.",
+        "fr": "Si l’index est trop volumineux, Platzblick ne crée pas de fichier d’index temporaire. Les résultats restent visibles.",
+        "es": "Si el índice es demasiado grande, Platzblick omite la escritura del archivo de índice temporal. Los resultados siguen visibles.",
+        "pt": "Se o índice for grande demais, o Platzblick não grava o arquivo de índice temporário. Os resultados continuam visíveis.",
+        "it": "Se l’indice è troppo grande, Platzblick evita di scrivere il file di indice temporaneo. I risultati restano visibili.",
+        "nl": "Als de index te groot is, schrijft Platzblick geen tijdelijk indexbestand. De scanresultaten blijven zichtbaar.",
+        "pl": "Jeśli indeks jest za duży, Platzblick pomija zapis tymczasowego pliku indeksu. Wyniki pozostają widoczne.",
+        "ru": "Если индекс слишком велик, Platzblick не записывает временный файл индекса. Результаты остаются на экране.",
+        "tr": "Dizin çok büyükse Platzblick geçici dizin dosyasını yazmaz. Tarama sonuçları görünür kalır.",
+        "uk": "Якщо індекс завеликий, Platzblick не записує тимчасовий файл індексу. Результати залишаються на екрані.",
+        "sv": "Om indexet är för stort skriver Platzblick ingen tillfällig indexfil. Resultatet visas fortfarande."
+      }
+    ],
+    "reviewed": "7834c08893ef46d6a77447ba36db980b80bc1c81ca20da538c044b092bbfb780"
+  },
+  {
     "version": "0.37.0",
     "date": "2027-01-01",
     "status": "release",

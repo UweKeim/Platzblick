@@ -28,6 +28,21 @@ static class IndexFileTests
             Check(!IndexFile.Load(file, value => value == (header with { Elevated = true }),
                 _ => throw new InvalidOperationException(), default), "Falscher Anmeldekontext akzeptiert.");
             byte[] valid = File.ReadAllBytes(file);
+            Check(IndexFile.Fits(header, loaded, default, valid.Length), "Exakt passender Index abgelehnt.");
+            Check(!IndexFile.Fits(header, entries, default, valid.Length - 1), "Zu großer Index angenommen.");
+            using var stop = new CancellationTokenSource();
+            IEnumerable<IndexEntry> Interrupted()
+            {
+                yield return entries[0];
+                stop.Cancel();
+                yield return entries[1];
+            }
+            try
+            {
+                IndexFile.Fits(header, Interrupted(), stop.Token);
+                throw new InvalidOperationException("Abbruch der Größenprüfung ignoriert.");
+            }
+            catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
 
             Check(!IndexFile.Save(file, header, [], default), "Leerer Baum gespeichert.");
             Check(!IndexFile.Save(file, header, entries[..^1], default), "Unvollständiger Baum gespeichert.");

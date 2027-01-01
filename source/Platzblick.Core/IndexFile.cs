@@ -23,6 +23,29 @@ internal static class IndexFile
     private const int SkipReasons = (int)SkipReason.Other + 1;
     private static readonly char[] InvalidNameChars = Path.GetInvalidFileNameChars();
 
+    // Version 1 stores UTF-16 names and fixed-width fields. Check large snapshots
+    // before writing a temporary file that would be discarded at the size limit.
+    internal static bool Fits(IndexHeader header, IEnumerable<IndexEntry> entries, CancellationToken token,
+        long limit = Limit)
+    {
+        token.ThrowIfCancellationRequested();
+        long bytes = 45 + DigestSize + 2L * (header.Path.Length + header.User.Length);
+        foreach (var entry in entries)
+        {
+            token.ThrowIfCancellationRequested();
+            bytes += MinimumDirectory + 2L * entry.Name.Length + 4L * (entry.DirectSkipped?.Length ?? 0);
+            bytes += 18L * entry.Files.Length; // Size, file ID and name length.
+            if (bytes > limit) return false;
+            for (int i = 0; i < entry.Files.Length; i++)
+            {
+                if ((i & 4095) == 0) token.ThrowIfCancellationRequested();
+                bytes += 2L * entry.Files[i].NameSpan.Length;
+                if (bytes > limit) return false;
+            }
+        }
+        return bytes <= limit;
+    }
+
     internal static bool Save(string file, IndexHeader header, IEnumerable<IndexEntry> entries, CancellationToken token)
     {
         string? temporary = null;
