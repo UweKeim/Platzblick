@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
 
 namespace Platzblick.Core;
 
@@ -48,6 +49,18 @@ public static class Views
             : BuildSearch(root, search, order, descending, token, filter, kind);
     }
 
+    // Nur große, unveränderliche Ordner. Ein neuer Scanstand hat eine eigene Identität.
+    // Zeilen, Pfade und Aufklappzustand werden unabhängig davon jedes Mal neu aufgebaut.
+    private static readonly ConditionalWeakTable<Folder, LastPages> Recent = new();
+    private sealed class LastPages
+    {
+        public volatile SortedPage? Outer;
+        public volatile SortedPage? Inner;
+    }
+
+    private sealed record SortedPage(Order Order, bool Descending, long Below, string GroupName,
+        int Offset, Entry? Group, Entry[] Children);
+
     private static View BuildTree(Folder root, HashSet<string> expanded, Order order,
         bool descending, CancellationToken token, IReadOnlyDictionary<string, int>? pages,
         long groupBelow, string groupName)
@@ -72,7 +85,12 @@ public static class Views
         var pending = new Stack<TreeLevel>();
         void Open(Folder parent, string path, int depth, Entry? inside = null)
         {
-            var group = inside ?? SmallFiles(parent, groupBelow, groupName, token);
+            token.ThrowIfCancellationRequested();
+            var recent = parent.Folders.Length + parent.Files.Length >= 8192
+                ? Recent.GetValue(parent, static _ => new LastPages()) : null;
+            var saved = inside == null ? recent?.Outer : recent?.Inner;
+            if (saved != null && (saved.Below != groupBelow || saved.GroupName != groupName)) saved = null;
+            var group = saved != null ? saved.Group : inside ?? SmallFiles(parent, groupBelow, groupName, token);
             int hidden = group is { } small ? (int)small.FileCount - 1 : 0;
             int total = inside != null ? (int)inside.Value.FileCount :
                 parent.Folders.Length + parent.Files.Length - hidden;
@@ -80,7 +98,19 @@ public static class Views
             int offset = 0;
             if (total > PageInfo.Limit && pages != null && pages.TryGetValue(key, out int requested))
                 offset = Math.Clamp(requested, 0, total - 1) / PageInfo.Limit * PageInfo.Limit;
-            var children = SelectPage(parent, group, inside != null, groupBelow, comparer, token, offset, total);
+            Entry[] children;
+            if (saved != null && saved.Order == order && saved.Descending == descending && saved.Offset == offset)
+                children = saved.Children;
+            else
+            {
+                children = SelectPage(parent, group, inside != null, groupBelow, comparer, token, offset, total);
+                if (recent != null)
+                {
+                    var current = new SortedPage(order, descending, groupBelow, groupName, offset, group, children);
+                    if (inside == null) recent.Outer = current;
+                    else recent.Inner = current;
+                }
+            }
             if (total > PageInfo.Limit)
             {
                 var other = (inside?.Bytes ?? parent.Bytes) - children.Sum(c => c.Bytes);

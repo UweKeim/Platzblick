@@ -1,5 +1,60 @@
 ﻿[
   {
+    "version": "0.43.4",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Große Ordner schneller wieder öffnen",
+      "en": "Reopen large folders faster",
+      "fr": "Réouverture plus rapide des grands dossiers",
+      "es": "Volver a abrir carpetas grandes más rápido",
+      "pt": "Reabertura mais rápida de pastas grandes",
+      "it": "Riapertura più rapida delle cartelle grandi",
+      "nl": "Grote mappen sneller opnieuw openen",
+      "pl": "Szybsze ponowne otwieranie dużych folderów",
+      "ru": "Быстрое повторное открытие больших папок",
+      "tr": "Büyük klasörleri daha hızlı yeniden açın",
+      "uk": "Швидше повторне відкриття великих папок",
+      "sv": "Öppna stora mappar snabbare igen",
+      "cs": "Rychlejší opětovné otevření velkých složek"
+    },
+    "summary": {
+      "de": "Platzblick merkt sich die Sortierung der zuletzt angezeigten Seite eines großen Ordners.",
+      "en": "Platzblick remembers the sort order of the last page shown in a large folder.",
+      "fr": "Platzblick mémorise le tri de la dernière page affichée dans un grand dossier.",
+      "es": "Platzblick recuerda el orden de la última página mostrada en una carpeta grande.",
+      "pt": "O Platzblick guarda a ordem da última página exibida em uma pasta grande.",
+      "it": "Platzblick ricorda l’ordinamento dell’ultima pagina visualizzata in una cartella grande.",
+      "nl": "Platzblick onthoudt de sortering van de laatst getoonde pagina van een grote map.",
+      "pl": "Platzblick zapamiętuje kolejność ostatnio wyświetlanej strony dużego folderu.",
+      "ru": "Platzblick запоминает порядок элементов на последней просмотренной странице большой папки.",
+      "tr": "Platzblick büyük bir klasörde son görüntülenen sayfanın sıralamasını hatırlar.",
+      "uk": "Platzblick запам’ятовує порядок елементів на останній переглянутій сторінці великої папки.",
+      "sv": "Platzblick kommer ihåg sorteringen på den senast visade sidan i en stor mapp.",
+      "cs": "Platzblick si pamatuje řazení poslední zobrazené stránky velké složky."
+    },
+    "changes": [
+      {
+        "id": "reuse-sorted-pages",
+        "category": "view",
+        "de": "Wenn Sie den Ordner erneut aufklappen, kann die Seite direkt erscheinen. Bei Änderungen berechnet Platzblick sie neu.",
+        "en": "When you expand the folder again, Platzblick can show the page immediately. Changes trigger a fresh calculation.",
+        "fr": "Lorsque vous développez à nouveau le dossier, la page peut s’afficher immédiatement. Elle est recalculée en cas de modification.",
+        "es": "Al volver a expandir la carpeta, la página puede aparecer de inmediato. Si hay cambios, se vuelve a calcular.",
+        "pt": "Ao expandir a pasta novamente, a página pode aparecer de imediato. Se houver alterações, ela será recalculada.",
+        "it": "Quando espandi di nuovo la cartella, la pagina può apparire subito. In caso di modifiche viene ricalcolata.",
+        "nl": "Als u de map opnieuw uitvouwt, kan de pagina meteen verschijnen. Bij wijzigingen wordt de pagina opnieuw berekend.",
+        "pl": "Po ponownym rozwinięciu folderu strona może pojawić się od razu. Po zmianach program oblicza ją na nowo.",
+        "ru": "При повторном раскрытии папки страница может появиться сразу. При изменениях она формируется заново.",
+        "tr": "Klasörü yeniden genişlettiğinizde sayfa hemen görünebilir. Değişiklik olduğunda sayfa yeniden hesaplanır.",
+        "uk": "Коли ви знову розгортаєте папку, сторінка може з’явитися одразу. Після змін вона формується заново.",
+        "sv": "När du expanderar mappen igen kan sidan visas direkt. Vid ändringar beräknas sidan på nytt.",
+        "cs": "Po opětovném rozbalení složky se stránka může zobrazit ihned. Při změnách se přepočítá."
+      }
+    ],
+    "reviewed": "6f0e89da65e5a5c4d495eb2d4249983045b1f7eb27edc1c0a33e2e45853d9507"
+  },
+  {
     "version": "0.43.3",
     "date": "2027-01-01",
     "status": "release",

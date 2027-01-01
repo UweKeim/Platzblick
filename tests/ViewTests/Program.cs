@@ -22,6 +22,7 @@ const string RootPath = @"C:\Prüfdaten mit Leerzeichen";
     ("Vergleich mit Unterbrechungen, fehlenden Rechten und unvollständigen Summen", VerifyComparisonIssues),
     ("Vergleich mit Seiten, sehr breiten Ebenen und Abbruch", VerifyComparisonPages),
     ("Gespeicherte Scans, Vergleich, fehlerhafte Stände und sicherer Wiederanlauf", ScanHistoryTests.Run),
+    ("Unveränderte Seiten, parallele Sortierung und Freigabe alter Ordner", VerifyPageReuse),
     ("Viele Geschwister, alle Treffer und die besten 1000 in jeder Sortierung", VerifyWide),
     ("Seitenwechsel, Grenzwerte und Summen", VerifyPages),
     ("Gezielter Ordnersprung über mehrere Seiten und Ebenen", VerifyLocateFolder),
@@ -684,6 +685,62 @@ static void VerifyComparisonPages()
     Check(last.Started == baseline.Started && last.Change == -limit.Root.Bytes && last.Offset == 99_900 &&
         last.Rows.Length == 100 && last.Rows[^1] is { Change: -100_000, IsRemoved: true },
         "Abbruch und Überlastung verändern den Ausgangswert nicht.");
+}
+
+static void VerifyPageReuse()
+{
+    var files = Enumerable.Range(1, 10_000).Select(i => new DiskFile($"{i:D5}", i)).ToArray();
+    var nested = MakeFolder("Bilder", [], [new("Foto", 20_000)]);
+    var root = MakeFolder(RootPath, [nested], files);
+    var folderPath = Path.Join(RootPath, nested.Name);
+    var closed = Read(root, Order.Size, true);
+    var opened = Read(root, Order.Size, true, expanded: [folderPath]);
+    Check(!closed.Rows[1].Expanded && opened.Rows[1].Expanded &&
+        opened.Rows[2].FullPath == Path.Join(folderPath, "Foto"), "Aufklappzustand bleibt aktuell");
+    var changed = MakeFolder(RootPath, [MakeFolder("Bilder", [], [new("Film", 30_000)])], files);
+    Check(Read(changed, Order.Size, true, expanded: [folderPath]).Rows[2].Name == "Film", "Neuer Scanstand");
+
+    var page = new Dictionary<string, int> { [RootPath] = 5000 };
+    View Middle() => Views.Build(root, [], "", Order.Size, true, default, page);
+    var first = Middle();
+    var before = GC.GetAllocatedBytesForCurrentThread();
+    var again = Middle();
+    Check(GC.GetAllocatedBytesForCurrentThread() - before < 60_000 && again.Rows.SequenceEqual(first.Rows),
+        "Mittlere Seite ohne erneute Sortierliste");
+    Parallel.For(0, 30, new() { MaxDegreeOfParallelism = 4 }, i =>
+    {
+        bool desc = i % 2 == 0;
+        var order = i % 3 == 0 ? Order.Name : Order.Size;
+        int offset = i % 5 * 100;
+        var rows = Views.Build(root, [], "", order, desc, default,
+            new Dictionary<string, int> { [RootPath] = offset }).Rows;
+        Check(rows[1].Bytes == (desc ? (offset == 0 ? 20_000 : 10_001 - offset) : offset + 1),
+            "Paralleler Seiten- oder Sortierwechsel");
+    });
+    View Grouped(long threshold, string label, HashSet<string> expanded) =>
+        Views.Build(root, expanded, "", Order.Size, true, default, groupBelow: threshold, groupName: label);
+    var group = Grouped(11_000, "Alle", []).Rows.Single(r => r.IsGroup);
+    var inner = Grouped(11_000, "Alle", [group.Key]);
+    Check(inner.Rows[2].Bytes == 10_000 && inner.Rows.SequenceEqual(Grouped(11_000, "Alle", [group.Key]).Rows),
+        "Unveränderte Gruppenseite");
+    var other = Grouped(5001, "Klein", [group.Key]);
+    Check(other.Rows[1] is { IsGroup: true, Name: "Klein", FileCount: 5000 } &&
+        other.Rows[3].Bytes == 5000, "Geänderte Gruppierung");
+    Check(Grouped(5001, "Small", [group.Key]).Rows[1].Name == "Small", "Neue Sprache");
+    Check(!Read(root).Rows.Any(row => row.IsGroup), "Gruppierung entfernt");
+    var old = DiscardTree();
+    GC.Collect();
+    GC.WaitForPendingFinalizers();
+    GC.Collect();
+    Check(!old.IsAlive, "Seiten halten alte Scanstände nicht fest");
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    static WeakReference DiscardTree()
+    {
+        var old = MakeFolder(RootPath, [], Enumerable.Repeat(new DiskFile("Wert", 1), 9000).ToArray());
+        Read(old);
+        return new WeakReference(old);
+    }
 }
 
 static void VerifyWide()
