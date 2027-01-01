@@ -57,6 +57,7 @@ static partial class Program
                     await TipWorkerTests(temp);
                     await EntryTipTests(temp);
                     await UsageTests(temp);
+                    await IndexTests(temp);
                     await ColumnTests(temp);
                     await LargestFiles(temp);
                     await SearchKinds(temp);
@@ -99,6 +100,7 @@ static partial class Program
                 else if (args is ["--changes"]) await ComparisonTests(temp);
                 else if (args is ["--kinds"]) await SearchKinds(temp);
                 else if (args is ["--windows"]) await InstanceTests(temp);
+                else if (args is ["--index"]) await IndexTests(temp);
                 else if (args is ["--usage"]) await UsageTests(temp);
                 else if (args is ["--entry-tips"]) { await TipWorkerTests(temp); await EntryTipTests(temp); }
                 else if (args is ["--window-placement"]) await WindowPlacementTests(temp);

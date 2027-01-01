@@ -321,4 +321,17 @@
   <data name="HistoryRemoved" xml:space="preserve"><value>Analisi salvata rimossa.</value></data>
   <data name="HistoryTooLarge" xml:space="preserve"><value>Più di 100.000 sottocartelle o più di 32 MB. Scegli una cartella più piccola.</value></data>
   <data name="HistoryConfirmRemove" xml:space="preserve"><value>Rimuovere questa analisi salvata?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Indice NTFS persistente</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Se attivi l’indice, Platzblick salva su questo dispositivo i nomi di file e cartelle, la struttura delle cartelle e le dimensioni della destinazione. L’indice occupa fino a 1 GiB per destinazione. Platzblick può riutilizzarlo alla scansione successiva se può leggere il journal delle modifiche NTFS e verificare i dati salvati. La scansione riparte quando attivi o disattivi l’indice.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Posizione di archiviazione su questo dispositivo</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Attiva l’indice</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Disattiva ed elimina l’indice</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Indice attivato</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Indice disattivato</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>La modifica non è riuscita. Controlla l’accesso e lo spazio libero su disco, quindi riprova.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Creazione dell’indice</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Indice riutilizzato</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Indice salvato</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Indice non disponibile. Platzblick esegue nuovamente la scansione della destinazione.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Impossibile salvare l’indice. I risultati della scansione sono disponibili.</value></data>
 </root>

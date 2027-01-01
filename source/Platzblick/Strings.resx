@@ -321,4 +321,17 @@
   <data name="HistoryRemoved" xml:space="preserve"><value>Stand entfernt.</value></data>
   <data name="HistoryTooLarge" xml:space="preserve"><value>Mehr als 100.000 Unterordner oder über 32 MB. Wählen Sie einen kleineren Zweig.</value></data>
   <data name="HistoryConfirmRemove" xml:space="preserve"><value>Diesen gespeicherten Stand entfernen?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Dauerhafter NTFS-Index</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Wenn Sie den Index aktivieren, speichert Platzblick Datei- und Ordnernamen, die Ordnerstruktur und Größen für dieses Ziel lokal auf diesem Gerät. Der Index belegt bis zu 1 GiB je Ziel. Platzblick kann ihn beim nächsten Scan verwenden, wenn das NTFS-Änderungsjournal lesbar ist und der gespeicherte Stand geprüft werden kann. Nach dem Ein- oder Ausschalten startet der Scan neu.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Speicherort auf diesem Gerät</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Index aktivieren</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Index ausschalten und löschen</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Index aktiviert</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Index ausgeschaltet</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>Die Änderung ist fehlgeschlagen. Prüfen Sie den Zugriff und den freien Speicherplatz. Versuchen Sie es erneut.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Index wird aufgebaut</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Index wiederverwendet</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Index gespeichert</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Index nicht verfügbar. Platzblick scannt das Ziel neu.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Index konnte nicht gespeichert werden. Das Scanergebnis ist verfügbar.</value></data>
 </root>

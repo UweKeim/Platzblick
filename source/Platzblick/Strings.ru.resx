@@ -323,4 +323,17 @@
   <data name="HistoryRemoved" xml:space="preserve"><value>Сохранённое сканирование удалено.</value></data>
   <data name="HistoryTooLarge" xml:space="preserve"><value>Более 100 000 подпапок или более 32 МБ. Выберите папку меньшего размера.</value></data>
   <data name="HistoryConfirmRemove" xml:space="preserve"><value>Удалить это сохранённое сканирование?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Постоянный индекс NTFS</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>После включения индекса Platzblick сохраняет на этом устройстве имена файлов и папок, структуру папок и размеры для выбранного объекта. Индекс занимает до 1 ГиБ на объект. Platzblick может использовать его при следующем сканировании, если удастся прочитать журнал изменений NTFS и проверить сохранённые данные. При включении или отключении индекса сканирование запускается заново.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Место хранения на этом устройстве</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Включить индекс</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Отключить и удалить индекс</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Индекс включён</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Индекс отключён</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>Не удалось применить изменение. Проверьте права доступа и свободное место на диске, затем повторите попытку.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Создание индекса</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Использован сохранённый индекс</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Индекс сохранён</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Индекс недоступен. Platzblick сканирует выбранный объект заново.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Не удалось сохранить индекс. Результаты сканирования доступны.</value></data>
 </root>

@@ -323,4 +323,17 @@
   <data name="HistoryRemoved" xml:space="preserve"><value>Збережене сканування видалено.</value></data>
   <data name="HistoryTooLarge" xml:space="preserve"><value>Понад 100 000 підпапок або понад 32 МБ. Виберіть меншу папку.</value></data>
   <data name="HistoryConfirmRemove" xml:space="preserve"><value>Видалити це збережене сканування?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Постійний індекс NTFS</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Після ввімкнення індексу Platzblick зберігає на цьому пристрої назви файлів і папок, структуру папок і розміри для вибраного об’єкта. Індекс займає до 1 ГіБ на об’єкт. Platzblick може використати його під час наступного сканування, якщо вдасться прочитати журнал змін NTFS і перевірити збережені дані. Після ввімкнення або вимкнення індексу сканування починається заново.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Місце зберігання на цьому пристрої</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Увімкнути індекс</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Вимкнути й видалити індекс</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Індекс увімкнено</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Індекс вимкнено</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>Не вдалося застосувати зміни. Перевірте права доступу та вільне місце на диску й повторіть спробу.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Створення індексу</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Використано збережений індекс</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Індекс збережено</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Індекс недоступний. Platzblick сканує вибраний об’єкт заново.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Не вдалося зберегти індекс. Результати сканування доступні.</value></data>
 </root>

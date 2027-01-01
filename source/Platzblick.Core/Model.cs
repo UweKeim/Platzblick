@@ -53,5 +53,6 @@ public sealed record RefreshResult(long Id, RefreshStatus Status);
 public sealed record Snapshot(Folder Root, bool Scanning, bool Watching, string? Error = null,
     RefreshResult? Refresh = null)
 {
+    public string? IndexState { get; init; }
     public bool FastNtfs { get; init; }
 }

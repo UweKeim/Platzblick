@@ -18,6 +18,7 @@ public partial class MainWindow
         AddItem(menu, T("DiskSpace"), () => MeasureSpace(target), icon: "\uEDA2");
         AddItem(menu, T("FastScan"), () => Start(target, true), Current?.FastNtfs == true);
         AddItem(menu, T("NormalScan"), () => Start(target), Current?.FastNtfs == false);
+        AddItem(menu, T("IndexTitle"), OpenIndex).IsEnabled = Path.IsPathFullyQualified(target);
         menu.IsOpen = true;
     }
 

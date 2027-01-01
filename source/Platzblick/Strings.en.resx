@@ -321,4 +321,17 @@
   <data name="HistoryRemoved" xml:space="preserve"><value>Saved scan removed.</value></data>
   <data name="HistoryTooLarge" xml:space="preserve"><value>More than 100,000 subfolders or over 32 MB. Choose a smaller branch.</value></data>
   <data name="HistoryConfirmRemove" xml:space="preserve"><value>Remove this saved scan?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Persistent NTFS index</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>If you enable the index, Platzblick stores file and folder names, the folder structure and sizes for this target on this device. The index takes up to 1 GiB per target. Platzblick can reuse it on the next scan if it can read the NTFS change journal and verify the saved data. Turning the index on or off restarts the scan.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Storage location on this device</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Enable index</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Turn off and delete index</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Index enabled</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Index off</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>The change failed. Check access and free disk space, then try again.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Building index</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Index reused</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Index saved</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Index unavailable. Platzblick scans the target again.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Could not save the index. Scan results are available.</value></data>
 </root>

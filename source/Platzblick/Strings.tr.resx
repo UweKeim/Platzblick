@@ -321,4 +321,17 @@
   <data name="HistoryRemoved" xml:space="preserve"><value>Kayıtlı tarama kaldırıldı.</value></data>
   <data name="HistoryTooLarge" xml:space="preserve"><value>100.000’den fazla alt klasör veya 32 MB’den fazla veri. Daha küçük bir klasör seçin.</value></data>
   <data name="HistoryConfirmRemove" xml:space="preserve"><value>Bu kayıtlı tarama kaldırılsın mı?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Kalıcı NTFS dizini</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Dizini etkinleştirirseniz Platzblick, bu hedef için dosya ve klasör adlarını, klasör yapısını ve boyutları bu cihazda saklar. Dizin, hedef başına en fazla 1 GiB yer kaplar. Platzblick, NTFS değişiklik günlüğünü okuyabilir ve kayıtlı verileri doğrulayabilirse bir sonraki taramada dizini yeniden kullanabilir. Dizini açmak veya kapatmak taramayı yeniden başlatır.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Bu cihazdaki depolama konumu</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Dizini etkinleştir</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Dizini kapat ve sil</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Dizin etkin</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Dizin kapalı</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>Değişiklik yapılamadı. Erişim izinlerini ve boş disk alanını kontrol edip yeniden deneyin.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Dizin oluşturuluyor</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Kayıtlı dizin kullanıldı</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Dizin kaydedildi</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Dizin kullanılamıyor. Platzblick hedefi yeniden tarıyor.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Dizin kaydedilemedi. Tarama sonuçları kullanılabilir.</value></data>
 </root>

@@ -14,6 +14,10 @@ static class Program
         string temp = Directory.CreateTempSubdirectory("Platzblick Prüflauf ").FullName;
         try
         {
+            JournalTests.Run();
+            IndexFileTests.Run();
+            await RestartTests.Run(temp);
+            if (args.Contains("--index")) return;
             await InvalidTargets(temp);
             await CompactNames(Directory.CreateDirectory(Path.Join(temp, "Blöcke")).FullName);
             await Contents(Directory.CreateDirectory(Path.Join(temp, "Inhalt")).FullName);
@@ -175,14 +179,14 @@ static class Program
     }
 
     [DllImport("kernel32.dll", SetLastError = true)]
-    static extern bool DeviceIoControl(SafeFileHandle file, uint control, IntPtr input, uint inputSize,
+    internal static extern bool DeviceIoControl(SafeFileHandle file, uint control, IntPtr input, uint inputSize,
         IntPtr output, uint outputSize, out uint returned, IntPtr overlapped);
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
     static extern SafeFileHandle CreateFileW(string path, uint access, FileShare share,
         nint security, FileMode mode, uint flags, nint template);
 
-    static void Junction(string root, string name, string target)
+    internal static void Junction(string root, string name, string target)
     {
         using var process = Process.Start(new ProcessStartInfo("cmd.exe", $"/d /c mklink /J {name} {target}")
         {

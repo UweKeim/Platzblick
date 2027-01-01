@@ -321,4 +321,17 @@
   <data name="HistoryRemoved" xml:space="preserve"><value>Opgeslagen scan verwijderd.</value></data>
   <data name="HistoryTooLarge" xml:space="preserve"><value>Meer dan 100.000 submappen of meer dan 32 MB. Kies een kleinere map.</value></data>
   <data name="HistoryConfirmRemove" xml:space="preserve"><value>Deze opgeslagen scan verwijderen?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Blijvende NTFS-index</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Als je de index inschakelt, bewaart Platzblick bestands- en mapnamen, de mapstructuur en groottes voor dit doel op dit apparaat. De index neemt maximaal 1 GiB per doel in beslag. Platzblick kan de index bij de volgende scan hergebruiken als het NTFS-wijzigingslogboek leesbaar is en de opgeslagen gegevens kunnen worden gecontroleerd. Als je de index in- of uitschakelt, start de scan opnieuw.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Opslaglocatie op dit apparaat</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Index inschakelen</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Index uitschakelen en verwijderen</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Index ingeschakeld</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Index uitgeschakeld</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>De wijziging is mislukt. Controleer de toegangsrechten en vrije schijfruimte en probeer het opnieuw.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Index wordt opgebouwd</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Index hergebruikt</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Index opgeslagen</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Index niet beschikbaar. Platzblick scant het doel opnieuw.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>De index kon niet worden opgeslagen. De scanresultaten zijn beschikbaar.</value></data>
 </root>

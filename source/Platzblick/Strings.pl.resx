@@ -322,4 +322,17 @@
   <data name="HistoryRemoved" xml:space="preserve"><value>Usunięto zapisany skan.</value></data>
   <data name="HistoryTooLarge" xml:space="preserve"><value>Ponad 100 000 podfolderów lub ponad 32 MB. Wybierz mniejszy folder.</value></data>
   <data name="HistoryConfirmRemove" xml:space="preserve"><value>Usunąć ten zapisany skan?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Trwały indeks NTFS</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Po włączeniu indeksu Platzblick zapisuje na tym urządzeniu nazwy plików i folderów, strukturę folderów oraz rozmiary dla tego celu. Indeks zajmuje do 1 GiB na cel. Platzblick może go użyć ponownie podczas następnego skanowania, jeśli odczyta dziennik zmian NTFS i zweryfikuje zapisane dane. Włączenie lub wyłączenie indeksu uruchamia skanowanie od nowa.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Miejsce zapisu na tym urządzeniu</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Włącz indeks</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Wyłącz i usuń indeks</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Indeks włączony</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Indeks wyłączony</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>Zmiana nie powiodła się. Sprawdź uprawnienia dostępu i wolne miejsce na dysku, a następnie spróbuj ponownie.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Tworzenie indeksu</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Użyto zapisanego indeksu</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Indeks zapisany</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Indeks niedostępny. Platzblick ponownie skanuje wybrany cel.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Nie udało się zapisać indeksu. Wyniki skanowania są dostępne.</value></data>
 </root>

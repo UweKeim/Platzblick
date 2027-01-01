@@ -321,4 +321,17 @@
   <data name="HistoryRemoved" xml:space="preserve"><value>Análisis guardado eliminado.</value></data>
   <data name="HistoryTooLarge" xml:space="preserve"><value>Más de 100 000 subcarpetas o más de 32 MB. Elige una carpeta más pequeña.</value></data>
   <data name="HistoryConfirmRemove" xml:space="preserve"><value>¿Eliminar este análisis guardado?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Índice NTFS persistente</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Si activa el índice, Platzblick guarda en este dispositivo los nombres de los archivos y las carpetas, la estructura de carpetas y los tamaños de este destino. El índice ocupa hasta 1 GiB por destino. Platzblick puede reutilizarlo en el próximo análisis si puede leer el diario de cambios de NTFS y verificar los datos guardados. Activar o desactivar el índice reinicia el análisis.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Ubicación de almacenamiento en este dispositivo</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Activar el índice</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Desactivar y borrar el índice</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Índice activado</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Índice desactivado</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>El cambio ha fallado. Compruebe los permisos de acceso y el espacio libre e inténtelo de nuevo.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Creando el índice</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Índice reutilizado</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Índice guardado</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>El índice no está disponible. Platzblick vuelve a analizar el destino.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>No se ha podido guardar el índice. Los resultados del análisis están disponibles.</value></data>
 </root>

@@ -321,4 +321,17 @@
   <data name="HistoryRemoved" xml:space="preserve"><value>Análise salva removida.</value></data>
   <data name="HistoryTooLarge" xml:space="preserve"><value>Mais de 100.000 subpastas ou mais de 32 MB. Escolha uma pasta menor.</value></data>
   <data name="HistoryConfirmRemove" xml:space="preserve"><value>Remover esta análise salva?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Índice NTFS persistente</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Se você ativar o índice, o Platzblick salva neste dispositivo os nomes de arquivos e pastas, a estrutura de pastas e os tamanhos do destino. O índice ocupa até 1 GiB por destino. O Platzblick pode reutilizá-lo na próxima verificação se puder ler o diário de alterações do NTFS e validar os dados salvos. Ativar ou desativar o índice reinicia a verificação.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Local de armazenamento neste dispositivo</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Ativar índice</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Desativar e excluir índice</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Índice ativado</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Índice desativado</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>A alteração falhou. Confira as permissões de acesso e o espaço livre em disco e tente novamente.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Criando índice</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Índice reutilizado</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Índice salvo</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Índice indisponível. O Platzblick verifica o destino novamente.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Não foi possível salvar o índice. Os resultados da verificação estão disponíveis.</value></data>
 </root>

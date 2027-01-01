@@ -173,7 +173,7 @@ public partial class MainWindow : Window
         UpdateColumns();
         elapsed.Restart();
         requestFast = fast;
-        var session = scan = new() { Fast = fast };
+        var session = scan = new() { Fast = fast, Profile = settingsFile };
         BookmarkButton.IsEnabled = true;
         SendRequest();
         _ = Task.Run(() => session.Run(value => session.Post(value, Dispatcher, frame =>
@@ -243,6 +243,7 @@ public partial class MainWindow : Window
     void CancelScan()
     {
         HideUsage();
+        HideIndex();
         scan?.Dispose();
         scan = null;
         BookmarkButton.IsEnabled = false;
@@ -288,6 +289,9 @@ public partial class MainWindow : Window
         string text = jump != null || reveal != null ? T("Locating") :
             updating != null ? T(updating) : showNotice ? notice :
             folderRefresh != null ? T("RefreshingFolder", Display.FileLabel(Path.GetFileName(folderRefresh.Scope))) : T(message);
+        if (Current?.IndexState is { } index && !stopped && !showNotice && text == T(message))
+            text = $"{text} · {T(index)}";
+        if (IndexPanel.IsVisible) RenderIndex();
         if (Status.Text != text)
         {
             Status.Text = text;
@@ -881,6 +885,15 @@ public partial class MainWindow : Window
 
     void KeyPressed(object sender, KeyEventArgs e)
     {
+        if (IndexPanel.IsVisible)
+        {
+            if (e.Key == Key.Escape)
+            {
+                CloseIndex(sender, e);
+                e.Handled = true;
+            }
+            return;
+        }
         if (UsagePanel.IsVisible)
         {
             if (e.Key == Key.Escape) { HideUsage(); e.Handled = true; }

@@ -321,4 +321,17 @@
   <data name="HistoryRemoved" xml:space="preserve"><value>Analyse supprimée.</value></data>
   <data name="HistoryTooLarge" xml:space="preserve"><value>Plus de 100 000 sous-dossiers ou plus de 32 Mo. Choisissez un dossier plus petit.</value></data>
   <data name="HistoryConfirmRemove" xml:space="preserve"><value>Supprimer cette analyse enregistrée ?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Index NTFS persistant</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Si vous activez l’index, Platzblick conserve sur cet appareil les noms de fichiers et de dossiers, l’arborescence et les tailles pour cette cible. L’index occupe jusqu’à 1 Gio par cible. Platzblick peut le réutiliser à la prochaine analyse s’il peut lire le journal des modifications NTFS et vérifier les données enregistrées. L’analyse redémarre quand vous activez ou désactivez l’index.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Emplacement de stockage sur cet appareil</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Activer l’index</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Désactiver et supprimer l’index</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Index activé</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Index désactivé</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>La modification a échoué. Vérifiez les droits d’accès et l’espace disque disponible, puis réessayez.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Création de l’index</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Index réutilisé</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Index enregistré</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Index indisponible. Platzblick analyse à nouveau la cible.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Impossible d’enregistrer l’index. Les résultats de l’analyse sont disponibles.</value></data>
 </root>

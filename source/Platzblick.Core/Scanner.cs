@@ -11,8 +11,16 @@ public static partial class Scanner
     public static Task RunAsync(string path, Action<Snapshot> publish, CancellationToken token,
         Func<RefreshRequest?>? nextRefresh) => RunAsync(path, publish, token, nextRefresh, false);
 
-    public static async Task RunAsync(string path, Action<Snapshot> publish, CancellationToken token,
+    public static Task RunAsync(string path, Action<Snapshot> publish, CancellationToken token,
         Func<RefreshRequest?>? nextRefresh = null, bool fastNtfs = false)
+        => RunAsync(path, publish, token, nextRefresh, fastNtfs, null);
+
+    public static Task RunAsync(string path, Action<Snapshot> publish, CancellationToken token,
+        Func<RefreshRequest?>? nextRefresh, bool fastNtfs, string? profile)
+        => RunIndexed(path, publish, token, nextRefresh, fastNtfs, profile, NtfsJournal.Open);
+
+    internal static async Task RunIndexed(string path, Action<Snapshot> publish, CancellationToken token,
+        Func<RefreshRequest?>? nextRefresh, bool fastNtfs, string? profile, Func<string, IIndexJournal?> open)
     {
         token.ThrowIfCancellationRequested();
         try
@@ -37,6 +45,11 @@ public static partial class Scanner
         var nextUpdate = 0L;
         string? rootError = null;
         RefreshResult? refresh = null;
+        var enabled = profile != null && ScanIndex.Enabled(profile, path);
+        using var journal = enabled && watcher != null && IsLocalNtfs(path) ? open(path) : null;
+        var indexing = journal != null;
+        HashSet<ulong>? changedIds = null;
+        string? indexState = indexing ? "IndexBuilding" : enabled ? "IndexUnavailable" : null;
 
         void Report(bool scanning, RefreshRequest? request = null, RefreshStatus? issue = null)
         {
@@ -58,7 +71,7 @@ public static partial class Scanner
                 refresh = new(request.Id, status);
             }
             token.ThrowIfCancellationRequested();
-            publish(new(root.View, scanning, error == null, error, refresh) { FastNtfs = fastNtfs });
+            publish(new(root.View, scanning, error == null, error, refresh) { FastNtfs = fastNtfs, IndexState = indexState });
             nextUpdate = Environment.TickCount64 + 250;
         }
 
@@ -76,7 +89,7 @@ public static partial class Scanner
                 await Parallel.ForEachAsync(jobs, options, (job, ct) =>
                 {
                     var listing = Read(job.Path, partials ? job.Path.Length : path.Length, names, buffers.Value!,
-                        Volatile.Read(ref fastNtfs), ct);
+                        Volatile.Read(ref fastNtfs), indexing, changedIds, ct);
                     lock (dirty)
                     {
                         ct.ThrowIfCancellationRequested();
@@ -106,7 +119,20 @@ public static partial class Scanner
 
         // Der Beobachter läuft vor dem ersten Lesen. Den Rest der aufgelaufenen Änderungen
         // vor der ersten Abschlussmeldung abgleichen, soweit die Ereignisse vollständig sind.
-        await Scan([new(path, root)], new() { Full = true }, partials: true);
+        bool reused = false, unchanged = false;
+        if (journal != null)
+        {
+            Report(true);
+            if (Restore(profile!, path, journal, token) is { } restored)
+            {
+                root = restored.Root;
+                changedIds = restored.Changed;
+                await Scan(restored.Jobs, restored.Batch);
+                reused = true;
+                unchanged = restored.Jobs.Count == 0 && restored.Recent;
+            }
+        }
+        if (!reused) await Scan([new(path, root)], new() { Full = true }, partials: true);
         var nextCheck = Environment.TickCount64 + 2000;
         var initial = true;
         var fullRescan = false;
@@ -167,6 +193,16 @@ public static partial class Scanner
                     Report(true);
                 }
                 await Scan(batch.Jobs(path, root), batch);
+            }
+            if (initial && journal != null)
+            {
+                // Capture before the scan so concurrent changes replay on restart.
+                Report(true);
+                indexing = false;
+                changedIds = null;
+                bool saved = rootError == null && watching && !changes.Overflow &&
+                    Persist(profile!, path, journal, root, unchanged && batch == null, token);
+                indexState = saved ? (reused ? "IndexReused" : "IndexSaved") : "IndexFailed";
             }
             if (initial || request != null || batch != null || rootError != null)
                 Report(false, request, issue);
@@ -246,9 +282,11 @@ public static partial class Scanner
         public int[]? DirectSkipped;
         public string? Error;
         public bool Fallback;
+        public ulong Id;
+        public List<long>? FileIds;
         private int _sinceHit;
 
-        public void Add(ReadOnlySpan<char> name, long bytes, FileAttributes attributes)
+        public void Add(ReadOnlySpan<char> name, long bytes, FileAttributes attributes, long id = 0)
         {
             if ((attributes & Skip) != 0)
                 Omit(Reason(attributes));
@@ -258,6 +296,7 @@ public static partial class Scanner
             {
                 var shared = Remember(names, name, ref _sinceHit);
                 Files.Add(shared == null ? buffer.Store(name, bytes) : new(shared, bytes));
+                FileIds?.Add(id);
                 Bytes += bytes;
             }
         }
@@ -294,7 +333,7 @@ public static partial class Scanner
     }
 
     // Je Leser nur an das freie Ende schreiben. Veröffentlichte Zeichen bleiben unverändert.
-    private sealed class NameBuffer
+    internal sealed class NameBuffer
     {
         private char[] _block = [];
         private int _next;
@@ -318,15 +357,20 @@ public static partial class Scanner
     }
 
     private static Listing Read(string path, int rootLength, string?[] names, NameBuffer buffer,
-        bool fastNtfs, CancellationToken token)
+        bool fastNtfs, bool indexing, HashSet<ulong>? changedIds, CancellationToken token)
     {
         var result = new Listing(names, buffer);
         try
         {
             CheckPath(path, rootLength, token, out _);
-            if (fastNtfs)
+            if (indexing)
             {
-                if (TryReadNtfs(path, result, token)) return result;
+                result.Id = NtfsJournal.DirectoryId(path);
+                result.FileIds = [];
+            }
+            if (fastNtfs || indexing)
+            {
+                if (TryReadNtfs(path, result, changedIds, token)) return result;
                 // Auch nach einem Fehler mitten im Ordner keine Einträge doppelt zählen.
                 result = new(names, buffer) { Fallback = true };
                 CheckPath(path, rootLength, token, out _);
@@ -350,7 +394,7 @@ public static partial class Scanner
     private readonly record struct Job(string Path, Node Target);
 
     // Nur der interne Baum ist veränderlich. Alte Ansichten teilen unveränderte Teilbäume.
-    private sealed class Node(string name, Node? parent)
+    private sealed partial class Node(string name, Node? parent)
     {
         private readonly Node? _parent = parent;
         private long _bytes;
@@ -406,6 +450,8 @@ public static partial class Scanner
             if (previous != null)
                 foreach (var removed in previous.Values)
                     removed._removed = true;
+            Id = listing.Id;
+            FileIds = listing.FileIds?.ToArray();
             ReadError = listing.Error != null;
             Loaded = true;
             _bytes = listing.Bytes;

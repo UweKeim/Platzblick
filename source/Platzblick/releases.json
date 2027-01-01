@@ -1,5 +1,69 @@
 ﻿[
   {
+    "version": "0.36.0",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Lokaler NTFS-Index",
+      "en": "Local NTFS index",
+      "fr": "Index NTFS local",
+      "es": "Índice NTFS local",
+      "pt": "Índice NTFS local",
+      "it": "Indice NTFS locale",
+      "nl": "Lokale NTFS-index",
+      "pl": "Lokalny indeks NTFS",
+      "uk": "Локальний індекс NTFS",
+      "tr": "Yerel NTFS dizini",
+      "ru": "Локальный индекс NTFS"
+    },
+    "summary": {
+      "de": "Auf Wunsch merkt sich Platzblick einen Scan und prüft beim nächsten Start, welche Ordner sich geändert haben.",
+      "en": "Platzblick can now save a scan and check which folders have changed the next time you start it.",
+      "fr": "Platzblick peut enregistrer une analyse et vérifier au prochain démarrage quels dossiers ont changé.",
+      "es": "Platzblick puede guardar un análisis y comprobar en el siguiente inicio qué carpetas han cambiado.",
+      "pt": "O Platzblick pode salvar uma verificação e conferir na próxima inicialização quais pastas mudaram.",
+      "it": "Platzblick può salvare una scansione e verificare al prossimo avvio quali cartelle sono cambiate.",
+      "nl": "Platzblick kan een scan opslaan en bij de volgende start controleren welke mappen zijn gewijzigd.",
+      "pl": "Platzblick może zapisać skan i przy następnym uruchomieniu sprawdzić, które foldery się zmieniły.",
+      "uk": "Platzblick може зберегти результати сканування й під час наступного запуску перевірити, які папки змінилися.",
+      "tr": "Platzblick tarama sonuçlarını kaydedebilir ve sonraki açılışta hangi klasörlerin değiştiğini denetleyebilir.",
+      "ru": "Platzblick может сохранить результаты сканирования и при следующем запуске проверить, какие папки изменились."
+    },
+    "changes": [
+      {
+        "id": "ntfs-local-index",
+        "category": "view",
+        "de": "Klicken Sie oben auf die Größe, um den Index für das aktuelle Ziel einzuschalten oder zu löschen. Namen und Größen bleiben auf diesem Gerät.",
+        "en": "Click the size at the top to enable or delete the index for the current location. Names and sizes stay on this device.",
+        "fr": "Cliquez sur la taille en haut pour activer ou supprimer l’index de l’emplacement actuel. Les noms et les tailles restent sur cet appareil.",
+        "es": "Pulse el tamaño en la parte superior para activar o eliminar el índice de la ubicación actual. Los nombres y tamaños se guardan en este dispositivo.",
+        "pt": "Clique no tamanho na parte superior para ativar ou excluir o índice do local atual. Os nomes e tamanhos ficam neste dispositivo.",
+        "it": "Fai clic sulle dimensioni in alto per attivare o eliminare l’indice del percorso corrente. Nomi e dimensioni restano su questo dispositivo.",
+        "nl": "Klik bovenaan op de grootte om de index voor de huidige locatie in te schakelen of te verwijderen. Namen en groottes blijven op dit apparaat.",
+        "pl": "Kliknij rozmiar u góry, aby włączyć lub usunąć indeks bieżącej lokalizacji. Nazwy i rozmiary pozostają na tym urządzeniu.",
+        "uk": "Натисніть розмір угорі, щоб увімкнути або видалити індекс поточного розташування. Назви й розміри залишаються на цьому пристрої.",
+        "tr": "Geçerli konum için dizini etkinleştirmek veya silmek üzere üstteki boyuta tıklayın. Adlar ve boyutlar bu cihazda kalır.",
+        "ru": "Нажмите на размер вверху, чтобы включить или удалить индекс текущего расположения. Имена и размеры остаются на этом устройстве."
+      },
+      {
+        "id": "ntfs-rebuild",
+        "category": "view",
+        "de": "Bei einer Lücke im NTFS-Änderungsjournal oder einem beschädigten Index liest Platzblick das Ziel vollständig neu ein.",
+        "en": "If the NTFS change journal has a gap or the index is damaged, Platzblick runs a full scan.",
+        "fr": "Si le journal des modifications NTFS est incomplet ou si l’index est endommagé, Platzblick relance une analyse complète.",
+        "es": "Si faltan datos en el diario de cambios NTFS o el índice está dañado, Platzblick realiza un análisis completo.",
+        "pt": "Se houver lacunas no diário de alterações NTFS ou se o índice estiver danificado, o Platzblick fará uma verificação completa.",
+        "it": "Se il registro delle modifiche NTFS è incompleto o l’indice è danneggiato, Platzblick esegue una scansione completa.",
+        "nl": "Als het NTFS-wijzigingslogboek onvolledig is of de index beschadigd is, voert Platzblick een volledige scan uit.",
+        "pl": "Jeśli w dzienniku zmian NTFS brakuje danych lub indeks jest uszkodzony, Platzblick wykonuje pełne skanowanie.",
+        "uk": "Якщо в журналі змін NTFS бракує даних або індекс пошкоджений, Platzblick виконає повне сканування.",
+        "tr": "NTFS değişiklik günlüğü eksikse veya dizin bozuksa Platzblick tam tarama yapar.",
+        "ru": "Если в журнале изменений NTFS есть пропуски или индекс повреждён, Platzblick выполняет полное сканирование."
+      }
+    ],
+    "reviewed": "b8df2166edcce592f4514b01bf5662f5205cff6efc5ea06bae56cbe167e68c53"
+  },
+  {
     "version": "0.35.0",
     "date": "2026-12-31",
     "status": "release",
