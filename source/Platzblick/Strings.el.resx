@@ -372,4 +372,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Ευρετήριο σε παύση</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>Τα Windows αποθηκεύουν σε αυτό το αρχείο σημαντικές ρυθμίσεις του συστήματος.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Αυτός ο φάκελος περιέχει προστατευμένο αρχείο του Μητρώου των Windows.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Επισκόπηση φακέλων</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Αναζήτηση φακέλων</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Η αναζήτηση βρίσκει μόνο φακέλους. Τα σύνολα περιλαμβάνουν τα μεγέθη και το πλήθος των αρχείων.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Φόρτωση λεπτομερειών αρχείων</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Επιστροφή στην επισκόπηση φακέλων</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Λεπτομέρειες αρχείων για αυτόν τον φάκελο και τους υποφακέλους του. Το στιγμιότυπο είναι μόνο για ανάγνωση.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Στιγμιότυπο μόνο για ανάγνωση</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Δεν υπάρχουν υποφάκελοι.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Οι εξαιρέσεις έχουν αλλάξει. Ανανεώστε την επισκόπηση φακέλων με το πλήκτρο F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Φόρτωση αρχείων στον στόχο σάρωσης</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Αρχεία που βρίσκονται απευθείας στον στόχο σάρωσης. Το στιγμιότυπο είναι μόνο για ανάγνωση.</value></data>
 </root>

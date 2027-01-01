@@ -74,9 +74,9 @@ public partial class MainWindow
             Notify(reason, warning: true);
             return;
         }
-        if (allocated || preferences.ReadOnly)
+        if (FolderSnapshot || allocated || preferences.ReadOnly)
         {
-            Notify(T(allocated ? "AllocationSnapshot" : "ReadModeBlocked"));
+            Notify(T(FolderSnapshot ? "OverviewReadOnly" : allocated ? "AllocationSnapshot" : "ReadModeBlocked"));
             return;
         }
         row = (Row)Rows.SelectedItem;

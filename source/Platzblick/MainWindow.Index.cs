@@ -12,7 +12,7 @@ public partial class MainWindow
 
     async void OpenIndex()
     {
-        if (closed || installing || moving || indexChanging || !Browser.IsEnabled || !Path.IsPathFullyQualified(target)) return;
+        if (FolderSnapshot || closed || installing || moving || indexChanging || !Browser.IsEnabled || !Path.IsPathFullyQualified(target)) return;
         string path = target;
         Browser.IsEnabled = false;
         IndexTarget.Text = Display.FileLabel(path);

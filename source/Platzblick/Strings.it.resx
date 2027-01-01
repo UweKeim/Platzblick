@@ -372,4 +372,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Indice in pausa</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>Windows salva in questo file importanti impostazioni di sistema.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Questa cartella contiene un file protetto del Registro di sistema di Windows.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Panoramica delle cartelle</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Cerca cartelle</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>La ricerca trova solo le cartelle. I totali includono dimensioni e numero dei file.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Carica i dettagli dei file</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Torna alla panoramica delle cartelle</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Dettagli dei file in questa cartella e nelle sue sottocartelle. L’istantanea è di sola lettura.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Istantanea di sola lettura</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Non ci sono sottocartelle.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Le esclusioni sono cambiate. Aggiorna la panoramica delle cartelle con F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Carica i file nella destinazione di scansione</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>File direttamente nella destinazione di scansione. L’istantanea è di sola lettura.</value></data>
 </root>

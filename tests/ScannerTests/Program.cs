@@ -4,7 +4,7 @@ using System.Threading.Channels;
 using Microsoft.Win32.SafeHandles;
 using Platzblick.Core;
 
-static class Program
+static partial class Program
 {
     static bool _fastNtfs;
 
@@ -14,10 +14,16 @@ static class Program
         string temp = Directory.CreateTempSubdirectory("Platzblick Prüflauf ").FullName;
         try
         {
+            if (args.Contains("--overview"))
+            {
+                await FolderOverviewTests(temp);
+                return;
+            }
             Allocation(Directory.CreateDirectory(Path.Join(temp, "Belegung")).FullName);
             if (args.Contains("--allocation")) return;
             await ExcludedFolders(temp);
             if (args.Contains("--exclusions")) return;
+            await FolderOverviewTests(temp);
             JournalTests.Run();
             IndexFileTests.Run();
             await RestartTests.Run(temp);

@@ -218,7 +218,9 @@ static partial class Program
             Press(w.SummarySize);
             var menu = w.SummarySize.ContextMenu!;
             var items = menu.Items.OfType<MenuItem>().ToArray();
-            Check(items.Length == 6 && Equals(items[3].Header, T("AllocationScan")) && Equals(items[0].Header, T("DiskSpace")) &&
+            Check(items.Length == 7 && Equals(items[6].Header, T("OverviewMode")) &&
+                Equals(items[5].Header, T("ExclusionTitle")) && Equals(items[4].Header, T("IndexTitle")) &&
+                Equals(items[3].Header, T("AllocationScan")) && Equals(items[0].Header, T("DiskSpace")) &&
                 Equals(items[1].Header, T("FastScan")) && Equals(items[2].Header, T("NormalScan")) &&
                 (key == null || Equals(items[index].Header, T(key))), "Vorhandene Größenbefehle und Indexeinstieg");
             menu.IsOpen = false;

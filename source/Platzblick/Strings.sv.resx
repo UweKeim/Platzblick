@@ -372,4 +372,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Index pausat</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>Windows sparar viktiga systeminställningar i den här filen.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Den här mappen innehåller en skyddad fil i Windows-registret.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Mappöversikt</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Sök mappar</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Sökningen hittar bara mappar. Totalsummorna omfattar även filernas storlek och antal.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Läs in filinformation</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Tillbaka till mappöversikten</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Filinformation för den här mappen och dess undermappar. Ögonblicksbilden är skrivskyddad.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Skrivskyddad ögonblicksbild</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Det finns inga undermappar.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Undantagen har ändrats. Uppdatera mappöversikten med F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Läs in filer i den genomsökta mappen</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Filer direkt i den genomsökta mappen. Ögonblicksbilden är skrivskyddad.</value></data>
 </root>

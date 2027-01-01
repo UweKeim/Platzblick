@@ -223,7 +223,7 @@ public partial class MainWindow
     bool selectingPage;
     string? updating;
 
-    bool InResults => fileFilter != null ? Rows.Tag is "Largest" : ShowKinds && Rows.Tag is "Search";
+    bool InResults => fileFilter != null ? Rows.Tag is "Largest" : !string.IsNullOrWhiteSpace(Search.Text) && Rows.Tag is "Search";
     bool CanJump => InResults && scan != null && Browser.IsVisible && Browser.IsEnabled && !pending &&
         !installing && !moving && draft == null && resizing == null && !RecyclePanel.IsVisible;
 

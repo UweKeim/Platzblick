@@ -11,11 +11,11 @@ public partial class MainWindow
     bool savingExclusions;
 
     bool HasExclusions => Current?.ExclusionCount > 0;
-    bool CanMeasureTarget => Current is { Error: not "ExclusionReadError" };
+    bool CanMeasureTarget => !FolderSnapshot && Current is { Error: not "ExclusionReadError" };
 
     async void OpenExclusions(string? folder = null)
     {
-        if (closed || installing || moving || savingExclusions || !Browser.IsEnabled || !Path.IsPathFullyQualified(target)) return;
+        if (overviewReturn != null || closed || installing || moving || savingExclusions || !Browser.IsEnabled || !Path.IsPathFullyQualified(target)) return;
         var path = target;
         Browser.IsEnabled = false;
         ExclusionTarget.Text = Display.FileLabel(path);
@@ -60,7 +60,7 @@ public partial class MainWindow
         savingExclusions = false;
         ExclusionCancel.IsEnabled = true;
         if (closed || active != scan || path != target || !ExclusionPanel.IsVisible) return;
-        if (saved) Start(path, active?.Fast == true, allocated);
+        if (saved) Start(path, active?.Fast == true, allocated, folderOverview);
         else
         {
             ExclusionStatus.Text = T("SaveError");

@@ -373,4 +373,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Indeks wstrzymany</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>W tym pliku system Windows przechowuje ważne ustawienia systemowe.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Ten folder zawiera chroniony plik rejestru systemu Windows.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Przegląd folderów</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Szukaj folderów</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Wyszukiwanie obejmuje tylko foldery. Podsumowania uwzględniają rozmiary i liczbę plików.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Wczytaj szczegóły plików</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Wróć do przeglądu folderów</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Szczegóły plików w tym folderze i jego podfolderach. Migawka jest tylko do odczytu.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Migawka tylko do odczytu</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Brak podfolderów.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Wykluczenia uległy zmianie. Odśwież przegląd folderów klawiszem F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Wczytaj pliki u źródła skanowania</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Pliki bezpośrednio u źródła skanowania. Migawka jest tylko do odczytu.</value></data>
 </root>

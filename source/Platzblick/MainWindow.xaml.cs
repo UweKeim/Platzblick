@@ -88,7 +88,12 @@ public partial class MainWindow : Window
         {
             if (Rows.SelectedItem is Row row) RefreshFolder(row);
         }, (_, e) => e.CanExecute = CanRefreshFolder && Rows.SelectedItem is Row { IsFolder: true, Page: null }));
-        Rows.SelectionChanged += (_, _) => { if (!refreshing) CheckSelection(); };
+        Rows.SelectionChanged += (_, _) =>
+        {
+            if (refreshing) return;
+            CheckSelection();
+            if (FolderSnapshot) RenderFolderMode();
+        };
         Closing += (_, e) =>
         {
             if (installing)
@@ -126,6 +131,7 @@ public partial class MainWindow : Window
             updateRequest?.Cancel();
             SystemEvents.UserPreferenceChanged -= OnSystemChanged;
             ClearHistory();
+            DisposeOverview();
             CancelScan();
         };
     }
@@ -140,11 +146,16 @@ public partial class MainWindow : Window
 
     internal void Start(string path) => Start(path, false);
 
-    void Start(string path, bool fast, bool measureAllocation = false)
+    void Start(string path, bool fast, bool measureAllocation = false, bool overview = false, OverviewState? fromOverview = null)
     {
         if (installing) return;
         DismissRecycle();
+        if (fromOverview == null) DisposeOverview();
+        else if (scan == fromOverview.Session) scan = null;
         CancelScan();
+        folderOverview = overview;
+        overviewReturn = fromOverview;
+        restoredOverviewDuration = null;
         pages.Clear();
         selectingPage = false;
         stopped = false;
@@ -154,13 +165,13 @@ public partial class MainWindow : Window
         target = path;
         allocated = measureAllocation;
         SizeLabel.SetResourceReference(TextBlock.TextProperty, allocated ? "Text.DiskSpace" : "Text.Total");
-        Instances?.SetTarget(path);
+        Instances?.SetTarget(fromOverview?.Snapshot.Root.Name ?? path);
         Current = null;
         pending = false;
         expanded.Clear();
         ClearRows();
         Search.IsEnabled = true;
-        Up.Visibility = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(path)) is { Length: > 0 }
+        Up.Visibility = fromOverview == null && Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(path)) is { Length: > 0 }
             ? Visibility.Visible : Visibility.Collapsed;
         Location.Text = Display.FileLabel(path);
         Free.Text = "";
@@ -174,8 +185,14 @@ public partial class MainWindow : Window
         UpdateColumns();
         elapsed.Restart();
         requestFast = fast;
-        var session = scan = new() { Fast = fast, Profile = settingsFile, Allocated = allocated };
+        var session = scan = new()
+        {
+            Fast = fast, Profile = settingsFile, Allocated = allocated, FolderOverview = overview,
+            OverviewRoot = fromOverview?.Snapshot.Root.Name, ExclusionRevision = fromOverview?.Snapshot.ExclusionRevision
+        };
         BookmarkButton.IsEnabled = true;
+        UpdateStatus();
+        Fit();
         SendRequest();
         _ = Task.Run(() => session.Run(value => session.Post(value, Dispatcher, frame =>
         {
@@ -184,7 +201,12 @@ public partial class MainWindow : Window
             ShowFrame(frame);
         }), error => Dispatcher.BeginInvoke(() =>
         {
-            if (session != scan || closed) return;
+            if (closed) return;
+            if (session != scan)
+            {
+                if (overviewReturn is { } saved && saved.Session == session) saved.Failed = true;
+                return;
+            }
             CancelScan();
             elapsed.Stop();
             SetRunning(false);
@@ -286,7 +308,8 @@ public partial class MainWindow : Window
     {
         bool loading = !stopped && Current?.Scanning != false;
         string message = stopped ? "Incomplete" : loading ? "Loading" :
-            Current?.Error ?? (allocated ? "AllocationSnapshot" : Current?.Watching == true ? "Live" : "Offline");
+            Current?.Error ?? (folderOverview ? "OverviewMode" : overviewReturn != null ? "OverviewReadOnly" :
+                allocated ? "AllocationSnapshot" : Current?.Watching == true ? "Live" : "Offline");
         bool showNotice = noticeUntil > Environment.TickCount64;
         string text = jump != null || reveal != null ? T("Locating") :
             updating != null ? T(updating) : showNotice ? notice :
@@ -302,7 +325,8 @@ public partial class MainWindow : Window
             Indicator.SetResourceReference(ShapeFill, loading || folderRefresh != null ? "Fill" :
                 stopped || Current?.Watching != true || showNotice && noticeWarning ? "Caution" : "Live");
         }
-        var time = elapsed.Elapsed;
+        RenderFolderMode();
+        var time = restoredOverviewDuration ?? elapsed.Elapsed;
         Duration.Text = time.TotalMinutes >= 1 ? time.ToString(@"m\:ss") + " min" :
             time.TotalSeconds.ToString("N1", Display.Culture) + " s";
     }
@@ -374,7 +398,7 @@ public partial class MainWindow : Window
         bool loading = snapshot.Scanning && !stopped;
         if ((loading ? "\uE71A" : "\uE72C") != RestartIcon.Text) SetRunning(loading);
         Location.Text = Display.FileLabel(snapshot.Root.Name);
-        Largest.IsEnabled = scan != null && snapshot.Error == null;
+        Largest.IsEnabled = !folderOverview && scan != null && snapshot.Error == null;
         Map.IsEnabled = Types.IsEnabled = Largest.IsEnabled && !installing;
         if (folderRefresh is { } active)
         {
@@ -471,6 +495,7 @@ public partial class MainWindow : Window
         refreshing = false;
         MeasureFirstRow();
         CheckSelection();
+        if (FolderSnapshot) RenderFolderMode();
         if (restore?.Selected != null && (Largest.IsKeyboardFocused || Types.IsKeyboardFocused || Map.IsKeyboardFocused || Compare.IsKeyboardFocused)) Rows.Focus();
         // Ein verzögertes Zurückscrollen zur alten Liste würde den Sprung wieder verdecken.
         if (destination == null && scroll != null && (replace || Math.Abs(scroll.VerticalOffset - offset) > .01))
@@ -572,7 +597,7 @@ public partial class MainWindow : Window
 
     void ShowLargest(string scope)
     {
-        if (scan == null || comparison != null || fileFilter != null || installing || moving || draft != null || resizing != null) return;
+        if (folderOverview || scan == null || comparison != null || fileFilter != null || installing || moving || draft != null || resizing != null) return;
         previousList ??= new(Search.Text, Rows.SelectedItem as Row, scroll?.VerticalOffset ?? 0);
         SetFileMode(new(scope));
         FileExtension.Focus();
@@ -602,7 +627,7 @@ public partial class MainWindow : Window
         UpdateFileHeading();
         Summary.Visibility = ColumnHeader.Visibility = files ? Visibility.Collapsed : Visibility.Visible;
         FileSummary.Visibility = FileHeader.Visibility = files ? Visibility.Visible : Visibility.Collapsed;
-        Search.SetResourceReference(AutomationProperties.NameProperty, files ? "Text.FileSearch" : "Text.Search");
+        SetSearchName();
         Rows.SetResourceReference(AutomationProperties.NameProperty, files ? "Text.Largest" : "Text.List");
         if (!files)
         {
@@ -643,7 +668,7 @@ public partial class MainWindow : Window
         SearchChanged(sender, e);
     }
 
-    bool ShowKinds => fileFilter == null && !string.IsNullOrWhiteSpace(Search.Text);
+    bool ShowKinds => !folderOverview && fileFilter == null && !string.IsNullOrWhiteSpace(Search.Text);
 
     void OpenKinds(object sender, RoutedEventArgs e)
     {
@@ -694,7 +719,15 @@ public partial class MainWindow : Window
     void RestartClick(object sender, RoutedEventArgs e)
     {
         if (!stopped && Current?.Scanning != false) Stop();
-        else Start(target, false, allocated);
+        else RestartCurrent();
+    }
+
+    void RestartCurrent()
+    {
+        if (overviewReturn != null && Current?.Error == "OverviewRulesChanged")
+            Start(overviewReturn.Snapshot.Root.Name, false, overview: true);
+        else
+            Start(target, false, allocated, folderOverview, overviewReturn);
     }
 
     internal void Toggle(Row row)
@@ -725,8 +758,18 @@ public partial class MainWindow : Window
             ItemsControl.ContainerFromElement(Rows, source) is not ListBoxItem { DataContext: Row { Page: null } row }) return;
         for (var item = source; item != null && item is not ListBoxItem; item = VisualTreeHelper.GetParent(item))
             if (item is Button) return;
+        OpenRow(row);
+    }
+
+    void OpenRow(Row row)
+    {
         if (row.HasChildren) Toggle(row);
-        else if (row.IsFolder && Search.Text.Trim() != "") Start(row.FullPath);
+        else if (folderOverview && row.IsFolder) OpenFolderDetails(row);
+        else if (row.IsFolder && Search.Text.Trim() != "")
+        {
+            if (overviewReturn != null) JumpToResult(row);
+            else Start(row.FullPath);
+        }
         else OpenInExplorer(row);
     }
 
@@ -772,28 +815,32 @@ public partial class MainWindow : Window
             AddItem(menu, T("SkipJump"), () => JumpToResult(row), shortcut: T("JumpKey")).IsEnabled = CanJump;
         if (row.IsFolder)
         {
-            AddItem(menu, T("Largest"), () => ShowLargest(row.FullPath)).IsEnabled = !installing;
-            AddItem(menu, T("Types"), () => ShowTypes(row.FullPath)).IsEnabled = !installing;
-            AddItem(menu, T("Map"), () => ShowMap(row.FullPath)).IsEnabled = !installing;
+            AddItem(menu, T("Largest"), () => ShowLargest(row.FullPath)).IsEnabled = !folderOverview && !installing;
+            AddItem(menu, T("Types"), () => ShowTypes(row.FullPath)).IsEnabled = !folderOverview && !installing;
+            AddItem(menu, T("Map"), () => ShowMap(row.FullPath)).IsEnabled = !folderOverview && !installing;
             AddItem(menu, T("Compare"), () => ShowComparison(row.FullPath)).IsEnabled = LiveReady && !installing;
             menu.Items.Add(new Separator());
             var refresh = AddItem(menu, T("RefreshFolder"), () => RefreshFolder(row), shortcut: T("RefreshFolderKey"));
             refresh.IsEnabled = CanRefreshFolder;
             refresh.ToolTip = T("RefreshFolderHint");
             ToolTipService.SetShowOnDisabled(refresh, true);
-            AddItem(menu, T("ScanHere"), () => Start(row.FullPath)).IsEnabled = !installing;
-            AddItem(menu, T("ExclusionAdd"), () => OpenExclusions(row.FullPath)).IsEnabled = !installing && !moving;
+            if (folderOverview)
+                AddItem(menu, T("OverviewOpen"), () => OpenFolderDetails(row)).IsEnabled = CanOpenOverview;
+            else if (overviewReturn == null)
+                AddItem(menu, T("ScanHere"), () => Start(row.FullPath)).IsEnabled = !installing;
+            AddItem(menu, T("ExclusionAdd"), () => OpenExclusions(row.FullPath)).IsEnabled = overviewReturn == null && !installing && !moving;
             AddItem(menu, T("PinFolder"), () => PinFolder(row.FullPath, true)).IsEnabled = !installing;
         }
         var measure = AddItem(menu, T("DiskSpace"), () => MeasureSpace(row.FullPath));
-        measure.IsEnabled = !installing && !moving && (!row.IsFolder || CanMeasureTarget);
+        measure.IsEnabled = !FolderSnapshot && !installing && !moving && (!row.IsFolder || CanMeasureTarget);
         AddItem(menu, T("Go"), () => OpenInExplorer(row));
         AddItem(menu, T("Copy"), () => CopyPath(row));
         bool marked = bookmarks.Contains(new(row.FullPath, row.IsFolder));
         AddItem(menu, T(marked ? "BookmarkForget" : "BookmarkAdd"), () => SetBookmark(row, !marked),
             shortcut: T("BookmarkKey")).IsEnabled = CanBookmark;
         menu.Items.Add(new Separator());
-        var blocked = RemovalProtection(row) ?? (allocated ? T("AllocationSnapshot") : preferences.ReadOnly ? T("ReadModeBlocked") : null);
+        var blocked = RemovalProtection(row) ?? (FolderSnapshot ? T("OverviewReadOnly") :
+            allocated ? T("AllocationSnapshot") : preferences.ReadOnly ? T("ReadModeBlocked") : null);
         AddRemoval("RecycleMenu", "DeleteKey", false);
         AddRemoval("PermanentMenu", "PermanentKey", true);
 
@@ -869,12 +916,7 @@ public partial class MainWindow : Window
         if (e.Key == Key.Delete && Keyboard.Modifiers is ModifierKeys.None or ModifierKeys.Shift && !e.IsRepeat)
             BeginRecycle(row, Keyboard.Modifiers == ModifierKeys.Shift);
         else if (e.Key == Key.C && Keyboard.Modifiers == ModifierKeys.Control) CopyPath(row);
-        else if (e.Key is Key.Enter or Key.Space)
-        {
-            if (row.HasChildren) Toggle(row);
-            else if (row.IsFolder && Search.Text.Trim() != "") Start(row.FullPath);
-            else OpenInExplorer(row);
-        }
+        else if (e.Key is Key.Enter or Key.Space) OpenRow(row);
         else if (e.Key == (row.Expanded ? back : forward)) Toggle(row);
         else if (e.Key == back && row.Depth > 0)
         {
@@ -984,7 +1026,7 @@ public partial class MainWindow : Window
             e.Handled = e.IsRepeat;
             return;
         }
-        else if (e.Key == Key.F5) Start(target, false, allocated);
+        else if (e.Key == Key.F5) RestartCurrent();
         else if (e.Key == Key.O && Keyboard.Modifiers == ModifierKeys.Control) Browse(this, e);
         else if (mapScope != null && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
             MapBackClick(this, e);
@@ -999,6 +1041,8 @@ public partial class MainWindow : Window
         else if (comparison != null) return;
         else if (fileFilter != null && (e.Key == Key.Escape || e.SystemKey is Key.Left or Key.Up && Keyboard.Modifiers == ModifierKeys.Alt))
             FileBackClick(this, e);
+        else if (overviewReturn != null && e.SystemKey is Key.Left or Key.Up && Keyboard.Modifiers == ModifierKeys.Alt)
+            BackToOverview(this, e);
         else if (e.SystemKey == Key.Up && Keyboard.Modifiers == ModifierKeys.Alt) ParentClick(this, e);
         else if (e.Key == Key.Escape && Search.Text != "") Search.Clear();
         else if (e.Key == Key.Escape && !stopped && Current?.Scanning != false) Stop();
@@ -1145,8 +1189,11 @@ public partial class MainWindow : Window
         double width = ActualWidth / Scale.ScaleX;
         bool compact = ActualHeight / Scale.ScaleY < 430;
         bool narrow = width < 670;
-        bool icons = narrow || compact && width < 670;
-        Hint.Text = T(width < 445 && compact ? "SearchShort" : fileFilter == null ? "SearchHint" : "FileHint");
+        bool icons = narrow;
+        Resources["OverviewWrapping"] = compact ? TextWrapping.NoWrap : TextWrapping.Wrap;
+        Hint.Text = T(folderOverview ? "OverviewSearch" : width < 445 && compact ? "SearchShort" :
+            fileFilter == null ? "SearchHint" : "FileHint");
+        SetSearchName();
         Grid.SetRow(AnalysisGroup, narrow ? 1 : 0);
         Grid.SetColumn(SummarySize, narrow ? 2 : 3);
         Resources["DetailBackLabel"] = width < 900 ? Visibility.Collapsed : Visibility.Visible;

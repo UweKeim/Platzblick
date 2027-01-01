@@ -372,4 +372,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Índice pausado</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>O Windows armazena configurações importantes do sistema neste arquivo.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Esta pasta contém um arquivo protegido do Registro do Windows.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Visão geral das pastas</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Pesquisar pastas</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>A pesquisa encontra apenas pastas. Os totais incluem o tamanho e a quantidade de arquivos.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Carregar detalhes dos arquivos</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Voltar à visão geral das pastas</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Detalhes dos arquivos desta pasta e de suas subpastas. O instantâneo é somente leitura.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Instantâneo somente leitura</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Não há subpastas.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>As exclusões mudaram. Atualize a visão geral das pastas com F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Carregar arquivos no destino da verificação</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Arquivos diretamente no destino da verificação. O instantâneo é somente leitura.</value></data>
 </root>

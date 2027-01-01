@@ -373,4 +373,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Index pozastaven</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>V tomto souboru Windows ukládá důležitá systémová nastavení.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Tato složka obsahuje chráněný soubor registru Windows.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Přehled složek</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Hledat složky</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Vyhledávání najde pouze složky. Souhrny zahrnují i velikost a počet souborů.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Načíst podrobnosti o souborech</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Zpět na přehled složek</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Podrobnosti o souborech v této složce a jejích podsložkách. Snímek je jen pro čtení.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Snímek jen pro čtení</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Nejsou zde žádné podsložky.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Výjimky se změnily. Obnovte přehled složek klávesou F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Načíst soubory v cíli skenování</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Soubory přímo v cíli skenování. Snímek je jen pro čtení.</value></data>
 </root>

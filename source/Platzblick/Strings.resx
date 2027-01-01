@@ -372,4 +372,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Index pausiert</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>Hier speichert Windows wichtige Systemeinstellungen.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Dieser Ordner enthält eine geschützte Datei der Windows-Registrierung.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Ordnerüberblick</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Ordner suchen</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Die Suche findet nur Ordner. Die Summen enthalten auch die Größen und die Anzahl der Dateien.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Dateidetails laden</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Zurück zum Ordnerüberblick</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Dateidetails für diesen Ordner und seine Unterordner. Die Momentaufnahme ist schreibgeschützt.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Schreibgeschützte Momentaufnahme</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Keine Unterordner vorhanden.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Die Ausschlüsse haben sich geändert. Aktualisieren Sie den Ordnerüberblick mit F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Dateien im Scanziel laden</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Dateien direkt im Scanziel. Die Momentaufnahme ist schreibgeschützt.</value></data>
 </root>

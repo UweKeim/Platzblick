@@ -372,4 +372,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Dizin duraklatıldı</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>Windows önemli sistem ayarlarını bu dosyada saklar.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Bu klasör korumalı bir Windows kayıt defteri dosyası içeriyor.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Klasör özeti</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Klasörleri ara</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Arama yalnızca klasörleri bulur. Toplamlara dosya boyutları ve sayıları dahildir.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Dosya ayrıntılarını yükle</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Klasör özetine dön</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Bu klasör ve alt klasörlerindeki dosyaların ayrıntıları. Bu anlık görüntü salt okunurdur.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Salt okunur anlık görüntü</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Alt klasör yok.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Dışlamalar değişti. Klasör özetini F5 ile yenileyin.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Tarama hedefindeki dosyaları yükle</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Doğrudan tarama hedefinde bulunan dosyalar. Bu anlık görüntü salt okunurdur.</value></data>
 </root>

@@ -1,5 +1,66 @@
 ﻿[
   {
+    "version": "0.45.0",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Ordnerüberblick für große Bestände",
+      "en": "Folder overview for large scans",
+      "fr": "Vue d’ensemble des dossiers volumineux",
+      "es": "Vista de carpetas para análisis grandes",
+      "pt": "Visão geral de pastas para grandes volumes",
+      "it": "Panoramica delle cartelle per scansioni estese",
+      "nl": "Mappenoverzicht voor grote scans",
+      "pl": "Przegląd folderów przy dużych skanach",
+      "ru": "Обзор папок при больших объёмах данных",
+      "tr": "Büyük taramalar için klasör özeti",
+      "uk": "Огляд папок для великих обсягів даних",
+      "sv": "Mappöversikt för stora genomsökningar",
+      "cs": "Přehled složek pro rozsáhlé kontroly",
+      "ro": "Prezentare generală a folderelor pentru scanări mari",
+      "el": "Επισκόπηση φακέλων για μεγάλες σαρώσεις"
+    },
+    "summary": {
+      "de": "Im Größenmenü können Sie einen Scan starten, der nur Ordner auflistet und dabei die Dateien mitzählt.",
+      "en": "Use the size menu to start a scan that lists only folders while counting their files.",
+      "fr": "Dans le menu de taille, lancez une analyse qui affiche uniquement les dossiers et compte leurs fichiers.",
+      "es": "Desde el menú de tamaño puede iniciar un análisis que solo muestra las carpetas y cuenta sus archivos.",
+      "pt": "No menu de tamanho, inicie uma verificação que lista apenas pastas e conta os arquivos.",
+      "it": "Dal menu delle dimensioni puoi avviare una scansione che mostra solo le cartelle e conta i file.",
+      "nl": "Start via het menu voor grootte een scan die alleen mappen toont en de bestanden meetelt.",
+      "pl": "W menu rozmiaru możesz rozpocząć skanowanie, które wyświetla tylko foldery i zlicza pliki.",
+      "ru": "В меню размера можно запустить сканирование, которое показывает только папки и подсчитывает файлы.",
+      "tr": "Boyut menüsünden yalnızca klasörleri listeleyen ve dosyaları sayan bir tarama başlatabilirsiniz.",
+      "uk": "У меню розміру можна запустити сканування, яке показує лише папки й рахує файли.",
+      "sv": "I storleksmenyn kan du starta en genomsökning som bara visar mappar och räknar filerna.",
+      "cs": "V nabídce velikosti můžete spustit kontrolu, která zobrazí jen složky a spočítá soubory.",
+      "ro": "Din meniul de dimensiune poți porni o scanare care afișează doar folderele și numără fișierele.",
+      "el": "Από το μενού μεγέθους μπορείτε να ξεκινήσετε σάρωση που εμφανίζει μόνο φακέλους και μετρά τα αρχεία."
+    },
+    "changes": [
+      {
+        "id": "folder-overview",
+        "category": "view",
+        "de": "Die Suche findet zunächst nur Ordner. Laden Sie Dateidetails für einen Zweig oder die Dateien direkt im Scanziel. Beide Ansichten sind schreibgeschützte Momentaufnahmen.",
+        "en": "Initially, search only finds folders. Load details for a branch or the files directly in the scan root. Both views are read-only snapshots.",
+        "fr": "La recherche porte d’abord sur les dossiers. Chargez le détail d’une branche ou les fichiers à la racine de l’analyse. Les deux vues sont des instantanés en lecture seule.",
+        "es": "La búsqueda inicial solo encuentra carpetas. Cargue los detalles de una rama o los archivos de la raíz del análisis. Ambas vistas son instantáneas de solo lectura.",
+        "pt": "A busca inicial só encontra pastas. Carregue os detalhes de uma ramificação ou os arquivos na raiz da verificação. As duas exibições são instantâneos somente leitura.",
+        "it": "La ricerca iniziale trova solo le cartelle. Carica i dettagli di un ramo o i file nella radice della scansione. Entrambe le viste sono istantanee di sola lettura.",
+        "nl": "De zoekfunctie vindt eerst alleen mappen. Laad de details van een tak of de bestanden direct in de hoofdmap van de scan. Beide weergaven zijn momentopnamen die u alleen kunt lezen.",
+        "pl": "Początkowo wyszukiwanie obejmuje tylko foldery. Wczytaj szczegóły gałęzi lub pliki z katalogu głównego skanowania. Oba widoki to migawki tylko do odczytu.",
+        "ru": "Сначала поиск находит только папки. Загрузите сведения о ветви или файлы в корне сканирования. Оба снимка доступны только для чтения.",
+        "tr": "Arama başlangıçta yalnızca klasörleri bulur. Bir dalın ayrıntılarını veya tarama kökündeki dosyaları yükleyin. Her iki görünüm de salt okunur anlık görüntülerdir.",
+        "uk": "Спочатку пошук знаходить лише папки. Завантажте відомості про гілку або файли в корені сканування. Обидва знімки доступні лише для читання.",
+        "sv": "Sökningen hittar först bara mappar. Läs in detaljer för en gren eller filerna direkt i rotmappen. Båda vyerna är skrivskyddade ögonblicksbilder.",
+        "cs": "Vyhledávání zpočátku najde jen složky. Načtěte podrobnosti větve nebo soubory přímo v kořenové složce kontroly. Oba snímky jsou jen pro čtení.",
+        "ro": "Inițial, căutarea găsește doar foldere. Încarcă detaliile unei ramuri sau fișierele din rădăcina scanării. Ambele vizualizări sunt instantanee doar în citire.",
+        "el": "Αρχικά η αναζήτηση βρίσκει μόνο φακέλους. Φορτώστε τις λεπτομέρειες ενός κλάδου ή τα αρχεία στη ρίζα της σάρωσης. Και οι δύο προβολές είναι στιγμιότυπα μόνο για ανάγνωση."
+      }
+    ],
+    "reviewed": "24c0f57f06c321cc67141faaf2aea4d42200dc63d3b73706ef34b451949dbe58"
+  },
+  {
     "version": "0.44.0",
     "date": "2027-01-01",
     "status": "release",

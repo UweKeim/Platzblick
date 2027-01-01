@@ -372,4 +372,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Index gepauzeerd</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>Windows bewaart belangrijke systeeminstellingen in dit bestand.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Deze map bevat een beveiligd bestand van het Windows-register.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Mappenoverzicht</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Mappen zoeken</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>De zoekfunctie vindt alleen mappen. De totalen bevatten ook de grootte en het aantal bestanden.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Bestandsdetails laden</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Terug naar mappenoverzicht</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Bestandsdetails voor deze map en de submappen. Deze momentopname is alleen-lezen.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Alleen-lezen momentopname</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Er zijn geen submappen.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>De uitsluitingen zijn gewijzigd. Vernieuw het mappenoverzicht met F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Bestanden in scandoel laden</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Bestanden direct in het scandoel. Deze momentopname is alleen-lezen.</value></data>
 </root>

@@ -58,6 +58,7 @@ static partial class Program
                     await TipWorkerTests(temp);
                     await EntryTipTests(temp);
                     await UsageTests(temp);
+                    await FolderOverviewTests(temp);
                     await ContrastTests(temp);
                     await AccessTests(temp);
                     await ExclusionTests(temp);
@@ -111,6 +112,7 @@ static partial class Program
                 else if (args is ["--exclusions"]) await ExclusionTests(temp);
                 else if (args is ["--index"]) await IndexTests(temp);
                 else if (args is ["--usage"]) await UsageTests(temp);
+                else if (args is ["--overview"]) await FolderOverviewTests(temp);
                 else if (args is ["--entry-tips"]) { await TipWorkerTests(temp); await EntryTipTests(temp); }
                 else if (args is ["--window-placement"]) await WindowPlacementTests(temp);
                 else if (args is ["--bookmark-during", var bRoot, var bName]) await ResultJumpDuringScan(temp, bRoot, bName, true);

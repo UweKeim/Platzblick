@@ -373,4 +373,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Index suspendat</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>Windows stochează setări importante de sistem în acest fișier.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Acest folder conține un fișier protejat din registrul Windows.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Prezentare generală a folderelor</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Caută foldere</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Căutarea găsește doar foldere. Totalurile includ dimensiunile și numărul fișierelor.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Încarcă detaliile fișierelor</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Înapoi la prezentarea folderelor</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Detaliile fișierelor din acest folder și din subfolderele sale. Instantaneul este doar în citire.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Instantaneu doar în citire</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Nu există subfoldere.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Excluderile s-au modificat. Reîmprospătează prezentarea folderelor cu F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Încarcă fișierele din ținta scanării</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Fișierele aflate direct în ținta scanării. Instantaneul este doar în citire.</value></data>
 </root>

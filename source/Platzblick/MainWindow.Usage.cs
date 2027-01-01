@@ -15,19 +15,29 @@ public partial class MainWindow
     void SizeMenu(object sender, RoutedEventArgs e)
     {
         var menu = Menu(SummarySize);
+        if (overviewReturn != null)
+        {
+            AddItem(menu, T("OverviewBack"), () => BackToOverview(this, e));
+            menu.IsOpen = true;
+            return;
+        }
         var measure = AddItem(menu, T("DiskSpace"), () => MeasureSpace(target), icon: "\uEDA2");
         measure.IsEnabled = CanMeasureTarget;
         AddItem(menu, T("FastScan"), () => Start(target, true), Current?.FastNtfs == true);
-        AddItem(menu, T("NormalScan"), () => Start(target), !allocated && Current?.FastNtfs == false);
+        AddItem(menu, T("NormalScan"), () => Start(target), !FolderSnapshot && !allocated && Current?.FastNtfs == false);
         AddItem(menu, T("AllocationScan"), () => Start(target, false, true), allocated).ToolTip = T("AllocationSnapshot") + "\n" + T("UsageHint");
-        AddItem(menu, T("IndexTitle"), OpenIndex).IsEnabled = Path.IsPathFullyQualified(target);
+        AddItem(menu, T("IndexTitle"), OpenIndex).IsEnabled = !FolderSnapshot && Path.IsPathFullyQualified(target);
         AddItem(menu, T("ExclusionTitle"), () => OpenExclusions(), HasExclusions).IsEnabled = Path.IsPathFullyQualified(target);
+        AddItem(menu, T("OverviewMode"), () => Start(target, false, overview: true), folderOverview)
+            .IsEnabled = Path.IsPathFullyQualified(target);
+        if (folderOverview)
+            AddItem(menu, T("OverviewRootOpen"), () => OpenFolderDetails(null)).IsEnabled = CanOpenOverview;
         menu.IsOpen = true;
     }
 
     internal async void MeasureSpace(string path)
     {
-        if (closed || installing || moving || usage != null) return;
+        if (FolderSnapshot || closed || installing || moving || usage != null) return;
         using var request = new CancellationTokenSource();
         usage = request;
         Browser.IsEnabled = false;

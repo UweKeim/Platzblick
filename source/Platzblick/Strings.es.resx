@@ -372,4 +372,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Índice en pausa</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>Windows guarda ajustes importantes del sistema en este archivo.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Esta carpeta contiene un archivo protegido del Registro de Windows.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Vista general de carpetas</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Buscar carpetas</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>La búsqueda solo encuentra carpetas. Los totales incluyen el tamaño y el número de archivos.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Cargar detalles de archivos</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Volver a la vista general de carpetas</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Detalles de los archivos de esta carpeta y sus subcarpetas. La instantánea es de solo lectura.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Instantánea de solo lectura</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>No hay subcarpetas.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Las exclusiones han cambiado. Actualiza la vista general de carpetas con F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Cargar archivos en el destino de análisis</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Archivos que están directamente en el destino de análisis. La instantánea es de solo lectura.</value></data>
 </root>

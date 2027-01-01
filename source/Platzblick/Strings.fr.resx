@@ -372,4 +372,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Index en pause</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>Windows conserve des paramètres système importants dans ce fichier.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Ce dossier contient un fichier protégé du Registre Windows.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Vue d’ensemble des dossiers</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Rechercher des dossiers</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>La recherche porte uniquement sur les dossiers. Les totaux incluent la taille et le nombre de fichiers.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Charger les détails des fichiers</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Revenir à la vue d’ensemble</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Détails des fichiers de ce dossier et de ses sous-dossiers. Cet instantané est en lecture seule.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Instantané en lecture seule</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Il n’y a aucun sous-dossier.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Les exclusions ont changé. Actualisez la vue d’ensemble des dossiers avec F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Charger les fichiers de la cible d’analyse</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Fichiers situés directement dans la cible d’analyse. Cet instantané est en lecture seule.</value></data>
 </root>

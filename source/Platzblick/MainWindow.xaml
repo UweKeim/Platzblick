@@ -109,6 +109,26 @@
                             <TextBlock Style="{StaticResource Glyph}" FontSize="19" Text="&#xE700;"/>
                         </Button>
                     </StackPanel>
+                    <DockPanel x:Name="OverviewBar" Grid.Row="2" Grid.ColumnSpan="3" Margin="0,6,0,0" Visibility="Collapsed">
+                        <DockPanel.Resources>
+                            <Style x:Key="OverviewAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Setter Property="Margin" Value="10,0,0,0"/>
+                                <Setter Property="Padding" Value="8,4"/>
+                                <Setter Property="MaxWidth" Value="180"/>
+                                <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}"/>
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate><TextBlock Text="{Binding}" TextAlignment="Center" TextWrapping="{DynamicResource OverviewWrapping}" TextTrimming="CharacterEllipsis"/></DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DockPanel.Resources>
+                        <Button x:Name="OverviewOpen" DockPanel.Dock="Right" Style="{StaticResource OverviewAction}"
+                                Click="OpenOverviewClick" IsEnabled="False"/>
+                        <Button x:Name="OverviewBack" DockPanel.Dock="Right" Style="{StaticResource OverviewAction}"
+                                Content="{DynamicResource Text.OverviewBack}" Click="BackToOverview" Visibility="Collapsed"/>
+                        <TextBlock x:Name="OverviewMessage" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" TextWrapping="{DynamicResource OverviewWrapping}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+                    </DockPanel>
                 </Grid>
             </Border>
             <Grid x:Name="Summary" Grid.Row="1" Margin="22,16,24,16">

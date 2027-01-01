@@ -19,6 +19,14 @@ public static partial class Scanner
         Func<RefreshRequest?>? nextRefresh, bool fastNtfs, string? profile)
         => RunIndexed(path, publish, token, nextRefresh, fastNtfs, profile, NtfsJournal.Open);
 
+    public static Task RunFolderOverviewAsync(string path, Action<Snapshot> publish, CancellationToken token, string? profile)
+        => RunIndexed(path, publish, token, null, false, profile, NtfsJournal.Open, folderOverview: true);
+
+    public static Task RunFolderDetailsAsync(string path, Action<Snapshot> publish, CancellationToken token,
+        string? profile, string overviewRoot, string? exclusionRevision)
+        => RunIndexed(path, publish, token, null, false, profile, NtfsJournal.Open,
+            overviewRoot: overviewRoot, exclusionRevision: exclusionRevision);
+
     // Eine Messung pro Ziel, ohne Live-Abgleich oder logischen Index. Die erste Zuordnung
     // eines Hardlinks gilt für den ganzen Baum, unabhängig von Sortierung und Suchfiltern.
     public static void RunAllocated(string path, Action<Snapshot> publish, CancellationToken token,
@@ -93,13 +101,28 @@ public static partial class Scanner
     }
 
     internal static async Task RunIndexed(string path, Action<Snapshot> publish, CancellationToken token,
-        Func<RefreshRequest?>? nextRefresh, bool fastNtfs, string? profile, Func<string, IIndexJournal?> open)
+        Func<RefreshRequest?>? nextRefresh, bool fastNtfs, string? profile, Func<string, IIndexJournal?> open,
+        bool folderOverview = false, string? overviewRoot = null, string? exclusionRevision = null)
     {
         token.ThrowIfCancellationRequested();
+        bool readOnlySnapshot = folderOverview || overviewRoot != null;
+        bool rootFilesOnly = false;
+        int detailRootLength = 0;
         try
         {
             path = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
-            CheckDirectory(path);
+            if (overviewRoot == null)
+                CheckDirectory(path);
+            else
+            {
+                overviewRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(overviewRoot));
+                var prefix = Path.EndsInDirectorySeparator(overviewRoot) ? overviewRoot : overviewRoot + Path.DirectorySeparatorChar;
+                rootFilesOnly = path.Equals(overviewRoot, StringComparison.OrdinalIgnoreCase);
+                if (!rootFilesOnly &&
+                    (path.Length <= prefix.Length || !path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)))
+                    throw new ScanException("ScanChoose");
+                detailRootLength = overviewRoot.Length;
+            }
         }
         catch (Exception ex) when (FileError(ex))
         {
@@ -107,14 +130,20 @@ public static partial class Scanner
             return;
         }
 
-        if (ScanExclusions.Load(profile, path) is not { } exclusions)
+        if (ScanExclusions.Load(profile, overviewRoot ?? path) is not { } exclusions)
         {
             publish(new(new(path, [], [], 0, 0, 0), false, false, "ExclusionReadError"));
             return;
         }
+        if (overviewRoot != null && (exclusions.Revision != exclusionRevision ||
+            exclusions.UnderExcludedFolder(Path.EndsInDirectorySeparator(path) ? path : path + Path.DirectorySeparatorChar)))
+        {
+            publish(new(new(path, [], [], 0, 0, 0), false, false, "OverviewRulesChanged"));
+            return;
+        }
         fastNtfs = fastNtfs && IsLocalNtfs(path);
         var changes = new Changes(exclusions);
-        using var watcher = changes.Start(path);
+        using var watcher = readOnlySnapshot ? null : changes.Start(path);
         // Pro Scan höchstens 4.096 Namen mit jeweils bis zu 96 UTF-16-Codeeinheiten behalten.
         var names = new string?[4096];
         using var buffers = new ThreadLocal<NameBuffer>(() => new());
@@ -123,7 +152,7 @@ public static partial class Scanner
         var nextUpdate = 0L;
         string? rootError = null;
         RefreshResult? refresh = null;
-        var enabled = profile != null && ScanIndex.Enabled(profile, path);
+        var enabled = !readOnlySnapshot && profile != null && ScanIndex.Enabled(profile, path);
         using var journal = enabled && exclusions.Count == 0 && watcher != null && IsLocalNtfs(path) ? open(path) : null;
         var indexing = journal != null;
         HashSet<ulong>? changedIds = null;
@@ -149,7 +178,7 @@ public static partial class Scanner
                 refresh = new(request.Id, status);
             }
             token.ThrowIfCancellationRequested();
-            publish(new(root.View, scanning, error == null, error, refresh) { FastNtfs = fastNtfs, IndexState = indexState, ExclusionCount = exclusions.Count, ExclusionRevision = exclusions.Revision });
+            publish(new(root.View, scanning, !readOnlySnapshot && error == null, error, refresh) { FastNtfs = fastNtfs, IndexState = indexState, ExclusionCount = exclusions.Count, ExclusionRevision = exclusions.Revision });
             nextUpdate = Environment.TickCount64 + 250;
         }
 
@@ -167,8 +196,9 @@ public static partial class Scanner
                 await Parallel.ForEachAsync(jobs, options, (job, ct) =>
                 {
                     var jobPath = job.ResolvePath();
-                    var listing = Read(jobPath, partials ? jobPath.Length : path.Length, names, buffers.Value!,
-                        Volatile.Read(ref fastNtfs), indexing, changedIds, exclusions, ct);
+                    var listing = Read(jobPath, detailRootLength > 0 ? detailRootLength :
+                        folderOverview || !partials ? path.Length : jobPath.Length, names, buffers.Value!,
+                        Volatile.Read(ref fastNtfs), indexing, changedIds, exclusions, ct, folderOverview, rootFilesOnly);
                     lock (dirty)
                     {
                         ct.ThrowIfCancellationRequested();
@@ -212,6 +242,11 @@ public static partial class Scanner
             }
         }
         if (!reused) await Scan([new(path, root)], new() { Full = true }, partials: true);
+        if (readOnlySnapshot)
+        {
+            Report(false);
+            return;
+        }
         var nextCheck = Environment.TickCount64 + 2000;
         var initial = true;
         var fullRescan = false;
@@ -353,11 +388,12 @@ public static partial class Scanner
     private static bool FileError(Exception ex) =>
         ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException;
 
-    private sealed class Listing(string?[] names, NameBuffer buffer, string parent, ScanExclusions exclusions)
+    private sealed class Listing(string?[] names, NameBuffer buffer, string parent, ScanExclusions exclusions, bool foldersOnly, bool filesOnly)
     {
         public readonly List<string> Folders = [];
         public readonly List<DiskFile> Files = [];
         public long Bytes;
+        public long UnlistedFiles;
         public int[]? DirectSkipped;
         public string? Error;
         public bool Fallback;
@@ -367,6 +403,7 @@ public static partial class Scanner
 
         public void Add(ReadOnlySpan<char> name, long bytes, FileAttributes attributes, long id = 0)
         {
+            if (filesOnly && (attributes & FileAttributes.Directory) != 0) return;
             if (exclusions.Count > 0 && (attributes & FileAttributes.Directory) != 0 && exclusions.Matches(parent, name))
                 Omit(SkipReason.Excluded);
             else if ((attributes & Skip) != 0)
@@ -375,9 +412,14 @@ public static partial class Scanner
                 Folders.Add(Remember(names, name, ref _sinceHit) ?? name.ToString());
             else
             {
-                var shared = Remember(names, name, ref _sinceHit);
-                Files.Add(shared == null ? buffer.Store(name, bytes) : new(shared, bytes));
-                FileIds?.Add(id);
+                if (foldersOnly)
+                    UnlistedFiles++;
+                else
+                {
+                    var shared = Remember(names, name, ref _sinceHit);
+                    Files.Add(shared == null ? buffer.Store(name, bytes) : new(shared, bytes));
+                    FileIds?.Add(id);
+                }
                 Bytes += bytes;
             }
         }
@@ -438,9 +480,10 @@ public static partial class Scanner
     }
 
     private static Listing Read(string path, int rootLength, string?[] names, NameBuffer buffer,
-        bool fastNtfs, bool indexing, HashSet<ulong>? changedIds, ScanExclusions exclusions, CancellationToken token)
+        bool fastNtfs, bool indexing, HashSet<ulong>? changedIds, ScanExclusions exclusions, CancellationToken token,
+        bool foldersOnly = false, bool filesOnly = false)
     {
-        var result = new Listing(names, buffer, path, exclusions);
+        var result = new Listing(names, buffer, path, exclusions, foldersOnly, filesOnly);
         try
         {
             CheckPath(path, rootLength, token, out _);
@@ -453,7 +496,7 @@ public static partial class Scanner
             {
                 if (TryReadNtfs(path, result, changedIds, token)) return result;
                 // Auch nach einem Fehler mitten im Ordner keine Einträge doppelt zählen.
-                result = new(names, buffer, path, exclusions) { Fallback = true };
+                result = new(names, buffer, path, exclusions, foldersOnly, filesOnly) { Fallback = true };
                 CheckPath(path, rootLength, token, out _);
             }
             var entries = new FileSystemEnumerable<bool>(path, (ref FileSystemEntry entry) =>
@@ -484,6 +527,7 @@ public static partial class Scanner
     {
         private readonly Node? _parent = parent;
         private long _bytes;
+        private long _unlistedFiles;
         public readonly int Depth = (parent?.Depth ?? -1) + 1;
         private bool _removed;
         public bool ReadError { get; private set; }
@@ -541,7 +585,8 @@ public static partial class Scanner
             ReadError = listing.Error != null;
             Loaded = true;
             _bytes = listing.Bytes;
-            View = new(View.Name, [], listing.Files.ToArray(), _bytes, listing.Files.Count, listing.DirectSkipped?.Sum() ?? 0)
+            _unlistedFiles = listing.UnlistedFiles;
+            View = new(View.Name, [], listing.Files.ToArray(), _bytes, listing.Files.Count + _unlistedFiles, listing.DirectSkipped?.Sum() ?? 0)
                 { DirectSkipped = listing.DirectSkipped };
             var ancestor = Children.Length > 0 ? this : _parent;
             while (ancestor != null && dirty.Add(ancestor))
@@ -550,7 +595,7 @@ public static partial class Scanner
 
         public void Sum()
         {
-            long bytes = _bytes, count = View.Files.Length;
+            long bytes = _bytes, count = View.Files.Length + _unlistedFiles;
             int skipped = View.DirectSkipped?.Sum() ?? 0;
             var folders = new Folder[Children.Length];
             for (int i = 0; i < Children.Length; i++)

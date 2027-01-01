@@ -374,4 +374,15 @@
   <data name="IndexPaused" xml:space="preserve"><value>Індекс призупинено</value></data>
   <data name="SystemRegistry" xml:space="preserve"><value>У цьому файлі Windows зберігає важливі системні параметри.</value></data>
   <data name="ErrorRegistryFolder" xml:space="preserve"><value>Ця папка містить захищений файл реєстру Windows.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Огляд папок</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Пошук папок</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Пошук знаходить лише папки. Підсумки враховують розміри та кількість файлів.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Завантажити відомості про файли</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Повернутися до огляду папок</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Відомості про файли в цій папці та її підпапках. Знімок доступний лише для читання.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Знімок лише для читання</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Підпапок немає.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Винятки змінилися. Оновіть огляд папок клавішею F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Завантажити файли з кореневої папки</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Файли безпосередньо в кореневій папці сканування. Знімок доступний лише для читання.</value></data>
 </root>

@@ -215,9 +215,11 @@ public partial class MainWindow
                 matches switch { 0 => T("ZeroMatch"), 1 => T("OneMatch"), _ => T("Matches", matches) };
         else Count.Text = Display.Files(root.FileCount);
         EmptyMessage.Text = count > 0 ? "" : stopped ? T("Incomplete") :
-            snapshot.Scanning ? T("Loading") : snapshot.Error != null ? T("Failed") :
+            snapshot.Scanning ? T("Loading") : snapshot.Error == "OverviewRulesChanged" ? T(snapshot.Error) :
+            snapshot.Error != null ? T("Failed") :
             fileFilter is { Extension: "", MinimumBytes: 0, ExactExtension: null } && Search.Text.Trim() == "" ? T("NoFiles") :
-            searching ? T("NoMatches") : root.Skipped > 0 ? T("NoItems") : T("Empty");
+            searching ? T("NoMatches") : folderOverview && root.FileCount > 0 ? T("OverviewNoFolders") :
+            root.Skipped > 0 ? T("NoItems") : T("Empty");
         EmptyMessage.ToolTip = snapshot.Error == null ? null : T(snapshot.Error);
     }
 }

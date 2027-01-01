@@ -27,7 +27,7 @@ public partial class MainWindow
 
     void ShowMap(string scope)
     {
-        if (scan == null || Current == null || !Browser.IsVisible || fileFilter != null || installing || moving ||
+        if (folderOverview || scan == null || Current == null || !Browser.IsVisible || fileFilter != null || installing || moving ||
             draft != null || resizing != null || RecyclePanel.IsVisible) return;
         previousList = new(Search.Text, Rows.SelectedItem as Row, scroll?.VerticalOffset ?? 0);
         mapRoot = scope;
