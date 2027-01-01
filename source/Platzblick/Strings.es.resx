@@ -351,4 +351,7 @@
   <data name="IndexSaved" xml:space="preserve"><value>Índice guardado</value></data>
   <data name="IndexUnavailable" xml:space="preserve"><value>El índice no está disponible. Platzblick vuelve a analizar el destino.</value></data>
   <data name="IndexFailed" xml:space="preserve"><value>No se ha podido guardar el índice. Los resultados del análisis están disponibles.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>Expandido</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>Contraído</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>Nivel {0}</value></data>
 </root>

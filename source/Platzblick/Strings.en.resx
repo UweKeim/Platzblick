@@ -351,4 +351,7 @@
   <data name="IndexSaved" xml:space="preserve"><value>Index saved</value></data>
   <data name="IndexUnavailable" xml:space="preserve"><value>Index unavailable. Platzblick scans the target again.</value></data>
   <data name="IndexFailed" xml:space="preserve"><value>Could not save the index. Scan results are available.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>Expanded</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>Collapsed</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>Level {0}</value></data>
 </root>

@@ -351,4 +351,7 @@
   <data name="IndexSaved" xml:space="preserve"><value>Indexet sparades</value></data>
   <data name="IndexUnavailable" xml:space="preserve"><value>Indexet är inte tillgängligt. Platzblick genomsöker platsen igen.</value></data>
   <data name="IndexFailed" xml:space="preserve"><value>Det gick inte att spara indexet. Genomsökningsresultatet är tillgängligt.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>Expanderad</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>Minimerad</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>Nivå {0}</value></data>
 </root>

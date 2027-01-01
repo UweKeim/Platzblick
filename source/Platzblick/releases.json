@@ -1,5 +1,57 @@
 ﻿[
   {
+    "version": "0.39.2",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Mehr Details für Screenreader",
+      "en": "More detail for screen readers",
+      "fr": "Plus de détails pour les lecteurs d’écran",
+      "es": "Más detalles para lectores de pantalla",
+      "pt": "Mais detalhes para leitores de tela",
+      "it": "Più dettagli per i lettori di schermo",
+      "nl": "Meer details voor schermlezers",
+      "pl": "Więcej informacji dla czytników ekranu",
+      "ru": "Больше сведений для программ экранного доступа",
+      "tr": "Ekran okuyucular için daha fazla ayrıntı",
+      "uk": "Більше відомостей для програм зчитування з екрана",
+      "sv": "Mer information för skärmläsare"
+    },
+    "summary": {
+      "de": "Platzblick stellt in der Liste Art, Größe und Speicheranteil über Windows UI Automation bereit.",
+      "en": "The list now exposes item type, size and share of space through Windows UI Automation.",
+      "fr": "La liste indique le type, la taille et la part de l’espace via Windows UI Automation.",
+      "es": "La lista ofrece el tipo, el tamaño y el porcentaje de espacio mediante Windows UI Automation.",
+      "pt": "A lista disponibiliza o tipo, o tamanho e a percentagem do espaço por meio do Windows UI Automation.",
+      "it": "L’elenco fornisce tipo, dimensioni e percentuale di spazio tramite Windows UI Automation.",
+      "nl": "De lijst geeft het type, de grootte en het aandeel in de opslagruimte door via Windows UI Automation.",
+      "pl": "Lista udostępnia typ, rozmiar i procent zajmowanego miejsca przez Windows UI Automation.",
+      "ru": "Список передаёт тип, размер и долю занятого места через Windows UI Automation.",
+      "tr": "Liste, Windows UI Automation üzerinden öğe türünü, boyutunu ve kapladığı alanın oranını bildirir.",
+      "uk": "Список передає тип, розмір і частку зайнятого місця через Windows UI Automation.",
+      "sv": "Listan visar typ, storlek och andel av utrymmet via Windows UI Automation."
+    },
+    "changes": [
+      {
+        "id": "accessible-tree-details",
+        "category": "view",
+        "de": "Bei Ordnern erfahren Sie auch, wie viele Dateien sie enthalten und ob sie aufgeklappt sind. Untergeordnete Einträge nennen ihre Ebene.",
+        "en": "Folders also report their file count and expansion state. Nested items include their level.",
+        "fr": "Les dossiers indiquent aussi le nombre de fichiers et leur état d’ouverture. Les éléments imbriqués précisent leur niveau.",
+        "es": "Las carpetas también indican cuántos archivos contienen y si están expandidas. Los elementos anidados indican su nivel.",
+        "pt": "As pastas também indicam o número de arquivos e se estão expandidas. Os itens aninhados indicam o nível.",
+        "it": "Le cartelle indicano anche quanti file contengono e se sono espanse. Gli elementi annidati indicano il livello.",
+        "nl": "Mappen melden ook hoeveel bestanden ze bevatten en of ze zijn uitgevouwen. Geneste items vermelden hun niveau.",
+        "pl": "Foldery podają też liczbę plików i stan rozwinięcia. Zagnieżdżone elementy podają swój poziom.",
+        "ru": "Для папок также указаны число файлов и состояние раскрытия. Для вложенных элементов указан уровень.",
+        "tr": "Klasörler ayrıca dosya sayısını ve genişletilmiş olup olmadıklarını bildirir. İç içe öğeler düzeylerini belirtir.",
+        "uk": "Для папок також вказано кількість файлів і стан розгортання. Для вкладених елементів вказано рівень.",
+        "sv": "Mappar anger även antalet filer och om de är expanderade. Underordnade objekt anger sin nivå."
+      }
+    ],
+    "reviewed": "c58787c785042eac14be616a4a710e2bc510fa02b3b28394a7a5f8a8874c9ee8"
+  },
+  {
     "version": "0.39.1",
     "date": "2027-01-01",
     "status": "release",

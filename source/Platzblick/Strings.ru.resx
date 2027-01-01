@@ -353,4 +353,7 @@
   <data name="IndexSaved" xml:space="preserve"><value>Индекс сохранён</value></data>
   <data name="IndexUnavailable" xml:space="preserve"><value>Индекс недоступен. Platzblick сканирует выбранный объект заново.</value></data>
   <data name="IndexFailed" xml:space="preserve"><value>Не удалось сохранить индекс. Результаты сканирования доступны.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>Развёрнуто</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>Свёрнуто</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>Уровень {0}</value></data>
 </root>

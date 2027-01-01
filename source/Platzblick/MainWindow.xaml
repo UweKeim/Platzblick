@@ -535,6 +535,7 @@
                     <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
                         <Setter Property="ContentTemplate" Value="{StaticResource Paging}"/>
                         <Setter Property="AutomationProperties.Name" Value="{Binding Converter={StaticResource Display}, ConverterParameter=range}"/>
+                        <Setter Property="AutomationProperties.ItemStatus" Value="{Binding Converter={StaticResource Display}, ConverterParameter=itemStatus}"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=ContentTemplate}" Value="{StaticResource Paging}">
                                 <Setter Property="Template">

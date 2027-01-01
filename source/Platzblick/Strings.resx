@@ -351,4 +351,7 @@
   <data name="IndexSaved" xml:space="preserve"><value>Index gespeichert</value></data>
   <data name="IndexUnavailable" xml:space="preserve"><value>Index nicht verfügbar. Platzblick scannt das Ziel neu.</value></data>
   <data name="IndexFailed" xml:space="preserve"><value>Index konnte nicht gespeichert werden. Das Scanergebnis ist verfügbar.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>Aufgeklappt</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>Zugeklappt</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>Ebene {0}</value></data>
 </root>

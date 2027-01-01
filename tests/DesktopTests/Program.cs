@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -58,6 +59,7 @@ static partial class Program
                     await EntryTipTests(temp);
                     await UsageTests(temp);
                     await ContrastTests(temp);
+                    await AccessTests(temp);
                     await IndexTests(temp);
                     await FavoriteTests(temp);
                     await ColumnTests(temp);
@@ -103,6 +105,7 @@ static partial class Program
                 else if (args is ["--kinds"]) await SearchKinds(temp);
                 else if (args is ["--windows"]) await InstanceTests(temp);
                 else if (args is ["--favorites"]) await FavoriteTests(temp);
+                else if (args is ["--access"]) await AccessTests(temp);
                 else if (args is ["--contrast"]) await ContrastTests(temp);
                 else if (args is ["--index"]) await IndexTests(temp);
                 else if (args is ["--usage"]) await UsageTests(temp);
@@ -170,6 +173,60 @@ static partial class Program
         var window = new MainWindow(root, Prepared(settings), settings) { ShowActivated = false };
         window.Show();
         return window;
+    }
+
+    static async Task AccessTests(string temp)
+    {
+        var root = Path.Join(temp, "Access");
+        var folder = Directory.CreateDirectory(Path.Join(root, "Fotos"));
+        File.WriteAllBytes(Path.Join(folder.FullName, "Bild.png"), new byte[2048]);
+        var w = Open(root, Path.Join(temp, "access-settings"));
+        await Until(() => w.Current?.Scanning == false && w.Rows.Items.Count == 1, "Baum für UI Automation");
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.German));
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var list = FrameworkElementAutomationPeer.CreatePeerForElement(w.Rows)!;
+        AutomationPeer Peer(int index)
+        {
+            w.Rows.UpdateLayout();
+            list.ResetChildrenCache();
+            return list.GetChildren()[index];
+        }
+        void Verify(int index, string name, string kind, params string[] parts)
+        {
+            var item = Peer(index);
+            var status = item.GetItemStatus();
+            Check(item.GetName() == name && status.StartsWith(kind + ",") && parts.All(part => status.Contains(part)),
+                $"UI Automation {item.GetName()} / {status}");
+        }
+        Verify(0, "Fotos", "Ordner", "Zugeklappt", Display.Files(1), Display.Size(2048), Display.Share(1));
+        w.Toggle((Row)w.Rows.Items[0]);
+        await Until(() => w.Rows.Items.Count == 2, "Offener Ordner");
+        Verify(0, "Fotos", "Ordner", "Aufgeklappt");
+        Verify(1, "Bild.png", "Datei", "Ebene 2", Display.Size(2048));
+        w.Apply(new(Scheme.Light, 100, UiLanguage.English));
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Verify(0, "Fotos", "Folder", "Expanded");
+        Verify(1, "Bild.png", "File", "Level 2", Display.Share(1));
+
+        var display = new Display();
+        string Read(Row row, string property) => (string)display.Convert(row, typeof(string), property, Display.Culture);
+        var parent = (Row)w.Rows.Items[0];
+        var page = parent with { Page = new(root, 0, 130, 1024, false) };
+        Check(Read(page, "itemStatus") == "" && Read(page, "range").Contains("130"), "Paging");
+        var group = parent with { GroupParent = root, IsFolder = false };
+        Check(Read(group, "itemStatus").Contains(TextExtension.T("PageGroup")) && Read(group, "itemStatus").Contains("Expanded"), "Group");
+        Check(Read(parent with { Skipped = 3 }, "itemStatus").Contains(TextExtension.T("Ignored", 3)), "Skipped");
+        var system = parent with { FullPath = @"C:\pagefile.sys", IsFolder = false, HasChildren = false };
+        Check(Read(system, "range").Contains(TextExtension.T("ErrorSystemProtected")), "Protected");
+        w.Toggle(parent);
+        await Until(() => w.Rows.Items.Count == 1, "Closed folder");
+        Verify(0, "Fotos", "Folder", "Collapsed");
+        w.Search.Text = "Bild.png";
+        await Until(() => w.Rows.Items.Count == 1 && ((Row)w.Rows.Items[0]).Name == "Bild.png", "Search");
+        Verify(0, "Bild.png", "File", Display.Size(2048));
+        Check(!Peer(0).GetItemStatus().Contains("Level"), "Flat search");
+        w.Close();
+        await w.Saving;
     }
 
     static async Task Expand(string temp, string folder)

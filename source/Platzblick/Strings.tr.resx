@@ -351,4 +351,7 @@
   <data name="IndexSaved" xml:space="preserve"><value>Dizin kaydedildi</value></data>
   <data name="IndexUnavailable" xml:space="preserve"><value>Dizin kullanılamıyor. Platzblick hedefi yeniden tarıyor.</value></data>
   <data name="IndexFailed" xml:space="preserve"><value>Dizin kaydedilemedi. Tarama sonuçları kullanılabilir.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>Genişletildi</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>Daraltıldı</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>Düzey {0}</value></data>
 </root>

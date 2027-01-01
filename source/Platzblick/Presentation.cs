@@ -184,11 +184,24 @@ public class Display : IValueConverter
         return $"{path}\n{PageNumber(page)} · {PageRange(page)}\n{others}";
     }
 
+    static string RowStatus(Row row)
+    {
+        if (row.Page != null) return "";
+        var status = $"{Size(row.Bytes)}, {TextExtension.T("Share")} {Share(row.Fraction)}";
+        if (row.IsFolder) status += ", " + Files(row.FileCount);
+        if (row.Skipped > 0) status += ", " + TextExtension.T("Ignored", row.Skipped);
+        if (row.HasChildren) status = TextExtension.T(row.Expanded ? "TreeExpanded" : "TreeCollapsed") + ", " + status;
+        if (row.Depth > 0) status = TextExtension.T("TreeLevel", row.Depth + 1) + ", " + status;
+        var kind = TextExtension.T(row.IsGroup ? "PageGroup" : row.IsFolder ? "Folder" : "MapFile");
+        return kind + ", " + status;
+    }
+
     public object Convert(object value, Type type, object parameter, CultureInfo culture)
     {
         if (value is not Row row) return DependencyProperty.UnsetValue;
         return parameter switch
         {
+            "itemStatus" => RowStatus(row),
             "compactIndent" => new Thickness(5 + Math.Min(6, row.Depth) * 9, 0, 0, 0),
             "indent" => new Thickness(6 + Math.Min(8, row.Depth) * 18, 0, 0, 0),
             "toggle" => row.Expanded ? "\uE70D" : "\uE76C",

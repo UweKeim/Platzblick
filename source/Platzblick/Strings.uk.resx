@@ -353,4 +353,7 @@
   <data name="IndexSaved" xml:space="preserve"><value>Індекс збережено</value></data>
   <data name="IndexUnavailable" xml:space="preserve"><value>Індекс недоступний. Platzblick сканує вибраний об’єкт заново.</value></data>
   <data name="IndexFailed" xml:space="preserve"><value>Не вдалося зберегти індекс. Результати сканування доступні.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>Розгорнуто</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>Згорнуто</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>Рівень {0}</value></data>
 </root>
