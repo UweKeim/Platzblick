@@ -8,6 +8,111 @@ using static Platzblick.TextExtension;
 
 static partial class Program
 {
+    static async Task ExclusionTests(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, "Scanumfang")).FullName;
+        var cache = Directory.CreateDirectory(Path.Join(root, "Cache")).FullName;
+        var photos = Directory.CreateDirectory(Path.Join(root, "Fotos")).FullName;
+        var profile = Path.Join(temp, "exclusions.txt");
+        File.WriteAllBytes(Path.Join(cache, "Bild.jpg"), new byte[32]);
+        File.WriteAllBytes(Path.Join(photos, "Urlaub.jpg"), new byte[16]);
+        var w = Open(root, profile);
+        Task Ready(long bytes, int rows) => Until(() => w.Current is { Scanning: false, Watching: true } s &&
+            s.Root.Bytes == bytes && w.Rows.Items.Count == rows, $"Umfang {bytes}");
+        MenuItem Command(ContextMenu menu, string key) => menu.Items.OfType<MenuItem>().Single(i => Equals(i.Header, T(key)));
+        async Task Edit()
+        {
+            Press(w.SummarySize);
+            var menu = w.SummarySize.ContextMenu!;
+            var item = Command(menu, "ExclusionTitle");
+            Check(item.IsChecked == (w.Current!.ExclusionCount > 0) && Command(menu, "DiskSpace").IsEnabled,
+                "Aktive Regeln und Ordnerbelegung");
+            menu.IsOpen = false;
+            item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            await Until(() => w.ExclusionPanel.IsVisible && w.ExclusionRules.IsEnabled, "Regeln öffnen");
+        }
+        try
+        {
+            await Ready(48, 2);
+            w.Apply(new(Scheme.Dark, 100, UiLanguage.German));
+            var worker = w.WorkerId;
+            await Edit();
+            w.ExclusionRules.Text = "Cache";
+            Check(KeyDown(w.ExclusionRules, Key.Escape) && !w.ExclusionPanel.IsVisible && w.Browser.IsEnabled &&
+                w.WorkerId == worker && ScanExclusions.Read(profile, root) == "", "Abbruch ohne Speicherung");
+            w.Rows.SelectedItem = w.Rows.Items.Cast<Row>().Single(r => r.Name == "Cache");
+            Check(w.PrepareRowMenu(), "Kontextmenü");
+            Command(w.Rows.ContextMenu!, "ExclusionAdd").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            await Until(() => w.ExclusionRules.IsEnabled && w.ExclusionRules.Text == @"\Cache", "Genauer Vorschlag");
+            w.ExclusionRules.Text = @"..\Cache";
+            Press(w.ExclusionSave);
+            Check(w.ExclusionStatus.Text == T("ExclusionInvalid") && !w.Browser.IsEnabled && w.WorkerId == worker,
+                "Ungültige Eingabe bewahrt den bisherigen Scan");
+            w.ExclusionRules.Text = "\\Cache\r\nBuild*\r\nnode_modules";
+            Press(w.ExclusionSave);
+            Press(w.ExclusionSave);
+            await Ready(16, 1);
+            Check(w.Current is { ExclusionCount: 3, Root.Skipped: 1 } && w.WorkerId != worker && w.Browser.IsEnabled &&
+                w.Status.Text.Contains(T("ExclusionActive", 3)) && w.Rows.Items.Cast<Row>().Single().Name == "Fotos",
+                "Scan nach dem Speichern");
+            w.MeasureSpace(root);
+            await Until(() => w.UsageNumbers.IsVisible && w.UsageClose.IsEnabled, "Einzelmessung nach Ausschluss");
+            Check(w.UsageLogical.Text.StartsWith(Display.Size(16)) && w.UsageStatus.Text.Contains(T("ExclusionActive", 3)),
+                "Einzelmessung verwendet dieselben Regeln");
+            Press(w.UsageClose);
+            var saved = ScanExclusions.Read(profile, root)!;
+            Check(ScanExclusions.Save(profile, root, saved, "Fotos"), "Regelwechsel im anderen Fenster");
+            w.MeasureSpace(root);
+            await Until(() => w.UsageStatus.Text == T("Failed") && !w.UsageNumbers.IsVisible, "Abweichenden Stand ablehnen");
+            Press(w.UsageClose);
+            Check(ScanExclusions.Save(profile, root, "Fotos", saved), "Ursprüngliche Regeln");
+            w.Rows.SelectedIndex = 0;
+            Check(w.PrepareRowMenu() && !Command(w.Rows.ContextMenu!, "RecycleMenu").IsEnabled &&
+                !Command(w.Rows.ContextMenu!, "PermanentMenu").IsEnabled, "Keine Ordnerlöschung bei Ausschlüssen");
+            w.BeginRecycle((Row)w.Rows.SelectedItem, true);
+            Check(!w.RecyclePanel.IsVisible && w.Status.Text == T("ExclusionSafety"), "Löschsperre erklären");
+            Press(w.SkipButton);
+            await Until(() => w.SkipRows.SelectedItem is SkippedRow { Reason: SkipReason.Excluded } && !w.SkipRetry.IsEnabled, "Eigener Grund");
+            Press(w.SkipBack);
+            Press(w.SummarySize);
+            var menu = w.SummarySize.ContextMenu!;
+            menu.IsOpen = false;
+            Command(menu, "AllocationScan").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            await Until(() => w.Current is { Scanning: false, Watching: false, ExclusionCount: 3, Root.FileCount: 1 } &&
+                w.Rows.Items.Count == 1 && w.Rows.Items[0] is Row { Name: "Fotos", IsAllocated: true }, "Belegungsbaum ohne Cache");
+            w.Close();
+            await w.Saving;
+            w = Open(root, profile);
+            await Ready(16, 1);
+            await Edit();
+            Check(w.ExclusionRules.Text == "\\Cache\r\nBuild*\r\nnode_modules", "Regeln nach Neustart");
+            w.ExclusionTarget.Text = w.Location.Text = @"D:\Projekte";
+            w.UpdateLayout();
+            Snapshot(w.Body, "Ausschluss41", w.Scale.ScaleX, "artifacts/screenshots/exclusions");
+            w.Width = w.MinWidth;
+            w.Height = w.MinHeight;
+            foreach (var language in Enum.GetValues<UiLanguage>().Where(l => l != UiLanguage.Auto))
+            {
+                w.Apply(new(Scheme.Light, 160, language));
+                w.UpdateLayout();
+                Check(w.ExclusionSave.IsVisible && Equals(w.ExclusionSave.Content, T("ExclusionApply")) &&
+                    w.ExclusionSave.ActualWidth <= w.ExclusionPanel.ActualWidth, "Regeln bei großer Schrift " + language);
+            }
+            w.ExclusionRules.Clear();
+            using (File.Open(Directory.GetFiles(profile + ".exclusions").Single(), FileMode.Open, FileAccess.Read, FileShare.None))
+            {
+                Press(w.ExclusionSave);
+                await Until(() => w.ExclusionStatus.Text == T("SaveError") && w.ExclusionSave.IsEnabled, "Schreibfehler melden");
+                Check(w.Current!.Root.Bytes == 16, "Bisherige Auswahl erhalten");
+            }
+            Press(w.ExclusionSave);
+            await Ready(48, 2);
+            Check(w.Current is { ExclusionCount: 0, Root.Skipped: 0 } && ScanExclusions.Read(profile, root) == "",
+                "Regeln entfernen und vollständig neu scannen");
+        }
+        finally { w.Close(); await w.Saving; }
+    }
+
     static async Task IndexTests(string temp)
     {
         var root = Directory.CreateDirectory(Path.Join(temp, "Index", "Bilder")).FullName;
@@ -113,7 +218,7 @@ static partial class Program
             Press(w.SummarySize);
             var menu = w.SummarySize.ContextMenu!;
             var items = menu.Items.OfType<MenuItem>().ToArray();
-            Check(items.Length == 5 && Equals(items[3].Header, T("AllocationScan")) && Equals(items[0].Header, T("DiskSpace")) &&
+            Check(items.Length == 6 && Equals(items[3].Header, T("AllocationScan")) && Equals(items[0].Header, T("DiskSpace")) &&
                 Equals(items[1].Header, T("FastScan")) && Equals(items[2].Header, T("NormalScan")) &&
                 (key == null || Equals(items[index].Header, T(key))), "Vorhandene Größenbefehle und Indexeinstieg");
             menu.IsOpen = false;

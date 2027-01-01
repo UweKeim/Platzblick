@@ -360,4 +360,14 @@
   <data name="AllocationSnapshot" xml:space="preserve"><value>Size on disk · Read-only · Press F5 to measure again</value></data>
   <data name="LinkOwner" xml:space="preserve"><value>Hard link · Space is counted once here.</value></data>
   <data name="AllocatedTo" xml:space="preserve"><value>Hard link · Already counted under {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Exclude folders</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Exclude from scan…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Save and scan</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>One rule per line for this target. \Photos\Cache applies only to that path. Cache or Build* matches folders at any level. Clear all rules to scan everything again.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Rules pause the index and prevent folder deletion to protect excluded content.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Up to 64 rules and 8,192 characters. Use relative paths or folder names with * and ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Could not load exclusions. The scan stopped.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Exclusion rules: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Excluded by rule</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Index paused</value></data>
 </root>

@@ -360,4 +360,14 @@
   <data name="AllocationSnapshot" xml:space="preserve"><value>Espacio en disco · Solo lectura · F5 para volver a medir</value></data>
   <data name="LinkOwner" xml:space="preserve"><value>Enlace físico · El espacio se cuenta una vez aquí.</value></data>
   <data name="AllocatedTo" xml:space="preserve"><value>Enlace físico · Ya se ha contado en {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Excluir carpetas</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Excluir del análisis…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Guardar y analizar</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Una regla por línea para este destino. \Fotos\Cache solo se aplica a esa ruta. Cache o Build* se aplica a carpetas de cualquier nivel. Borre las reglas para volver a analizar todo.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Las reglas pausan el índice y bloquean la eliminación de carpetas para proteger el contenido excluido.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Máximo de 64 reglas y 8192 caracteres. Use rutas relativas o nombres de carpetas con * y ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>No se pudieron cargar las exclusiones. Se detuvo el análisis.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Reglas de exclusión: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Excluido por una regla</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Índice en pausa</value></data>
 </root>

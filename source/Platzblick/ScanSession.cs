@@ -439,7 +439,7 @@ internal sealed class ScanSession : IDisposable
                         if (next.Allocated)
                         {
                             links = new(StringComparer.Ordinal);
-                            Scanner.RunAllocated(path, Publish, scan.Token, (name, owner) => links[name] = owner);
+                            Scanner.RunAllocated(path, Publish, scan.Token, (name, owner) => links[name] = owner, next.IndexProfile);
                         }
                         else await Scanner.RunAsync(path, Publish, scan.Token, TakeRefresh, fast, next.IndexProfile);
                     }

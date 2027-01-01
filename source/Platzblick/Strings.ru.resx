@@ -362,4 +362,14 @@
   <data name="AllocationSnapshot" xml:space="preserve"><value>На диске · Только чтение · F5 для повторного измерения</value></data>
   <data name="LinkOwner" xml:space="preserve"><value>Жёсткая ссылка · Место учитывается здесь один раз.</value></data>
   <data name="AllocatedTo" xml:space="preserve"><value>Жёсткая ссылка · Уже учтено в {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Исключить папки</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Исключить из сканирования…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Сохранить и сканировать</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>По одному правилу в строке для этой цели. \Фото\Cache действует только для этого пути. Cache или Build* действует для папок на любом уровне. Удалите все правила для полного сканирования.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Правила приостанавливают индекс и блокируют удаление папок для защиты исключённых данных.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Не более 64 правил и 8192 символов. Используйте относительные пути или имена папок со знаками * и ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Не удалось загрузить исключения. Сканирование остановлено.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Правила исключения: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Исключено по правилу</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Индекс приостановлен</value></data>
 </root>

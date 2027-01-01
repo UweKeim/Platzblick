@@ -360,4 +360,14 @@
   <data name="AllocationSnapshot" xml:space="preserve"><value>Disk kullanımı · Salt okunur · Yeniden ölçmek için F5</value></data>
   <data name="LinkOwner" xml:space="preserve"><value>Sabit bağlantı · Alan burada bir kez sayılır.</value></data>
   <data name="AllocatedTo" xml:space="preserve"><value>Sabit bağlantı · {0} altında zaten sayıldı</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Klasörleri hariç tut</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Tarama dışında bırak…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Kaydet ve tara</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Bu hedef için her satıra bir kural yazın. \Fotoğraflar\Cache yalnızca bu yol için geçerlidir. Cache veya Build* her düzeydeki klasörler için geçerlidir. Her şeyi yeniden taramak için kuralları temizleyin.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Kurallar dizini duraklatır ve hariç tutulan içeriği korumak için klasörlerin silinmesini engeller.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>En fazla 64 kural ve 8.192 karakter. Göreli yollar veya * ve ? içeren klasör adları kullanın.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Hariç tutma kuralları yüklenemedi. Tarama durduruldu.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Hariç tutma kuralları: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Kuralla hariç tutuldu</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Dizin duraklatıldı</value></data>
 </root>

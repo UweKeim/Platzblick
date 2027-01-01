@@ -63,11 +63,13 @@ public partial class MainWindow
         return recycleRow != null;
     }
 
+    string? RemovalProtection(Row row) => row.IsFolder && HasExclusions ? T("ExclusionSafety") : Display.Protection(row);
+
     internal async void BeginRecycle(Row row, bool permanently = false)
     {
         if (row.Page != null || moving || row.FullPath == "" || !Browser.IsVisible || !Selected(row)) return;
         if (launching || installing) return;
-        if (Display.Protection(row) is string reason)
+        if (RemovalProtection(row) is string reason)
         {
             Notify(reason, warning: true);
             return;

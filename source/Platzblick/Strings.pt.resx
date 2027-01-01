@@ -360,4 +360,14 @@
   <data name="AllocationSnapshot" xml:space="preserve"><value>Espaço em disco · Somente leitura · F5 para medir novamente</value></data>
   <data name="LinkOwner" xml:space="preserve"><value>Link físico · O espaço é contado aqui uma única vez.</value></data>
   <data name="AllocatedTo" xml:space="preserve"><value>Link físico · Já contabilizado em {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Excluir pastas da análise</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Excluir da análise…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Salvar e analisar</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Uma regra por linha para este destino. \Fotos\Cache só vale para esse caminho. Cache ou Build* vale para pastas em qualquer nível. Limpe as regras para analisar tudo novamente.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>As regras pausam o índice e impedem a exclusão de pastas para proteger o conteúdo ignorado.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Até 64 regras e 8.192 caracteres. Use caminhos relativos ou nomes de pastas com * e ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Não foi possível carregar as exclusões. A análise foi interrompida.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Regras de exclusão: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Ignorado por regra</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Índice pausado</value></data>
 </root>

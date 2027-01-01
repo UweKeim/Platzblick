@@ -22,10 +22,15 @@ public static partial class Scanner
     // Eine Messung pro Ziel, ohne Live-Abgleich oder logischen Index. Die erste Zuordnung
     // eines Hardlinks gilt für den ganzen Baum, unabhängig von Sortierung und Suchfiltern.
     public static void RunAllocated(string path, Action<Snapshot> publish, CancellationToken token,
-        Action<string, string> rememberLink)
+        Action<string, string> rememberLink, string? profile = null)
     {
         token.ThrowIfCancellationRequested();
         path = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+        if (ScanExclusions.Load(profile, path) is not { } exclusions)
+        {
+            publish(new(new(path, [], [], 0, 0, 0), false, false, "ExclusionReadError"));
+            return;
+        }
         var root = new Node(path, null);
         var names = new string?[4096];
         var buffer = new NameBuffer();
@@ -41,7 +46,7 @@ public static partial class Scanner
             token.ThrowIfCancellationRequested();
             foreach (var node in dirty.OrderByDescending(n => n.Depth)) node.Sum();
             dirty.Clear();
-            publish(new(root.View, scanning, false, error));
+            publish(new(root.View, scanning, false, error) { ExclusionCount = exclusions.Count, ExclusionRevision = exclusions.Revision });
             nextUpdate = Environment.TickCount64 + 250;
         }
 
@@ -52,7 +57,7 @@ public static partial class Scanner
             foreach (var job in jobs)
             {
                 token.ThrowIfCancellationRequested();
-                var listing = Read(job.Path, path.Length, names, buffer, false, false, null, token);
+                var listing = Read(job.Path, path.Length, names, buffer, false, false, null, exclusions, token);
                 if (job.Target == root) error = listing.Error;
                 listing.Folders.Sort(StringComparer.Ordinal);
                 listing.Files.Sort((a, b) => a.NameSpan.SequenceCompareTo(b.NameSpan));
@@ -101,8 +106,13 @@ public static partial class Scanner
             return;
         }
 
+        if (ScanExclusions.Load(profile, path) is not { } exclusions)
+        {
+            publish(new(new(path, [], [], 0, 0, 0), false, false, "ExclusionReadError"));
+            return;
+        }
         fastNtfs = fastNtfs && IsLocalNtfs(path);
-        var changes = new Changes();
+        var changes = new Changes(exclusions);
         using var watcher = changes.Start(path);
         // Pro Scan höchstens 4.096 Namen mit jeweils bis zu 96 UTF-16-Codeeinheiten behalten.
         var names = new string?[4096];
@@ -113,10 +123,10 @@ public static partial class Scanner
         string? rootError = null;
         RefreshResult? refresh = null;
         var enabled = profile != null && ScanIndex.Enabled(profile, path);
-        using var journal = enabled && watcher != null && IsLocalNtfs(path) ? open(path) : null;
+        using var journal = enabled && exclusions.Count == 0 && watcher != null && IsLocalNtfs(path) ? open(path) : null;
         var indexing = journal != null;
         HashSet<ulong>? changedIds = null;
-        string? indexState = indexing ? "IndexBuilding" : enabled ? "IndexUnavailable" : null;
+        string? indexState = enabled && exclusions.Count > 0 ? "IndexPaused" : indexing ? "IndexBuilding" : enabled ? "IndexUnavailable" : null;
 
         void Report(bool scanning, RefreshRequest? request = null, RefreshStatus? issue = null)
         {
@@ -138,7 +148,7 @@ public static partial class Scanner
                 refresh = new(request.Id, status);
             }
             token.ThrowIfCancellationRequested();
-            publish(new(root.View, scanning, error == null, error, refresh) { FastNtfs = fastNtfs, IndexState = indexState });
+            publish(new(root.View, scanning, error == null, error, refresh) { FastNtfs = fastNtfs, IndexState = indexState, ExclusionCount = exclusions.Count, ExclusionRevision = exclusions.Revision });
             nextUpdate = Environment.TickCount64 + 250;
         }
 
@@ -156,7 +166,7 @@ public static partial class Scanner
                 await Parallel.ForEachAsync(jobs, options, (job, ct) =>
                 {
                     var listing = Read(job.Path, partials ? job.Path.Length : path.Length, names, buffers.Value!,
-                        Volatile.Read(ref fastNtfs), indexing, changedIds, ct);
+                        Volatile.Read(ref fastNtfs), indexing, changedIds, exclusions, ct);
                     lock (dirty)
                     {
                         ct.ThrowIfCancellationRequested();
@@ -341,7 +351,7 @@ public static partial class Scanner
     private static bool FileError(Exception ex) =>
         ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException;
 
-    private sealed class Listing(string?[] names, NameBuffer buffer)
+    private sealed class Listing(string?[] names, NameBuffer buffer, string parent, ScanExclusions exclusions)
     {
         public readonly List<string> Folders = [];
         public readonly List<DiskFile> Files = [];
@@ -355,7 +365,9 @@ public static partial class Scanner
 
         public void Add(ReadOnlySpan<char> name, long bytes, FileAttributes attributes, long id = 0)
         {
-            if ((attributes & Skip) != 0)
+            if (exclusions.Count > 0 && (attributes & FileAttributes.Directory) != 0 && exclusions.Matches(parent, name))
+                Omit(SkipReason.Excluded);
+            else if ((attributes & Skip) != 0)
                 Omit(Reason(attributes));
             else if ((attributes & FileAttributes.Directory) != 0)
                 Folders.Add(Remember(names, name, ref _sinceHit) ?? name.ToString());
@@ -369,7 +381,7 @@ public static partial class Scanner
         }
 
         public void Omit(SkipReason reason) =>
-            (DirectSkipped ??= new int[(int)SkipReason.Other + 1])[(int)reason]++;
+            (DirectSkipped ??= new int[(int)(exclusions.Count > 0 ? SkipReason.Excluded : SkipReason.Other) + 1])[(int)reason]++;
     }
 
     private static readonly EnumerationOptions Enumeration = new()
@@ -424,9 +436,9 @@ public static partial class Scanner
     }
 
     private static Listing Read(string path, int rootLength, string?[] names, NameBuffer buffer,
-        bool fastNtfs, bool indexing, HashSet<ulong>? changedIds, CancellationToken token)
+        bool fastNtfs, bool indexing, HashSet<ulong>? changedIds, ScanExclusions exclusions, CancellationToken token)
     {
-        var result = new Listing(names, buffer);
+        var result = new Listing(names, buffer, path, exclusions);
         try
         {
             CheckPath(path, rootLength, token, out _);
@@ -439,7 +451,7 @@ public static partial class Scanner
             {
                 if (TryReadNtfs(path, result, changedIds, token)) return result;
                 // Auch nach einem Fehler mitten im Ordner keine Einträge doppelt zählen.
-                result = new(names, buffer) { Fallback = true };
+                result = new(names, buffer, path, exclusions) { Fallback = true };
                 CheckPath(path, rootLength, token, out _);
             }
             var entries = new FileSystemEnumerable<bool>(path, (ref FileSystemEntry entry) =>
@@ -594,7 +606,7 @@ public static partial class Scanner
         }
     }
 
-    private sealed class Changes
+    private sealed class Changes(ScanExclusions exclusions)
     {
         private Batch? _pending;
         public volatile string? Error;
@@ -652,6 +664,7 @@ public static partial class Scanner
 
         public void Add(string path, bool replaced)
         {
+            if (exclusions.Count > 0 && exclusions.UnderExcludedFolder(path)) return;
             lock (this)
                 (_pending ??= new()).Add(path, replaced);
         }

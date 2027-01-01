@@ -1,5 +1,57 @@
 ﻿[
   {
+    "version": "0.42.0",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Ordner beim Scan ausschließen",
+      "en": "Exclude folders from scans",
+      "fr": "Exclure des dossiers de l’analyse",
+      "es": "Excluir carpetas del análisis",
+      "pt": "Excluir pastas da análise",
+      "it": "Escludere cartelle dalla scansione",
+      "nl": "Mappen uitsluiten van de scan",
+      "pl": "Wykluczanie folderów ze skanowania",
+      "ru": "Исключение папок из сканирования",
+      "tr": "Klasörleri tarama dışında bırakın",
+      "uk": "Виключення папок зі сканування",
+      "sv": "Undanta mappar från genomsökningen"
+    },
+    "summary": {
+      "de": "Im Größenmenü oder per Rechtsklick legen Sie fest, welche Ordner Platzblick bei diesem Scanziel auslässt.",
+      "en": "Use the size menu or right-click to choose folders to skip for this scan location.",
+      "fr": "Utilisez le menu de taille ou le clic droit pour choisir les dossiers à ignorer pour cet emplacement.",
+      "es": "Use el menú de tamaño o el botón derecho para elegir las carpetas que se omitirán en esta ubicación.",
+      "pt": "Use o menu de tamanho ou clique com o botão direito para escolher as pastas a ignorar neste local.",
+      "it": "Usa il menu delle dimensioni o il tasto destro per scegliere le cartelle da ignorare in questo percorso.",
+      "nl": "Kies via het menu voor grootte of met de rechtermuisknop welke mappen Platzblick op deze locatie overslaat.",
+      "pl": "W menu rozmiaru lub prawym przyciskiem myszy wybierz foldery do pominięcia w tej lokalizacji.",
+      "ru": "В меню размера или по щелчку правой кнопкой мыши выберите папки, которые нужно пропустить в этом расположении.",
+      "tr": "Boyut menüsünden veya sağ tıklayarak bu konumda atlanacak klasörleri seçin.",
+      "uk": "У меню розміру або правою кнопкою миші виберіть папки, які слід пропустити в цьому розташуванні.",
+      "sv": "Använd storleksmenyn eller högerklicka för att välja vilka mappar som ska hoppas över på den här platsen."
+    },
+    "changes": [
+      {
+        "id": "scan-exclusions",
+        "category": "view",
+        "de": "Sie können einzelne Pfade oder Muster wie Build* angeben. Mit aktiven Regeln pausiert der Index und das Löschen von Ordnern ist gesperrt.",
+        "en": "Enter specific paths or patterns such as Build*. While rules are active, indexing is paused and folder deletion is disabled.",
+        "fr": "Indiquez des chemins ou des modèles comme Build*. Les règles actives suspendent l’indexation et bloquent la suppression de dossiers.",
+        "es": "Indique rutas o patrones como Build*. Con reglas activas se pausa la indexación y se bloquea la eliminación de carpetas.",
+        "pt": "Informe caminhos ou padrões como Build*. Com regras ativas, a indexação é pausada e a exclusão de pastas é bloqueada.",
+        "it": "Inserisci percorsi o modelli come Build*. Con le regole attive, l’indicizzazione è sospesa e l’eliminazione delle cartelle è bloccata.",
+        "nl": "Geef paden of patronen zoals Build* op. Zolang er regels actief zijn, wordt de indexering gepauzeerd en kunt u geen mappen verwijderen.",
+        "pl": "Podaj ścieżki lub wzorce, takie jak Build*. Aktywne reguły wstrzymują indeksowanie i blokują usuwanie folderów.",
+        "ru": "Укажите пути или шаблоны, например Build*. Пока действуют правила, индексирование приостановлено и удаление папок заблокировано.",
+        "tr": "Yolları veya Build* gibi kalıpları girin. Kurallar etkinken dizin oluşturma duraklatılır ve klasör silme engellenir.",
+        "uk": "Укажіть шляхи або шаблони, як-от Build*. Поки діють правила, індексування призупинено, а видалення папок заблоковано.",
+        "sv": "Ange sökvägar eller mönster som Build*. När regler är aktiva pausas indexeringen och det går inte att ta bort mappar."
+      }
+    ],
+    "reviewed": "bdb9e9e48c2615056e5c55117c2894f5b5fb3949f9e748f59fe13b55c437cec4"
+  },
+  {
     "version": "0.41.0",
     "date": "2027-01-01",
     "status": "release",

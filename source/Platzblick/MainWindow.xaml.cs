@@ -246,6 +246,7 @@ public partial class MainWindow : Window
     {
         HideUsage();
         HideIndex();
+        HideExclusions();
         scan?.Dispose();
         scan = null;
         BookmarkButton.IsEnabled = false;
@@ -293,6 +294,8 @@ public partial class MainWindow : Window
             folderRefresh != null ? T("RefreshingFolder", Display.FileLabel(Path.GetFileName(folderRefresh.Scope))) : T(message);
         if (Current?.IndexState is { } index && !stopped && !showNotice && text == T(message))
             text = $"{text} · {T(index)}";
+        if (HasExclusions && !showNotice && !stopped && Current?.Error == null)
+            text = T("ExclusionActive", Current!.ExclusionCount) + " · " + text;
         if (IndexPanel.IsVisible) RenderIndex();
         if (Status.Text != text)
         {
@@ -780,16 +783,18 @@ public partial class MainWindow : Window
             refresh.ToolTip = T("RefreshFolderHint");
             ToolTipService.SetShowOnDisabled(refresh, true);
             AddItem(menu, T("ScanHere"), () => Start(row.FullPath)).IsEnabled = !installing;
+            AddItem(menu, T("ExclusionAdd"), () => OpenExclusions(row.FullPath)).IsEnabled = !installing && !moving;
             AddItem(menu, T("PinFolder"), () => PinFolder(row.FullPath, true)).IsEnabled = !installing;
         }
-        AddItem(menu, T("DiskSpace"), () => MeasureSpace(row.FullPath)).IsEnabled = !installing && !moving;
+        var measure = AddItem(menu, T("DiskSpace"), () => MeasureSpace(row.FullPath));
+        measure.IsEnabled = !installing && !moving && (!row.IsFolder || CanMeasureTarget);
         AddItem(menu, T("Go"), () => OpenInExplorer(row));
         AddItem(menu, T("Copy"), () => CopyPath(row));
         bool marked = bookmarks.Contains(new(row.FullPath, row.IsFolder));
         AddItem(menu, T(marked ? "BookmarkForget" : "BookmarkAdd"), () => SetBookmark(row, !marked),
             shortcut: T("BookmarkKey")).IsEnabled = CanBookmark;
         menu.Items.Add(new Separator());
-        var blocked = Display.Protection(row) ?? (allocated ? T("AllocationSnapshot") : preferences.ReadOnly ? T("ReadModeBlocked") : null);
+        var blocked = RemovalProtection(row) ?? (allocated ? T("AllocationSnapshot") : preferences.ReadOnly ? T("ReadModeBlocked") : null);
         AddRemoval("RecycleMenu", "DeleteKey", false);
         AddRemoval("PermanentMenu", "PermanentKey", true);
 
@@ -888,6 +893,11 @@ public partial class MainWindow : Window
 
     void KeyPressed(object sender, KeyEventArgs e)
     {
+        if (ExclusionPanel.IsVisible)
+        {
+            if (e.Key == Key.Escape) { CancelExclusions(sender, e); e.Handled = true; }
+            return;
+        }
         if (IndexPanel.IsVisible)
         {
             if (e.Key == Key.Escape)

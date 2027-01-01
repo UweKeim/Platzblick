@@ -8,8 +8,9 @@ public sealed record DiskUsage(long Logical, long Allocated, long Files, long Sh
 {
     const FileAttributes Skip = FileAttributes.ReparsePoint | FileAttributes.Offline | (FileAttributes)0x440000;
 
-    public static DiskUsage Measure(string path, CancellationToken token)
+    public static DiskUsage Measure(string path, CancellationToken token, ScanExclusions? exclusions = null)
     {
+        path = Path.TrimEndingDirectorySeparator(path);
         long logical = 0, allocated = 0, files = 0, shared = 0, skipped = 0;
         var seen = new HashSet<Identity>();
         var pending = new Stack<string>();
@@ -26,7 +27,11 @@ public sealed record DiskUsage(long Logical, long Allocated, long Files, long Sh
                 {
                     token.ThrowIfCancellationRequested();
                     if ((item.Attributes & Skip) != 0) skipped++;
-                    else if ((item.Attributes & FileAttributes.Directory) != 0) pending.Push(item.FullName);
+                    else if ((item.Attributes & FileAttributes.Directory) != 0)
+                    {
+                        if (exclusions?.Matches(current, item.Name) == true) skipped++;
+                        else pending.Push(item.FullName);
+                    }
                     else Add(item.FullName);
                 }
             }

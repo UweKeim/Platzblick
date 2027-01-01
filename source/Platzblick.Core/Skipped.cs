@@ -1,6 +1,6 @@
 ﻿namespace Platzblick.Core;
 
-public enum SkipReason { Offline, Link, Denied, Missing, Other }
+public enum SkipReason { Offline, Link, Denied, Missing, Other, Excluded }
 public sealed record SkippedRow(string Path, SkipReason Reason, int Count);
 
 public sealed record SkippedReport(SkippedRow[] Rows, int Total, bool Truncated)

@@ -360,4 +360,14 @@
   <data name="AllocationSnapshot" xml:space="preserve"><value>Schijfruimte · Alleen-lezen · F5 om opnieuw te meten</value></data>
   <data name="LinkOwner" xml:space="preserve"><value>Harde koppeling · De ruimte wordt hier één keer geteld.</value></data>
   <data name="AllocatedTo" xml:space="preserve"><value>Harde koppeling · Al meegeteld bij {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Mappen uitsluiten</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Uitsluiten van scan…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Opslaan en scannen</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Zet elke uitsluiting voor dit doel op een aparte regel. \Foto’s\Cache geldt alleen voor dat pad. Cache of Build* geldt voor mappen op elk niveau. Wis alle regels om alles opnieuw te scannen.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Regels pauzeren de index en blokkeren het verwijderen van mappen om uitgesloten inhoud te beschermen.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Maximaal 64 regels en 8.192 tekens. Gebruik relatieve paden of mapnamen met * en ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Kan uitsluitingen niet laden. De scan is gestopt.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Uitsluitingsregels: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Uitgesloten door regel</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Index gepauzeerd</value></data>
 </root>

@@ -360,4 +360,14 @@
   <data name="AllocationSnapshot" xml:space="preserve"><value>På disk · Skrivskyddat · F5 för ny mätning</value></data>
   <data name="LinkOwner" xml:space="preserve"><value>Hård länk · Utrymmet räknas en gång här.</value></data>
   <data name="AllocatedTo" xml:space="preserve"><value>Hård länk · Redan räknad under {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Undanta mappar</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Undanta från genomsökning…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Spara och sök igenom</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>En regel per rad för det här målet. \Foton\Cache gäller bara den sökvägen. Cache eller Build* gäller mappar på alla nivåer. Rensa reglerna för att söka igenom allt igen.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Reglerna pausar indexet och hindrar att mappar tas bort för att skydda undantaget innehåll.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Högst 64 regler och 8 192 tecken. Använd relativa sökvägar eller mappnamn med * och ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Kunde inte läsa in undantagen. Genomsökningen avbröts.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Undantagsregler: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Undantaget av regel</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Index pausat</value></data>
 </root>

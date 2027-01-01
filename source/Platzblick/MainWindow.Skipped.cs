@@ -75,7 +75,7 @@ public partial class MainWindow
         bool root = row != null && row.Path == Current?.Root.Name;
         bool ready = inspecting && row != null && jump == null && !installing;
         SkipJump.IsEnabled = ready;
-        SkipRetry.IsEnabled = ready && LiveReady && !moving;
+        SkipRetry.IsEnabled = ready && row?.Reason != SkipReason.Excluded && LiveReady && !moving;
         SkipRetry.Content = T(root ? "SkipRestart" : "RefreshFolder");
         SkipRetry.ToolTip = T(root ? "SkipRestartHint" : "RefreshFolderHint");
     }

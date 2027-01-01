@@ -361,4 +361,14 @@
   <data name="AllocationSnapshot" xml:space="preserve"><value>Na dysku · Tylko do odczytu · F5 ponawia pomiar</value></data>
   <data name="LinkOwner" xml:space="preserve"><value>Dowiązanie twarde · Miejsce jest liczone tutaj tylko raz.</value></data>
   <data name="AllocatedTo" xml:space="preserve"><value>Dowiązanie twarde · Już uwzględniono w {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Wyklucz foldery</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Wyklucz ze skanowania…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Zapisz i skanuj</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Każdą regułę dla tego celu wpisz w osobnym wierszu. \Zdjęcia\Cache dotyczy tylko tej ścieżki. Cache lub Build* dotyczy folderów na każdym poziomie. Usuń reguły, by znów skanować wszystko.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Reguły wstrzymują indeks i blokują usuwanie folderów, aby chronić wykluczoną zawartość.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Maksymalnie 64 reguły i 8192 znaki. Użyj ścieżek względnych lub nazw folderów z * i ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Nie udało się wczytać wykluczeń. Skanowanie zatrzymano.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Reguły wykluczeń: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Wykluczono przez regułę</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Indeks wstrzymany</value></data>
 </root>

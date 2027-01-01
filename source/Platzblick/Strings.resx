@@ -360,4 +360,14 @@
   <data name="AllocationSnapshot" xml:space="preserve"><value>Belegung · Nur Lesen · Mit F5 neu messen</value></data>
   <data name="LinkOwner" xml:space="preserve"><value>Hardlink · Die Belegung zählt hier einmal.</value></data>
   <data name="AllocatedTo" xml:space="preserve"><value>Hardlink · Bereits gezählt unter {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Ordner ausschließen</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Vom Scan ausschließen …</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Speichern und scannen</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Eine Regel pro Zeile für dieses Ziel. \Fotos\Cache gilt nur für diesen Pfad. Cache oder Build* gilt für Ordner auf jeder Ebene. Leer lassen, um wieder alles zu erfassen.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Mit Regeln pausiert der Index. Zum Schutz ausgelassener Inhalte ist das Löschen von Ordnern gesperrt.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Maximal 64 Regeln und 8.192 Zeichen. Verwenden Sie relative Pfade oder Ordnernamen mit * und ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Ausschlüsse konnten nicht geladen werden. Der Scan wurde gestoppt.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Ausschlussregeln: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Per Regel ausgeschlossen</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Index pausiert</value></data>
 </root>

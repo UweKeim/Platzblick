@@ -360,4 +360,14 @@
   <data name="AllocationSnapshot" xml:space="preserve"><value>Espace occupé · Lecture seule · F5 pour mesurer à nouveau</value></data>
   <data name="LinkOwner" xml:space="preserve"><value>Lien physique · L’espace est compté une seule fois ici.</value></data>
   <data name="AllocatedTo" xml:space="preserve"><value>Lien physique · Déjà compté dans {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Exclure des dossiers</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Exclure de l’analyse…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Enregistrer et analyser</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Une règle par ligne pour cette cible. \Photos\Cache ne concerne que ce chemin. Cache ou Build* cible des dossiers à tous les niveaux. Effacez tout pour tout analyser à nouveau.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Les règles mettent l’index en pause et bloquent la suppression de dossiers pour protéger les éléments exclus.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>64 règles et 8 192 caractères maximum. Utilisez des chemins relatifs ou des noms de dossiers avec * et ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Impossible de charger les exclusions. Analyse arrêtée.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Règles d’exclusion : {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Exclu par une règle</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Index en pause</value></data>
 </root>

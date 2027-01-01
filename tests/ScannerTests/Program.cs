@@ -16,6 +16,8 @@ static class Program
         {
             Allocation(Directory.CreateDirectory(Path.Join(temp, "Belegung")).FullName);
             if (args.Contains("--allocation")) return;
+            await ExcludedFolders(temp);
+            if (args.Contains("--exclusions")) return;
             JournalTests.Run();
             IndexFileTests.Run();
             await RestartTests.Run(temp);
@@ -113,6 +115,72 @@ static class Program
         }
         finally { File.SetAttributes(offline, FileAttributes.Normal); }
         Console.WriteLine("Belegung, Hardlinks, Suchtreffer, Gruppen und Abbruch geprüft.");
+    }
+
+    static async Task ExcludedFolders(string temp)
+    {
+        string profile = Path.Join(temp, "profile.txt");
+        string root = Directory.CreateDirectory(Path.Join(temp, "Auswahl")).FullName;
+        string outer = Directory.CreateDirectory(Path.Join(root, "A")).FullName;
+        string hidden = Directory.CreateDirectory(Path.Join(outer, "Cache")).FullName;
+        string visible = Directory.CreateDirectory(Path.Join(root, "Cache")).FullName;
+        string build = Directory.CreateDirectory(Path.Join(root, "Build42")).FullName;
+        File.WriteAllBytes(Path.Join(hidden, "hidden.txt"), new byte[64]);
+        File.WriteAllBytes(Path.Join(visible, "visible.txt"), new byte[16]);
+        File.WriteAllBytes(Path.Join(build, "Build.txt"), new byte[32]);
+        File.WriteAllBytes(Path.Join(outer, "Build99"), new byte[8]);
+        const string rules = "\\a\\Cache\r\nbuild??\r\nBUILD??";
+        foreach (var invalid in new[] { @"\\server", "..", @"A\..\B", @"C:\A", "*", @"A\*", "A\n\0", new string('x', 8193),
+            string.Join('\n', Enumerable.Range(1, 65)) })
+            Check(ScanExclusions.Parse(root, invalid) == null, "Ungültige Regel");
+        var parsed = ScanExclusions.Parse(root, rules)!;
+        Check(parsed.Count == 2 && parsed.Matches(outer, "cache") && !parsed.Matches(root, "Cache") &&
+            parsed.UnderExcludedFolder(Path.Join(hidden, "x")) && !parsed.UnderExcludedFolder(hidden) &&
+            !parsed.UnderExcludedFolder(Path.Join(outer, "Cache-alt", "x")), "Genauer Geltungsbereich");
+        Check(ScanExclusions.Parse(@"C:\", @"\Temp")!.UnderExcludedFolder(@"C:\temp\file") &&
+            ScanExclusions.Parse(@"\\srv\share", "Cache*")!.UnderExcludedFolder(@"\\srv\share\X\cache12\a"), "Wurzeln");
+        Check(ScanExclusions.Save(profile, root, "", rules) && !ScanExclusions.Save(profile, root, "", "changed") &&
+            ScanExclusions.Read(profile, root.ToUpperInvariant()) == rules && ScanExclusions.Read(profile, outer) == "", "Parallele Fenster");
+        var file = Directory.GetFiles(profile + ".exclusions").Single();
+        using (File.Open(file, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            Check(!ScanExclusions.Save(profile, root, rules, ""), "Gesperrte Regeln");
+            await using var blocked = new Scan(root, profile: profile);
+            var error = await blocked.Until(s => !s.Scanning);
+            Check(error is { Error: "ExclusionReadError", Root.FileCount: 0 }, "Unlesbare Regeln stoppen den Scan");
+        }
+        Check(ScanIndex.Enable(profile, root), "Index vormerken");
+        Snapshot? allocated = null;
+        Scanner.RunAllocated(root, s => allocated = s, default, (_, _) => { }, profile);
+        var expected = DiskUsage.Measure(visible, default).Allocated + DiskUsage.Measure(Path.Join(outer, "Build99"), default).Allocated;
+        Check(allocated is { ExclusionCount: 2, Watching: false, Root.Skipped: 2, Root.FileCount: 2 } &&
+            allocated.Root.Bytes == expected && allocated.Root.Folders.All(f => f.Name != "Build42"), "Belegung ohne ausgeschlossene Ordner");
+        var measurement = DiskUsage.Measure(root + "\\", default, parsed);
+        Check(measurement is { Logical: 24, Files: 2, Skipped: 2 } && measurement.Allocated == expected &&
+            DiskUsage.Measure(outer, default, parsed) is { Logical: 8, Files: 1, Skipped: 1 } &&
+            parsed.Revision != null && parsed.Revision == allocated!.ExclusionRevision, "Dieselben Regeln für Einzelmessungen");
+        foreach (bool fast in new[] { false, true })
+        {
+            await using var scan = new Scan(root, fastNtfs: fast, profile: profile);
+            var first = await scan.Until(s => !s.Scanning);
+            Check(first is { IndexState: "IndexPaused", ExclusionCount: 2, Watching: true, Root.Bytes: 24, Root.FileCount: 2 } &&
+                first.FastNtfs == fast && !File.Exists(Path.Join(ScanIndex.DirectoryFor(profile, root), "tree.bin")), "Teilscan ohne Index");
+            CheckSkipped(first, new(root, SkipReason.Excluded, 1), new(outer, SkipReason.Excluded, 1));
+            Check(Views.Build(first.Root, [], "hidden", Order.Size, true, default).Matches == 0, "Kein verdeckter Treffer");
+            await scan.Refresh(hidden, RefreshStatus.Missing);
+            File.WriteAllBytes(Path.Join(hidden, "secret.bin"), [1, 2]);
+            var refresh = await scan.Refresh(outer, RefreshStatus.Partial);
+            Check(refresh.Root.Bytes == 24, "Auslassung nach Teilaktualisierung");
+            string unhidden = Path.Join(outer, "Cache-alt");
+            Directory.Move(hidden, unhidden);
+            await scan.Until(s => s.Root is { Bytes: 90, FileCount: 4, Skipped: 1 });
+            Directory.Move(unhidden, hidden);
+            await scan.Until(s => s.Root is { Bytes: 24, FileCount: 2, Skipped: 2 });
+        }
+        Check(ScanExclusions.Save(profile, root, rules, "") && !File.Exists(file) && ScanIndex.Disable(profile, root), "Regeln löschen");
+        await using var complete = new Scan(root, profile: profile);
+        Check((await complete.Match(root)).Root.Bytes == 122, "Erneuter Scan ohne Regeln");
+        Console.WriteLine("Ausschlüsse, beide Leser, Indexpause und Live-Änderungen geprüft.");
     }
 
     static async Task CompactNames(string root)
@@ -676,7 +744,7 @@ static class Program
         long _id;
         Func<RefreshRequest>? _next;
 
-        public Scan(string path, Action<Snapshot>? onSnapshot = null, bool? fastNtfs = null)
+        public Scan(string path, Action<Snapshot>? onSnapshot = null, bool? fastNtfs = null, string? profile = null)
         {
             _task = Task.Run(() => Scanner.RunAsync(path, s =>
             {
@@ -684,7 +752,7 @@ static class Program
                 onSnapshot?.Invoke(s);
                 _snapshots.Writer.TryWrite(s);
                 Interlocked.Exchange(ref _publishing, 0);
-            }, _stop.Token, () => Interlocked.Exchange(ref _next, null)?.Invoke(), fastNtfs ?? _fastNtfs));
+            }, _stop.Token, () => Interlocked.Exchange(ref _next, null)?.Invoke(), fastNtfs ?? _fastNtfs, profile));
         }
 
         public async Task<Snapshot> Refresh(string scope, RefreshStatus status, Action? start = null)

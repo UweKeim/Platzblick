@@ -1535,6 +1535,33 @@
                 </DockPanel>
             </Border>
         </Border>
+        <Border x:Name="ExclusionPanel" Grid.RowSpan="3" Visibility="Collapsed" Background="#85070D19" Padding="12" KeyboardNavigation.TabNavigation="Cycle">
+            <Border MaxWidth="560" VerticalAlignment="Center" Background="{DynamicResource Bar}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10">
+                <DockPanel Margin="18">
+                    <StackPanel DockPanel.Dock="Bottom">
+                        <TextBlock x:Name="ExclusionStatus" TextWrapping="Wrap" Foreground="{DynamicResource Caution}" AutomationProperties.LiveSetting="Polite"/>
+                        <WrapPanel HorizontalAlignment="Right" Margin="0,10,0,0">
+                            <Button x:Name="ExclusionSave" Content="{DynamicResource Text.ExclusionApply}" Click="SaveExclusions"
+                                    Background="{DynamicResource Primary}" Foreground="{DynamicResource OnPrimary}" Margin="0,0,6,0"/>
+                            <Button x:Name="ExclusionCancel" Content="{DynamicResource Text.Cancel}" Click="CancelExclusions"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Text.ExclusionTitle}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="ExclusionTarget" Margin="0,6,0,12" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" FlowDirection="LeftToRight"
+                                       MaxHeight="90" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                            <TextBlock Text="{DynamicResource Text.ExclusionHint}" TextWrapping="Wrap"/>
+                            <TextBox x:Name="ExclusionRules" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                     MinLines="3" MaxLines="7" FlowDirection="LeftToRight" Margin="0,10" Padding="8,6" Background="{DynamicResource Surface}"
+                                     Foreground="{DynamicResource Ink}" CaretBrush="{DynamicResource Ink}" BorderBrush="{DynamicResource Line}"
+                                     AutomationProperties.Name="{DynamicResource Text.ExclusionTitle}" AutomationProperties.HelpText="{DynamicResource Text.ExclusionHint}"/>
+                            <TextBlock Text="{DynamicResource Text.ExclusionSafety}" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Border>
         <Border x:Name="IndexPanel" Grid.RowSpan="3" Visibility="Collapsed" Background="#85070D19" Padding="12" KeyboardNavigation.TabNavigation="Cycle">
             <Border MaxWidth="530" VerticalAlignment="Center" Background="{DynamicResource Bar}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10">
                 <DockPanel Margin="18">

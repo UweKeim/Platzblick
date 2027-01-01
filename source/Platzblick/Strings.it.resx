@@ -360,4 +360,14 @@
   <data name="AllocationSnapshot" xml:space="preserve"><value>Spazio su disco · Sola lettura · Premi F5 per misurare di nuovo</value></data>
   <data name="LinkOwner" xml:space="preserve"><value>Collegamento fisico · Lo spazio viene conteggiato una sola volta qui.</value></data>
   <data name="AllocatedTo" xml:space="preserve"><value>Collegamento fisico · Già conteggiato in {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Escludi cartelle</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Escludi dalla scansione…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Salva e avvia scansione</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Una regola per riga per questa destinazione. \Foto\Cache vale solo per quel percorso. Cache o Build* vale per le cartelle a ogni livello. Cancella tutte le regole per analizzare di nuovo tutto.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Le regole sospendono l’indice e impediscono di eliminare le cartelle per proteggere i contenuti esclusi.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Massimo 64 regole e 8192 caratteri. Usa percorsi relativi o nomi di cartelle con * e ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Impossibile caricare le esclusioni. Scansione interrotta.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Regole di esclusione: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Escluso da una regola</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Indice in pausa</value></data>
 </root>
