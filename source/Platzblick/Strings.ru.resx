@@ -357,4 +357,9 @@
   <data name="TreeCollapsed" xml:space="preserve"><value>Свёрнуто</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Уровень {0}</value></data>
   <data name="ErrorBootFolder" xml:space="preserve"><value>Эта папка содержит защищённый загрузочный файл Windows.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Измерить место на диске для всего дерева</value></data>
+  <data name="Allocated" xml:space="preserve"><value>На диске</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>На диске · Только чтение · F5 для повторного измерения</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Жёсткая ссылка · Место учитывается здесь один раз.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Жёсткая ссылка · Уже учтено в {0}</value></data>
 </root>

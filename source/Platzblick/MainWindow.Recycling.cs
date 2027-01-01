@@ -72,9 +72,9 @@ public partial class MainWindow
             Notify(reason, warning: true);
             return;
         }
-        if (preferences.ReadOnly)
+        if (allocated || preferences.ReadOnly)
         {
-            Notify(T("ReadModeBlocked"));
+            Notify(T(allocated ? "AllocationSnapshot" : "ReadModeBlocked"));
             return;
         }
         row = (Row)Rows.SelectedItem;

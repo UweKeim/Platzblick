@@ -9,6 +9,12 @@ public sealed record Row(string Name, string FullPath, bool IsFolder, long Bytes
     int Skipped, int Depth, double Fraction, bool Expanded, bool HasChildren, PageInfo? Page = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? GroupParent = null)
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? AllocatedTo { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool IsAllocated { get; init; }
+    [JsonIgnore] public bool UnknownAllocation => IsAllocated && IsFolder && FileCount == 0 && Skipped > 0;
+
     [JsonIgnore] public bool IsGroup => GroupParent is not null;
     [JsonIgnore] public string Key => IsGroup ? GroupKey(GroupParent!) : FullPath;
 

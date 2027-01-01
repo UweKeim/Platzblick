@@ -14,6 +14,8 @@ static class Program
         string temp = Directory.CreateTempSubdirectory("Platzblick Prüflauf ").FullName;
         try
         {
+            Allocation(Directory.CreateDirectory(Path.Join(temp, "Belegung")).FullName);
+            if (args.Contains("--allocation")) return;
             JournalTests.Run();
             IndexFileTests.Run();
             await RestartTests.Run(temp);
@@ -47,6 +49,70 @@ static class Program
         var report = SkippedReport.Build(snapshot.Root, default);
         Check(!report.Truncated && report.Total == snapshot.Root.Skipped && report.Total == expected.Sum(r => r.Count)
             && report.Rows.SequenceEqual(expected), $"Auslassungen falsch: {string.Join(", ", report.Rows.AsEnumerable())}");
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+    static extern bool CreateHardLinkW(string link, string path, nint security);
+
+    static void Allocation(string root)
+    {
+        var links = new Dictionary<string, string>();
+        Snapshot Read(string path)
+        {
+            links.Clear();
+            Snapshot? result = null;
+            Scanner.RunAllocated(path, s => result = s, default, links.Add);
+            Check(result is { Scanning: false, Watching: false, IndexState: null }, "Messung abschließen");
+            return result!;
+        }
+        Check(Read(root).Root is { Bytes: 0, FileCount: 0, Skipped: 0 }, "Leere Messung");
+        Check(Read(Path.Join(root, "fehlt")) is { Error: not null, Root.Skipped: 1 }, "Fehlendes Ziel");
+        var first = Path.Join(root, "A.bin");
+        File.WriteAllBytes(first, new byte[65536]);
+        long bytes = DiskUsage.Measure(first, default).Allocated;
+        Check(bytes > 0 && Read(root).Root.Bytes == bytes, "Einzeldatei");
+        if (new DriveInfo(Path.GetPathRoot(root)!).DriveFormat != "NTFS") return;
+        var nested = Directory.CreateDirectory(Path.Join(root, "A")).FullName;
+        var second = Path.Join(root, "Z.bin");
+        var third = Path.Join(nested, "A.bin");
+        Check(CreateHardLinkW(third, first, 0) && CreateHardLinkW(second, first, 0), "Hardlinks anlegen");
+        var sparse = Path.Join(nested, "Sparse.bin");
+        using (var stream = File.Create(sparse))
+        {
+            Check(DeviceIoControl(stream.SafeFileHandle, 0x900c4, 0, 0, 0, 0, out _, 0), "Sparse-Datei anlegen");
+            stream.SetLength(1048576);
+        }
+        var offline = Path.Join(root, "offline");
+        File.WriteAllText(offline, "Test");
+        File.SetAttributes(offline, FileAttributes.Offline);
+        try
+        {
+            for (int i = 0; i < 2; i++)
+            {
+                var state = Read(root);
+                Check(state.Root is { FileCount: 4, Skipped: 1 } && state.Root.Bytes == bytes &&
+                    state.Root.Folders.Single().Bytes == 0 && links.Count == 3 && links[first] == first &&
+                    links[second] == first && links[third] == first, "Einmalige Zuordnung über mehrere Ebenen");
+                var search = Views.Build(state.Root, [], ".bin", Order.Size, true, default);
+                Check(search.Rows.Length == 4 && search.Rows[0].FullPath == first &&
+                    search.Rows[0].Fraction == 1 && search.Rows.Sum(row => row.Bytes) == bytes, "Belegte Treffer sortieren");
+                var group = Views.Build(state.Root, [nested], "", Order.Size, true, default, groupBelow: 1024, groupName: "Klein");
+                Check(group.Rows.Any(row => row.IsGroup && row.Bytes == 0 && row.FileCount == 2), "Gruppe im Unterordner");
+            }
+            Check(Read(nested).Root.Bytes == bytes && links[third] == third, "Teilscan hat eigene Zuordnung");
+            File.Delete(first);
+            Check(Read(root).Root.Bytes == bytes && links[third] == second, "Zuordnung nach Änderung");
+            using var cancel = new CancellationTokenSource();
+            try
+            {
+                Scanner.RunAllocated(root, s => { Check(s.Scanning, "Kein Abschluss nach Abbruch"); cancel.Cancel(); },
+                    cancel.Token, (_, _) => throw new Exception("Abbruch übergangen"));
+                throw new Exception("Abbruch fehlt");
+            }
+            catch (OperationCanceledException) when (cancel.IsCancellationRequested) { }
+        }
+        finally { File.SetAttributes(offline, FileAttributes.Normal); }
+        Console.WriteLine("Belegung, Hardlinks, Suchtreffer, Gruppen und Abbruch geprüft.");
     }
 
     static async Task CompactNames(string root)

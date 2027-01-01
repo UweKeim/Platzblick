@@ -2,6 +2,7 @@
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using Platzblick;
 using Platzblick.Core;
 
@@ -28,7 +29,8 @@ static partial class Program
         if (new DriveInfo(Path.GetPathRoot(root)!).DriveFormat != "NTFS") return;
         foreach (bool sparse in new[] { true, false })
         {
-            string special = Path.Join(temp, sparse ? "sparse.bin" : "compressed.bin");
+            var specialRoot = Directory.CreateDirectory(Path.Join(temp, sparse ? "Sparse" : "Compressed")).FullName;
+            string special = Path.Join(specialRoot, sparse ? "sparse.bin" : "compressed.bin");
             using (var stream = File.Create(special))
             {
                 if (!sparse)
@@ -42,6 +44,9 @@ static partial class Program
                 if (sparse) stream.SetLength(1048576);
             }
             var measured = Read(special);
+            Snapshot? result = null;
+            Scanner.RunAllocated(specialRoot, state => result = state, default, (_, _) => throw new Exception("Unerwarteter Hardlink"));
+            Check(result?.Root.Files.Single().Bytes == measured.Allocated, "Sonderdatei in der Baumansicht");
             Check(measured is { Files: 1, Logical: 1048576, Allocated: >= 0 and < 1048576 }, $"NTFS-Belegung sparse={sparse} {measured} {File.GetAttributes(special)}");
         }
         var nested = Directory.CreateDirectory(Path.Join(root, "Unterordner")).FullName;
@@ -95,6 +100,54 @@ static partial class Program
             await Until(() => w.UsageStatus.Text.Contains(TextExtension.T("Ignored", 1)), "Fehlende Datei erklären");
             Check(!w.UsageNumbers.IsVisible, "Fehlende Datei ist keine leere Datei");
             Press(w.UsageClose);
+            var cloud = Directory.CreateDirectory(Path.Join(root, "Cloud")).FullName;
+            var placeholder = Path.Join(cloud, "Offline.txt");
+            File.WriteAllText(placeholder, "Test");
+            File.SetAttributes(placeholder, FileAttributes.Offline);
+            Choose(3);
+            await Until(() => w.Current is { Scanning: false, Watching: false, Error: null } &&
+                w.Status.Text == TextExtension.T("AllocationSnapshot"), "Belegung im Baum");
+            Check(w.Current!.Root.Bytes == file.Allocated && w.Current.Root.FileCount == 3 &&
+                w.SizeLabel.Text == TextExtension.T("DiskSpace") && !w.Compare.IsEnabled, "Maß und Modus des gesamten Baums");
+            Row Find(string name) => w.Rows.Items.Cast<Row>().Single(item => item.Name == name);
+            var unknown = Find("Cloud");
+            var display = new Display();
+            Check(unknown.UnknownAllocation && unknown.Skipped == 1 &&
+                new[] { "bytes", "share" }.All(key => (string)display.Convert(unknown, typeof(string), key, Display.Culture) == "—"),
+                "Offline-Datei nicht als leere Datei anzeigen");
+            File.SetAttributes(placeholder, FileAttributes.Normal);
+            File.Delete(placeholder);
+            var original = Find("Pläne.bin");
+            Check(original.AllocatedTo == path && original.Bytes == file.Allocated && Display.AllocationHint(original) ==
+                TextExtension.T("LinkOwner"), "Hardlink dem ersten Namen zugeordnet");
+            w.Toggle(Find("Unterordner"));
+            await Until(() => w.Rows.Items.Cast<Row>().Any(item => item.Name == "Verweis.bin"), "Hardlink im Unterordner");
+            var link = Find("Verweis.bin");
+            Check(link.AllocatedTo == path && link.Bytes == 0 && Display.AllocationHint(link)!.Contains(path), "Verweis ohne Doppelzählung");
+            w.Rows.SelectedItem = link;
+            Check(w.PrepareRowMenu() && w.Rows.ContextMenu!.Items.OfType<MenuItem>().TakeLast(2).All(item => !item.IsEnabled),
+                "Beide Löscharten gesperrt");
+            w.BeginRecycle(link, true);
+            Check(!w.RecyclePanel.IsVisible, "Kein Löschen in der Momentaufnahme");
+            w.Apply(new(Scheme.Dark, 100, UiLanguage.German));
+            await Until(() => w.BySize.Content.ToString()!.Contains("Belegt") &&
+                w.Status.Text == TextExtension.T("AllocationSnapshot"), "Deutsche Belegungsansicht");
+            var location = w.Location.Text;
+            w.Location.Text = @"D:\Projekte";
+            w.UpdateLayout();
+            Snapshot(w.Body, "belegung-baum", w.Scale.ScaleX, "artifacts/screenshots/usage");
+            w.Location.Text = location;
+            File.WriteAllBytes(Path.Join(root, "Neuer Inhalt.bin"), new byte[65536]);
+            Check(KeyDown(w.Rows, Key.F5), "F5 zur Neumessung");
+            await Until(() => w.Current is { Scanning: false, Watching: false, Root.FileCount: 4 } &&
+                w.Current.Root.Bytes == 2 * file.Allocated, "Aktualisierte Belegungsansicht");
+            Choose(2);
+            await Until(() => w.Current is { Scanning: false, Watching: true, Root.Bytes: 196608 } &&
+                w.SizeLabel.Text == TextExtension.T("Total"), "Zurück zu logischen Größen");
+            Choose(3);
+            w.Start(nested);
+            await Until(() => w.Current is { Scanning: false, Watching: true, Root.Bytes: 65536 } &&
+                w.Current.Root.Name == nested, "Zielwechsel beendet Messung");
             Choose(1);
             await Until(() => w.Current is { Scanning: false, FastNtfs: true }, "NTFS-Schnellscan");
             Choose(2);

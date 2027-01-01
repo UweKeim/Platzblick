@@ -184,10 +184,15 @@ public class Display : IValueConverter
         return $"{path}\n{PageNumber(page)} · {PageRange(page)}\n{others}";
     }
 
+    internal static string? AllocationHint(Row row) => row.AllocatedTo is not { } path ? null :
+        row.FullPath == path ? TextExtension.T("LinkOwner") : TextExtension.T("AllocatedTo", FileLabel(path));
+
     static string RowStatus(Row row)
     {
         if (row.Page != null) return "";
-        var status = $"{Size(row.Bytes)}, {TextExtension.T("Share")} {Share(row.Fraction)}";
+        var status = row.UnknownAllocation ? "—" : $"{Size(row.Bytes)}, {TextExtension.T("Share")} {Share(row.Fraction)}";
+        if (row.IsAllocated) status = TextExtension.T("DiskSpace") + " " + status;
+        if (AllocationHint(row) is { } hint) status += ", " + hint;
         if (row.IsFolder) status += ", " + Files(row.FileCount);
         if (row.Skipped > 0) status += ", " + TextExtension.T("Ignored", row.Skipped);
         if (row.HasChildren) status = TextExtension.T(row.Expanded ? "TreeExpanded" : "TreeCollapsed") + ", " + status;
@@ -215,6 +220,7 @@ public class Display : IValueConverter
                 ? $"{FileLabel(row.Name)}: {row.FileCount.ToString("N0", Culture)}"
                 : $"{row.FileCount.ToString("N0", Culture)} {FileLabel(row.Name)}",
             "band" => Band(row.Fraction),
+            "bytes" or "share" when row.UnknownAllocation => "—",
             "bytes" => Size(row.Bytes),
             "files" => row.IsFolder || row.IsGroup ? row.FileCount.ToString("N0", Culture) : "—",
             "skipped" => row.IsFolder ? row.Skipped.ToString("N0", Culture) : "—",

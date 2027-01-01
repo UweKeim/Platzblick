@@ -1,5 +1,57 @@
 ﻿[
   {
+    "version": "0.41.0",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Belegung im Baum messen",
+      "en": "Measure space on disk in the tree",
+      "fr": "Mesurer l’espace occupé dans l’arborescence",
+      "es": "Medir el espacio ocupado en el árbol",
+      "pt": "Medir o espaço ocupado na árvore",
+      "it": "Misurare lo spazio occupato nell’albero",
+      "nl": "Schijfruimte meten in de boomstructuur",
+      "pl": "Pomiar miejsca na dysku w drzewie",
+      "ru": "Занятое место в дереве папок",
+      "tr": "Ağaçta disk alanını ölçün",
+      "uk": "Зайняте місце в дереві папок",
+      "sv": "Mät diskutrymme i trädet"
+    },
+    "summary": {
+      "de": "Über die Größenanzeige können Sie zwischen Dateigröße und belegtem Speicherplatz wechseln.",
+      "en": "Use the size display to switch between file size and space on disk.",
+      "fr": "Utilisez l’affichage de la taille pour passer de la taille des fichiers à l’espace occupé sur le disque.",
+      "es": "Use el indicador de tamaño para alternar entre el tamaño de los archivos y el espacio en disco.",
+      "pt": "Use o indicador de tamanho para alternar entre o tamanho dos arquivos e o espaço em disco.",
+      "it": "Usa l’indicatore delle dimensioni per passare dalla dimensione dei file allo spazio su disco.",
+      "nl": "Via de grootteweergave wisselt u tussen bestandsgrootte en ruimte op schijf.",
+      "pl": "Wskaźnik rozmiaru pozwala przełączać się między rozmiarem plików a zajętym miejscem na dysku.",
+      "ru": "Нажмите на размер, чтобы переключаться между размером файлов и занятым местом на диске.",
+      "tr": "Boyut göstergesinden dosya boyutu ile diskte kaplanan alan arasında geçiş yapabilirsiniz.",
+      "uk": "Натисніть на розмір, щоб перейти від розміру файлів до зайнятого місця на диску.",
+      "sv": "Via storleksvisningen kan du växla mellan filstorlek och utrymme på disk."
+    },
+    "changes": [
+      {
+        "id": "allocated-tree",
+        "category": "view",
+        "de": "Die Messung ist schreibgeschützt. F5 misst erneut. Bei mehreren Hardlinks zeigt der Tooltip, welchem Pfad der Platz zugerechnet wird.",
+        "en": "The measurement is read-only. Press F5 to measure again. For hard links, the tooltip shows which path accounts for the space.",
+        "fr": "La mesure est en lecture seule. F5 relance la mesure. Pour les liens physiques, l’infobulle indique le chemin auquel l’espace est attribué.",
+        "es": "La medición es de solo lectura. Pulse F5 para repetirla. En los enlaces físicos, la información emergente indica a qué ruta se atribuye el espacio.",
+        "pt": "A medição é somente leitura. Pressione F5 para medir novamente. Para links físicos, a dica mostra a qual caminho o espaço é atribuído.",
+        "it": "La misurazione è di sola lettura. Premi F5 per ripeterla. Per i collegamenti fisici, la descrizione indica il percorso a cui è attribuito lo spazio.",
+        "nl": "De meting is alleen-lezen. Druk op F5 om opnieuw te meten. Bij harde koppelingen toont de tooltip aan welk pad de ruimte wordt toegerekend.",
+        "pl": "Pomiar jest tylko do odczytu. Naciśnij F5, aby go powtórzyć. Dla dowiązań twardych podpowiedź wskazuje ścieżkę, do której przypisano miejsce.",
+        "ru": "Результат доступен только для чтения. Нажмите F5 для повторного измерения. Для жёстких ссылок подсказка показывает, по какому пути учтено место.",
+        "tr": "Ölçüm salt okunurdur. Yeniden ölçmek için F5 tuşuna basın. Sabit bağlantılarda araç ipucu, alanın hangi yola atandığını gösterir.",
+        "uk": "Результат доступний лише для читання. Натисніть F5 для повторного вимірювання. Для жорстких посилань підказка вказує шлях, за яким враховано місце.",
+        "sv": "Mätningen är skrivskyddad. Tryck på F5 för att mäta igen. För hårda länkar visar verktygstipset vilken sökväg utrymmet räknas till."
+      }
+    ],
+    "reviewed": "3c1b8c58d31cc0dcdef6e5c34bc4df48cfaf04cd0fce6d4e557f65a49f3e9fef"
+  },
+  {
     "version": "0.40.0",
     "date": "2027-01-01",
     "status": "release",

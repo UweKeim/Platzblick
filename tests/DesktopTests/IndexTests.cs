@@ -103,7 +103,7 @@ static partial class Program
 
         async Task OpenIndex(bool enabled)
         {
-            Choose(3, "IndexTitle");
+            Choose(4, "IndexTitle");
             await Until(() => w.IndexPanel.IsVisible && w.IndexToggle.IsEnabled, "Indexverwaltung");
             Check(Equals(w.IndexToggle.Content, T(enabled ? "IndexDisable" : "IndexEnable")), "Passende Indexaktion");
         }
@@ -113,7 +113,7 @@ static partial class Program
             Press(w.SummarySize);
             var menu = w.SummarySize.ContextMenu!;
             var items = menu.Items.OfType<MenuItem>().ToArray();
-            Check(items.Length == 4 && Equals(items[0].Header, T("DiskSpace")) &&
+            Check(items.Length == 5 && Equals(items[3].Header, T("AllocationScan")) && Equals(items[0].Header, T("DiskSpace")) &&
                 Equals(items[1].Header, T("FastScan")) && Equals(items[2].Header, T("NormalScan")) &&
                 (key == null || Equals(items[index].Header, T(key))), "Vorhandene Größenbefehle und Indexeinstieg");
             menu.IsOpen = false;

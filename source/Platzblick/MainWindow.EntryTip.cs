@@ -74,10 +74,12 @@ public partial class MainWindow
         var path = Line(Display.FileLabel(row.FullPath), "Muted", 2);
         path.FlowDirection = FlowDirection.LeftToRight;
         path.FontSize = 13;
-        var size = Display.Size(row.Bytes);
+        var size = row.UnknownAllocation ? "—" : Display.Size(row.Bytes);
         if (row.Bytes >= 1024) size += "  (" + T("TipBytes", row.Bytes) + ")";
         if (row.IsFolder) size += "   ·   " + Display.Files(row.FileCount);
         Line(size, "Focus", 7).FlowDirection = FlowDirection.LeftToRight;
+        if (row.IsAllocated) Line(T("DiskSpace"), "Muted", 2);
+        if (Display.AllocationHint(row) is { } hint) Line(hint, "Muted", 5);
         if (Display.Protection(row) is { } reason) Line(reason, "Caution", 5);
         if (row.Skipped > 0) Line(T("Ignored", row.Skipped), "Caution", 5);
 

@@ -14,7 +14,7 @@ internal record Request(long Revision, string Path, string[] Expanded, string Se
     Dictionary<string, int>? Pages = null, FileFilter? Filter = null, SearchKind Kind = SearchKind.All,
     CompareRequest? Compare = null, RefreshRequest? Refresh = null, bool ShowSkipped = false, TreeTarget? Locate = null,
     long GroupBelow = 0, string GroupName = "", TypeRequest? Types = null, TreeTarget[]? Bookmarks = null, string? MapScope = null,
-    string? HistoryDirectory = null, bool HistoryOnly = false, string? IndexProfile = null);
+    string? HistoryDirectory = null, bool HistoryOnly = false, string? IndexProfile = null, bool Allocated = false);
 internal record Frame(long Revision, Snapshot State, View Table, long PeakBytes, ComparePage? Comparison = null,
     SkippedReport? Skipped = null, Dictionary<string, int>? Location = null, TypePage? Types = null, BookmarkReport? Bookmarks = null, SpaceMap? Map = null);
 
@@ -161,6 +161,7 @@ internal sealed class ScanSession : IDisposable
             !string.Equals(Path.GetFileName(Environment.ProcessPath), "dotnet.exe", StringComparison.OrdinalIgnoreCase)
                 ? Environment.ProcessPath! : Path.Join(AppContext.BaseDirectory, "Platzblick.exe");
     internal bool Fast { get; init; }
+    internal bool Allocated { get; init; }
     internal string? Profile { get; init; }
 
     internal async Task Run(Action<Frame> receive, Action<string> failed, Func<Process, bool> memoryLimit)
@@ -184,7 +185,7 @@ internal sealed class ScanSession : IDisposable
                 {
                     if (disposed) break;
                     if (Interlocked.Exchange(ref view, null) is { } request)
-                        input.WriteLine(JsonSerializer.Serialize(request with { IndexProfile = Profile }));
+                        input.WriteLine(JsonSerializer.Serialize(request with { IndexProfile = Profile, Allocated = Allocated }));
                     if (Volatile.Read(ref tooltip) is { } current && current.Query.Id != sent)
                     {
                         sent = current.Query.Id;
@@ -276,6 +277,8 @@ internal sealed class ScanSession : IDisposable
             }
         }
 
+        ConcurrentDictionary<string, string>? links = null;
+
         void Render()
         {
             FolderComparison? comparison = null;
@@ -334,6 +337,15 @@ internal sealed class ScanSession : IDisposable
                         table = Views.Build(snapshot.Root, new(command.Expanded, StringComparer.OrdinalIgnoreCase),
                             command.Search, command.Sort, command.Descending, token, command.Pages, command.Filter, command.Kind,
                             command.GroupBelow, command.GroupName);
+                    }
+                    if (links != null)
+                    {
+                        for (int i = 0; i < table.Rows.Length; i++)
+                        {
+                            var row = table.Rows[i];
+                            links.TryGetValue(row.FullPath, out var owner);
+                            table.Rows[i] = row with { IsAllocated = true, AllocatedTo = owner };
+                        }
                     }
                     var state = snapshot with { Root = snapshot.Root with { Files = [], Folders = [] } };
                     process.Refresh();
@@ -422,7 +434,15 @@ internal sealed class ScanSession : IDisposable
                 path = next.Path;
                 _ = Task.Run(async () =>
                 {
-                    try { await Scanner.RunAsync(path, Publish, scan.Token, TakeRefresh, fast, next.IndexProfile); }
+                    try
+                    {
+                        if (next.Allocated)
+                        {
+                            links = new(StringComparer.Ordinal);
+                            Scanner.RunAllocated(path, Publish, scan.Token, (name, owner) => links[name] = owner);
+                        }
+                        else await Scanner.RunAsync(path, Publish, scan.Token, TakeRefresh, fast, next.IndexProfile);
+                    }
                     catch (OperationCanceledException) when (scan.IsCancellationRequested) { }
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException or System.ComponentModel.Win32Exception)
                     {

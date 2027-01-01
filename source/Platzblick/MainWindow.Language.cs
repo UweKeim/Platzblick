@@ -200,7 +200,7 @@ public partial class MainWindow
             return;
         }
         var root = snapshot.Root;
-        Bytes.Text = Display.Size(root.Bytes);
+        Bytes.Text = allocated && root.Skipped > 0 && root.FileCount == 0 ? "—" : Display.Size(root.Bytes);
         Skipped.Text = root.Skipped > 0 ? T("Ignored", root.Skipped) : "";
         if (filterError != null)
         {

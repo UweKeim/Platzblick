@@ -19,6 +19,73 @@ public static partial class Scanner
         Func<RefreshRequest?>? nextRefresh, bool fastNtfs, string? profile)
         => RunIndexed(path, publish, token, nextRefresh, fastNtfs, profile, NtfsJournal.Open);
 
+    // Eine Messung pro Ziel, ohne Live-Abgleich oder logischen Index. Die erste Zuordnung
+    // eines Hardlinks gilt für den ganzen Baum, unabhängig von Sortierung und Suchfiltern.
+    public static void RunAllocated(string path, Action<Snapshot> publish, CancellationToken token,
+        Action<string, string> rememberLink)
+    {
+        token.ThrowIfCancellationRequested();
+        path = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+        var root = new Node(path, null);
+        var names = new string?[4096];
+        var buffer = new NameBuffer();
+        var owners = new Dictionary<DiskUsage.Identity, string>();
+        var dirty = new HashSet<Node>();
+        var batch = new Batch { Full = true };
+        var jobs = new List<Job> { new(path, root) };
+        var nextUpdate = Environment.TickCount64 + 250;
+        string? error = null;
+
+        void Report(bool scanning)
+        {
+            token.ThrowIfCancellationRequested();
+            foreach (var node in dirty.OrderByDescending(n => n.Depth)) node.Sum();
+            dirty.Clear();
+            publish(new(root.View, scanning, false, error));
+            nextUpdate = Environment.TickCount64 + 250;
+        }
+
+        Report(true);
+        while (jobs.Count > 0)
+        {
+            var next = new List<Job>();
+            foreach (var job in jobs)
+            {
+                token.ThrowIfCancellationRequested();
+                var listing = Read(job.Path, path.Length, names, buffer, false, false, null, token);
+                if (job.Target == root) error = listing.Error;
+                listing.Folders.Sort(StringComparer.Ordinal);
+                listing.Files.Sort((a, b) => a.NameSpan.SequenceCompareTo(b.NameSpan));
+                listing.Bytes = 0;
+                int count = 0;
+                for (int i = 0; i < listing.Files.Count; i++)
+                {
+                    token.ThrowIfCancellationRequested();
+                    var file = listing.Files[i];
+                    var full = Path.Join(job.Path, file.NameSpan);
+                    if (DiskUsage.ReadFile(full) is not { } entry)
+                    {
+                        listing.Omit(SkipReason.Other);
+                        continue;
+                    }
+                    var bytes = entry.Space;
+                    if (entry.Link is { } id)
+                    {
+                        if (!owners.TryAdd(id, full)) bytes = 0;
+                        rememberLink(full, owners[id]);
+                    }
+                    listing.Files[count++] = file.WithBytes(bytes);
+                    listing.Bytes += bytes;
+                }
+                listing.Files.RemoveRange(count, listing.Files.Count - count);
+                job.Target.Apply(job.Path, listing, batch, next, dirty);
+                if (Environment.TickCount64 >= nextUpdate) Report(true);
+            }
+            jobs = next;
+        }
+        Report(false);
+    }
+
     internal static async Task RunIndexed(string path, Action<Snapshot> publish, CancellationToken token,
         Func<RefreshRequest?>? nextRefresh, bool fastNtfs, string? profile, Func<string, IIndexJournal?> open)
     {

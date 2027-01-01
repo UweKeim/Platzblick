@@ -355,4 +355,9 @@
   <data name="TreeCollapsed" xml:space="preserve"><value>Recolhido</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Nível {0}</value></data>
   <data name="ErrorBootFolder" xml:space="preserve"><value>Esta pasta contém um arquivo de inicialização protegido do Windows.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Medir o espaço em disco na árvore</value></data>
+  <data name="Allocated" xml:space="preserve"><value>Em disco</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>Espaço em disco · Somente leitura · F5 para medir novamente</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Link físico · O espaço é contado aqui uma única vez.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Link físico · Já contabilizado em {0}</value></data>
 </root>

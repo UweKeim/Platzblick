@@ -355,4 +355,9 @@
   <data name="TreeCollapsed" xml:space="preserve"><value>Zugeklappt</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Ebene {0}</value></data>
   <data name="ErrorBootFolder" xml:space="preserve"><value>Dieser Ordner enthält eine geschützte Windows-Startdatei.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Belegung im Baum messen</value></data>
+  <data name="Allocated" xml:space="preserve"><value>Belegt</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>Belegung · Nur Lesen · Mit F5 neu messen</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Hardlink · Die Belegung zählt hier einmal.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Hardlink · Bereits gezählt unter {0}</value></data>
 </root>

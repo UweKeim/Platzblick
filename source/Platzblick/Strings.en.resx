@@ -355,4 +355,9 @@
   <data name="TreeCollapsed" xml:space="preserve"><value>Collapsed</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Level {0}</value></data>
   <data name="ErrorBootFolder" xml:space="preserve"><value>This folder contains a protected Windows boot file.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Measure size on disk in the tree</value></data>
+  <data name="Allocated" xml:space="preserve"><value>On disk</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>Size on disk · Read-only · Press F5 to measure again</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Hard link · Space is counted once here.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Hard link · Already counted under {0}</value></data>
 </root>

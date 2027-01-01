@@ -10,14 +10,15 @@ namespace Platzblick;
 public partial class MainWindow
 {
     CancellationTokenSource? usage;
-    bool requestFast;
+    bool requestFast, allocated;
 
     void SizeMenu(object sender, RoutedEventArgs e)
     {
         var menu = Menu(SummarySize);
         AddItem(menu, T("DiskSpace"), () => MeasureSpace(target), icon: "\uEDA2");
         AddItem(menu, T("FastScan"), () => Start(target, true), Current?.FastNtfs == true);
-        AddItem(menu, T("NormalScan"), () => Start(target), Current?.FastNtfs == false);
+        AddItem(menu, T("NormalScan"), () => Start(target), !allocated && Current?.FastNtfs == false);
+        AddItem(menu, T("AllocationScan"), () => Start(target, false, true), allocated).ToolTip = T("AllocationSnapshot") + "\n" + T("UsageHint");
         AddItem(menu, T("IndexTitle"), OpenIndex).IsEnabled = Path.IsPathFullyQualified(target);
         menu.IsOpen = true;
     }

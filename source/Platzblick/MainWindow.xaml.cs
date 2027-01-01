@@ -141,7 +141,7 @@ public partial class MainWindow : Window
 
     internal void Start(string path) => Start(path, false);
 
-    void Start(string path, bool fast)
+    void Start(string path, bool fast, bool measureAllocation = false)
     {
         if (installing) return;
         DismissRecycle();
@@ -153,6 +153,8 @@ public partial class MainWindow : Window
         after = 0;
         if (target != path) bookmarks.Clear();
         target = path;
+        allocated = measureAllocation;
+        SizeLabel.SetResourceReference(TextBlock.TextProperty, allocated ? "Text.DiskSpace" : "Text.Total");
         Instances?.SetTarget(path);
         Current = null;
         pending = false;
@@ -173,7 +175,7 @@ public partial class MainWindow : Window
         UpdateColumns();
         elapsed.Restart();
         requestFast = fast;
-        var session = scan = new() { Fast = fast, Profile = settingsFile };
+        var session = scan = new() { Fast = fast, Profile = settingsFile, Allocated = allocated };
         BookmarkButton.IsEnabled = true;
         SendRequest();
         _ = Task.Run(() => session.Run(value => session.Post(value, Dispatcher, frame =>
@@ -284,7 +286,7 @@ public partial class MainWindow : Window
     {
         bool loading = !stopped && Current?.Scanning != false;
         string message = stopped ? "Incomplete" : loading ? "Loading" :
-            Current?.Error ?? (Current?.Watching == true ? "Live" : "Offline");
+            Current?.Error ?? (allocated ? "AllocationSnapshot" : Current?.Watching == true ? "Live" : "Offline");
         bool showNotice = noticeUntil > Environment.TickCount64;
         string text = jump != null || reveal != null ? T("Locating") :
             updating != null ? T(updating) : showNotice ? notice :
@@ -546,7 +548,7 @@ public partial class MainWindow : Window
         foreach (var b in new[] { ByName, BySize, ByShare, ByFiles, BySkipped })
         {
             string key = (string)b.Tag;
-            b.Content = T(key) + (sort.ToString() == key ? descending ? "  ↓" : "  ↑" : "");
+            b.Content = T(allocated && b == BySize ? "Allocated" : key) + (sort.ToString() == key ? descending ? "  ↓" : "  ↑" : "");
         }
     }
 
@@ -690,7 +692,7 @@ public partial class MainWindow : Window
     void RestartClick(object sender, RoutedEventArgs e)
     {
         if (!stopped && Current?.Scanning != false) Stop();
-        else Start(target);
+        else Start(target, false, allocated);
     }
 
     internal void Toggle(Row row)
@@ -787,7 +789,7 @@ public partial class MainWindow : Window
         AddItem(menu, T(marked ? "BookmarkForget" : "BookmarkAdd"), () => SetBookmark(row, !marked),
             shortcut: T("BookmarkKey")).IsEnabled = CanBookmark;
         menu.Items.Add(new Separator());
-        var blocked = Display.Protection(row) ?? (preferences.ReadOnly ? T("ReadModeBlocked") : null);
+        var blocked = Display.Protection(row) ?? (allocated ? T("AllocationSnapshot") : preferences.ReadOnly ? T("ReadModeBlocked") : null);
         AddRemoval("RecycleMenu", "DeleteKey", false);
         AddRemoval("PermanentMenu", "PermanentKey", true);
 
@@ -973,7 +975,7 @@ public partial class MainWindow : Window
             e.Handled = e.IsRepeat;
             return;
         }
-        else if (e.Key == Key.F5) Start(target);
+        else if (e.Key == Key.F5) Start(target, false, allocated);
         else if (e.Key == Key.O && Keyboard.Modifiers == ModifierKeys.Control) Browse(this, e);
         else if (mapScope != null && (e.Key == Key.Escape || e.SystemKey == Key.Left && Keyboard.Modifiers == ModifierKeys.Alt))
             MapBackClick(this, e);

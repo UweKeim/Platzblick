@@ -355,4 +355,9 @@
   <data name="TreeCollapsed" xml:space="preserve"><value>Samengevouwen</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Niveau {0}</value></data>
   <data name="ErrorBootFolder" xml:space="preserve"><value>Deze map bevat een beveiligd opstartbestand van Windows.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Schijfruimte in de boom meten</value></data>
+  <data name="Allocated" xml:space="preserve"><value>Op schijf</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>Schijfruimte · Alleen-lezen · F5 om opnieuw te meten</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Harde koppeling · De ruimte wordt hier één keer geteld.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Harde koppeling · Al meegeteld bij {0}</value></data>
 </root>

@@ -357,4 +357,9 @@
   <data name="TreeCollapsed" xml:space="preserve"><value>Згорнуто</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Рівень {0}</value></data>
   <data name="ErrorBootFolder" xml:space="preserve"><value>Ця папка містить захищений завантажувальний файл Windows.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Виміряти місце на диску для всього дерева</value></data>
+  <data name="Allocated" xml:space="preserve"><value>На диску</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>На диску · Лише читання · F5 для повторного вимірювання</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Жорстке посилання · Місце враховано тут один раз.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Жорстке посилання · Уже враховано в {0}</value></data>
 </root>

@@ -356,4 +356,9 @@
   <data name="TreeCollapsed" xml:space="preserve"><value>Zwinięto</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Poziom {0}</value></data>
   <data name="ErrorBootFolder" xml:space="preserve"><value>Ten folder zawiera chroniony plik rozruchowy systemu Windows.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Zmierz zajęte miejsce w drzewie</value></data>
+  <data name="Allocated" xml:space="preserve"><value>Na dysku</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>Na dysku · Tylko do odczytu · F5 ponawia pomiar</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Dowiązanie twarde · Miejsce jest liczone tutaj tylko raz.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Dowiązanie twarde · Już uwzględniono w {0}</value></data>
 </root>

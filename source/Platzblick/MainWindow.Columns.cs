@@ -67,7 +67,7 @@ public partial class MainWindow
 
     void ShowSort()
     {
-        var label = T(sort.ToString()) + (descending ? "  ↓" : "  ↑");
+        var label = T(allocated && sort == Order.Size ? "Allocated" : sort.ToString()) + (descending ? "  ↓" : "  ↑");
         HiddenSort.Text = label;
         HiddenSort.ToolTip = T("SortedBy", label);
         AutomationProperties.SetName(HiddenSort, (string)HiddenSort.ToolTip);

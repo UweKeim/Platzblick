@@ -355,4 +355,9 @@
   <data name="TreeCollapsed" xml:space="preserve"><value>Daraltıldı</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Düzey {0}</value></data>
   <data name="ErrorBootFolder" xml:space="preserve"><value>Bu klasör korumalı bir Windows önyükleme dosyası içeriyor.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Ağaçta disk kullanımını ölç</value></data>
+  <data name="Allocated" xml:space="preserve"><value>Diskte</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>Disk kullanımı · Salt okunur · Yeniden ölçmek için F5</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Sabit bağlantı · Alan burada bir kez sayılır.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Sabit bağlantı · {0} altında zaten sayıldı</value></data>
 </root>

@@ -12,6 +12,9 @@ public readonly record struct DiskFile(string Name, long Bytes)
     internal DiskFile(char[] block, int start, long bytes) : this("", ((long)start << 48) | bytes)
         => _name = block;
 
+    internal DiskFile WithBytes(long bytes) => _name is char[] block && (ulong)bytes <= SizeMask
+        ? new(block, (int)(_data >>> 48), bytes) : new(Name, bytes);
+
     internal ReadOnlySpan<char> NameSpan
     {
         get

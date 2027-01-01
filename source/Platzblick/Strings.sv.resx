@@ -355,4 +355,9 @@
   <data name="TreeCollapsed" xml:space="preserve"><value>Minimerad</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Nivå {0}</value></data>
   <data name="ErrorBootFolder" xml:space="preserve"><value>Den här mappen innehåller en skyddad startfil för Windows.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Mät diskutrymme i trädet</value></data>
+  <data name="Allocated" xml:space="preserve"><value>På disk</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>På disk · Skrivskyddat · F5 för ny mätning</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Hård länk · Utrymmet räknas en gång här.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Hård länk · Redan räknad under {0}</value></data>
 </root>

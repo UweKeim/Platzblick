@@ -355,4 +355,9 @@
   <data name="TreeCollapsed" xml:space="preserve"><value>Réduit</value></data>
   <data name="TreeLevel" xml:space="preserve"><value>Niveau {0}</value></data>
   <data name="ErrorBootFolder" xml:space="preserve"><value>Ce dossier contient un fichier de démarrage protégé de Windows.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Mesurer l’espace occupé dans l’arborescence</value></data>
+  <data name="Allocated" xml:space="preserve"><value>Occupé</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>Espace occupé · Lecture seule · F5 pour mesurer à nouveau</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Lien physique · L’espace est compté une seule fois ici.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Lien physique · Déjà compté dans {0}</value></data>
 </root>

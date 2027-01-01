@@ -36,33 +36,45 @@ public sealed record DiskUsage(long Logical, long Allocated, long Files, long Sh
 
         void Add(string name)
         {
-            // Attribute access only. Never open a reparse target or recall offline contents.
-            if (name.Length >= 260 && !name.StartsWith(@"\\?\", StringComparison.Ordinal))
-                name = name.StartsWith(@"\\", StringComparison.Ordinal) ? @"\\?\UNC\" + name[2..] : @"\\?\" + name;
-            using var handle = CreateFileW(name, 0x80, 7, 0, 3, 0x00200000 | 0x00100000, 0);
-            if (handle.IsInvalid || !GetFileInformationByHandleEx(handle, 1, out Standard info, 24)
-                || info.Directory != 0 || info.Length < 0 || info.Space < 0)
-            { skipped++; return; }
-            FileAttributes attributes;
-            try { attributes = File.GetAttributes(handle); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { skipped++; return; }
-            if ((attributes & Skip) != 0) { skipped++; return; }
-            var size = info.Space;
-            if ((attributes & (FileAttributes.SparseFile | FileAttributes.Compressed)) != 0)
+            if (ReadFile(name) is not { } entry) { skipped++; return; }
+            var size = entry.Space;
+            if (entry.Link is { } id)
             {
-                if (!GetFileInformationByHandleEx(handle, 8, out Compression compression, 16) || compression.Bytes < 0)
-                { skipped++; return; }
-                size = compression.Bytes;
-            }
-            if (info.Links > 1)
-            {
-                if (!GetFileInformationByHandleEx(handle, 18, out Identity id, 24) || id.Id == Guid.Empty)
-                { skipped++; return; }
                 if (!seen.Add(id)) size = 0;
                 shared++;
             }
-            checked { logical += info.Length; allocated += size; files++; }
+            checked { logical += entry.Length; allocated += size; files++; }
         }
+    }
+
+    internal static (long Length, long Space, Identity? Link)? ReadFile(string name)
+    {
+        // Attribute access only. Never open a reparse target or recall offline contents.
+        if (name.Length >= 260 && !name.StartsWith(@"\\?\", StringComparison.Ordinal))
+            name = name.StartsWith(@"\\", StringComparison.Ordinal) ? @"\\?\UNC\" + name[2..] : @"\\?\" + name;
+        using var handle = CreateFileW(name, 0x80, 7, 0, 3, 0x00200000 | 0x00100000, 0);
+        if (handle.IsInvalid || !GetFileInformationByHandleEx(handle, 1, out Standard info, 24)
+            || info.Directory != 0 || info.Length < 0 || info.Space < 0)
+            return null;
+        FileAttributes attributes;
+        try { attributes = File.GetAttributes(handle); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return null; }
+        if ((attributes & Skip) != 0) return null;
+        var size = info.Space;
+        if ((attributes & (FileAttributes.SparseFile | FileAttributes.Compressed)) != 0)
+        {
+            if (!GetFileInformationByHandleEx(handle, 8, out Compression compression, 16) || compression.Bytes < 0)
+                return null;
+            size = compression.Bytes;
+        }
+        Identity? identity = null;
+        if (info.Links > 1)
+        {
+            if (!GetFileInformationByHandleEx(handle, 18, out Identity id, 24) || id.Id == Guid.Empty)
+                return null;
+            identity = id;
+        }
+        return (info.Length, size, identity);
     }
 
     [StructLayout(LayoutKind.Sequential, Size = 24)]
@@ -70,7 +82,7 @@ public sealed record DiskUsage(long Logical, long Allocated, long Files, long Sh
     [StructLayout(LayoutKind.Sequential, Size = 16)]
     struct Compression { public long Bytes; }
     [StructLayout(LayoutKind.Sequential)]
-    readonly record struct Identity(ulong Volume, Guid Id);
+    internal readonly record struct Identity(ulong Volume, Guid Id);
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
     static extern SafeFileHandle CreateFileW(string path, uint access, uint share, nint security, uint mode, uint flags, nint template);
