@@ -1,5 +1,60 @@
 ﻿[
   {
+    "version": "0.43.1",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Weniger Arbeitsspeicher beim Scannen",
+      "en": "Less memory during scans",
+      "fr": "Moins de mémoire pendant l’analyse",
+      "es": "Menos memoria durante el análisis",
+      "pt": "Menos memória durante a análise",
+      "it": "Meno memoria durante la scansione",
+      "nl": "Minder geheugen tijdens het scannen",
+      "pl": "Mniej pamięci podczas skanowania",
+      "ru": "Меньше памяти при сканировании",
+      "tr": "Tarama sırasında daha az bellek",
+      "uk": "Менше пам’яті під час сканування",
+      "sv": "Mindre minne vid genomsökning",
+      "cs": "Méně paměti při prohledávání"
+    },
+    "summary": {
+      "de": "Platzblick braucht weniger Speicher, wenn viele Unterordner auf das Einlesen warten.",
+      "en": "Platzblick uses less memory when many subfolders are waiting to be scanned.",
+      "fr": "Platzblick utilise moins de mémoire lorsque de nombreux sous-dossiers sont en attente d’analyse.",
+      "es": "Platzblick usa menos memoria cuando hay muchas subcarpetas pendientes de análisis.",
+      "pt": "O Platzblick usa menos memória quando há muitas subpastas na fila de análise.",
+      "it": "Platzblick usa meno memoria quando molte sottocartelle sono in attesa di scansione.",
+      "nl": "Platzblick gebruikt minder geheugen wanneer veel submappen op een scan wachten.",
+      "pl": "Platzblick zużywa mniej pamięci, gdy wiele podfolderów czeka na skanowanie.",
+      "ru": "Platzblick использует меньше памяти, когда в очереди на сканирование много вложенных папок.",
+      "tr": "Çok sayıda alt klasör taranmayı beklerken Platzblick daha az bellek kullanır.",
+      "uk": "Platzblick використовує менше пам’яті, коли багато вкладених папок очікують на сканування.",
+      "sv": "Platzblick använder mindre minne när många undermappar väntar på att läsas in.",
+      "cs": "Platzblick využívá méně paměti, když na prohledání čeká mnoho podsložek."
+    },
+    "changes": [
+      {
+        "id": "pending-folder-memory",
+        "category": "view",
+        "de": "Das hilft besonders bei langen Pfaden und gilt auch für die Messung der Belegung im Baum.",
+        "en": "This helps especially with long paths and also applies when measuring space on disk in the tree.",
+        "fr": "Le gain est particulièrement utile pour les chemins longs et s’applique aussi à la mesure de l’espace occupé dans l’arborescence.",
+        "es": "La mejora se nota especialmente con rutas largas y también se aplica al medir el espacio en disco en el árbol.",
+        "pt": "A economia é maior em caminhos longos e também vale ao medir o espaço em disco na árvore.",
+        "it": "Il vantaggio è maggiore con i percorsi lunghi e vale anche per la misurazione dello spazio su disco nell’albero.",
+        "nl": "Dit helpt vooral bij lange paden en geldt ook voor het meten van schijfruimte in de boomstructuur.",
+        "pl": "Pomaga to szczególnie przy długich ścieżkach i dotyczy również pomiaru miejsca na dysku w drzewie.",
+        "ru": "Это особенно полезно для длинных путей и при измерении занятого места в дереве папок.",
+        "tr": "Bu iyileştirme özellikle uzun yollarda faydalıdır ve ağaçta disk alanı ölçümü için de geçerlidir.",
+        "uk": "Це особливо корисно для довгих шляхів і під час вимірювання зайнятого місця в дереві папок.",
+        "sv": "Det hjälper särskilt vid långa sökvägar och gäller även när du mäter diskutrymme i trädet.",
+        "cs": "To pomáhá zejména u dlouhých cest a platí i při měření místa na disku ve stromu."
+      }
+    ],
+    "reviewed": "0f8dde25db8309bc78c643da026ee8fd764371eeddae21ef573f93b126013b58"
+  },
+  {
     "version": "0.43.0",
     "date": "2027-01-01",
     "status": "release",

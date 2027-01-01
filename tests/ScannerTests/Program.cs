@@ -22,6 +22,7 @@ static class Program
             IndexFileTests.Run();
             await RestartTests.Run(temp);
             if (args.Contains("--index")) return;
+            await QueuedFolders(temp);
             await InvalidTargets(temp);
             await CompactNames(Directory.CreateDirectory(Path.Join(temp, "Blöcke")).FullName);
             await Contents(Directory.CreateDirectory(Path.Join(temp, "Inhalt")).FullName);
@@ -181,6 +182,22 @@ static class Program
         await using var complete = new Scan(root, profile: profile);
         Check((await complete.Match(root)).Root.Bytes == 122, "Erneuter Scan ohne Regeln");
         Console.WriteLine("Ausschlüsse, beide Leser, Indexpause und Live-Änderungen geprüft.");
+    }
+
+    static async Task QueuedFolders(string temp)
+    {
+        var root = Directory.CreateDirectory(Path.Join(temp, new string('Ä', 170))).FullName;
+        for (int i = 0; i < 128; i++)
+        {
+            var leaf = Directory.CreateDirectory(Path.Join(root, $"Reihe {i}", "同じ", "Tief")).FullName;
+            File.WriteAllBytes(Path.Join(leaf, "Messung"), new byte[i + 1]);
+        }
+        await using var scan = new Scan(root);
+        var first = await scan.Match(root);
+        Check(first.Root.Folders.Length == 128 && first.Root.Skipped == 0 &&
+            first.Root.Folders.All(f => f.Folders.Single().Folders.Single().Bytes == int.Parse(f.Name[6..]) + 1),
+            "Gleichnamige Unterordner müssen dem richtigen Elternpfad zugeordnet bleiben.");
+        Console.WriteLine("128 parallele Zweige mit langen Unicode-Pfaden geprüft.");
     }
 
     static async Task CompactNames(string root)

@@ -57,7 +57,8 @@ public static partial class Scanner
             foreach (var job in jobs)
             {
                 token.ThrowIfCancellationRequested();
-                var listing = Read(job.Path, path.Length, names, buffer, false, false, null, exclusions, token);
+                var jobPath = job.ResolvePath();
+                var listing = Read(jobPath, path.Length, names, buffer, false, false, null, exclusions, token);
                 if (job.Target == root) error = listing.Error;
                 listing.Folders.Sort(StringComparer.Ordinal);
                 listing.Files.Sort((a, b) => a.NameSpan.SequenceCompareTo(b.NameSpan));
@@ -67,7 +68,7 @@ public static partial class Scanner
                 {
                     token.ThrowIfCancellationRequested();
                     var file = listing.Files[i];
-                    var full = Path.Join(job.Path, file.NameSpan);
+                    var full = Path.Join(jobPath, file.NameSpan);
                     if (DiskUsage.ReadFile(full) is not { } entry)
                     {
                         listing.Omit(SkipReason.Other);
@@ -83,7 +84,7 @@ public static partial class Scanner
                     listing.Bytes += bytes;
                 }
                 listing.Files.RemoveRange(count, listing.Files.Count - count);
-                job.Target.Apply(job.Path, listing, batch, next, dirty);
+                job.Target.Apply(jobPath, listing, batch, next, dirty);
                 if (Environment.TickCount64 >= nextUpdate) Report(true);
             }
             jobs = next;
@@ -165,7 +166,8 @@ public static partial class Scanner
                 var next = new List<Job>();
                 await Parallel.ForEachAsync(jobs, options, (job, ct) =>
                 {
-                    var listing = Read(job.Path, partials ? job.Path.Length : path.Length, names, buffers.Value!,
+                    var jobPath = job.ResolvePath();
+                    var listing = Read(jobPath, partials ? jobPath.Length : path.Length, names, buffers.Value!,
                         Volatile.Read(ref fastNtfs), indexing, changedIds, exclusions, ct);
                     lock (dirty)
                     {
@@ -173,7 +175,7 @@ public static partial class Scanner
                         if (listing.Fallback) Volatile.Write(ref fastNtfs, false);
                         if (job.Target == root)
                             rootError = listing.Error;
-                        job.Target.Apply(job.Path, listing, batch, next, dirty);
+                        job.Target.Apply(jobPath, listing, batch, next, dirty);
                         if (partials && Environment.TickCount64 >= nextUpdate && rootError == null)
                             Report(true);
                     }
@@ -470,7 +472,12 @@ public static partial class Scanner
         return result;
     }
 
-    private readonly record struct Job(string Path, Node Target);
+    // Geschwister teilen den Elternpfad, bis ein Leser den Auftrag übernimmt.
+    // Direkte Aufträge (Start, Index und Aktualisierung) enthalten bereits den Zielpfad.
+    private readonly record struct Job(string Path, Node Target, bool AppendName = false)
+    {
+        public string ResolvePath() => AppendName ? System.IO.Path.Join(Path, Target.View.Name) : Path;
+    }
 
     // Nur der interne Baum ist veränderlich. Alte Ansichten teilen unveränderte Teilbäume.
     private sealed partial class Node(string name, Node? parent)
@@ -522,7 +529,7 @@ public static partial class Scanner
                 else
                 {
                     Children[i] = new(child, this);
-                    next.Add(new(Path.Join(path, child), Children[i]));
+                    next.Add(new(path, Children[i], AppendName: true));
                 }
             }
 
