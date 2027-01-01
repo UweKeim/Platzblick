@@ -199,7 +199,11 @@ static partial class Program
         {
             (File: new DiskFile("pagefile.sys", 8192 * mb), Key: "SystemPageFile"),
             (File: new DiskFile("hiberfil.sys", 4608 * mb), Key: "SystemHibernate"),
-            (File: new DiskFile("swapfile.sys", 256 * mb), Key: "SystemSwapFile")
+            (File: new DiskFile("swapfile.sys", 256 * mb), Key: "SystemSwapFile"),
+            (File: new DiskFile("bootmgr", 4 * mb), Key: "SystemBoot"),
+            (File: new DiskFile("ntldr", 3 * mb), Key: "SystemBoot"),
+            (File: new DiskFile("ntdetect.com", 2 * mb), Key: "SystemBoot"),
+            (File: new DiskFile("boot.ini", 1 * mb), Key: "SystemBoot")
         };
         var video = new DiskFile("Projektvideo.mp4", 190 * mb);
         var copy = new DiskFile("pagefile.sys", 32 * mb);
@@ -300,7 +304,8 @@ static partial class Program
                     Check((icon?.IsVisible == true) == (filter == null) &&
                         (icon?.IsVisible != true || icon.Data?.ToString() != lockIcon.ToString()), "Normales Dateisymbol in " + rows.Tag);
                     foreach (var (file, key) in protectedFiles)
-                        Protected(file.Name, key);
+                        if (file.Name.Contains(w.Search.Text, StringComparison.OrdinalIgnoreCase))
+                            Protected(file.Name, key);
                     Select(regular, readOnly, regularHint);
                     Protected(protectedFiles[0].File.Name, protectedFiles[0].Key);
                 }
@@ -309,6 +314,13 @@ static partial class Program
             Exercise(Path.Join(drive, video.Name));
             KeyDown(rows, Key.Escape);
             Check(!w.RecyclePanel.IsVisible, "Escape nach der Schutzmeldung");
+            w.Search.Text = "BOOT";
+            await Until(() => Equals(rows.Tag, "Search") && rows.Items.Count == 0, "Startdateien suchen");
+            Show();
+            Protected("bootmgr", "SystemBoot");
+            Protected("boot.ini", "SystemBoot");
+            Check(KeyDown(rows, Key.Escape) && w.Search.Text == "", "Startdateisuche schließen");
+            await Until(() => Equals(rows.Tag, "") && rows.Items.Count == 0, "Zurück nach Startdateisuche");
             w.Search.Text = ".sys";
             await Until(() => Equals(rows.Tag, "Search") && rows.Items.Count == 0, "Suchansicht bereit");
             Exercise(Path.Join(drive, backup.Name, copy.Name));

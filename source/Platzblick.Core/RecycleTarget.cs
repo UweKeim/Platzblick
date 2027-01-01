@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Platzblick.Core;
 
-public enum WindowsFile { None, PageFile, Hibernate, SwapFile }
+public enum WindowsFile { None, PageFile, Hibernate, SwapFile, Boot }
 
 public sealed partial class RecycleTarget
 {
@@ -30,6 +30,10 @@ public sealed partial class RecycleTarget
         if (name.Equals("pagefile.sys", StringComparison.OrdinalIgnoreCase)) return WindowsFile.PageFile;
         if (name.Equals("hiberfil.sys", StringComparison.OrdinalIgnoreCase)) return WindowsFile.Hibernate;
         if (name.Equals("swapfile.sys", StringComparison.OrdinalIgnoreCase)) return WindowsFile.SwapFile;
+        if (name.Equals("bootmgr", StringComparison.OrdinalIgnoreCase) ||
+            name.Equals("ntldr", StringComparison.OrdinalIgnoreCase) ||
+            name.Equals("ntdetect.com", StringComparison.OrdinalIgnoreCase) ||
+            name.Equals("boot.ini", StringComparison.OrdinalIgnoreCase)) return WindowsFile.Boot;
         return WindowsFile.None;
     }
 

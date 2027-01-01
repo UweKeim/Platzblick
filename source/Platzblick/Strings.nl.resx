@@ -209,6 +209,7 @@
   <data name="ErrorReadonly" xml:space="preserve"><value>U kunt items met het kenmerk ‘Alleen-lezen’ niet definitief verwijderen.</value></data>
   <data name="SystemPageFile" xml:space="preserve"><value>Windows verplaatst een deel van de gegevens uit het werkgeheugen naar dit bestand.</value></data>
   <data name="SystemHibernate" xml:space="preserve"><value>Windows slaat hier de inhoud van het geheugen op voor de sluimerstand.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Windows heeft dit bestand mogelijk nodig om op te starten.</value></data>
   <data name="SystemSwapFile" xml:space="preserve"><value>Windows verplaatst gegevens van onderbroken apps naar dit bestand.</value></data>
   <data name="ErrorSystemProtected" xml:space="preserve"><value>Beveiligd systeembestand.</value></data>
   <data name="ErrorDeleteLink" xml:space="preserve"><value>U kunt koppelingen en tijdelijke aanduidingen voor cloudbestanden niet definitief verwijderen.</value></data>

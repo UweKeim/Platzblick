@@ -1,5 +1,54 @@
 ﻿[
   {
+    "version": "0.36.1",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Windows-Startdateien geschützt",
+      "en": "Windows startup files protected",
+      "fr": "Protection des fichiers de démarrage de Windows",
+      "es": "Protección de los archivos de arranque de Windows",
+      "pt": "Proteção de arquivos de inicialização do Windows",
+      "it": "Protezione dei file di avvio di Windows",
+      "nl": "Windows-opstartbestanden beschermd",
+      "pl": "Ochrona plików rozruchowych systemu Windows",
+      "ru": "Защита загрузочных файлов Windows",
+      "tr": "Windows başlangıç dosyaları korunuyor",
+      "uk": "Захист завантажувальних файлів Windows"
+    },
+    "summary": {
+      "de": "Platzblick sperrt das Löschen von vier weiteren Dateien direkt im Laufwerksstamm.",
+      "en": "Platzblick blocks deletion of four more files at the root of a drive.",
+      "fr": "Platzblick empêche la suppression de quatre autres fichiers à la racine du lecteur.",
+      "es": "Platzblick impide eliminar cuatro archivos más en la raíz de la unidad.",
+      "pt": "O Platzblick impede a exclusão de mais quatro arquivos na raiz da unidade.",
+      "it": "Platzblick impedisce di eliminare altri quattro file nella radice dell’unità.",
+      "nl": "Platzblick voorkomt dat u nog vier bestanden in de hoofdmap van een station verwijdert.",
+      "pl": "Platzblick blokuje usuwanie czterech kolejnych plików w katalogu głównym dysku.",
+      "ru": "Platzblick запрещает удаление ещё четырёх файлов в корне диска.",
+      "tr": "Platzblick, sürücünün kök dizininde dört dosyanın daha silinmesini engeller.",
+      "uk": "Platzblick блокує видалення ще чотирьох файлів у корені диска."
+    },
+    "changes": [
+      {
+        "id": "protect-boot-files",
+        "category": "view",
+        "de": "Der Schutz gilt für bootmgr, ntldr, ntdetect.com und boot.ini. Gleichnamige Kopien in Unterordnern bleiben löschbar.",
+        "en": "Protection covers bootmgr, ntldr, ntdetect.com and boot.ini. You can still delete copies in subfolders.",
+        "fr": "La protection concerne bootmgr, ntldr, ntdetect.com et boot.ini. Vous pouvez toujours supprimer les copies dans les sous-dossiers.",
+        "es": "La protección se aplica a bootmgr, ntldr, ntdetect.com y boot.ini. Puede seguir eliminando las copias en subcarpetas.",
+        "pt": "A proteção abrange bootmgr, ntldr, ntdetect.com e boot.ini. Você ainda pode excluir cópias em subpastas.",
+        "it": "La protezione riguarda bootmgr, ntldr, ntdetect.com e boot.ini. È ancora possibile eliminare le copie nelle sottocartelle.",
+        "nl": "De bescherming geldt voor bootmgr, ntldr, ntdetect.com en boot.ini. Kopieën in submappen kunt u nog steeds verwijderen.",
+        "pl": "Ochrona obejmuje bootmgr, ntldr, ntdetect.com i boot.ini. Nadal można usuwać kopie w podfolderach.",
+        "ru": "Защита распространяется на bootmgr, ntldr, ntdetect.com и boot.ini. Копии во вложенных папках по-прежнему можно удалять.",
+        "tr": "Koruma bootmgr, ntldr, ntdetect.com ve boot.ini için geçerlidir. Alt klasörlerdeki kopyaları yine silebilirsiniz.",
+        "uk": "Захист поширюється на bootmgr, ntldr, ntdetect.com і boot.ini. Копії у вкладених папках і надалі можна видаляти."
+      }
+    ],
+    "reviewed": "1cedead880c10a8f0c7e57531a781f0bfeb08ef2e6e1848a2877625ba8fd6ccb"
+  },
+  {
     "version": "0.36.0",
     "date": "2027-01-01",
     "status": "release",

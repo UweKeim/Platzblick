@@ -211,6 +211,7 @@
   <data name="ErrorReadonly" xml:space="preserve"><value>Елементи, доступні лише для читання, не можна видалити назавжди.</value></data>
   <data name="SystemPageFile" xml:space="preserve"><value>Windows вивантажує сюди частину даних з оперативної пам’яті.</value></data>
   <data name="SystemHibernate" xml:space="preserve"><value>Windows зберігає тут вміст пам’яті для режиму гібернації.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Цей файл може знадобитися для запуску Windows.</value></data>
   <data name="SystemSwapFile" xml:space="preserve"><value>Windows вивантажує сюди дані призупинених програм.</value></data>
   <data name="ErrorSystemProtected" xml:space="preserve"><value>Захищений системний файл.</value></data>
   <data name="ErrorDeleteLink" xml:space="preserve"><value>Посилання й заповнювачі хмарних файлів не можна видалити назавжди.</value></data>

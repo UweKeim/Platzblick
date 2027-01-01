@@ -93,7 +93,11 @@ static async Task SimilarNames(string root, bool folder, bool permanent, bool ma
 static async Task SystemFiles(string root)
 {
     foreach (var (name, kind) in new[] { ("pagefile.sys", WindowsFile.PageFile),
-        ("hiberfil.sys", WindowsFile.Hibernate), ("swapfile.sys", WindowsFile.SwapFile) })
+        ("hiberfil.sys", WindowsFile.Hibernate), ("swapfile.sys", WindowsFile.SwapFile),
+        ("bootmgr", WindowsFile.Boot),
+        ("ntldr", WindowsFile.Boot),
+        ("ntdetect.com", WindowsFile.Boot),
+        ("boot.ini", WindowsFile.Boot) })
     {
         foreach (var path in new[] { @"Q:\" + name, @"z:\" + name.ToUpperInvariant() })
         {
@@ -119,7 +123,7 @@ static async Task SystemFiles(string root)
         Check(!File.Exists(copy), "Testkopie blieb bestehen.");
     }
     foreach (var path in new[] { "", @"Q:\", @"9:\pagefile.sys", @"Q:pagefile.sys", @"Q:\pagefile.sys.bak",
-        @"Q:\other.sys", @"\\server\share\pagefile.sys", @"Q:\Fotos\hiberfil.sys", @"Q:\swapfile.sys\Inhalt" })
+        @"Q:\bootmgr.bak", @"Q:\backup\boot.ini", @"\\server\share\NTLDR", @"Q:\other.sys", @"\\server\share\pagefile.sys", @"Q:\Fotos\hiberfil.sys", @"Q:\swapfile.sys\Inhalt" })
         Check(RecycleTarget.Classify(path, false) == WindowsFile.None, "Kein geschützter Pfad " + path);
     Console.WriteLine("Systemdateien und gleichnamige Kopien geprüft.");
 }

@@ -210,6 +210,7 @@
   <data name="ErrorReadonly" xml:space="preserve"><value>Nie można trwale usuwać elementów tylko do odczytu.</value></data>
   <data name="SystemPageFile" xml:space="preserve"><value>Windows przenosi tu część danych z pamięci RAM.</value></data>
   <data name="SystemHibernate" xml:space="preserve"><value>Windows zapisuje tu zawartość pamięci na potrzeby hibernacji.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Ten plik może być potrzebny do uruchomienia systemu Windows.</value></data>
   <data name="SystemSwapFile" xml:space="preserve"><value>Windows przenosi tu dane wstrzymanych aplikacji.</value></data>
   <data name="ErrorSystemProtected" xml:space="preserve"><value>Chroniony plik systemowy.</value></data>
   <data name="ErrorDeleteLink" xml:space="preserve"><value>Nie można trwale usuwać dowiązań ani elementów dostępnych tylko online.</value></data>

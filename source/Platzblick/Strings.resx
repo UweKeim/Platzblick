@@ -209,6 +209,7 @@
   <data name="ErrorReadonly" xml:space="preserve"><value>Schreibgeschützte Einträge können nicht endgültig gelöscht werden.</value></data>
   <data name="SystemPageFile" xml:space="preserve"><value>Windows lagert hier Teile des Arbeitsspeichers aus.</value></data>
   <data name="SystemHibernate" xml:space="preserve"><value>Windows speichert hier den Speicherinhalt für den Ruhezustand.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Windows kann diese Datei zum Starten benötigen.</value></data>
   <data name="SystemSwapFile" xml:space="preserve"><value>Windows lagert hier Daten pausierter Apps aus.</value></data>
   <data name="ErrorSystemProtected" xml:space="preserve"><value>Geschützte Systemdatei.</value></data>
   <data name="ErrorDeleteLink" xml:space="preserve"><value>Umleitungen und Cloud-Platzhalter können nicht endgültig gelöscht werden.</value></data>

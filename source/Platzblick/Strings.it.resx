@@ -209,6 +209,7 @@
   <data name="ErrorReadonly" xml:space="preserve"><value>Gli elementi di sola lettura non possono essere eliminati definitivamente.</value></data>
   <data name="SystemPageFile" xml:space="preserve"><value>Windows trasferisce qui parte dei dati della memoria RAM.</value></data>
   <data name="SystemHibernate" xml:space="preserve"><value>Windows salva qui il contenuto della memoria per l’ibernazione.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Questo file potrebbe servire per avviare Windows.</value></data>
   <data name="SystemSwapFile" xml:space="preserve"><value>Windows trasferisce qui dati delle app sospese.</value></data>
   <data name="ErrorSystemProtected" xml:space="preserve"><value>File di sistema protetto.</value></data>
   <data name="ErrorDeleteLink" xml:space="preserve"><value>I collegamenti e i segnaposto cloud non possono essere eliminati definitivamente.</value></data>
