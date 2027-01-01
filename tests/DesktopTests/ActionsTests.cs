@@ -80,6 +80,7 @@ static partial class Program
             if (language == UiLanguage.Ukrainian) Snapshot(original, "AdminRestartUkrainian");
             if (language == UiLanguage.Turkish) Snapshot(original, "AdminRestartTurkish");
             if (language == UiLanguage.Russian) Snapshot(original, "AdminRestartRussian");
+            if (language == UiLanguage.Swedish) Snapshot(original, "AdminRestartSwedish");
             if (language == UiLanguage.Dutch) Snapshot(original, "AdminRestartDutch");
         }
         original.Apply(new(Scheme.Dark, 100));

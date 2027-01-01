@@ -1,0 +1,32 @@
+name: "Rapportera ett fel · Svenska"
+description: "Något fungerar inte som förväntat."
+body:
+  - type: markdown
+    attributes:
+      value: "**Det här ärendet är offentligt.** Ta bort personuppgifter, filnamn och sökvägar, även från bilder. [Visa befintliga ärenden](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Hur kan vi återskapa felet?"
+      description: "Beskriv stegen från det att du startar Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Vad hände?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Vad förväntade du dig skulle hända?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Tekniska uppgifter (valfritt)"
+      description: "Kontrollera uppgifterna innan du skickar. Det hjälper om du anger versionerna av Platzblick och Windows."
+    validations:
+      required: false

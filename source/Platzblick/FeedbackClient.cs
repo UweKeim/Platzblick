@@ -85,6 +85,7 @@ internal sealed class FeedbackClient
         {
             value = language == "tr" ? value.ToLower(CultureInfo.GetCultureInfo("tr-TR")) : value.ToLowerInvariant();
             if (language == "uk") value = Regex.Replace(value, @"(?<=[а-яіїєґ])['’ʼ](?=[а-яіїєґ])", "");
+            if (language == "sv") value = value.Replace("a\u030A", "å").Replace("a\u0308", "ä").Replace("o\u0308", "ö");
             if (language == "ru") value = value.Replace('ё', 'е').Replace("е\u0308", "е");
             return Regex.Split(value, @"[^\p{L}\d]+").Where(w => w.Length >= 4 &&
                 w is not ("platzblick" or "nicht" or "einen" or "eine" or "einer" or "wird" or "with" or "that" or "when" or "this" or "from") &&
@@ -104,6 +105,9 @@ internal sealed class FeedbackClient
                 (language != "tr" || w is not ("platzblıck" or "ancak" or "bazen" or "benim" or "biraz" or "böyle" or "burada" or "çünkü" or "daha" or
                     "değil" or "diğer" or "eğer" or "gibi" or "hangi" or "kadar" or "nasıl" or "neden" or "önce" or "sadece" or
                     "sonra" or "şimdi" or "şöyle" or "tekrar" or "veya" or "yine")) &&
+                (language != "sv" || w is not ("alla" or "bara" or "blev" or "blir" or "från" or "efter" or "eller" or "finns" or "före" or "genom" or
+                    "göra" or "inte" or "kunna" or "mina" or "mitt" or "måste" or "några" or "något" or "också" or "sedan" or
+                    "till" or "utan" or "vara" or "varför" or "vilken")) &&
                 (language != "ru" || w is not ("более" or "было" or "если" or "есть" or "когда" or "который" or "меня" or "можно" or
                     "нужно" or "очень" or "перед" or "после" or "потом" or "почему" or "сейчас" or "теперь" or
                     "тогда" or "только" or "через" or "чтобы" or "этого" or "этом")));

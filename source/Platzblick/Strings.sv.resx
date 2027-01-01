@@ -1,0 +1,338 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Drive" xml:space="preserve"><value>Enhet</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Välj en enhet</value></data>
+  <data name="Folder" xml:space="preserve"><value>Mapp</value></data>
+  <data name="Choose" xml:space="preserve"><value>Välj en mapp</value></data>
+  <data name="Stop" xml:space="preserve"><value>Stoppa</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="Largest" xml:space="preserve"><value>Största filerna</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>Visa de största filerna i den här mappen och dess undermappar</value></data>
+  <data name="Compare" xml:space="preserve"><value>Börja jämföra</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Följ storleksändringar i den genomsökta mappen från och med nu. Genomsökningen måste vara klar och bevakningen aktiv.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Storleksjämförelse</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>Ändringar sedan {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>Avsluta jämförelsen och gå tillbaka till listan (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Nettoändring</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Mappar jämförs efter namn. Vid namnbyte räknas det gamla namnet som borttaget och det nya som tillagt.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Före</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Nu</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Ändring</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>Filer i den här mappen</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>Ny</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Borttagen</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Vissa objekt hoppades över. Ett streck (—) betyder att värdet är okänt.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>Mapparna genomsöks igen. Jämförelsen fortsätter när genomsökningen är klar.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Bevakningen har stoppats. Tryck på F5 för att genomsöka igen.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>Mappen som jämförs är inte tillgänglig.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>För många objekt att jämföra. Välj en mindre mapp.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Till föregående vy (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>Sök efter filnamn</value></data>
+  <data name="FileHint" xml:space="preserve"><value>Filnamn (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>Filändelse</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>Filändelse, t.ex. .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Min.</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>Minsta storlek i MB (1 MB = 1 024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>Ange en giltig storlek på minst 0 MB.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>Ange en enda filändelse, t.ex. .zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Inga filer hittades</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>Storlek ↓</value></data>
+  <data name="All" xml:space="preserve"><value>Alla</value></data>
+  <data name="Folders" xml:space="preserve"><value>Mappar</value></data>
+  <data name="KindHint" xml:space="preserve"><value>Filtrera efter typ av träff</value></data>
+  <data name="Search" xml:space="preserve"><value>Sök efter filer och mappar</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Sök (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>Rensa sökningen</value></data>
+  <data name="Smaller" xml:space="preserve"><value>Minska textstorleken (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>Öka textstorleken (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>Standardstorlek (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>Utseende</value></data>
+  <data name="Auto" xml:space="preserve"><value>System</value></data>
+  <data name="Dark" xml:space="preserve"><value>Mörkt</value></data>
+  <data name="Light" xml:space="preserve"><value>Ljust</value></data>
+  <data name="Name" xml:space="preserve"><value>Namn</value></data>
+  <data name="Size" xml:space="preserve"><value>Storlek</value></data>
+  <data name="Share" xml:space="preserve"><value>Andel</value></data>
+  <data name="Files" xml:space="preserve"><value>Filer</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>Ändelse</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>Storlek</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>Andel</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>Filer</value></data>
+  <data name="Total" xml:space="preserve"><value>Total filstorlek</value></data>
+  <data name="Details" xml:space="preserve"><value>Summan av filstorlekarna (1 KB = 1 024 byte). Utrymmet på disken kan skilja sig. Filer med hårda länkar räknas en gång per sökväg.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Andel av den överordnade mappen eller gruppen. Orange från 20 %, rött från 50 %.</value></data>
+  <data name="Go" xml:space="preserve"><value>Visa i Utforskaren</value></data>
+  <data name="Copy" xml:space="preserve"><value>Kopiera sökväg</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>Genomsök den här mappen</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>Uppdatera mappen</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Skift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>Genomsök mappen och dess undermappar igen. Tillgängligt när genomsökningen är klar och bevakningen är aktiv.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>Uppdaterar ”{0}” …</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>”{0}” har uppdaterats</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>Vissa objekt hoppades över när ”{0}” uppdaterades.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>”{0}” ingår inte längre i genomsökningen.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>Det gick inte att läsa mappen ”{0}”</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>Det gick inte att uppdatera ”{0}”</value></data>
+  <data name="Expand" xml:space="preserve"><value>Expandera eller komprimera mappen</value></data>
+  <data name="Searching" xml:space="preserve"><value>Söker …</value></data>
+  <data name="Loading" xml:space="preserve"><value>Genomsöker …</value></data>
+  <data name="Live" xml:space="preserve"><value>Bevakar ändringar</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Stoppad · Delresultat</value></data>
+  <data name="Offline" xml:space="preserve"><value>Automatisk uppdatering avstängd</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Överhoppade objekt</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>Visa berörda mappar och orsaker</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Tillbaka till listan (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>Inga fler uppgifter finns.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>Storlekarna som visas omfattar inte de här objekten.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>Visar ett urval på {0:N0} rader. Totalsiffran omfattar alla överhoppade objekt.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>Inga objekt hoppas över just nu.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Antal</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Orsak</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Endast tillgängligt online eller markerat som offline</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Länk eller katalogkoppling</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Åtkomst nekad</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>Inte längre tillgängligt</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Läsfel</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>Visa i trädet</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Retur</value></data>
+  <data name="Locating" xml:space="preserve"><value>Letar upp objektet i trädet …</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Gå till mappen i trädet (Retur)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Genomsök allt igen</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>Genomsök hela platsen igen (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>{0:N0} överhoppade</value></data>
+  <data name="Why" xml:space="preserve"><value>Objekt som inte kan läsas, länkar och molnplatshållare hoppas över.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Inga träffar</value></data>
+  <data name="Empty" xml:space="preserve"><value>Den här mappen är tom.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>Inga objekt kunde läsas</value></data>
+  <data name="Failed" xml:space="preserve"><value>Det gick inte att läsa mappen.</value></data>
+  <data name="Matches" xml:space="preserve"><value>{0:N0} träffar</value></data>
+  <data name="Limited" xml:space="preserve"><value>{0:N0} av {1:N0} träffar</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Välj en giltig mapp.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Sökvägen har kopierats</value></data>
+  <data name="ShellError" xml:space="preserve"><value>Det gick inte att öppna Utforskaren.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>Urklipp är upptaget.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Det gick inte att spara inställningen.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} filer</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 fil</value></data>
+  <data name="Root" xml:space="preserve"><value>Genomsökt mapp</value></data>
+  <data name="Busy" xml:space="preserve"><value>Uppdaterar …</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Inga objekt ännu</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>byte|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>Delresultat</value></data>
+  <data name="List" xml:space="preserve"><value>Mappar och filer</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>Inga enheter tillgängliga</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>Mappen är inte tillgänglig. Välj en annan plats.</value></data>
+  <data name="Free" xml:space="preserve"><value>{0} ledigt av {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>Genomsökningen stoppades på grund av minnesbrist. Välj en mindre mapp.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Genomsökningen avbröts. Starta den igen.</value></data>
+  <data name="Up" xml:space="preserve"><value>Öppna överordnad mapp (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>Meny</value></data>
+  <data name="Settings" xml:space="preserve"><value>Inställningar</value></data>
+  <data name="About" xml:space="preserve"><value>Om Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>Tillbaka</value></data>
+  <data name="Exit" xml:space="preserve"><value>Avsluta</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Kör som administratör …</value></data>
+  <data name="Elevated" xml:space="preserve"><value>Körs som administratör</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>Det gick inte att köra som administratör.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Starten som administratör avbröts.</value></data>
+  <data name="Version" xml:space="preserve"><value>Version {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>Öppna projektets webbplats</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>Det gick inte att öppna projektets webbplats.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick visar vilka mappar och filer som tar mest plats.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>Textstorlek</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + plus eller minus  ·  Ctrl + 0 för 100 %</value></data>
+  <data name="FileRange" xml:space="preserve"><value>{0:N0}–{1:N0} av {2:N0} filer</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>{0:N0}–{1:N0} av {2:N0} objekt</value></data>
+  <data name="Others" xml:space="preserve"><value>{0:N0} till · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>Första sidan</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Föregående sida</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Nästa sida</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Sista sidan</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>Sida {0:N0} av {1:N0}</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>Filgrupp</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>Objekt {0:N0}–{1:N0} av {2:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>Filer {0:N0}–{1:N0} av {2:N0}</value></data>
+  <data name="Opening" xml:space="preserve"><value>Öppnar mappen …</value></data>
+  <data name="Recycle" xml:space="preserve"><value>Flytta till Papperskorgen</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>Flytta till Papperskorgen …</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>Flytta ”{0}”</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>Flytta ”{0}” och allt innehåll</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="Moving" xml:space="preserve"><value>Flyttar till Papperskorgen …</value></data>
+  <data name="Moved" xml:space="preserve"><value>Flyttat till Papperskorgen</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>Det gick inte att flytta objektet. Uppdatera vyn.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>Uppdatera först vyn med F5.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Kontrollerar objektet …</value></data>
+  <data name="Selected" xml:space="preserve"><value>Markerat</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>Sök</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>Sök efter språk</value></data>
+  <data name="Language" xml:space="preserve"><value>Språk</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Skift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>1 träff</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 byte</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>För många ändringar för att bevaka dem tillförlitligt. Genomsök igen.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>Välj en mapp eller en enhet.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>Länkar och molnplatshållare hoppas över.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>Bevakningen har stoppats. Öppna mappen igen.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>Automatisk uppdatering är inte tillgänglig. Uppdatera med F5.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>Du har inte behörighet att läsa den här mappen.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>Välj ett objekt på en lokal enhet.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>Välj en fil eller undermapp inom det genomsökta området.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>Papperskorgen och dess innehåll är skyddade.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>Objektet har ersatts. Markera det igen.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>Papperskorgen är bara tillgänglig på fasta lokala enheter.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>Sökvägen går via en länk eller en molnplatshållare.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>Länkar och molnplatshållare kan inte flyttas.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>Objektets typ har ändrats. Markera det igen.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows kunde inte verifiera den valda sökvägen.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows kunde inte verifiera objektets identitet.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>Objektet har redan flyttats eller tagits bort.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>Du har inte behörighet att flytta det här objektet.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>En fil eller mapp är låst. Stäng den först.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>Det finns inte tillräckligt med utrymme för Papperskorgen på enheten.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>Papperskorgen är inte tillgänglig på den här enheten.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>Objektet är för stort för Papperskorgen.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>Sökvägen är för lång för Papperskorgen.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows kan inte flytta det här objektet till Papperskorgen.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows rapporterade en annan sökväg än den valda.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows bekräftade inte att objektet flyttades till Papperskorgen.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>Du har inte behörighet att ta bort det här objektet.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>Skrivskyddade objekt kan inte tas bort permanent.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows flyttar vissa data från arbetsminnet till den här filen.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows sparar innehållet i arbetsminnet här inför viloläge.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows flyttar data från pausade appar till den här filen.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Skyddad systemfil.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>Länkar och molnplatshållare kan inte tas bort permanent.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows kunde inte ta bort objektet permanent.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>Mappen togs bara bort delvis. Kontrollera innehållet som finns kvar.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>Åtkomst nekad.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>Åtgärden misslyckades. Uppdatera vyn.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>Nyheter i den här versionen</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Flera objekt pekar på samma fil. Ta bort dem ett i taget.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Logga fel lokalt</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>Fönstret håller de åtta senaste felen i minnet utan fil- och mappnamn. Loggen rensas när du stänger av inställningen eller stänger fönstret. Granska den under ”Ge feedback” innan du skickar den privat.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Fellogg (valfritt)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Skicka med de här loggposterna privat</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Start</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Genomsökning</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Uppdatering</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Borttagning</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Papperskorgen</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Bild</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Gruppera små filer</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Mappar med minst två filer under den valda storleken visar dem i en grupp som kan expanderas. Sökresultaten visar varje fil för sig.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>filer under {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Av</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>Filtyper</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Storlek och antal per filändelse, inklusive undermappar</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Visa filer</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>Utan filändelse</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>Mappen är inte längre tillgänglig.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>Genomsökningen pågår. Siffrorna är preliminära.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Överhoppade objekt · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Övriga filer utan egen rad · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} av {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>Filer · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Skrivskyddat läge</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Spärrar borttagning i det här och nya Platzblick-fönster. Övriga öppna fönster och Utforskaren påverkas inte.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>Skrivskyddat läge är på. Stäng av det i Inställningar om du vill ta bort filer.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Det gick inte att spara inställningen. Den gäller bara i det här fönstret.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Bokmärken</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Kopiera som tabell</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Kopiera alla bokmärken med sökvägar och storlekar (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Bokmärkena har kopierats som en tabell.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Sökväg</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Typ</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Storlek (byte)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Ingår i totalen (byte)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Anmärkning</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Öppna bokmärken (Ctrl+Skift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Lägg till som bokmärke</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Ta bort från listan</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>”{0}” har lagts till som bokmärke.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>Bokmärket för ”{0}” har tagits bort.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>Bokmärkeslistan är full. Ta först bort ett av de {0} bokmärkena.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Total storlek</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>Filer i bokmärkta mappar räknas bara en gång.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} av {1} · Delresultat</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>{0} av {1} platser används</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>Inga bokmärken ännu</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Markera en fil eller mapp och tryck på Ctrl+M. Bokmärkena gäller i det här fönstret tills du genomsöker en annan plats.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>Visa i trädet (Retur)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Ta bort bokmärket (Del). Filen eller mappen finns kvar på disken.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Hittades inte i genomsökningen</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>Delar av innehållet hoppades över</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>Ingår i en bokmärkt mapp</value></data>
+  <data name="Map" xml:space="preserve"><value>Lagringskarta</value></data>
+  <data name="MapHint" xml:space="preserve"><value>Jämför storleken på mappar och filer med hjälp av ytor</value></data>
+  <data name="MapOther" xml:space="preserve"><value>Övriga objekt ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>Ytan samlar övriga objekt som är större än 0 byte.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>Inga objekt större än 0 byte</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>Öppna mapp</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>Visa i trädet (Ctrl+Retur)</value></data>
+  <data name="MapList" xml:space="preserve"><value>Lista</value></data>
+  <data name="MapChart" xml:space="preserve"><value>Karta</value></data>
+  <data name="MapFile" xml:space="preserve"><value>Fil</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 filer</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 träffar</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>Skapad</value></data>
+  <data name="TipModified" xml:space="preserve"><value>Ändrad</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>Senaste åtkomst</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>Tidsuppgifter saknas</value></data>
+  <data name="TipReading" xml:space="preserve"><value>Hämtar tidsuppgifter …</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>{0:N0} byte</value></data>
+  <data name="DiskSpace" xml:space="preserve"><value>Storlek på disken</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Storlek och genomsökningsmetod</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Starta snabb NTFS-genomsökning</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Starta vanlig genomsökning</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Vanlig genomsökning pågår · Snabb NTFS-genomsökning är inte tillgänglig</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>{0:N0} namn med hårda länkar</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Varje fil med hårda länkar räknas en gång per markering. Mappmetadata och systemområden räknas inte. Borttagning kan frigöra mindre utrymme.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Windows kan behöva den här filen för att starta.</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Sparade genomsökningar</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Spara den aktuella genomsökningen</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Öppna</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Jämför med den aktuella genomsökningen</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Ta bort sparad genomsökning</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Genomsökning från {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>Jämfört med genomsökningen från {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Använt utrymme på den här enheten: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Total storlek: {0} · Använt lagringsutrymme: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>En skrivskyddad ögonblicksbild av en mappnivå. Visar totalsummor per undermapp och för filerna direkt i mappen. Visar logiska filstorlekar. Länkar och offlinefiler hoppas över.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Genomsökt plats: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>Den sparade genomsökningen saknas eller är skadad.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>Den här genomsökningen har ett annat format, storleksmått eller andra genomsökningsregler.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Genomsök samma plats som i den sparade genomsökningen för att kunna jämföra.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Det här kräver en slutförd genomsökning med övervakning av ändringar.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Inga sparade genomsökningar ännu.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Åtgärden avbröts.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>Åtgärden misslyckades. Kontrollera åtkomst och ledigt lagringsutrymme.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Genomsökningen sparades.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Den sparade genomsökningen togs bort.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>Fler än 100 000 undermappar eller mer än 32 MB. Välj en mindre gren.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Vill du ta bort den här sparade genomsökningen?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Beständigt NTFS-index</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Om du slår på indexet sparar Platzblick fil- och mappnamn, mappstrukturen och storlekarna för den här platsen på enheten. Indexet tar upp till 1 GiB per plats. Platzblick kan återanvända det nästa gång om ändringsjournalen för NTFS går att läsa och de sparade uppgifterna kan kontrolleras. Genomsökningen startar om när du slår på eller av indexet.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Lagringsplats på den här enheten</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Slå på indexet</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Stäng av och ta bort indexet</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Indexet är på</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Indexet är av</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>Det gick inte att ändra inställningen. Kontrollera åtkomst och ledigt diskutrymme och försök igen.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Skapar index</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Indexet återanvändes</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Indexet sparades</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Indexet är inte tillgängligt. Platzblick genomsöker platsen igen.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Det gick inte att spara indexet. Genomsökningsresultatet är tillgängligt.</value></data>
+</root>

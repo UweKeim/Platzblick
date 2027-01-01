@@ -165,6 +165,21 @@
         "feedback": "/ru/otzyv/",
         "legal": "/ru/pravovaya-informatsiya/"
       }
+    },
+    {
+      "code": "sv",
+      "name": "Svenska",
+      "culture": "sv-SE",
+      "profile": "Swedish",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/sv/",
+        "history": "/sv/versioner/",
+        "feedback": "/sv/feedback/",
+        "legal": "/sv/juridisk-information/"
+      }
     }
   ]
 }

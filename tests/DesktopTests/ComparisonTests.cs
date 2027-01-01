@@ -342,6 +342,10 @@ static partial class Program
         var turkish = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
         Check(w.CompareSince.Text == result.Started.LocalDateTime.ToString("G", turkish) + " sonrası değişiklikler",
             "Datum und Uhrzeit des Vergleichs auf Türkisch");
+        await Capture("Swedish", Scheme.Light, 100, UiLanguage.Swedish, result);
+        var swedish = System.Globalization.CultureInfo.GetCultureInfo("sv-SE");
+        Check(w.CompareSince.Text == "Ändringar sedan " + result.Started.LocalDateTime.ToString("G", swedish),
+            "Datum und Uhrzeit des Vergleichs auf Schwedisch");
         await Capture("Russian", Scheme.Light, 100, UiLanguage.Russian, result);
         var russian = System.Globalization.CultureInfo.GetCultureInfo("ru-RU");
         Check(w.CompareSince.Text == "Изменения с " + result.Started.LocalDateTime.ToString("G", russian),

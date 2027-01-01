@@ -85,11 +85,13 @@ static partial class Program
                 (Scheme.Light, UiLanguage.Ukrainian, 100, "Menu-Ukrainian", false),
                 (Scheme.Light, UiLanguage.Turkish, 100, "Menu-Turkish", false),
                 (Scheme.Light, UiLanguage.Russian, 100, "Menu-Russian", false),
+                (Scheme.Light, UiLanguage.Swedish, 100, "Menu-Swedish", false),
                 (Scheme.Light, UiLanguage.Dutch, 100, "Menu-Nederlands", false),
                 (Scheme.Dark, UiLanguage.Polish, 160, "Menu-Polski-160", false),
                 (Scheme.Dark, UiLanguage.Ukrainian, 160, "Menu-Ukrainian-160", false),
                 (Scheme.Dark, UiLanguage.Turkish, 160, "Menu-Turkish-160", false),
                 (Scheme.Dark, UiLanguage.Russian, 160, "Menu-Russian-160", false),
+                (Scheme.Dark, UiLanguage.Swedish, 160, "Menu-Swedish-160", false),
                 (Scheme.Dark, UiLanguage.Dutch, 160, "Menu-Nederlands-160", false),
                 (Scheme.Dark, UiLanguage.German, 160, "Menue-160", false),
                 (Scheme.Dark, UiLanguage.English, 100, "Menu-RTL", true),
@@ -446,7 +448,7 @@ static partial class Program
             Snapshot(window, "Schmal-RTL", 1, output);
             window.Close();
         }
-        Console.WriteLine("Seitenleiste, Ausrichtung, vollständige Angaben, Fokus, Rollen, elf Sprachen und RTL geprüft.");
+        Console.WriteLine("Seitenleiste, Ausrichtung, vollständige Angaben, Fokus, Rollen, alle Sprachen und RTL geprüft.");
     }
 
     static async Task Navigation(string temp)

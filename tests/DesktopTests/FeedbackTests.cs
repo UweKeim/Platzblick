@@ -60,6 +60,7 @@ static partial class Program
             (UiLanguage.Polish, "pl", "Przekaż opinię…", "Przekaż opinię", "Dysk", "potrzebujesz konta GitHub", "zgłoszenie będzie publiczne"),
             (UiLanguage.Ukrainian, "uk", "Залишити відгук…", "Залишити відгук", "Диск", "обліковий запис GitHub", "звернення стане загальнодоступним"),
             (UiLanguage.Turkish, "tr", "Geri bildirim gönder…", "Geri bildirim gönder", "Sürücü", "GitHub hesabı", "herkese açık"),
+            (UiLanguage.Swedish, "sv", "Ge feedback …", "Ge feedback", "Enhet", "GitHub-konto", "blir det offentligt"),
             (UiLanguage.Russian, "ru", "Оставить отзыв…", "Оставить отзыв", "Диск", "учётная запись GitHub", "задача будет общедоступна")
         })
         foreach (bool narrow in new[] { false, true })
@@ -125,6 +126,6 @@ static partial class Program
             "Feedback auch ohne Updateprüfung");
         local.Close();
         await local.Saving;
-        Console.WriteLine("Feedback DE/EN/FR/ES/PT/IT/NL/PL/UK/TR/RU, Formulare, Datenschutz, Browserfehler, Zoom, Tab und laufender Scan geprüft.");
+        Console.WriteLine("Feedback DE/EN/FR/ES/PT/IT/NL/PL/UK/TR/RU/SV, Formulare, Datenschutz, Browserfehler, Zoom, Tab und laufender Scan geprüft.");
     }
 }

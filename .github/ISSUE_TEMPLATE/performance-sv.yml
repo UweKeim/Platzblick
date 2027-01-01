@@ -1,0 +1,34 @@
+name: "Rapportera prestandaproblem · Svenska"
+description: "Något tar lång tid eller så slutar Platzblick svara."
+body:
+  - type: markdown
+    attributes:
+      value: "**Det här ärendet är offentligt.** Ta bort personuppgifter, filnamn och sökvägar, även från bilder. [Visa befintliga ärenden](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Vad går långsamt?"
+      description: "Till exempel när du fäller ut en mapp eller söker."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Hur lång tid tar det ungefär?"
+      description: "Om Platzblick slutar svara, ange hur länge du väntade."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "När händer det igen?"
+      description: "Till exempel bara vid den första genomsökningen eller vid varje försök."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Tekniska uppgifter (valfritt)"
+      description: "Kontrollera uppgifterna innan du skickar. Det hjälper om du anger versionerna av Platzblick och Windows."
+    validations:
+      required: false

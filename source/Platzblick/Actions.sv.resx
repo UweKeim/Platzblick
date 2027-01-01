@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · Administratör</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Kör alltid som administratör</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>Windows ber om behörighet vid start. Om du nekar öppnas Platzblick med standardbehörighet.</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>Uppdateringen misslyckades. Försök igen med standardbehörighet.</value></data>
+  <data name="AdminWaiting" xml:space="preserve"><value>Öppnar Platzblick som administratör …</value></data>
+  <data name="AdminTimeout" xml:space="preserve"><value>Det nya fönstret svarade inte. Det här fönstret förblir öppet.</value></data>
+  <data name="PermanentMenu" xml:space="preserve"><value>Ta bort permanent …</value></data>
+  <data name="Permanent" xml:space="preserve"><value>Ta bort permanent</value></data>
+  <data name="PermanentFile" xml:space="preserve"><value>Vill du ta bort ”{0}” permanent?</value></data>
+  <data name="PermanentFolder" xml:space="preserve"><value>Vill du ta bort ”{0}” och allt innehåll permanent?</value></data>
+  <data name="NoUndo" xml:space="preserve"><value>Objektet hamnar inte i Papperskorgen och åtgärden går inte att ångra.</value></data>
+  <data name="RecycleHint" xml:space="preserve"><value>Du kan återställa objektet från Papperskorgen i Windows.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>Borttaget permanent</value></data>
+  <data name="Deleting" xml:space="preserve"><value>Tar bort permanent …</value></data>
+  <data name="IncompleteFolder" xml:space="preserve"><value>Vissa objekt i mappen hoppades över. Kontrollera innehållet i Utforskaren innan du tar bort mappen.</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>Källkod på GitHub</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Versionsnyheter</value></data>
+  <data name="PermanentFailure" xml:space="preserve"><value>Det gick inte att ta bort objektet. Kontrollera innehållet som finns kvar.</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Välkommen</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Vad tar plats?</value></data>
+  <data name="WelcomeDrive" xml:space="preserve"><value>Välj en enhet eller mapp. Platzblick visar de största objekten först.</value></data>
+  <data name="WelcomeFolders" xml:space="preserve"><value>Klicka på pilen för att expandera en mapp. Stapeln visar hur stor del av den överordnade mappen objektet tar upp.</value></data>
+  <data name="WelcomeSearch" xml:space="preserve"><value>Tryck på Ctrl+F för att söka i alla undermappar. Högerklicka på en träff för att visa den i Utforskaren.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Visa resultat</value></data>
+  <data name="WhatsNew" xml:space="preserve"><value>Nyheter i {0}</value></data>
+  <data name="ReleaseDetails" xml:space="preserve"><value>Visa alla ändringar i den här versionen</value></data>
+  <data name="HideNews" xml:space="preserve"><value>Dölj nyheter efter framtida uppdateringar</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>Visa nyheter efter uppdateringar</value></data>
+  <data name="AutomaticUpdates" xml:space="preserve"><value>Sök efter uppdateringar dagligen</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Sök efter uppdateringar</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>Söker efter uppdateringar …</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Platzblick är uppdaterat.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Version {0} är tillgänglig.</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>Windows ber om administratörsbehörighet igen vid omstart.</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Installera och starta om</value></data>
+  <data name="DismissUpdate" xml:space="preserve"><value>Stäng meddelandet</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Laddar ned uppdateringen … {0} %</value></data>
+  <data name="Installing" xml:space="preserve"><value>Installerar uppdateringen …</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>Avbryter nedladdningen …</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>Nedladdningen avbröts.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Det gick inte att söka efter uppdateringar. Försök igen senare.</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Uppdateringen misslyckades.</value></data>
+  <data name="RetryUpdate" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>Ge feedback …</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Ge feedback</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>Offentligt på GitHub</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>Du behöver ett GitHub-konto för att skapa ett ärende. När du skickar in ärendet blir det offentligt. Utelämna personuppgifter.</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>Visa befintliga ärenden</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>Tekniska uppgifter (valfritt)</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>När du öppnar formuläret får GitHub de valda uppgifterna via webbadressen. Fil- och mappnamn stannar på din enhet.</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>Genomsökta filer · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>Genomsökningstid · {0:N1} s</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>Enhet · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Fast enhet</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>Flyttbar enhet</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Nätverksenhet</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>RAM-disk</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>Öppna formuläret på GitHub</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>Fel</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>Funktionsönskemål</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>Prestanda</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>Annat</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>Privat</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>Du behöver inget konto. Platzblick-servern vidarebefordrar ditt meddelande till utvecklaren via e-post. Meddelandet förblir privat.</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>Meddelande (10–4 000 tecken)</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>E-postadress för svar (valfritt)</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>Liknande ärenden på GitHub</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>Öppet</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>Stängt</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>Åtgärdat i version {0}</value></data>
+  <data name="AddImage" xml:space="preserve"><value>Lägg till bild …</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>Ta bort bilden</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>Dra en rektangel över uppgifter du vill dölja. Kontrollera maskeringarna innan du skickar.</value></data>
+  <data name="Preview" xml:space="preserve"><value>Förhandsvisning av bilden</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>Läser in bilden …</value></data>
+  <data name="ImageError" xml:space="preserve"><value>Det gick inte att läsa in bilden. Välj en PNG- eller JPEG-fil på högst 32 MB och 64 megapixlar.</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>Skicka privat</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>Nytt meddelande</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>Skriv 10–4 000 tecken.</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>Kontrollera e-postadressen eller lämna fältet tomt.</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>Skickar meddelandet …</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>Tack! Ditt meddelande har kommit fram. Din referens är {0}.</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>Meddelandet avvisades. Kontrollera uppgifterna och bilden.</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>Det är oklart om meddelandet kom fram. Försök igen senare utan att ändra meddelandet för att undvika dubbletter.</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>Det gick inte att skicka meddelandet. Försök igen senare.</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>För många förfrågningar. Försök igen senare.</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>För många förfrågningar. Vänta {0} sekunder.</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>Avbrutet. Meddelandet kan redan ha kommit fram. Låt det vara oförändrat om du försöker igen.</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>Kontrollerar mappen och dess innehåll …</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} byte)</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>Stäng meddelandet och markera objektet igen för att försöka på nytt.</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>Stäng</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Nytt fönster</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>Genomsökningarna överlappar</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>En annan genomsökning täcker redan hela eller delar av mappen. En andra genomsökning använder mer arbetsminne.</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>Visa fönstret</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>Genomsök separat</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick är upptaget</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>En uppdatering installeras i ett annat fönster. Försök igen efter installationen.</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>Ett annat fönster svarar inte just nu. Försök igen om en stund.</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>Stäng de andra Platzblick-fönstren och försök igen.</value></data>
+  <data name="Columns" xml:space="preserve"><value>Kolumner</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>Anpassa kolumner</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>Namn visas alltid till vänster och använder utrymmet som blir över.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Överhoppade</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>Dra åt vänster eller höger för att ändra bredden.</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>Kolumn</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>Bredd</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>Position</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>Gör fönstret bredare för att se fler kolumner.</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>Verkställ</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>Standard</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>Återställ standardlayouten</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>Gör {0} smalare</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>Gör {0} bredare</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>Flytta {0} åt vänster</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>Flytta {0} åt höger</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>Sorterat efter {0}</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>Dolda tecken markeras med &lt;U+…&gt;.</value></data>
+</root>

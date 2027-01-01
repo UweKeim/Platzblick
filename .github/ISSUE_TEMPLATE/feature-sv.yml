@@ -1,0 +1,25 @@
+name: "Föreslå en funktion · Svenska"
+description: "En funktion saknas eller kan bli enklare att använda."
+body:
+  - type: markdown
+    attributes:
+      value: "**Det här ärendet är offentligt.** Ta bort personuppgifter, filnamn och sökvägar, även från bilder. [Visa befintliga ärenden](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Vad vill du göra i Platzblick?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Vad skulle hjälpa dig med det?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Tekniska uppgifter (valfritt)"
+      description: "Kontrollera uppgifterna innan du skickar. Det hjälper om du anger versionerna av Platzblick och Windows."
+    validations:
+      required: false
