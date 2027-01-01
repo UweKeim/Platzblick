@@ -142,6 +142,65 @@ static partial class Program
         await Until(() => first.CompareRows.Items.Count == 3 && first.HistoryForScope.IsVisible, "Zweig für gespeicherten Stand");
         Press(first.HistoryForScope);
         await Until(() => first.HistorySave.IsEnabled && first.HistoryNotice.Text == TextExtension.T("HistoryEmpty"), "Leere Historie");
+        string output = Path.Join(temp, "Ordner.csv");
+        MenuItem[] ExportChoices()
+        {
+            Press(first.HistoryCsv);
+            var menu = first.HistoryCsv.ContextMenu!;
+            menu.UpdateLayout();
+            Check(menu.IsOpen && menu.Items.Count == 7, "CSV-Menü mit Pfaden und Tiefen");
+            var choices = menu.Items.OfType<MenuItem>().ToArray();
+            menu.IsOpen = false;
+            return choices;
+        }
+        foreach (var language in LanguageCatalog.Current.Options)
+        {
+            first.Width = first.MinWidth;
+            first.Apply(new(Scheme.Dark, 160, language.Profile, ReadOnly: true));
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Check(first.HistoryCsv.IsEnabled && first.HistoryCsv.ActualWidth <= first.ActualWidth &&
+                first.HistoryCsv.TranslatePoint(new Point(), first).Y + first.HistoryCsv.ActualHeight <= first.ActualHeight,
+                "CSV im schmalen Fenster " + language.Code);
+            var choices = ExportChoices();
+            Check(choices.Length == 6 && choices.Select(i => i.Header).Distinct().Count() == 6,
+                "Sechs eindeutige Exportoptionen " + language.Code);
+        }
+        first.Width = 1050;
+        first.Apply(new(Scheme.Light, 100, UiLanguage.German, ReadOnly: true));
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Press(first.HistoryCsv);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var popup = first.HistoryCsv.ContextMenu!;
+        Snapshot(popup, "CsvMenu", 1.25);
+        var entry = popup.Items.OfType<MenuItem>().First();
+        int dialogs = 0;
+        first.ChooseCsvPath = () => { dialogs++; return null; };
+        entry.Focus();
+        entry.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(entry), 0, Key.Enter)
+            { RoutedEvent = Keyboard.KeyDownEvent });
+        await Until(() => dialogs == 1, "CSV per Tastatur auswählen");
+        popup.IsOpen = false;
+        first.ChooseCsvPath = () => null;
+        Choose(ExportChoices()[0]);
+        Check(first.HistoryCsv.IsEnabled && !File.Exists(output), "Abbruch im Dateidialog");
+        first.ChooseCsvPath = () => throw new UnauthorizedAccessException();
+        Choose(ExportChoices()[2]);
+        Check(first.HistoryNotice.Text == TextExtension.T("CsvFailed") && !File.Exists(output), "Dialogfehler gemeldet");
+        first.ChooseCsvPath = () => output;
+        Choose(ExportChoices()[0]);
+        await Until(() => first.HistoryNotice.Text == TextExtension.T("CsvSaved"), "Export über den Scanprozess");
+        var lines = File.ReadAllLines(output);
+        Check(lines.Length == 4 && lines[1] == "\".\";0;15;3;0" && lines.Contains("\".\\Fotos\";1;7;1;0") &&
+            !File.ReadAllText(output).Contains(scope), "Relativ zum Vergleichszweig");
+        Choose(ExportChoices()[5]);
+        await Until(() => first.HistoryNotice.Text == TextExtension.T("CsvFailed"), "Bereits vorhandene Datei");
+        Check(File.ReadAllLines(output).SequenceEqual(lines), "Vorhandene Datei bleibt unberührt");
+        File.Delete(output);
+        Choose(ExportChoices()[5]);
+        await Until(() => first.HistoryNotice.Text == TextExtension.T("CsvSaved"), "Export wiederholen");
+        Check(File.ReadAllLines(output).Contains($"\"{photos}\";1;7;1;0") && first.HistoryList.Items.Count == 0,
+            "Vollständige Pfade, keine Speicherung im Verlauf");
+        first.ChooseCsvPath = null;
         Press(first.HistorySave);
         await Until(() => first.HistoryList.Items.Count == 1 && first.HistoryNotice.Text == TextExtension.T("HistorySaved"), "Stand gespeichert");
         var original = (HistoryItem)first.HistoryList.SelectedItem;

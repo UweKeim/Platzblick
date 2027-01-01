@@ -112,6 +112,63 @@ public partial class MainWindow
         });
     }
 
+    internal Func<string?>? ChooseCsvPath { get; set; }
+
+    void HistoryCsvClick(object sender, RoutedEventArgs e)
+    {
+        if (!HistoryCsv.IsEnabled || !ScanHistoryPane.IsVisible) return;
+        var menu = Menu(HistoryCsv);
+        menu.Resources[MenuItem.SeparatorStyleKey] = FindResource("MenuSeparator");
+        foreach (bool relative in new[] { true, false })
+        {
+            if (!relative) menu.Items.Add(new Separator());
+            foreach (int depth in new[] { 1, 3, int.MaxValue })
+            {
+                var label = T(relative ? "CsvRelative" : "CsvFull") + " · " +
+                    T(depth == 1 ? "CsvOne" : depth == 3 ? "CsvThree" : "CsvAll");
+                AddItem(menu, label, () => ExportCsv(new(depth, relative)));
+            }
+        }
+        menu.IsOpen = true;
+    }
+
+    async void ExportCsv(FolderCsv csv)
+    {
+        if (!HistoryCsv.IsEnabled || !ScanHistoryPane.IsVisible || scan is not { } session) return;
+        string scope = historyScope;
+        string? SelectFile()
+        {
+            var dialog = new Microsoft.Win32.SaveFileDialog
+            {
+                FileName = "Platzblick-" + DateTime.Now.ToString("yyyy-MM-dd-HHmmss", CultureInfo.InvariantCulture),
+                Filter = "CSV (*.csv)|*.csv", DefaultExt = ".csv", OverwritePrompt = false,
+                Title = T("ExportHint")
+            };
+            return dialog.ShowDialog(this) == true ? dialog.FileName : null;
+        }
+
+        string? file;
+        try { file = (ChooseCsvPath ?? SelectFile)(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or
+            System.Runtime.InteropServices.COMException or System.ComponentModel.Win32Exception)
+        {
+            historyMessage = "CsvFailed";
+            RenderHistory();
+            return;
+        }
+        if (file == null || closed || scan != session || historyScope != scope || !ScanHistoryPane.IsVisible) return;
+        await RunHistory(async (_, token) =>
+        {
+            var result = await session.SaveHistoryAsync(file, scope, token, csv);
+            return result.Status switch
+            {
+                HistorySaveStatus.Saved => "CsvSaved",
+                HistorySaveStatus.Failed => "CsvFailed",
+                _ => "History" + result.Status
+            };
+        });
+    }
+
     async void HistoryOpenClick(object sender, RoutedEventArgs e)
     {
         if (!ScanHistoryPane.IsVisible || HistoryList.SelectedItem is not HistoryItem { Issue: HistoryIssue.None } item) return;
@@ -202,14 +259,14 @@ public partial class MainWindow
         var level = historyLevel;
         bool listing = level == null;
         var visible = listing ? Visibility.Visible : Visibility.Collapsed;
-        HistoryList.Visibility = HistorySave.Visibility = HistoryOpen.Visibility = HistoryCompare.Visibility = HistoryRemove.Visibility = visible;
+        HistoryList.Visibility = HistoryCsv.Visibility = HistorySave.Visibility = HistoryOpen.Visibility = HistoryCompare.Visibility = HistoryRemove.Visibility = visible;
         HistoryEntries.Visibility = listing ? Visibility.Collapsed : Visibility.Visible;
         HistoryCancel.Visibility = historyWork == null ? Visibility.Collapsed : Visibility.Visible;
         HistoryConfirmation.Visibility = historyRemoval == null ? Visibility.Collapsed : Visibility.Visible;
         HistoryList.IsEnabled = historyRemoval == null;
         var pick = HistoryList.SelectedItem as HistoryItem;
         bool enabled = listing && historyWork == null && historyRemoval == null;
-        HistorySave.IsEnabled = enabled && LiveReady;
+        HistoryCsv.IsEnabled = HistorySave.IsEnabled = enabled && LiveReady;
         HistoryOpen.IsEnabled = enabled && pick?.Issue == HistoryIssue.None;
         HistoryCompare.IsEnabled = enabled && pick != null && CanCompareHistory(pick);
         HistoryRemove.IsEnabled = enabled && pick != null;

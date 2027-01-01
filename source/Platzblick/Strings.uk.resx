@@ -310,6 +310,15 @@
   <data name="TipReading" xml:space="preserve"><value>Завантаження дат…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} Б</value></data>
   <data name="SavedScans" xml:space="preserve"><value>Збережені сканування</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Папки у CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Експортувати поточне сканування до нового файлу CSV</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Відносні шляхи</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Повні шляхи</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 рівень</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 рівні</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>Усі рівні</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>Файл CSV збережено.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Не вдалося експортувати. Виберіть нове ім’я та перевірте права на запис і вільне місце.</value></data>
   <data name="HistorySave" xml:space="preserve"><value>Зберегти поточне сканування</value></data>
   <data name="HistoryOpen" xml:space="preserve"><value>Відкрити</value></data>
   <data name="HistoryCompare" xml:space="preserve"><value>Порівняти з поточним скануванням</value></data>

@@ -1,5 +1,57 @@
 ﻿[
   {
+    "version": "0.39.0",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Ordner als CSV exportieren",
+      "en": "Export folders as CSV",
+      "fr": "Exporter les dossiers en CSV",
+      "es": "Exportar carpetas a CSV",
+      "pt": "Exportar pastas em CSV",
+      "it": "Esportare le cartelle in CSV",
+      "nl": "Mappen als CSV exporteren",
+      "pl": "Eksport folderów do CSV",
+      "ru": "Экспорт папок в CSV",
+      "tr": "Klasörleri CSV olarak dışa aktarın",
+      "uk": "Експорт папок у CSV",
+      "sv": "Exportera mappar som CSV"
+    },
+    "summary": {
+      "de": "Unter „Gespeicherte Stände“ können Sie die Ordner des aktuellen Scans als CSV speichern.",
+      "en": "Under saved scans, you can export the folders from the current scan to CSV.",
+      "fr": "Vous pouvez exporter les dossiers de l’analyse actuelle en CSV depuis les analyses enregistrées.",
+      "es": "Desde los análisis guardados puede exportar las carpetas del análisis actual a CSV.",
+      "pt": "Na lista de análises salvas, você pode exportar as pastas da análise atual em CSV.",
+      "it": "Dalle scansioni salvate puoi esportare le cartelle della scansione corrente in CSV.",
+      "nl": "Bij de opgeslagen scans kunt u de mappen van de huidige scan als CSV exporteren.",
+      "pl": "Na liście zapisanych skanów możesz wyeksportować foldery z bieżącego skanu do CSV.",
+      "ru": "В списке сохранённых сканирований можно экспортировать папки текущего сканирования в CSV.",
+      "tr": "Kaydedilen taramalardan geçerli taramanın klasörlerini CSV olarak dışa aktarabilirsiniz.",
+      "uk": "У списку збережених сканувань можна експортувати папки поточного сканування у CSV.",
+      "sv": "Bland sparade genomsökningar kan du exportera mappar från den aktuella genomsökningen som CSV."
+    },
+    "changes": [
+      {
+        "id": "folder-csv",
+        "category": "view",
+        "de": "Wählen Sie die Tiefe und relative oder vollständige Pfade. Jede Zeile enthält die Größe in Byte, die Dateianzahl und die Zahl der übersprungenen Einträge einschließlich aller Unterordner.",
+        "en": "Choose the depth and relative or full paths. Each row includes the size in bytes, file count and skipped entries for the folder and all its descendants.",
+        "fr": "Choisissez la profondeur et des chemins relatifs ou complets. La taille en octets, le nombre de fichiers et les éléments ignorés incluent tous les sous-dossiers.",
+        "es": "Elija la profundidad y las rutas relativas o completas. El tamaño en bytes, el número de archivos y las entradas omitidas incluyen todas las subcarpetas.",
+        "pt": "Escolha a profundidade e os caminhos relativos ou completos. O tamanho em bytes, a quantidade de arquivos e os itens ignorados incluem todas as subpastas.",
+        "it": "Scegli la profondità e i percorsi relativi o completi. Le dimensioni in byte, il numero di file e gli elementi ignorati includono tutte le sottocartelle.",
+        "nl": "Kies de diepte en relatieve of volledige paden. De grootte in bytes, het aantal bestanden en de overgeslagen items omvatten alle submappen.",
+        "pl": "Wybierz głębokość i ścieżki względne lub pełne. Rozmiar w bajtach, liczba plików i pominiętych elementów obejmują wszystkie podfoldery.",
+        "ru": "Выберите глубину и относительные или полные пути. Размер в байтах, количество файлов и пропущенных элементов включают все вложенные папки.",
+        "tr": "Derinliği ve göreli ya da tam yolları seçin. Bayt cinsinden boyuta, dosya ve atlanan öğe sayılarına tüm alt klasörler dahildir.",
+        "uk": "Виберіть глибину й відносні або повні шляхи. Розмір у байтах, кількість файлів і пропущених елементів охоплюють усі вкладені папки.",
+        "sv": "Välj djup och relativa eller fullständiga sökvägar. Storlek i byte, antal filer och överhoppade objekt omfattar alla undermappar."
+      }
+    ],
+    "reviewed": "6e1958e0e96be58f6fd77b8e15c1fd63314a85de923f4604414526668bfc34aa"
+  },
+  {
     "version": "0.38.0",
     "date": "2027-01-01",
     "status": "release",

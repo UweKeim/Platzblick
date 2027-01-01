@@ -9,6 +9,7 @@ static class ScanHistoryTests
         string work = Directory.CreateTempSubdirectory("Platzblick-Staende-").FullName;
         try
         {
+            Csv(work);
             string root = Path.Join(work, "Ungespeichertes Original");
             string scope = Path.Join(root, "Prüfzweig");
             string directory = Path.Join(work, "Stände");
@@ -154,6 +155,54 @@ static class ScanHistoryTests
                 "Gezieltes und wiederholtes Entfernen betrifft nur den ausgewählten Stand");
         }
         finally { Directory.Delete(work, recursive: true); }
+    }
+
+    static void Csv(string work)
+    {
+        string root = Path.Join(work, "Privat");
+        var leaf = Folder("D", [], [new("Geheim.txt", 5_000_000_000)], 2);
+        var nested = Folder("=A;Å", [Folder("B", [Folder("C", [leaf], [])], [])], []);
+        var state = new Snapshot(Folder(root, [nested, Folder("Z", [leaf], [])], []), false, true);
+        string file = Path.Join(work, "Bericht.csv");
+        foreach (bool relative in new[] { true, false })
+        foreach (int depth in new[] { 1, 3, int.MaxValue })
+        {
+            var csv = new FolderCsv(depth, relative);
+            Require(csv.Save(state, root, file, default).Status == HistorySaveStatus.Saved, "CSV schreiben");
+            string prefix = relative ? "." : root;
+            var rows = File.ReadAllLines(file);
+            Require(rows.Length == (depth == 1 ? 4 : depth == 3 ? 7 : 8) &&
+                rows[0] == "Path;Depth;Bytes;Files;Skipped" &&
+                rows[1] == $"\"{prefix}\";0;10000000000;2;4" &&
+                rows[2] == $"\"{prefix}\\=A;Å\";1;5000000000;1;2" &&
+                rows[^1] == (depth == 1 ? $"\"{prefix}\\Z\";1;5000000000;1;2" : $"\"{prefix}\\Z\\D\";2;5000000000;1;2") &&
+                !rows.Any(line => line.Contains("Geheim.txt") || relative && line.Contains(root)), "CSV-Tiefe, Namen und Summen");
+            Require(csv.Save(state, root, file, default).Status == HistorySaveStatus.Failed &&
+                File.ReadAllLines(file).SequenceEqual(rows), "Kein Überschreiben");
+            File.Delete(file);
+        }
+        var export = new FolderCsv(1, true);
+        Require(export.Save(state, Path.Join(root, "Gone"), file, default).Status == HistorySaveStatus.Unavailable,
+            "Verschwundener Zweig erzeugt keine Datei");
+        foreach (var unavailable in new Snapshot?[] { null, state with { Scanning = true }, state with { Watching = false }, state with { Error = "x" } })
+            Require(export.Save(unavailable, root, file, default).Status == HistorySaveStatus.Unavailable, "Kein veralteter Stand");
+        Require(export.Save(state, root, file + ".txt", default).Status == HistorySaveStatus.Failed &&
+            export.Save(state, root, Path.Join(work, "missing", "out.csv"), default).Status == HistorySaveStatus.Failed &&
+            export.Save(state, root, file, new(true)).Status == HistorySaveStatus.Canceled && !File.Exists(file), "Fehler und Abbruch");
+        using var cancel = new CancellationTokenSource();
+        var wide = new Snapshot(new Folder(root, Enumerable.Repeat(leaf, 500_000).ToArray(), [], 0, 0, 0), false, true);
+        var writing = Task.Run(() => export.Save(wide, root, file, cancel.Token));
+        Require(SpinWait.SpinUntil(() => Directory.EnumerateFiles(work, "*.tmp").Any() || writing.IsCompleted,
+            TimeSpan.FromSeconds(10)), "CSV-Start");
+        cancel.Cancel();
+        Require(writing.GetAwaiter().GetResult().Status == HistorySaveStatus.Canceled &&
+            !File.Exists(file) && !Directory.EnumerateFiles(work, "*.tmp").Any(), "Abbruch während des Schreibens");
+        var empty = new Snapshot(Folder(root, [], []), false, true);
+        var results = Task.WhenAll(Enumerable.Range(0, 4).Select(_ => Task.Run(() =>
+            export.Save(empty, root, file, default)))).GetAwaiter().GetResult();
+        Require(results.Count(x => x.Status == HistorySaveStatus.Saved) == 1 &&
+            File.ReadAllLines(file)[1] == "\".\";0;0;0;0" && !Directory.EnumerateFiles(work, "*.tmp").Any(), "Exklusives Ziel");
+        File.Delete(file);
     }
 
     static Folder Folder(string name, Folder[] folders, DiskFile[] files, int skipped = 0) =>

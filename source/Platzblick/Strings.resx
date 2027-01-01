@@ -308,6 +308,15 @@
   <data name="TipReading" xml:space="preserve"><value>Zeitangaben werden geladen …</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} Byte</value></data>
   <data name="SavedScans" xml:space="preserve"><value>Gespeicherte Stände</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Ordner als CSV …</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Aktuellen Scan in eine neue CSV-Datei exportieren</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Relative Pfade</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Vollständige Pfade</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 Ebene</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 Ebenen</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>Alle Ebenen</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>CSV-Datei gespeichert.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Export fehlgeschlagen. Wählen Sie einen neuen Dateinamen und prüfen Sie die Schreibrechte und den freien Platz.</value></data>
   <data name="HistorySave" xml:space="preserve"><value>Aktuellen Stand speichern</value></data>
   <data name="HistoryOpen" xml:space="preserve"><value>Öffnen</value></data>
   <data name="HistoryCompare" xml:space="preserve"><value>Mit aktuellem Scan vergleichen</value></data>

@@ -308,6 +308,15 @@
   <data name="TipReading" xml:space="preserve"><value>Carregando datas…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} bytes</value></data>
   <data name="SavedScans" xml:space="preserve"><value>Análises salvas</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Pastas em CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Exportar a análise atual para um novo arquivo CSV</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Caminhos relativos</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Caminhos completos</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 nível</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 níveis</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>Todos os níveis</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>Arquivo CSV salvo.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Falha ao exportar. Escolha um novo nome e verifique as permissões de gravação e o espaço livre.</value></data>
   <data name="HistorySave" xml:space="preserve"><value>Salvar análise atual</value></data>
   <data name="HistoryOpen" xml:space="preserve"><value>Abrir</value></data>
   <data name="HistoryCompare" xml:space="preserve"><value>Comparar com a análise atual</value></data>

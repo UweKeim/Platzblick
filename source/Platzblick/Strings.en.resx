@@ -308,6 +308,15 @@
   <data name="TipReading" xml:space="preserve"><value>Loading timestamps…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} bytes</value></data>
   <data name="SavedScans" xml:space="preserve"><value>Saved scans</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Folders as CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Export the current scan to a new CSV file</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Relative paths</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Full paths</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 level</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 levels</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>All levels</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>CSV file saved.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Export failed. Choose a new file name and check write permissions and free space.</value></data>
   <data name="HistorySave" xml:space="preserve"><value>Save current scan</value></data>
   <data name="HistoryOpen" xml:space="preserve"><value>Open</value></data>
   <data name="HistoryCompare" xml:space="preserve"><value>Compare with current scan</value></data>

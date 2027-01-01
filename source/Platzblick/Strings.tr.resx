@@ -308,6 +308,15 @@
   <data name="TipReading" xml:space="preserve"><value>Tarihler yükleniyor…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} bayt</value></data>
   <data name="SavedScans" xml:space="preserve"><value>Kayıtlı taramalar</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Klasörleri CSV olarak aktar…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Geçerli taramayı yeni bir CSV dosyasına aktar</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Göreli yollar</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Tam yollar</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 düzey</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 düzey</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>Tüm düzeyler</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>CSV dosyası kaydedildi.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Dışa aktarılamadı. Yeni bir ad seçip yazma izinlerini ve boş alanı kontrol edin.</value></data>
   <data name="HistorySave" xml:space="preserve"><value>Geçerli taramayı kaydet</value></data>
   <data name="HistoryOpen" xml:space="preserve"><value>Aç</value></data>
   <data name="HistoryCompare" xml:space="preserve"><value>Geçerli taramayla karşılaştır</value></data>

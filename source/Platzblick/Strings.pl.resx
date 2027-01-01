@@ -309,6 +309,15 @@
   <data name="TipReading" xml:space="preserve"><value>Wczytywanie dat…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} B</value></data>
   <data name="SavedScans" xml:space="preserve"><value>Zapisane skany</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Foldery jako CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Eksportuj bieżący skan do nowego pliku CSV</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Ścieżki względne</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Pełne ścieżki</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 poziom</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 poziomy</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>Wszystkie poziomy</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>Zapisano plik CSV.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Eksport nie powiódł się. Wybierz nową nazwę i sprawdź uprawnienia do zapisu oraz wolne miejsce.</value></data>
   <data name="HistorySave" xml:space="preserve"><value>Zapisz bieżący skan</value></data>
   <data name="HistoryOpen" xml:space="preserve"><value>Otwórz</value></data>
   <data name="HistoryCompare" xml:space="preserve"><value>Porównaj z bieżącym skanem</value></data>

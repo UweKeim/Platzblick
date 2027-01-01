@@ -308,6 +308,15 @@
   <data name="TipReading" xml:space="preserve"><value>Tijdstippen laden…</value></data>
   <data name="TipBytes" xml:space="preserve"><value>{0:N0} bytes</value></data>
   <data name="SavedScans" xml:space="preserve"><value>Opgeslagen scans</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Mappen als CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Huidige scan naar een nieuw CSV-bestand exporteren</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Relatieve paden</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Volledige paden</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 niveau</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 niveaus</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>Alle niveaus</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>CSV-bestand opgeslagen.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Exporteren mislukt. Kies een nieuwe naam en controleer de schrijfrechten en vrije ruimte.</value></data>
   <data name="HistorySave" xml:space="preserve"><value>Huidige scan opslaan</value></data>
   <data name="HistoryOpen" xml:space="preserve"><value>Openen</value></data>
   <data name="HistoryCompare" xml:space="preserve"><value>Met huidige scan vergelijken</value></data>

@@ -45,7 +45,7 @@ internal sealed class ScanSession : IDisposable
     sealed record TimeQuery(long Id, string Path);
     sealed record TimeReply(long Id, EntryTimes? Times);
     sealed record Pending(TimeQuery Query, TaskCompletionSource<EntryTimes?> Result);
-    sealed record HistoryQuery(long Id, string Directory, string Scope, bool Cancel = false);
+    sealed record HistoryQuery(long Id, string Destination, string Scope, FolderCsv? Csv, bool Cancel = false);
     sealed record HistoryReply(long Id, HistorySaveResult Result);
     sealed record PendingHistory(HistoryQuery Query, TaskCompletionSource<HistorySaveResult> Result);
 
@@ -96,10 +96,10 @@ internal sealed class ScanSession : IDisposable
         finally { Interlocked.CompareExchange(ref tooltip, null, current); }
     }
 
-    internal async Task<HistorySaveResult> SaveHistoryAsync(string directory, string scope, CancellationToken token)
+    internal async Task<HistorySaveResult> SaveHistoryAsync(string destination, string scope, CancellationToken token, FolderCsv? csv = null)
     {
         if (disposed) return new(HistorySaveStatus.Unavailable);
-        var current = new PendingHistory(new(Interlocked.Increment(ref nextHistoryId), directory, scope),
+        var current = new PendingHistory(new(Interlocked.Increment(ref nextHistoryId), destination, scope, csv),
             new(TaskCreationOptions.RunContinuationsAsynchronously));
         if (Interlocked.CompareExchange(ref history, current, null) != null) return new(HistorySaveStatus.Unavailable);
         try
@@ -393,7 +393,9 @@ internal sealed class ScanSession : IDisposable
                 activeSave = CancellationTokenSource.CreateLinkedTokenSource(scan.Token);
                 activeSaveId = query.Id;
                 var token = activeSave.Token;
-                saving = Task.Run(() => new ScanHistory(query.Directory).Save(snapshot, query.Scope, token));
+                saving = Task.Run(() => query.Csv is { } csv
+                    ? csv.Save(snapshot, query.Scope, query.Destination, token)
+                    : new ScanHistory(query.Destination).Save(snapshot, query.Scope, token));
                 _ = saving.ContinueWith(done => ReplyHistory(query.Id, done.IsCompletedSuccessfully ? done.Result : new(HistorySaveStatus.Failed)),
                     CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
                 continue;

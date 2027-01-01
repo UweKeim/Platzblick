@@ -926,6 +926,8 @@
                 <WrapPanel>
                     <Button x:Name="HistorySave" Click="HistorySaveClick" Content="{DynamicResource Text.HistorySave}"
                             ToolTip="{DynamicResource Text.HistoryRules}" Margin="0,0,6,4"/>
+                    <Button x:Name="HistoryCsv" Click="HistoryCsvClick" Content="{DynamicResource Text.ExportCsv}"
+                            ToolTip="{DynamicResource Text.ExportHint}" Margin="0,0,6,4"/>
                     <Button x:Name="HistoryOpen" Click="HistoryOpenClick" Content="{DynamicResource Text.HistoryOpen}" Margin="0,0,6,4"/>
                     <Button x:Name="HistoryCompare" Click="HistoryCompareClick" Content="{DynamicResource Text.HistoryCompare}" Margin="0,0,6,4"/>
                     <Button x:Name="HistoryRemove" Click="HistoryRemoveClick" Content="{DynamicResource Text.HistoryRemove}" Margin="0,0,6,4"/>

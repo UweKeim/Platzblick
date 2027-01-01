@@ -308,6 +308,15 @@
   <data name="UsageHint" xml:space="preserve"><value>Varje fil med hårda länkar räknas en gång per markering. Mappmetadata och systemområden räknas inte. Borttagning kan frigöra mindre utrymme.</value></data>
   <data name="SystemBoot" xml:space="preserve"><value>Windows kan behöva den här filen för att starta.</value></data>
   <data name="SavedScans" xml:space="preserve"><value>Sparade genomsökningar</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Mappar som CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Exportera aktuell genomsökning till en ny CSV-fil</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Relativa sökvägar</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Fullständiga sökvägar</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 nivå</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 nivåer</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>Alla nivåer</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>CSV-filen har sparats.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Exporten misslyckades. Välj ett nytt namn och kontrollera skrivbehörighet och ledigt utrymme.</value></data>
   <data name="HistorySave" xml:space="preserve"><value>Spara den aktuella genomsökningen</value></data>
   <data name="HistoryOpen" xml:space="preserve"><value>Öppna</value></data>
   <data name="HistoryCompare" xml:space="preserve"><value>Jämför med den aktuella genomsökningen</value></data>
