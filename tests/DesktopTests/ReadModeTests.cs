@@ -211,9 +211,10 @@ static partial class Program
         var files = protectedFiles.Select(entry => entry.File).Append(video).ToArray();
         var boot = new Folder("Boot", [], [new DiskFile("BCD", mb)], mb, 1, 0);
         var config = new Folder("config", [], [new DiskFile("SOFTWARE", 12 * mb)], 12 * mb, 1, 0);
-        var system = new Folder("System32", [config], [], config.Bytes, 1, 0);
-        var windows = new Folder("Windows", [system], [], config.Bytes, 1, 0);
-        var demo = new Folder(drive, [backup, boot, windows], files, files.Sum(file => file.Bytes) + backup.Bytes + mb + config.Bytes, files.Length + 3, 0);
+        DiskFile[] startup = [new("winload.exe", mb), new("winload.efi", mb), new("ntoskrnl.exe", mb)];
+        var system = new Folder("System32", [config], startup, config.Bytes + startup.Sum(f => f.Bytes), 1 + startup.Length, 0);
+        var windows = new Folder("Windows", [system], [], system.Bytes, system.FileCount, 0);
+        var demo = new Folder(drive, [backup, boot, windows], files, files.Sum(file => file.Bytes) + backup.Bytes + mb + windows.Bytes, files.Length + 2 + windows.FileCount, 0);
         var empty = Directory.CreateDirectory(Path.Join(temp, nameof(SystemFileTests))).FullName;
         var profile = Path.Join(temp, nameof(SystemFileTests) + ".txt");
         var launches = 0;
@@ -342,6 +343,15 @@ static partial class Program
             Exercise(Path.Join(drive, video.Name));
             KeyDown(rows, Key.Escape);
             Check(!w.RecyclePanel.IsVisible, "Escape nach der Schutzmeldung");
+            foreach (var file in startup)
+            {
+                w.Search.Text = file.Name;
+                await Until(() => Equals(rows.Tag, "Search") && rows.Items.Count == 0, "Startdatei suchen");
+                Show();
+                Protected(Path.Join(@"Windows\System32", file.Name), "SystemBoot");
+                Check(KeyDown(rows, Key.Escape), "Suche nach Startdatei schließen");
+                await Until(() => Equals(rows.Tag, "") && rows.Items.Count == 0, "Zurück nach Startdatei");
+            }
             w.Search.Text = "SOFTWARE";
             await Until(() => Equals(rows.Tag, "Search") && rows.Items.Count == 0, "Registrierungsdatei suchen");
             Show();

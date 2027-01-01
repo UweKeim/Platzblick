@@ -1,5 +1,66 @@
 ﻿[
   {
+    "version": "0.45.1",
+    "date": "2027-01-01",
+    "status": "release",
+    "title": {
+      "de": "Schutz für drei weitere Windows-Startdateien",
+      "en": "Three more Windows startup files protected",
+      "fr": "Trois fichiers de démarrage de plus protégés",
+      "es": "Tres archivos de inicio más protegidos",
+      "pt": "Proteção para mais três arquivos de inicialização",
+      "it": "Altri tre file di avvio protetti",
+      "nl": "Bescherming voor drie extra opstartbestanden",
+      "pl": "Ochrona trzech kolejnych plików rozruchowych",
+      "ru": "Защита ещё трёх загрузочных файлов",
+      "tr": "Üç Windows başlangıç dosyası daha koruma altında",
+      "uk": "Захист ще трьох завантажувальних файлів",
+      "sv": "Skydd för ytterligare tre startfiler",
+      "cs": "Ochrana dalších tří spouštěcích souborů",
+      "ro": "Protecție pentru încă trei fișiere de pornire",
+      "el": "Προστασία για τρία ακόμη αρχεία εκκίνησης"
+    },
+    "summary": {
+      "de": "Platzblick erkennt jetzt auch die Windows-Ladeprogramme und den Systemkern im Ordner Windows/System32.",
+      "en": "Platzblick now recognises the Windows loaders and kernel in Windows/System32.",
+      "fr": "Platzblick reconnaît les chargeurs et le noyau de Windows dans Windows/System32.",
+      "es": "Platzblick reconoce los cargadores y el núcleo de Windows en Windows/System32.",
+      "pt": "O Platzblick reconhece os carregadores e o núcleo do Windows em Windows/System32.",
+      "it": "Platzblick riconosce i programmi di caricamento e il kernel di Windows in Windows/System32.",
+      "nl": "Platzblick herkent de Windows-laders en de kernel in Windows/System32.",
+      "pl": "Platzblick rozpoznaje programy ładujące i jądro systemu Windows w folderze Windows/System32.",
+      "ru": "Platzblick распознаёт загрузчики и ядро Windows в папке Windows/System32.",
+      "tr": "Platzblick, Windows/System32 klasöründeki Windows yükleyicilerini ve çekirdeğini tanır.",
+      "uk": "Platzblick розпізнає завантажувачі та ядро Windows у папці Windows/System32.",
+      "sv": "Platzblick känner igen Windows startprogram och kärna i Windows/System32.",
+      "cs": "Platzblick rozpozná zavaděče a jádro systému Windows ve složce Windows/System32.",
+      "ro": "Platzblick recunoaște programele de încărcare și nucleul Windows în Windows/System32.",
+      "el": "Το Platzblick αναγνωρίζει τους φορτωτές και τον πυρήνα των Windows στον φάκελο Windows/System32."
+    },
+    "changes": [
+      {
+        "id": "windows-loader",
+        "category": "files",
+        "de": "Für winload.exe, winload.efi und ntoskrnl.exe an diesem Ort sind beide Löschbefehle gesperrt. Gleichnamige Kopien in anderen Ordnern bleiben verfügbar.",
+        "en": "Both delete commands are disabled for winload.exe, winload.efi and ntoskrnl.exe there. Copies in other folders are unaffected.",
+        "fr": "Les deux commandes de suppression sont désactivées pour winload.exe, winload.efi et ntoskrnl.exe à cet emplacement. Les copies ailleurs ne sont pas concernées.",
+        "es": "Las dos opciones de eliminación se desactivan para winload.exe, winload.efi y ntoskrnl.exe en esa carpeta. Las copias en otras carpetas no se ven afectadas.",
+        "pt": "As duas opções de exclusão ficam desativadas para winload.exe, winload.efi e ntoskrnl.exe nesse local. As cópias em outras pastas não são afetadas.",
+        "it": "Entrambi i comandi di eliminazione sono disattivati per winload.exe, winload.efi e ntoskrnl.exe in questa cartella. Le copie in altre cartelle non sono interessate.",
+        "nl": "Beide verwijderopties zijn daar uitgeschakeld voor winload.exe, winload.efi en ntoskrnl.exe. Kopieën in andere mappen blijven beschikbaar.",
+        "pl": "Oba polecenia usuwania są tam wyłączone dla plików winload.exe, winload.efi i ntoskrnl.exe. Nie dotyczy to kopii w innych folderach.",
+        "ru": "В этой папке обе команды удаления отключены для winload.exe, winload.efi и ntoskrnl.exe. На копии в других папках ограничение не распространяется.",
+        "tr": "Bu klasörde winload.exe, winload.efi ve ntoskrnl.exe için iki silme komutu da devre dışıdır. Diğer klasörlerdeki kopyalar etkilenmez.",
+        "uk": "У цій папці обидві команди видалення вимкнено для winload.exe, winload.efi та ntoskrnl.exe. Це не стосується копій в інших папках.",
+        "sv": "Båda raderingsalternativen är inaktiverade för winload.exe, winload.efi och ntoskrnl.exe där. Kopior i andra mappar påverkas inte.",
+        "cs": "Oba příkazy k odstranění jsou zde pro winload.exe, winload.efi a ntoskrnl.exe zakázané. Na kopie v jiných složkách se omezení nevztahuje.",
+        "ro": "Ambele comenzi de ștergere sunt dezactivate aici pentru winload.exe, winload.efi și ntoskrnl.exe. Copiile din alte foldere nu sunt afectate.",
+        "el": "Και οι δύο εντολές διαγραφής απενεργοποιούνται εκεί για τα winload.exe, winload.efi και ntoskrnl.exe. Τα αντίγραφα σε άλλους φακέλους δεν επηρεάζονται."
+      }
+    ],
+    "reviewed": "2741ef0140caa454816d8a6f76549ee11f5025f1b68d883c2f0f605e05924981"
+  },
+  {
     "version": "0.45.0",
     "date": "2027-01-01",
     "status": "release",
