@@ -1,0 +1,32 @@
+name: "דיווח על תקלה · עברית"
+description: "משהו אינו פועל כצפוי."
+body:
+  - type: markdown
+    attributes:
+      value: "**דיווח זה גלוי לציבור.** יש להסיר פרטים אישיים, שמות קבצים ונתיבים, גם מתמונות. [עיון בדיווחים קיימים](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "איך אפשר לשחזר את התקלה?"
+      description: "יש לפרט את השלבים מרגע פתיחת Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "מה קרה?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "מה היה אמור לקרות?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "פרטים טכניים (רשות)"
+      description: "יש לבדוק את הפרטים לפני השליחה. גרסאות Platzblick ו־Windows יכולות לעזור."
+    validations:
+      required: false

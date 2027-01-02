@@ -1,0 +1,386 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="DiskSpace" xml:space="preserve"><value>גודל בדיסק</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>גודל ושיטת סריקה</value></data>
+  <data name="FastScan" xml:space="preserve"><value>התחלת סריקת NTFS מהירה</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>התחלת סריקה רגילה</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>סריקה רגילה פעילה · סריקת NTFS מהירה אינה זמינה</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>{0:N0} שמות עם קישורים קשיחים</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>כל קישור קשיח נספר פעם אחת בבחירה. נתוני התיקיות ואזורי המערכת אינם נכללים. ייתכן שהמחיקה תפנה פחות מקום.</value></data>
+  <data name="Drive" xml:space="preserve"><value>כונן</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>כוננים ותיקיות מוצמדות</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>הצמדת תיקייה</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>הצמדת המיקום הנוכחי</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>ביטול הצמדת המיקום הנוכחי</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>המיקום הוצמד לתפריט הכוננים.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>המיקום הוסר מתפריט הכוננים.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>כל שמונת המקומות תפוסים. תחילה יש לבטל הצמדה של מיקום.</value></data>
+  <data name="PinError" xml:space="preserve"><value>המיקומים המוצמדים אינם זמינים.</value></data>
+  <data name="Folder" xml:space="preserve"><value>תיקייה</value></data>
+  <data name="Choose" xml:space="preserve"><value>בחירת תיקייה</value></data>
+  <data name="Stop" xml:space="preserve"><value>עצירה</value></data>
+  <data name="Refresh" xml:space="preserve"><value>רענון</value></data>
+  <data name="Largest" xml:space="preserve"><value>הקבצים הגדולים ביותר</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>הצגת הקבצים הגדולים ביותר בתיקייה זו ובתיקיות המשנה שלה</value></data>
+  <data name="Compare" xml:space="preserve"><value>השוואה מעכשיו</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>מעקב אחר שינויי גודל בתיקייה שנסרקה מעכשיו. נדרשת סריקה שהושלמה עם עדכונים בזמן אמת.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>השוואת גדלים</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>שינויים מאז {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>סיום ההשוואה וחזרה לרשימה (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>שינוי נטו</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>השוואת התיקיות מתבצעת לפי שם. שינוי שם נחשב להסרת השם הישן ולהוספת השם החדש.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>לפני</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>עכשיו</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>שינוי</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>קבצים בתיקייה זו</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>חדש</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>הוסר</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>הסריקה דילגה על חלק מהפריטים. קו מפריד (—) מציין ערך לא ידוע.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>התיקיות נסרקות מחדש. ההשוואה תתחדש בסיום הסריקה.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>העדכונים בזמן אמת הופסקו. לסריקה מחדש יש ללחוץ על F5.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>התיקייה להשוואה אינה זמינה.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>יש יותר מדי פריטים להשוואה. יש לבחור תיקייה קטנה יותר.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>חזרה לתצוגה הקודמת (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>חיפוש לפי שם קובץ</value></data>
+  <data name="FileHint" xml:space="preserve"><value>שם קובץ (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>סיומת</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>סיומת קובץ, למשל ‎.zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>מינ׳</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>גודל מזערי ב־MB‏ (1 MB = 1,024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>יש להזין גודל תקין של 0 MB ומעלה.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>יש להזין סיומת קובץ אחת, למשל ‎.zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>לא נמצאו קבצים</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>גודל ↓</value></data>
+  <data name="All" xml:space="preserve"><value>הכול</value></data>
+  <data name="Folders" xml:space="preserve"><value>תיקיות</value></data>
+  <data name="KindHint" xml:space="preserve"><value>סינון לפי סוג תוצאה</value></data>
+  <data name="Search" xml:space="preserve"><value>חיפוש קבצים ותיקיות</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>חיפוש (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>ניקוי החיפוש</value></data>
+  <data name="Smaller" xml:space="preserve"><value>הקטנת הטקסט (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>הגדלת הטקסט (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>גודל הטקסט המקורי (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>מראה</value></data>
+  <data name="Auto" xml:space="preserve"><value>מערכת</value></data>
+  <data name="Dark" xml:space="preserve"><value>כהה</value></data>
+  <data name="Light" xml:space="preserve"><value>בהיר</value></data>
+  <data name="Name" xml:space="preserve"><value>שם</value></data>
+  <data name="Size" xml:space="preserve"><value>גודל</value></data>
+  <data name="Share" xml:space="preserve"><value>חלק יחסי</value></data>
+  <data name="Files" xml:space="preserve"><value>קבצים</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>סיומת</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>גודל</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>חלק</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>קבצים</value></data>
+  <data name="Total" xml:space="preserve"><value>גודל קבצים כולל</value></data>
+  <data name="Details" xml:space="preserve"><value>סכום גדלי הקבצים (1 KB = 1,024 בתים). השטח בדיסק עשוי להיות שונה. קישורים קשיחים נספרים פעם אחת לכל נתיב.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>החלק היחסי בתיקיית האב או בקבוצה. כתום מ־20%, אדום מ־50%.</value></data>
+  <data name="Go" xml:space="preserve"><value>הצגה בסייר הקבצים</value></data>
+  <data name="Copy" xml:space="preserve"><value>העתקת נתיב</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>פתיחה כמיקום לסריקה</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>רענון תיקייה</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>סריקה מחדש של תיקייה זו ותיקיות המשנה שלה. זמין בסיום הסריקה כשהעדכונים בזמן אמת פעילים.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>רענון של ״{0}״…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>״{0}״ רועננה</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>במהלך הרענון של ״{0}״ המערכת דילגה על חלק מהפריטים.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>״{0}״ כבר אינה כלולה בסריקה.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>לא ניתן לקרוא את התיקייה ״{0}״</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>לא ניתן לרענן את ״{0}״</value></data>
+  <data name="Expand" xml:space="preserve"><value>הרחבה או כיווץ של תיקייה</value></data>
+  <data name="Searching" xml:space="preserve"><value>חיפוש…</value></data>
+  <data name="Loading" xml:space="preserve"><value>סריקה…</value></data>
+  <data name="Live" xml:space="preserve"><value>מעקב אחר שינויים</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>הסריקה הופסקה · תוצאות חלקיות</value></data>
+  <data name="Offline" xml:space="preserve"><value>העדכונים האוטומטיים כבויים</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>פריטים שדולגו</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>הצגת התיקיות המושפעות והסיבות לדילוג</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>חזרה לרשימה (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>אין פרטים נוספים.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>הגדלים המוצגים אינם כוללים פריטים אלה.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>מוצג מדגם של {0:N0} שורות. הסכום כולל את כל הפריטים שדולגו.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>אין כרגע פריטים שדולגו.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>כמות</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>סיבה</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>זמין רק באינטרנט או מסומן כלא מקוון</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>קישור או נקודת חיבור</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>הגישה נדחתה</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>כבר לא זמין</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>שגיאת קריאה</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>הצגה בעץ</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>איתור הפריט בעץ…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>מעבר לתיקייה בעץ (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>סריקה מחדש של הכול</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>סריקה מחדש של כל המיקום (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>{0:N0} דולגו</value></data>
+  <data name="Why" xml:space="preserve"><value>הסריקה מדלגת על פריטים שאינם קריאים, קישורים ומצייני מיקום בענן.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>אין תוצאות</value></data>
+  <data name="Empty" xml:space="preserve"><value>התיקייה ריקה.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>אין פריטים קריאים</value></data>
+  <data name="Failed" xml:space="preserve"><value>לא ניתן לקרוא את התיקייה.</value></data>
+  <data name="Matches" xml:space="preserve"><value>{0:N0} תוצאות</value></data>
+  <data name="Limited" xml:space="preserve"><value>{0:N0} מתוך {1:N0} תוצאות</value></data>
+  <data name="Invalid" xml:space="preserve"><value>יש לבחור תיקייה תקינה.</value></data>
+  <data name="Copied" xml:space="preserve"><value>הנתיב הועתק</value></data>
+  <data name="ShellError" xml:space="preserve"><value>לא ניתן לפתוח את סייר הקבצים.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>הלוח נמצא בשימוש.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>לא ניתן לשמור את ההגדרה.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} קבצים</value></data>
+  <data name="OneFile" xml:space="preserve"><value>קובץ אחד</value></data>
+  <data name="Root" xml:space="preserve"><value>התיקייה שנסרקה</value></data>
+  <data name="Busy" xml:space="preserve"><value>עדכון…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>אין עדיין פריטים</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>בתים|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>תוצאות חלקיות</value></data>
+  <data name="List" xml:space="preserve"><value>תיקיות וקבצים</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>אין כוננים זמינים</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>התיקייה אינה זמינה. יש לבחור מיקום אחר.</value></data>
+  <data name="Free" xml:space="preserve"><value>{0} פנויים מתוך {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>הסריקה הופסקה מחוסר זיכרון. יש לבחור תיקייה קטנה יותר.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>הסריקה נקטעה. יש להתחיל אותה מחדש.</value></data>
+  <data name="Up" xml:space="preserve"><value>פתיחת תיקיית האב (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>תפריט</value></data>
+  <data name="Settings" xml:space="preserve"><value>הגדרות</value></data>
+  <data name="About" xml:space="preserve"><value>אודות Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>חזרה</value></data>
+  <data name="Exit" xml:space="preserve"><value>יציאה</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>הפעלה כמנהל מערכת…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>פועל כמנהל מערכת</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>לא ניתן להפעיל כמנהל מערכת.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>ההפעלה כמנהל מערכת בוטלה.</value></data>
+  <data name="Version" xml:space="preserve"><value>גרסה {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>פתיחת אתר המיזם</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>לא ניתן לפתוח את אתר המיזם.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick מציג אילו תיקיות וקבצים תופסים את השטח הרב ביותר.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>גודל טקסט</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl ומקש פלוס או מינוס · לאיפוס ל־100% יש ללחוץ על Ctrl+0</value></data>
+  <data name="FileRange" xml:space="preserve"><value>{0:N0}–{1:N0} מתוך {2:N0} קבצים</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>{0:N0}–{1:N0} מתוך {2:N0} פריטים</value></data>
+  <data name="Others" xml:space="preserve"><value>עוד {0:N0} · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>עמוד ראשון</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>עמוד קודם</value></data>
+  <data name="NextPage" xml:space="preserve"><value>עמוד הבא</value></data>
+  <data name="LastPage" xml:space="preserve"><value>עמוד אחרון</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>עמוד {0:N0} מתוך {1:N0}</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>קבוצת קבצים</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>פריטים {0:N0}–{1:N0} מתוך {2:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>קבצים {0:N0}–{1:N0} מתוך {2:N0}</value></data>
+  <data name="Opening" xml:space="preserve"><value>פתיחת תיקייה…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>העברה לסל המיחזור</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>העברה לסל המיחזור…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>העברת ״{0}״</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>העברת ״{0}״ וכל תוכנה</value></data>
+  <data name="Cancel" xml:space="preserve"><value>ביטול</value></data>
+  <data name="Moving" xml:space="preserve"><value>העברה לסל המיחזור…</value></data>
+  <data name="Moved" xml:space="preserve"><value>הפריט הועבר לסל המיחזור</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>לא ניתן להעביר את הפריט. יש לרענן את התצוגה.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>תחילה יש ללחוץ על F5 לרענון התצוגה.</value></data>
+  <data name="Checking" xml:space="preserve"><value>בדיקת הפריט…</value></data>
+  <data name="Selected" xml:space="preserve"><value>נבחר</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>חיפוש</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>חיפוש שפות</value></data>
+  <data name="Language" xml:space="preserve"><value>שפה</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>תוצאה אחת</value></data>
+  <data name="OneByte" xml:space="preserve"><value>בית אחד</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>השינויים רבים מכדי לעקוב אחריהם באופן אמין. יש לסרוק מחדש.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>יש לבחור תיקייה או כונן.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>הסריקה מדלגת על קישורים ומצייני מיקום בענן.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>המעקב אחר שינויים הופסק. יש לפתוח שוב את התיקייה.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>עדכונים בזמן אמת אינם זמינים. לרענון יש ללחוץ על F5.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>אין לך הרשאה לקרוא תיקייה זו.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>יש לבחור פריט בכונן מקומי.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>יש לבחור קובץ או תיקיית משנה במיקום שנסרק.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>סל המיחזור ותוכנו מוגנים.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>הפריט הוחלף. יש לבחור בו מחדש.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>סל המיחזור זמין רק בכוננים מקומיים קבועים.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>הנתיב עובר דרך קישור או מציין מיקום בענן.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>לא ניתן להעביר קישורים ומצייני מיקום בענן.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>סוג הפריט השתנה. יש לבחור בו מחדש.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>לא היה ניתן לאמת את הנתיב שנבחר באמצעות Windows.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>לא היה ניתן לאמת את זהות הפריט באמצעות Windows.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>הפריט כבר הועבר או הוסר.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>אין לך הרשאה להעביר פריט זה.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>קובץ או תיקייה נעולים. יש לסגור אותם תחילה.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>אין מספיק שטח בכונן עבור סל המיחזור.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>סל המיחזור אינו זמין בכונן זה.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>הפריט גדול מדי לסל המיחזור.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>הנתיב ארוך מדי לסל המיחזור.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>אין אפשרות להעביר פריט זה לסל המיחזור ב־Windows.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>הנתיב שדווח על ידי Windows שונה מהנתיב שנבחר.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>לא התקבל אישור מ־Windows על ההעברה לסל המיחזור.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>אין לך הרשאה למחוק פריט זה.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>לא ניתן למחוק לצמיתות פריטים לקריאה בלבד.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>חלק מהנתונים בזיכרון העבודה של Windows מועברים לקובץ זה.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>כאן נשמר תוכן הזיכרון של Windows עבור מצב שינה.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>ייתכן שקובץ זה דרוש להפעלת Windows.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>לכאן מועברים נתונים של יישומים מושהים ב־Windows.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>קובץ מערכת מוגן.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>לא ניתן למחוק לצמיתות קישורים ומצייני מיקום בענן.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>לא ניתן למחוק את הפריט לצמיתות ב־Windows.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>התיקייה נמחקה חלקית בלבד. יש לבדוק מה נותר בה.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>הגישה נדחתה.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>הפעולה נכשלה. יש לרענן את התצוגה.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>מה חדש בגרסה זו</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>כמה פריטים מפנים לאותו קובץ. יש למחוק אותם בנפרד.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>שמירת יומן שגיאות מקומי</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>חלון זה שומר בזיכרון את שמונה השגיאות האחרונות ללא שמות קבצים או תיקיות. כיבוי האפשרות או סגירת החלון מנקים את היומן. אפשר לעיין ביומן דרך ״שליחת משוב״ לפני שיתוף פרטי.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>יומן שגיאות (רשות)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>צירוף הרשומות האלה להודעה הפרטית</value></data>
+  <data name="LogStart" xml:space="preserve"><value>הפעלה</value></data>
+  <data name="LogScan" xml:space="preserve"><value>סריקה</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>עדכון</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>מחיקה</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>סל המיחזור</value></data>
+  <data name="LogImage" xml:space="preserve"><value>תמונה</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>משוב</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>קיבוץ קבצים קטנים</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>בכל תיקייה שבה לפחות שני קבצים קטנים מהגודל הזה, הם מוצגים בקבוצה ניתנת להרחבה. בחיפוש כל קובץ עדיין מוצג בנפרד.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>קבצים מתחת ל־{0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>כבוי</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>סוגי קבצים</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>גודל וכמות לפי סיומת קובץ, כולל תיקיות משנה</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>הצגת קבצים</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>ללא סיומת</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>תיקייה זו אינה זמינה עוד.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>הסריקה מתבצעת. הנתונים זמניים.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>פריטים שדולגו · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>קבצים נוספים ללא שורה נפרדת · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} מתוך {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>קבצים · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>מצב קריאה בלבד</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>השבתת המחיקה בחלון זה ובכל חלון חדש של Platzblick. חלונות פתוחים אחרים וסייר הקבצים לא יושפעו.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>מצב קריאה בלבד פעיל. כדי למחוק קבצים יש לכבות אותו בהגדרות.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>לא ניתן לשמור את הבחירה. היא תחול רק בחלון זה.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>סימניות</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>העתקה כטבלה</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>העתקת כל הסימניות עם הנתיבים והגדלים (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>הסימניות הועתקו כטבלה.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>נתיב</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>סוג</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>גודל (בתים)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>נכלל בסכום (בתים)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>הערה</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>פתיחת סימניות (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>הוספה לסימניות</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>הסרה מהרשימה</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>״{0}״ נוסף לסימניות.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>״{0}״ הוסר מהסימניות.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>רשימת הסימניות מלאה. תחילה יש להסיר אחד מתוך {0} הפריטים.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>גודל כולל</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>קבצים בתיקיות שסומנו בסימנייה נספרים פעם אחת בלבד.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} מתוך {1} · תוצאות חלקיות</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>{0} מתוך {1} מקומות בשימוש</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>אין עדיין סימניות</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>יש לבחור קובץ או תיקייה וללחוץ על Ctrl+M. הסימניות נשארות בחלון זה עד לסריקת מיקום אחר.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>הצגה בעץ (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>הסרת הסימנייה (Del). הקובץ או התיקייה נשארים בדיסק.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>לא נמצא בסריקה</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>הסריקה דילגה על חלק מהתוכן</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>נכלל בתיקייה שסומנה בסימנייה</value></data>
+  <data name="Map" xml:space="preserve"><value>מפת שטח</value></data>
+  <data name="MapHint" xml:space="preserve"><value>השוואת גדלים של תיקיות וקבצים לפי שטח</value></data>
+  <data name="MapOther" xml:space="preserve"><value>פריטים אחרים ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>שטח זה מייצג את שאר הפריטים שגודלם גדול מאפס בתים.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>אין פריטים שגודלם גדול מאפס בתים</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>פתיחת תיקייה</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>הצגה בעץ (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>רשימה</value></data>
+  <data name="MapChart" xml:space="preserve"><value>תרשים</value></data>
+  <data name="MapFile" xml:space="preserve"><value>קובץ</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 קבצים</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 תוצאות</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>נוצר</value></data>
+  <data name="TipModified" xml:space="preserve"><value>שונה</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>גישה אחרונה</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>חותמות הזמן אינן זמינות</value></data>
+  <data name="TipReading" xml:space="preserve"><value>טעינת חותמות זמן…</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>{0:N0} בתים</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>סריקות שמורות</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>תיקיות כקובץ CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>ייצוא הסריקה הנוכחית לקובץ CSV חדש</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>נתיבים יחסיים</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>נתיבים מלאים</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>רמה אחת</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 רמות</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>כל הרמות</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>קובץ CSV נשמר.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>הייצוא נכשל. יש לבחור שם קובץ חדש ולבדוק הרשאות כתיבה ושטח פנוי.</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>שמירת הסריקה הנוכחית</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>פתיחה</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>השוואה לסריקה הנוכחית</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>הסרת סריקה שמורה</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>סריקה מ־{0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>בהשוואה לסריקה מ־{0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>שטח בשימוש במכשיר זה: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>גודל כולל: {0} · שטח בשימוש: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>תיעוד לקריאה בלבד של רמת תיקיות אחת. סיכומים לכל תיקיית משנה ולקבצים ישירות בתיקייה, לפי גודל לוגי. קישורים וקבצים לא מקוונים אינם נכללים.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>יעד הסריקה: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>הסריקה השמורה חסרה או פגומה.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>הסריקה משתמשת בתבנית, בשיטת מדידה או בכללי סריקה שונים.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>לצורך השוואה יש לסרוק את אותו יעד כמו בסריקה השמורה.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>פעולה זו דורשת סריקה שהושלמה עם מעקב בזמן אמת.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>אין עדיין סריקות שמורות.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>הפעולה בוטלה.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>הפעולה נכשלה. יש לבדוק הרשאות גישה ושטח פנוי.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>הסריקה נשמרה.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>הסריקה השמורה הוסרה.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>יותר מ־100,000 תיקיות משנה או יותר מ־32 MB. יש לבחור ענף קטן יותר.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>להסיר את הסריקה השמורה הזו?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>אינדקס NTFS קבוע</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>בהפעלת האינדקס, Platzblick שומר במכשיר זה את שמות הקבצים והתיקיות, מבנה התיקיות והגדלים של יעד זה. האינדקס תופס עד 1 GiB לכל יעד. בסריקה הבאה אפשר להשתמש בו שוב אם ניתן לקרוא את יומן השינויים של NTFS ולאמת את הנתונים השמורים. הפעלה או כיבוי של האינדקס מתחילים את הסריקה מחדש.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>מיקום האחסון במכשיר זה</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>הפעלת אינדקס</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>כיבוי ומחיקת האינדקס</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>האינדקס פעיל</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>האינדקס כבוי</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>השינוי נכשל. יש לבדוק הרשאות גישה ושטח פנוי בדיסק ולנסות שוב.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>בניית אינדקס</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>האינדקס שימש שוב</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>האינדקס נשמר</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>האינדקס אינו זמין. Platzblick סורק את היעד מחדש.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>לא ניתן לשמור את האינדקס. תוצאות הסריקה זמינות.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>מורחב</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>מכווץ</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>רמה {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>תיקייה זו מכילה קובץ אתחול מוגן של Windows.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>מדידת גודל בדיסק בעץ</value></data>
+  <data name="Allocated" xml:space="preserve"><value>בדיסק</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>גודל בדיסק · קריאה בלבד · למדידה חוזרת יש ללחוץ על F5</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>קישור קשיח · השטח נספר כאן פעם אחת.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>קישור קשיח · כבר נספר תחת {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>החרגת תיקיות</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>החרגה מהסריקה…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>שמירה וסריקה</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>כלל אחד בכל שורה עבור יעד זה. ‎\Photos\Cache חל רק על נתיב זה. Cache או ‎Build* מתאימים לתיקיות בכל רמה. כדי לסרוק שוב הכול יש למחוק את כל הכללים.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>הכללים משהים את האינדקס ומונעים מחיקת תיקיות כדי להגן על תוכן שהוחרג.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>עד 64 כללים ו־8,192 תווים. יש להשתמש בנתיבים יחסיים או בשמות תיקיות עם * ו־?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>לא ניתן לטעון את ההחרגות. הסריקה נעצרה.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>כללי החרגה: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>הוחרג לפי כלל</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>האינדקס מושהה</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>בקובץ זה נשמרות הגדרות מערכת חשובות של Windows.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>תיקייה זו מכילה קובץ רישום מוגן של Windows.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>סקירת תיקיות</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>חיפוש תיקיות</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>החיפוש מוצא תיקיות בלבד. הסיכומים כוללים את גודל הקבצים ומספרם.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>טעינת פרטי קבצים</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>חזרה לסקירת התיקיות</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>פרטי קבצים בתיקייה זו ובתיקיות המשנה שלה. תמונת מצב זו מיועדת לקריאה בלבד.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>תמונת מצב לקריאה בלבד</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>אין תיקיות משנה.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>ההחרגות השתנו. לרענון סקירת התיקיות יש ללחוץ על F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>טעינת קבצים ביעד הסריקה</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>קבצים ישירות ביעד הסריקה. תמונת מצב זו מיועדת לקריאה בלבד.</value></data>
+</root>

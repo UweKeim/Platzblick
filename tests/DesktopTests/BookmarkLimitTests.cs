@@ -126,6 +126,8 @@ static partial class Program
             (UiLanguage.Korean, Scheme.Dark, 160, "Korean"),
             (UiLanguage.SimpChinese, Scheme.Dark, 160, "SimpChinese"),
             (UiLanguage.TradChinese, Scheme.Dark, 160, "TradChinese"),
+            (UiLanguage.Arabic, Scheme.Dark, 160, "Arabic"),
+            (UiLanguage.Hebrew, Scheme.Dark, 160, "Hebrew"),
             (UiLanguage.Japanese, Scheme.Dark, 160, "Japanese"),
             (UiLanguage.Vietnamese, Scheme.Dark, 160, "Vietnamese"),
             (UiLanguage.Indonesian, Scheme.Dark, 160, "Indonesian"),

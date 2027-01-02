@@ -1,0 +1,25 @@
+name: "طلب ميزة · العربية"
+description: "ميزة مفقودة أو يمكن تسهيل استخدامها."
+body:
+  - type: markdown
+    attributes:
+      value: "**هذا البلاغ علني.** احذف التفاصيل الشخصية وأسماء الملفات ومساراتها، حتى من الصور. [تصفّح البلاغات الحالية](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "ما الذي تحاول إنجازه في Platzblick؟"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "ما الذي سيساعدك على ذلك؟"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "تفاصيل تقنية (اختيارية)"
+      description: "راجع هذه التفاصيل قبل الإرسال. من المفيد معرفة إصداري Platzblick وWindows."
+    validations:
+      required: false

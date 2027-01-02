@@ -221,7 +221,7 @@ public class Display : IValueConverter
             "pageNumber" when row.Page is { } p => PageNumber(p),
             "pageRange" when row.Page is { } p => PageRange(p),
             "range" when row.Page is { } p => PageDescription(p, row.Name),
-            "name" or "path" or "range" when row.IsGroup => Language.Profile is UiLanguage.Czech or UiLanguage.Romanian or UiLanguage.Polish or UiLanguage.Ukrainian or UiLanguage.Russian
+            "name" or "path" or "range" when row.IsGroup => Language.Profile is UiLanguage.Arabic or UiLanguage.Czech or UiLanguage.Romanian or UiLanguage.Polish or UiLanguage.Ukrainian or UiLanguage.Russian
                 ? $"{FileLabel(row.Name)}: {row.FileCount.ToString("N0", Culture)}"
                 : $"{row.FileCount.ToString("N0", Culture)} {FileLabel(row.Name)}",
             "band" => Band(row.Fraction),
@@ -241,7 +241,7 @@ public class Display : IValueConverter
 
 internal enum Scheme { Auto, Light, Dark }
 
-internal enum UiLanguage { Auto, German, English, French, Spanish, PortugueseBR, Italian, Dutch, Polish, Ukrainian, Turkish, Russian, Swedish, Czech, Romanian, Greek, Indonesian, Malay, Vietnamese, Thai, Japanese, Korean, SimpChinese, TradChinese }
+internal enum UiLanguage { Auto, German, English, French, Spanish, PortugueseBR, Italian, Dutch, Polish, Ukrainian, Turkish, Russian, Swedish, Czech, Romanian, Greek, Indonesian, Malay, Vietnamese, Thai, Japanese, Korean, SimpChinese, TradChinese, Arabic, Hebrew }
 
 internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLanguage Language = UiLanguage.Auto, string? Columns = null,
     long GroupBelow = 0, bool ReadOnly = false)

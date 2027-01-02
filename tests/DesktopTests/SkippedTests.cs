@@ -317,6 +317,8 @@ static partial class Program
         await Capture("Korean", Scheme.Light, 160, UiLanguage.Korean);
         await Capture("SimpChinese", Scheme.Light, 160, UiLanguage.SimpChinese);
         await Capture("TradChinese", Scheme.Light, 160, UiLanguage.TradChinese);
+        await Capture("Arabic", Scheme.Light, 160, UiLanguage.Arabic);
+        await Capture("Hebrew", Scheme.Light, 160, UiLanguage.Hebrew);
         await Capture("Japanese", Scheme.Light, 160, UiLanguage.Japanese);
         await Capture("Vietnamese", Scheme.Light, 160, UiLanguage.Vietnamese);
         await Capture("Indonesian", Scheme.Light, 160, UiLanguage.Indonesian);

@@ -345,6 +345,36 @@
         "feedback": "/zh-hant/feedback/",
         "legal": "/zh-hant/legal/"
       }
+    },
+    {
+      "code": "ar",
+      "name": "العربية",
+      "culture": "ar-EG",
+      "profile": "Arabic",
+      "direction": "rtl",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/ar/",
+        "history": "/ar/history/",
+        "feedback": "/ar/feedback/",
+        "legal": "/ar/legal/"
+      }
+    },
+    {
+      "code": "he",
+      "name": "עברית",
+      "culture": "he-IL",
+      "profile": "Hebrew",
+      "direction": "rtl",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/he/",
+        "history": "/he/history/",
+        "feedback": "/he/feedback/",
+        "legal": "/he/legal/"
+      }
     }
   ]
 }

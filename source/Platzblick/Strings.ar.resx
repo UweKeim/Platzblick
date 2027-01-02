@@ -1,0 +1,386 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="DiskSpace" xml:space="preserve"><value>الحجم على القرص</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>الحجم وطريقة الفحص</value></data>
+  <data name="FastScan" xml:space="preserve"><value>بدء فحص NTFS السريع</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>بدء الفحص القياسي</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>الفحص القياسي جارٍ · فحص NTFS السريع غير متاح</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>أسماء ذات روابط ثابتة: {0:N0}</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>تُحسب الروابط الثابتة مرة واحدة لكل تحديد. لا يشمل الحجم بيانات المجلدات الوصفية ومناطق النظام. قد يحرر الحذف مساحة أقل.</value></data>
+  <data name="Drive" xml:space="preserve"><value>محرك</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>محركات الأقراص والمجلدات المثبتة</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>تثبيت المجلد</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>تثبيت الموقع الحالي</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>إلغاء تثبيت الموقع الحالي</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>تم التثبيت في قائمة محركات الأقراص.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>أُزيل الموقع من قائمة محركات الأقراص.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>المواضع الثمانية مشغولة. ألغِ تثبيت أحد المواقع أولًا.</value></data>
+  <data name="PinError" xml:space="preserve"><value>المواقع المثبتة غير متاحة.</value></data>
+  <data name="Folder" xml:space="preserve"><value>مجلد</value></data>
+  <data name="Choose" xml:space="preserve"><value>اختيار مجلد</value></data>
+  <data name="Stop" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Refresh" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Largest" xml:space="preserve"><value>أكبر الملفات</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>عرض أكبر الملفات في هذا المجلد ومجلداته الفرعية</value></data>
+  <data name="Compare" xml:space="preserve"><value>المقارنة من الآن</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>تتبّع تغيّر الأحجام في المجلد المفحوص من الآن. يتطلب ذلك اكتمال الفحص وتفعيل التحديث المباشر.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>مقارنة الأحجام</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>التغييرات منذ {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>إنهاء المقارنة والعودة إلى القائمة (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>صافي التغيّر</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>تتم مقارنة المجلدات حسب الاسم. يُعد تغيير اسم مجلد إزالةً للاسم القديم وإضافةً للاسم الجديد.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>سابقًا</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>الآن</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>التغيّر</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>ملفات هذا المجلد</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>جديد</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>تمت الإزالة</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>تُخطيت بعض العناصر. تشير الشرطة (—) إلى قيمة مجهولة.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>تُفحص المجلدات من جديد. ستُستأنف المقارنة بعد انتهاء الفحص.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>توقف التحديث المباشر. اضغط على F5 لإعادة الفحص.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>المجلد المراد مقارنته غير متاح.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>عدد العناصر كبير جدًا للمقارنة. اختر مجلدًا أصغر.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>العودة إلى العرض السابق (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>البحث باسم الملف</value></data>
+  <data name="FileHint" xml:space="preserve"><value>اسم الملف (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>الامتداد</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>امتداد الملف، مثل ‎.zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>الأدنى</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>الحد الأدنى للحجم بالميغابايت (1 ميغابايت = 1,024 كيلوبايت)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>أدخل حجمًا صحيحًا لا يقل عن صفر ميغابايت.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>أدخل امتداد ملف واحدًا، مثل ‎.zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>لم يُعثر على ملفات</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>الحجم ↓</value></data>
+  <data name="All" xml:space="preserve"><value>الكل</value></data>
+  <data name="Folders" xml:space="preserve"><value>مجلدات</value></data>
+  <data name="KindHint" xml:space="preserve"><value>التصفية حسب نوع النتيجة</value></data>
+  <data name="Search" xml:space="preserve"><value>البحث عن ملفات ومجلدات</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>بحث (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>مسح البحث</value></data>
+  <data name="Smaller" xml:space="preserve"><value>تصغير النص (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>تكبير النص (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>حجم النص الافتراضي (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>المظهر</value></data>
+  <data name="Auto" xml:space="preserve"><value>النظام</value></data>
+  <data name="Dark" xml:space="preserve"><value>داكن</value></data>
+  <data name="Light" xml:space="preserve"><value>فاتح</value></data>
+  <data name="Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Size" xml:space="preserve"><value>الحجم</value></data>
+  <data name="Share" xml:space="preserve"><value>النسبة</value></data>
+  <data name="Files" xml:space="preserve"><value>الملفات</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>الامتداد</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>الحجم</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>النسبة</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>الملفات</value></data>
+  <data name="Total" xml:space="preserve"><value>إجمالي حجم الملفات</value></data>
+  <data name="Details" xml:space="preserve"><value>مجموع أحجام الملفات (1 كيلوبايت = 1,024 بايت). قد تختلف المساحة على القرص. تُحسب الروابط الثابتة مرة لكل مسار.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>النسبة من المجلد الأصل أو المجموعة. برتقالي من 20% وأحمر من 50%.</value></data>
+  <data name="Go" xml:space="preserve"><value>إظهار في مستكشف الملفات</value></data>
+  <data name="Copy" xml:space="preserve"><value>نسخ المسار</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>فتح كموقع للفحص</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>تحديث المجلد</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>إعادة فحص هذا المجلد ومجلداته الفرعية. يتاح ذلك بعد انتهاء الفحص عند تفعيل التحديث المباشر.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>جارٍ تحديث «{0}»…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>تم تحديث «{0}»</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>تُخطيت بعض العناصر عند تحديث «{0}».</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>لم يعد «{0}» ضمن نطاق الفحص.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>تعذرت قراءة المجلد «{0}»</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>تعذر تحديث «{0}»</value></data>
+  <data name="Expand" xml:space="preserve"><value>توسيع المجلد أو طيه</value></data>
+  <data name="Searching" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="Loading" xml:space="preserve"><value>جارٍ الفحص…</value></data>
+  <data name="Live" xml:space="preserve"><value>تتبّع التغييرات</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>توقف الفحص · نتائج جزئية</value></data>
+  <data name="Offline" xml:space="preserve"><value>التحديث التلقائي معطل</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>العناصر المتخطاة</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>عرض المجلدات المعنية والأسباب</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>العودة إلى القائمة (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>لا تتوفر تفاصيل أخرى.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>لا تشمل الأحجام المعروضة هذه العناصر.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>تُعرض عينة من الصفوف عددها {0:N0}. يشمل الإجمالي جميع العناصر المتخطاة.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>لا توجد عناصر متخطاة حاليًا.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>العدد</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>السبب</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>عبر الإنترنت فقط أو بعلامة عدم الاتصال</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>رابط أو نقطة وصل</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>رُفض الوصول</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>لم يعد متاحًا</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>خطأ في القراءة</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>إظهار في الشجرة</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>جارٍ تحديد موقع العنصر في الشجرة…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>الانتقال إلى المجلد في الشجرة (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>إعادة فحص الكل</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>إعادة فحص الموقع بأكمله (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>المتخطى: {0:N0}</value></data>
+  <data name="Why" xml:space="preserve"><value>يُتخطى كل من العناصر غير المقروءة والروابط والعناصر النائبة للملفات السحابية.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>لا توجد نتائج</value></data>
+  <data name="Empty" xml:space="preserve"><value>هذا المجلد فارغ.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>لا توجد عناصر قابلة للقراءة</value></data>
+  <data name="Failed" xml:space="preserve"><value>تعذرت قراءة المجلد.</value></data>
+  <data name="Matches" xml:space="preserve"><value>النتائج: {0:N0}</value></data>
+  <data name="Limited" xml:space="preserve"><value>النتائج: {0:N0} من {1:N0}</value></data>
+  <data name="Invalid" xml:space="preserve"><value>اختر مجلدًا صالحًا.</value></data>
+  <data name="Copied" xml:space="preserve"><value>نُسخ المسار</value></data>
+  <data name="ShellError" xml:space="preserve"><value>تعذر فتح مستكشف الملفات.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>الحافظة مشغولة.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>تعذر حفظ الإعداد.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>الملفات: {0:N0}</value></data>
+  <data name="OneFile" xml:space="preserve"><value>ملف واحد</value></data>
+  <data name="Root" xml:space="preserve"><value>المجلد المفحوص</value></data>
+  <data name="Busy" xml:space="preserve"><value>جارٍ التحديث…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>لا توجد عناصر بعد</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>بايت|ك.ب|م.ب|غ.ب|ت.ب|ب.ب|إ.ب</value></data>
+  <data name="Partial" xml:space="preserve"><value>نتائج جزئية</value></data>
+  <data name="List" xml:space="preserve"><value>المجلدات والملفات</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>لا تتوفر محركات أقراص</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>المجلد غير متاح. اختر موقعًا آخر.</value></data>
+  <data name="Free" xml:space="preserve"><value>المتاح {0} من {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>توقف الفحص لنقص الذاكرة. اختر مجلدًا أصغر.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>انقطع الفحص. ابدأ الفحص من جديد.</value></data>
+  <data name="Up" xml:space="preserve"><value>فتح المجلد الأصل (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>القائمة</value></data>
+  <data name="Settings" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="About" xml:space="preserve"><value>حول Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>رجوع</value></data>
+  <data name="Exit" xml:space="preserve"><value>خروج</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>تشغيل كمسؤول…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>قيد التشغيل كمسؤول</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>تعذر التشغيل كمسؤول.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>أُلغي التشغيل كمسؤول.</value></data>
+  <data name="Version" xml:space="preserve"><value>الإصدار {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>فتح موقع المشروع</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>تعذر فتح موقع المشروع.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>يعرض Platzblick المجلدات والملفات التي تشغل أكبر مساحة.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>حجم النص</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl مع زائد أو ناقص · Ctrl مع 0 للعودة إلى 100%</value></data>
+  <data name="FileRange" xml:space="preserve"><value>{0:N0}–{1:N0} من أصل {2:N0} ملف</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>{0:N0}–{1:N0} من أصل {2:N0} عنصر</value></data>
+  <data name="Others" xml:space="preserve"><value>المتبقي: {0:N0} · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>الصفحة الأولى</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>الصفحة السابقة</value></data>
+  <data name="NextPage" xml:space="preserve"><value>الصفحة التالية</value></data>
+  <data name="LastPage" xml:space="preserve"><value>الصفحة الأخيرة</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>صفحة {0:N0} من {1:N0}</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>مجموعة ملفات</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>العناصر {0:N0}–{1:N0} من {2:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>الملفات {0:N0}–{1:N0} من {2:N0}</value></data>
+  <data name="Opening" xml:space="preserve"><value>جارٍ فتح المجلد…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>نقل إلى سلة المحذوفات</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>نقل إلى سلة المحذوفات…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>نقل «{0}»</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>نقل «{0}» وكل محتوياته</value></data>
+  <data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Moving" xml:space="preserve"><value>جارٍ النقل إلى سلة المحذوفات…</value></data>
+  <data name="Moved" xml:space="preserve"><value>تم النقل إلى سلة المحذوفات</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>تعذر نقل العنصر. حدّث العرض.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>اضغط على F5 لتحديث العرض أولًا.</value></data>
+  <data name="Checking" xml:space="preserve"><value>جارٍ التحقق من العنصر…</value></data>
+  <data name="Selected" xml:space="preserve"><value>محدد</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>بحث</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>البحث عن لغة</value></data>
+  <data name="Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>نتيجة واحدة</value></data>
+  <data name="OneByte" xml:space="preserve"><value>بايت واحد</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>تغييرات كثيرة يصعب تتبّعها بدقة. أعد الفحص.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>اختر مجلدًا أو محرك أقراص.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>تُتخطى الروابط والعناصر النائبة للملفات السحابية.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>توقف تتبّع التغييرات. أعد فتح المجلد.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>التحديث المباشر غير متاح. اضغط على F5 للتحديث.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>ليس لديك إذن بقراءة هذا المجلد.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>اختر عنصرًا على محرك أقراص محلي.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>اختر ملفًا أو مجلدًا فرعيًا داخل الموقع المفحوص.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>سلة المحذوفات ومحتوياتها محمية.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>استُبدل العنصر. حدده من جديد.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>تتوفر سلة المحذوفات على محركات الأقراص المحلية الثابتة فقط.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>يمر المسار عبر رابط أو عنصر نائب لملف سحابي.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>لا يمكن نقل الروابط أو العناصر النائبة للملفات السحابية.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>تغيّر نوع العنصر. حدده من جديد.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>تعذر على Windows التحقق من المسار المحدد.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>تعذر على Windows التحقق من هوية العنصر.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>سبق نقل العنصر أو إزالته.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>ليس لديك إذن بنقل هذا العنصر.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>هناك ملف أو مجلد مقفل. أغلقه أولًا.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>لا توجد مساحة كافية على محرك الأقراص لسلة المحذوفات.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>سلة المحذوفات غير متاحة على محرك الأقراص هذا.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>العنصر أكبر من سعة سلة المحذوفات.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>المسار أطول مما تقبله سلة المحذوفات.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>يتعذر على Windows نقل هذا العنصر إلى سلة المحذوفات.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>أبلغ Windows عن مسار مختلف عن المسار المحدد.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>لم يؤكد Windows النقل إلى سلة المحذوفات.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>ليس لديك إذن بحذف هذا العنصر.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>لا يمكن حذف عناصر القراءة فقط نهائيًا.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>ينقل Windows بعض البيانات من ذاكرة الوصول العشوائي إلى هذا الملف.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>يحفظ Windows محتويات الذاكرة هنا عند الإسبات.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>قد يحتاج Windows إلى هذا الملف لبدء التشغيل.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>ينقل Windows بيانات التطبيقات المعلّقة إلى هنا.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>ملف نظام محمي.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>لا يمكن حذف الروابط أو العناصر النائبة للملفات السحابية نهائيًا.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>تعذر على Windows حذف العنصر نهائيًا.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>حُذف جزء من المجلد فقط. تحقق من محتوياته المتبقية.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>رُفض الوصول.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>فشلت العملية. حدّث العرض.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>الجديد في هذا الإصدار</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>تشير عدة عناصر إلى الملف نفسه. احذف كل عنصر على حدة.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>الاحتفاظ بسجل أخطاء محلي</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>تحتفظ هذه النافذة بآخر ثمانية أخطاء في الذاكرة دون أسماء الملفات أو المجلدات. يُمسح السجل عند تعطيل الخيار أو إغلاق النافذة. يمكنك مراجعته ضمن «إرسال ملاحظات» قبل مشاركته بشكل خاص.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>سجل الأخطاء (اختياري)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>تضمين هذه السجلات في هذه الرسالة الخاصة</value></data>
+  <data name="LogStart" xml:space="preserve"><value>بدء التشغيل</value></data>
+  <data name="LogScan" xml:space="preserve"><value>الفحص</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>التحديث</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>الحذف</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>سلة المحذوفات</value></data>
+  <data name="LogImage" xml:space="preserve"><value>الصورة</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>الملاحظات</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>تجميع الملفات الصغيرة</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>إذا احتوى مجلد على ملفين أو أكثر دون هذا الحجم، تظهر هذه الملفات في مجموعة قابلة للتوسيع. يظل كل ملف ظاهرًا على حدة عند البحث.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>ملفات أصغر من {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>معطل</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 ك.ب</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 م.ب</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 م.ب</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 م.ب</value></data>
+  <data name="Types" xml:space="preserve"><value>أنواع الملفات</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>الحجم والعدد حسب امتداد الملف، بما في ذلك المجلدات الفرعية</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>عرض الملفات</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>بلا امتداد</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>لم يعد هذا المجلد متاحًا.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>الفحص جارٍ. الأرقام أولية.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>عناصر متخطاة · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>ملفات إضافية دون صف منفصل · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} من {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>الملفات · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>وضع القراءة فقط</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>تعطيل الحذف في هذه النافذة وفي أي نافذة جديدة من Platzblick. لا يؤثر ذلك على النوافذ الأخرى المفتوحة أو مستكشف الملفات.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>وضع القراءة فقط مفعّل. للحذف، عطّله في الإعدادات.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>تعذر حفظ اختيارك. يسري على هذه النافذة فقط.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>الإشارات المرجعية</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>نسخ كجدول</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>نسخ كل الإشارات المرجعية مع المسارات والأحجام (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>نُسخت الإشارات المرجعية كجدول.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>المسار</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>النوع</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>الحجم بالبايت</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>المحسوب في الإجمالي بالبايت</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>ملاحظة</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>فتح الإشارات المرجعية (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>إضافة إلى الإشارات المرجعية</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>إزالة من القائمة</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>أُضيف «{0}» إلى الإشارات المرجعية.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>أُزيل «{0}» من الإشارات المرجعية.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>قائمة الإشارات ممتلئة. أزل أولًا عنصرًا من أصل {0}.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>الحجم الإجمالي</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>تُحسب الملفات داخل المجلدات المُعلّمة مرة واحدة فقط.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} من {1} · نتائج جزئية</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>المستخدم: {0} من {1}</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>لا توجد إشارات مرجعية بعد</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>حدد ملفًا أو مجلدًا واضغط على Ctrl+M. تبقى الإشارات المرجعية في هذه النافذة حتى تفحص موقعًا آخر.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>إظهار في الشجرة (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>إزالة هذه الإشارة (Del). يبقى الملف أو المجلد على القرص.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>لم يُعثر عليه في الفحص</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>تُخطي بعض المحتوى</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>ضمن مجلد له إشارة مرجعية</value></data>
+  <data name="Map" xml:space="preserve"><value>خريطة المساحة</value></data>
+  <data name="MapHint" xml:space="preserve"><value>مقارنة أحجام المجلدات والملفات حسب المساحة</value></data>
+  <data name="MapOther" xml:space="preserve"><value>عناصر أخرى ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>تجمع هذه المساحة العناصر المتبقية التي يزيد حجمها على صفر بايت.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>لا توجد عناصر أكبر من صفر بايت</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>فتح المجلد</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>إظهار في الشجرة (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>قائمة</value></data>
+  <data name="MapChart" xml:space="preserve"><value>رسم</value></data>
+  <data name="MapFile" xml:space="preserve"><value>ملف</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>م.ب</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>لا ملفات</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>لا نتائج</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>الإنشاء</value></data>
+  <data name="TipModified" xml:space="preserve"><value>التعديل</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>آخر وصول</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>الطوابع الزمنية غير متاحة</value></data>
+  <data name="TipReading" xml:space="preserve"><value>جارٍ تحميل الطوابع الزمنية…</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>{0:N0} بايت</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>الفحوصات المحفوظة</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>المجلدات بصيغة CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>تصدير الفحص الحالي إلى ملف CSV جديد</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>مسارات نسبية</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>مسارات كاملة</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>مستوى واحد</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 مستويات</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>كل المستويات</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>حُفظ ملف CSV.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>فشل التصدير. اختر اسم ملف جديدًا وتحقق من أذونات الكتابة والمساحة المتاحة.</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>حفظ الفحص الحالي</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>فتح</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>مقارنة بالفحص الحالي</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>إزالة الفحص المحفوظ</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>فحص بتاريخ {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>مقارنة بفحص {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>المساحة المستخدمة على هذا الجهاز: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>الحجم الإجمالي: {0} · المساحة المستخدمة: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>سجل للقراءة فقط لمستوى واحد من المجلدات. يتضمن إجمالي كل مجلد فرعي وإجمالي الملفات الموجودة مباشرة في المجلد، حسب الحجم المنطقي للملفات. تُتخطى الروابط والملفات غير المتصلة.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>موقع الفحص: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>الفحص المحفوظ مفقود أو تالف.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>يستخدم هذا الفحص تنسيقًا أو مقياس حجم أو قواعد فحص مختلفة.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>للمقارنة، افحص الموقع نفسه المستخدم في الفحص المحفوظ.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>يتطلب هذا الإجراء فحصًا مكتملًا مع تتبّع مباشر.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>لا توجد فحوصات محفوظة بعد.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>أُلغيت العملية.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>فشلت العملية. تحقق من الأذونات والمساحة المتاحة.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>حُفظ الفحص.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>أُزيل الفحص المحفوظ.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>أكثر من 100,000 مجلد فرعي أو أكثر من 32 م.ب. اختر فرعًا أصغر.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>إزالة هذا الفحص المحفوظ؟</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>فهرس NTFS دائم</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>عند تفعيل الفهرس، يحفظ Platzblick أسماء ملفات ومجلدات هذا الموقع وبنيتها وأحجامها على هذا الجهاز. يشغل الفهرس حتى 1 GiB لكل موقع. يمكن إعادة استخدامه عند الفحص التالي إذا أمكن قراءة سجل تغييرات NTFS والتحقق من البيانات المحفوظة. يؤدي تفعيل الفهرس أو تعطيله إلى إعادة الفحص.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>مكان التخزين على هذا الجهاز</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>تفعيل الفهرس</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>تعطيل الفهرس وحذفه</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>الفهرس مفعّل</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>الفهرس معطل</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>تعذر إجراء التغيير. تحقق من الأذونات والمساحة المتاحة على القرص، ثم أعد المحاولة.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>جارٍ إنشاء الفهرس</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>أُعيد استخدام الفهرس</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>حُفظ الفهرس</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>الفهرس غير متاح. يعيد Platzblick فحص الموقع.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>تعذر حفظ الفهرس. نتائج الفحص متاحة.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>موسّع</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>مطوي</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>المستوى {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>يحتوي هذا المجلد على ملف إقلاع محمي لنظام Windows.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>قياس الحجم على القرص في الشجرة</value></data>
+  <data name="Allocated" xml:space="preserve"><value>على القرص</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>الحجم على القرص · قراءة فقط · اضغط على F5 لإعادة القياس</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>رابط ثابت · تُحسب المساحة مرة واحدة هنا.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>رابط ثابت · سبق احتسابه ضمن {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>استبعاد مجلدات</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>استبعاد من الفحص…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>حفظ وفحص</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>اكتب كل قاعدة لهذا الموقع في سطر منفصل. ينطبق ‎\Photos\Cache‎ على ذلك المسار وحده. يطابق ‎Cache‎ أو ‎Build*‎ المجلدات في أي مستوى. امسح القواعد كلها لفحص كل شيء من جديد.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>توقف القواعد الفهرس مؤقتًا وتمنع حذف المجلدات لحماية المحتوى المستبعد.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>حتى 64 قاعدة و8,192 حرفًا. استخدم المسارات النسبية أو أسماء المجلدات مع * و؟ (الرمز ?).</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>تعذر تحميل الاستبعادات. توقف الفحص.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>قواعد الاستبعاد: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>استُبعد حسب القاعدة</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>الفهرس متوقف مؤقتًا</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>يخزّن Windows إعدادات نظام مهمة في هذا الملف.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>يحتوي هذا المجلد على ملف محمي من سجل Windows.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>نظرة عامة على المجلدات</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>بحث في المجلدات</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>يجد البحث المجلدات فقط. تشمل الإجماليات أحجام الملفات وأعدادها.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>تحميل تفاصيل الملفات</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>العودة إلى عرض المجلدات</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>تفاصيل الملفات في هذا المجلد ومجلداته الفرعية. هذه اللقطة للقراءة فقط.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>لقطة للقراءة فقط</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>لا توجد مجلدات فرعية.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>تغيّرت الاستبعادات. حدّث عرض المجلدات بالضغط على F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>تحميل ملفات موقع الفحص</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>الملفات الموجودة مباشرة في موقع الفحص. هذه اللقطة للقراءة فقط.</value></data>
+</root>

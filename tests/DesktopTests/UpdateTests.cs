@@ -424,6 +424,18 @@ static partial class Program
         Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("zh-hant").GetString()!) &&
             MainWindow.NotesUrl == "https://platzblick.uwe.co/zh-hant/history/#v" + MainWindow.CurrentVersion, "Versionshinweise auf traditionellem Chinesisch");
         Snapshot(w, "WhatsNewTradChinese", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.Arabic));
+        w.UpdateLayout();
+        CheckHeadings(w, "ar", "الجديد في هذا الإصدار");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("ar").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/ar/history/#v" + MainWindow.CurrentVersion, "Versionshinweise auf Arabisch");
+        Snapshot(w, "WhatsNewArabic", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.Hebrew));
+        w.UpdateLayout();
+        CheckHeadings(w, "he", "מה חדש בגרסה זו");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("he").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/he/history/#v" + MainWindow.CurrentVersion, "Versionshinweise auf Hebräisch");
+        Snapshot(w, "WhatsNewHebrew", 1.5);
         w.Apply(new(Scheme.Dark, 160, UiLanguage.Japanese));
         w.UpdateLayout();
         CheckHeadings(w, "ja", "このバージョンの新機能");
@@ -456,7 +468,7 @@ static partial class Program
         Check(w.InstallUpdate.IsVisible && client.Installs == 0 && standard.Installs == 0, "Angebot ohne Installation");
         Snapshot(w, "AdminUpdate", 1.5);
         var selectedLanguage = new Preferences(Scheme.Dark, 160, UiLanguage.English);
-        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.Japanese, UiLanguage.Korean, UiLanguage.SimpChinese, UiLanguage.TradChinese, UiLanguage.English })
+        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.Japanese, UiLanguage.Korean, UiLanguage.SimpChinese, UiLanguage.TradChinese, UiLanguage.Arabic, UiLanguage.Hebrew, UiLanguage.English })
         {
             w.Apply(selectedLanguage with { Language = language });
             w.Body.UpdateLayout();

@@ -345,8 +345,16 @@ static partial class Program
         var bounds = new Rect(control.RenderSize);
         var viewport = control.LayoutTransform.TransformBounds(bounds);
         viewport.Offset(VisualTreeHelper.GetOffset(control));
+        Visual source = control;
+        // Ein VisualBrush eines RTL-Kindes allein verliert die Richtungsumkehr des Fensters.
+        if (control.FlowDirection == FlowDirection.RightToLeft &&
+            PresentationSource.FromVisual(control)?.RootVisual is Visual root && root != control)
+        {
+            viewport = control.TransformToAncestor(root).TransformBounds(bounds);
+            source = root;
+        }
         using (var context = visual.RenderOpen())
-            context.DrawRectangle(new VisualBrush(control) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = viewport }, null, bounds);
+            context.DrawRectangle(new VisualBrush(source) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = viewport }, null, bounds);
         image.Render(visual);
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(image));
@@ -707,7 +715,7 @@ static partial class Program
         Sample(new(root.Name));
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         Capture("Dateien");
-        foreach (var language in new[] { UiLanguage.German, UiLanguage.English, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.Japanese, UiLanguage.Korean, UiLanguage.SimpChinese, UiLanguage.TradChinese })
+        foreach (var language in new[] { UiLanguage.German, UiLanguage.English, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.Japanese, UiLanguage.Korean, UiLanguage.SimpChinese, UiLanguage.TradChinese, UiLanguage.Arabic, UiLanguage.Hebrew })
         {
             await Resize(w.MinWidth, w.MinHeight, new(Scheme.Dark, 160, language));
             Check(w.FileMinimum.TranslatePoint(new Point(w.FileMinimum.ActualWidth, 0), w.Body).X + 26 < w.Body.ActualWidth &&

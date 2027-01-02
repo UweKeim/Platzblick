@@ -61,6 +61,7 @@
         <Setter Property="HorizontalContentAlignment" Value="Right"/>
     </Style>
     <Style TargetType="TextBlock" x:Key="Numeric">
+        <Setter Property="FlowDirection" Value="LeftToRight"/>
         <Setter Property="HorizontalAlignment" Value="Right"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>

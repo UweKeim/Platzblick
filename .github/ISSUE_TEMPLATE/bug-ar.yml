@@ -1,0 +1,32 @@
+name: "الإبلاغ عن خطأ · العربية"
+description: "هناك أمر لا يعمل كما هو متوقع."
+body:
+  - type: markdown
+    attributes:
+      value: "**هذا البلاغ علني.** احذف التفاصيل الشخصية وأسماء الملفات ومساراتها، حتى من الصور. [تصفّح البلاغات الحالية](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "كيف يمكننا تكرار المشكلة؟"
+      description: "اذكر الخطوات بدءًا من فتح Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "ماذا حدث؟"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "ماذا توقعت أن يحدث؟"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "تفاصيل تقنية (اختيارية)"
+      description: "راجع هذه التفاصيل قبل الإرسال. من المفيد معرفة إصداري Platzblick وWindows."
+    validations:
+      required: false

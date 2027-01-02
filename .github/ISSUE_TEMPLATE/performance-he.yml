@@ -1,0 +1,34 @@
+name: "דיווח על איטיות · עברית"
+description: "פעולה נמשכת זמן רב מדי או ש־Platzblick מפסיק להגיב."
+body:
+  - type: markdown
+    attributes:
+      value: "**דיווח זה גלוי לציבור.** יש להסיר פרטים אישיים, שמות קבצים ונתיבים, גם מתמונות. [עיון בדיווחים קיימים](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "איזו פעולה איטית?"
+      description: "לדוגמה, הרחבת תיקייה או חיפוש."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "כמה זמן בערך נמשכת הפעולה?"
+      description: "אם Platzblick מפסיק להגיב, יש לציין כמה זמן נמשכה ההמתנה."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "מתי זה קורה שוב?"
+      description: "לדוגמה, רק בסריקה הראשונה או בכל ניסיון."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "פרטים טכניים (רשות)"
+      description: "יש לבדוק את הפרטים לפני השליחה. גרסאות Platzblick ו־Windows יכולות לעזור."
+    validations:
+      required: false

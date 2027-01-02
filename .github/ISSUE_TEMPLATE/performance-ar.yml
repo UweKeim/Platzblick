@@ -1,0 +1,34 @@
+name: "الإبلاغ عن بطء · العربية"
+description: "إجراء يستغرق وقتًا طويلًا أو يتسبب في توقف Platzblick عن الاستجابة."
+body:
+  - type: markdown
+    attributes:
+      value: "**هذا البلاغ علني.** احذف التفاصيل الشخصية وأسماء الملفات ومساراتها، حتى من الصور. [تصفّح البلاغات الحالية](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "ما الإجراء البطيء؟"
+      description: "مثل توسيع مجلد أو البحث."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "كم من الوقت يستغرق تقريبًا؟"
+      description: "إذا توقف Platzblick عن الاستجابة، فاذكر كم انتظرت."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "متى يتكرر ذلك؟"
+      description: "مثلًا، هل يتكرر عند أول فحص فقط أم مع كل محاولة؟"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "تفاصيل تقنية (اختيارية)"
+      description: "راجع هذه التفاصيل قبل الإرسال. من المفيد معرفة إصداري Platzblick وWindows."
+    validations:
+      required: false

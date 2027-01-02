@@ -1,0 +1,25 @@
+name: "משוב אחר · עברית"
+description: "שאלה או הערה על Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**דיווח זה גלוי לציבור.** יש להסיר פרטים אישיים, שמות קבצים ונתיבים, גם מתמונות. [עיון בדיווחים קיימים](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "מה רצית לספר לנו?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "מתי הבחנת בכך?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "פרטים טכניים (רשות)"
+      description: "יש לבדוק את הפרטים לפני השליחה. גרסאות Platzblick ו־Windows יכולות לעזור."
+    validations:
+      required: false

@@ -63,6 +63,8 @@ static partial class Program
             (UiLanguage.Romanian, "ro", "Trimite feedback…", "Trimite feedback", "Unitate", "cont GitHub", "sesizarea este publică"),
             (UiLanguage.Indonesian, "id", "Kirim umpan balik…", "Kirim umpan balik", "Drive", "akun GitHub", "dapat dilihat publik"),
             (UiLanguage.Greek, "el", "Αποστολή σχολίων…", "Αποστολή σχολίων", "Μονάδα δίσκου", "λογαριασμό στο GitHub", "γίνεται δημόσια"),
+            (UiLanguage.Arabic, "ar", "إرسال ملاحظات…", "إرسال ملاحظات", "المحرك", "حساب GitHub", "يظهر بلاغك للعامة"),
+            (UiLanguage.Hebrew, "he", "שליחת משוב…", "שליחת משוב", "כונן", "חשבון GitHub", "גלוי לציבור"),
             (UiLanguage.TradChinese, "zh-hant", "提供意見…", "提供意見", "磁碟機", "GitHub 帳號", "所有人都能查看您的議題"),
             (UiLanguage.Japanese, "ja", "フィードバックを送信…", "フィードバックを送信", "ドライブ", "GitHub アカウント", "投稿内容は公開されます"),
             (UiLanguage.SimpChinese, "zh-hans", "提供反馈…", "提供反馈", "驱动器", "GitHub 账号", "公开显示"),
@@ -91,7 +93,7 @@ static partial class Program
             var boxes = w.FeedbackOptions.Children.Cast<CheckBox>().ToArray();
             var buttons = w.FeedbackCategories.Children.Cast<Button>().ToArray();
             Check(boxes.All(b => b.IsChecked == false) && buttons.Length == 4, "Keine Vorauswahl");
-            var seconds = language switch { "uk" or "ru" => " с", "tr" => " sn", "el" => " δευτ.", "id" => " dtk", "ko" => "초", "th" => " วินาที", "ja" or "zh-hans" or "zh-hant" => " 秒", _ => " s" };
+            var seconds = language switch { "uk" or "ru" => " с", "tr" => " sn", "el" => " δευτ.", "ar" => " ث", "he" => " שנ׳", "id" => " dtk", "ko" => "초", "th" => " วินาที", "ja" or "zh-hans" or "zh-hant" => " 秒", _ => " s" };
             Check((string)boxes[0].Content == "Platzblick " + MainWindow.CurrentVersion &&
                 (string)boxes[1].Content == "Windows " + Environment.OSVersion.Version &&
                 ((string)boxes[^3].Content).EndsWith("1") && ((string)boxes[^2].Content).EndsWith(seconds), "Scanwerte " + language);

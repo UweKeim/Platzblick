@@ -433,6 +433,14 @@ static partial class Program
         var korean = System.Globalization.CultureInfo.GetCultureInfo("ko-KR");
         Check(w.CompareSince.Text == result.Started.LocalDateTime.ToString("G", korean) + " 이후 변경 사항",
             "Datum und Uhrzeit des Vergleichs auf Koreanisch");
+        await Capture("Arabic", Scheme.Light, 100, UiLanguage.Arabic, result);
+        var arabic = System.Globalization.CultureInfo.GetCultureInfo("ar-EG");
+        Check(w.CompareSince.Text == "التغييرات منذ " + result.Started.LocalDateTime.ToString("G", arabic),
+            "Datum und Uhrzeit des Vergleichs auf Arabisch");
+        await Capture("Hebrew", Scheme.Light, 100, UiLanguage.Hebrew, result);
+        var hebrew = System.Globalization.CultureInfo.GetCultureInfo("he-IL");
+        Check(w.CompareSince.Text == "שינויים מאז " + result.Started.LocalDateTime.ToString("G", hebrew),
+            "Datum und Uhrzeit des Vergleichs auf Hebräisch");
         await Capture("TradChinese", Scheme.Light, 100, UiLanguage.TradChinese, result);
         var traditional = System.Globalization.CultureInfo.GetCultureInfo("zh-TW");
         Check(w.CompareSince.Text == "自 " + result.Started.LocalDateTime.ToString("G", traditional) + " 以來的變化",

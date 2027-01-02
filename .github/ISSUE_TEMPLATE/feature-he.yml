@@ -1,0 +1,25 @@
+name: "בקשת תכונה · עברית"
+description: "תכונה חסרה או שהשימוש בה מסורבל."
+body:
+  - type: markdown
+    attributes:
+      value: "**דיווח זה גלוי לציבור.** יש להסיר פרטים אישיים, שמות קבצים ונתיבים, גם מתמונות. [עיון בדיווחים קיימים](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "מה ניסית לעשות ב־Platzblick?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "מה יעזור לך לבצע זאת?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "פרטים טכניים (רשות)"
+      description: "יש לבדוק את הפרטים לפני השליחה. גרסאות Platzblick ו־Windows יכולות לעזור."
+    validations:
+      required: false
