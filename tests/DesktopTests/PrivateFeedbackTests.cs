@@ -243,6 +243,12 @@ static partial class Program
             FeedbackClient.Similar(ru, "Можно ли включить ЧЁРНЫЙ?", "ru").Single().Number == 3 &&
             FeedbackClient.Similar(ru, "Когда нужен УЧЕ\u0308Т?", "ru").Single().Number == 2 &&
             !FeedbackClient.Similar(ru, "Когда уже можно?", "ru").Any(), "Russische Groß- und Kleinschreibung, ё/е und Füllwörter");
+        PublicIssue[] id = [new(1, "Saya sudah", "open", null), new(2, "Pemindaian", "open", null)];
+        Check(FeedbackClient.Similar(id, "Saya sudah PEMINDAIAN", "id").Single().Number == 2 &&
+            !FeedbackClient.Similar(id, "SAYA sudah", "id").Any(), "Indonesische Füllwörter");
+        PublicIssue[] ms = [new(1, "Saya tidak", "open", null), new(2, "Imbasan", "open", null)];
+        Check(FeedbackClient.Similar(ms, "Saya tidak dapat memulakan IMBASAN", "ms").Single().Number == 2 &&
+            !FeedbackClient.Similar(ms, "SAYA tidak", "ms").Any(), "Malaiische Suche und Füllwörter");
         PublicIssue[] el = [new(1, "Γιατί τώρα", "open", null), new(2, "Φάκελος", "open", null)];
         Check(FeedbackClient.Similar(el, "Γιατί ΦΑΚΕΛΟΣ;", "el").Single().Number == 2 &&
             FeedbackClient.Similar(el, "φα\u0301κελοσ", "el").Single().Number == 2 &&
@@ -309,7 +315,7 @@ static partial class Program
             {
                 if (lang != UiLanguage.German) return;
                 int sent = handler.Posts.Count;
-                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek })
+                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay })
                 {
                     Press(w.Back);
                     w.Apply(new(Scheme.Light, 100, target));
@@ -326,7 +332,7 @@ static partial class Program
             w.FeedbackMessage.Clear();
             Press(w.SendFeedback);
             await CheckTranslation("FeedbackLength");
-            w.FeedbackMessage.Text = lang == UiLanguage.Greek ? "  Suchfilter search filter – φάκελος  " : lang == UiLanguage.Swedish ? "  Suchfilter search filter – ÅÄÖ  " : lang == UiLanguage.Russian ? "  Suchfilter search filter – отчёт  " : "  Suchfilter search filter – приват  ";
+            w.FeedbackMessage.Text = lang == UiLanguage.Indonesian ? "  Suchfilter search filter – pemindaian  " : lang == UiLanguage.Greek ? "  Suchfilter search filter – φάκελος  " : lang == UiLanguage.Swedish ? "  Suchfilter search filter – ÅÄÖ  " : lang == UiLanguage.Russian ? "  Suchfilter search filter – отчёт  " : "  Suchfilter search filter – приват  ";
             w.FeedbackEmail.Text = "ungültig";
             Press(w.SendFeedback);
             Check(handler.Posts.Count == 0 && w.FeedbackStatus.Text == TextExtension.T("FeedbackBadEmail"), "Keine ungültigen Daten senden");

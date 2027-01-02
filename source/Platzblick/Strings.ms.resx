@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="DiskSpace" xml:space="preserve"><value>Saiz pada cakera</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Saiz dan kaedah imbasan</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Mulakan imbasan NTFS pantas</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Mulakan imbasan biasa</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Imbasan biasa aktif · Imbasan NTFS pantas tidak tersedia</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>{0:N0} nama dengan pautan keras</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Pautan keras dikira sekali bagi setiap pilihan. Metadata folder dan kawasan sistem dikecualikan. Ruang yang dikosongkan selepas pemadaman mungkin lebih kecil.</value></data>
+  <data name="Drive" xml:space="preserve"><value>Pemacu</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Pemacu dan folder yang disematkan</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Semat folder</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Semat lokasi semasa</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Nyahsemat lokasi semasa</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Disematkan pada menu pemacu.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Dikeluarkan daripada menu pemacu.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Kesemua lapan slot penuh. Nyahsemat satu lokasi dahulu.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Lokasi yang disematkan tidak tersedia.</value></data>
+  <data name="Folder" xml:space="preserve"><value>Folder</value></data>
+  <data name="Choose" xml:space="preserve"><value>Pilih folder</value></data>
+  <data name="Stop" xml:space="preserve"><value>Henti</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Muat semula</value></data>
+  <data name="Largest" xml:space="preserve"><value>Fail terbesar</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>Tunjukkan fail terbesar dalam folder ini dan subfoldernya</value></data>
+  <data name="Compare" xml:space="preserve"><value>Banding mulai sekarang</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Jejaki perubahan saiz dalam folder yang diimbas mulai sekarang. Imbasan mesti selesai dan kemas kini langsung mesti aktif.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Perbandingan saiz</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>Perubahan sejak {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>Tamatkan perbandingan dan kembali ke senarai (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Perubahan bersih</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Folder dibandingkan mengikut nama. Penamaan semula dikira sebagai pengalihan keluar nama lama dan penambahan nama baharu.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Dulu</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Kini</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Beza</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>Fail dalam folder ini</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>Baharu</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Dikeluarkan</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Sesetengah item dilangkau. Tanda sempang (—) menunjukkan nilai yang tidak diketahui.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>Mengimbas semula folder. Perbandingan akan disambung selepas imbasan selesai.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Kemas kini langsung terhenti. Tekan F5 untuk mengimbas semula.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>Folder yang dibandingkan tidak tersedia.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>Terlalu banyak item untuk dibandingkan. Pilih folder yang lebih kecil.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Kembali ke paparan sebelumnya (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>Cari mengikut nama fail</value></data>
+  <data name="FileHint" xml:space="preserve"><value>Nama fail (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>Sambungan</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>Sambungan fail, cth. .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Min.</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>Saiz minimum dalam MB (1 MB = 1,024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>Masukkan saiz yang sah, sekurang-kurangnya 0 MB.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>Masukkan satu sambungan fail, cth. .zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Tiada fail ditemui</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>Saiz ↓</value></data>
+  <data name="All" xml:space="preserve"><value>Semua</value></data>
+  <data name="Folders" xml:space="preserve"><value>Folder</value></data>
+  <data name="KindHint" xml:space="preserve"><value>Tapis mengikut jenis hasil</value></data>
+  <data name="Search" xml:space="preserve"><value>Cari fail dan folder</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Cari (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>Kosongkan carian</value></data>
+  <data name="Smaller" xml:space="preserve"><value>Kecilkan teks (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>Besarkan teks (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>Saiz teks lalai (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>Rupa</value></data>
+  <data name="Auto" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Dark" xml:space="preserve"><value>Gelap</value></data>
+  <data name="Light" xml:space="preserve"><value>Cerah</value></data>
+  <data name="Name" xml:space="preserve"><value>Nama</value></data>
+  <data name="Size" xml:space="preserve"><value>Saiz</value></data>
+  <data name="Share" xml:space="preserve"><value>Bahagian</value></data>
+  <data name="Files" xml:space="preserve"><value>Fail</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>Jenis</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>Saiz</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>%</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>Fail</value></data>
+  <data name="Total" xml:space="preserve"><value>Jumlah saiz fail</value></data>
+  <data name="Details" xml:space="preserve"><value>Jumlah saiz fail (1 KB = 1,024 bait). Ruang pada cakera mungkin berbeza. Pautan keras dikira sekali bagi setiap laluan.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Bahagian daripada folder induk atau kumpulan. Jingga mulai 20%, merah mulai 50%.</value></data>
+  <data name="Go" xml:space="preserve"><value>Tunjukkan dalam Penjelajah Fail</value></data>
+  <data name="Copy" xml:space="preserve"><value>Salin laluan</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>Buka sebagai lokasi imbasan</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>Muat semula folder</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>Imbas semula folder ini dan subfoldernya. Tersedia selepas imbasan selesai semasa kemas kini langsung aktif.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>Memuatkan semula “{0}”…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>“{0}” dimuatkan semula</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>Sesetengah item dilangkau semasa memuatkan semula “{0}”.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>“{0}” tiada lagi dalam imbasan.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>Folder “{0}” tidak dapat dibaca</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>“{0}” tidak dapat dimuatkan semula</value></data>
+  <data name="Expand" xml:space="preserve"><value>Kembangkan atau runtuhkan folder</value></data>
+  <data name="Searching" xml:space="preserve"><value>Mencari…</value></data>
+  <data name="Loading" xml:space="preserve"><value>Mengimbas…</value></data>
+  <data name="Live" xml:space="preserve"><value>Menjejaki perubahan</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Dihentikan · Hasil separa</value></data>
+  <data name="Offline" xml:space="preserve"><value>Kemas kini automatik dimatikan</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Item yang dilangkau</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>Tunjukkan folder yang terlibat dan sebabnya</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Kembali ke senarai (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>Tiada butiran lanjut.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>Saiz yang dipaparkan tidak termasuk item ini.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>Sampel {0:N0} baris dipaparkan. Jumlah merangkumi semua item yang dilangkau.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>Tiada item yang dilangkau buat masa ini.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Bilangan</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Sebab</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Dalam talian sahaja atau ditandai sebagai luar talian</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Pautan atau titik cantuman</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Akses ditolak</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>Tidak lagi tersedia</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Ralat membaca</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>Tunjukkan dalam pepohon</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>Mencari item dalam pepohon…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Pergi ke folder dalam pepohon (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Imbas semula semua</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>Imbas semula seluruh lokasi (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>{0:N0} dilangkau</value></data>
+  <data name="Why" xml:space="preserve"><value>Item yang tidak boleh dibaca, pautan dan ruang letak awan dilangkau.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Tiada padanan</value></data>
+  <data name="Empty" xml:space="preserve"><value>Folder ini kosong.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>Tiada item yang boleh dibaca</value></data>
+  <data name="Failed" xml:space="preserve"><value>Folder tidak dapat dibaca.</value></data>
+  <data name="Matches" xml:space="preserve"><value>{0:N0} padanan</value></data>
+  <data name="Limited" xml:space="preserve"><value>{0:N0} daripada {1:N0} padanan</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Pilih folder yang sah.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Laluan disalin</value></data>
+  <data name="ShellError" xml:space="preserve"><value>Penjelajah Fail tidak dapat dibuka.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>Papan klip sedang digunakan.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Tetapan tidak dapat disimpan.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} fail</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 fail</value></data>
+  <data name="Root" xml:space="preserve"><value>Folder yang diimbas</value></data>
+  <data name="Busy" xml:space="preserve"><value>Mengemas kini…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Belum ada item</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>bait|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>Hasil separa</value></data>
+  <data name="List" xml:space="preserve"><value>Folder dan fail</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>Tiada pemacu tersedia</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>Folder tidak tersedia. Pilih lokasi lain.</value></data>
+  <data name="Free" xml:space="preserve"><value>{0} kosong daripada {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>Imbasan dihentikan kerana memori tidak mencukupi. Pilih folder yang lebih kecil.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Imbasan terganggu. Mulakan imbasan semula.</value></data>
+  <data name="Up" xml:space="preserve"><value>Buka folder induk (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Settings" xml:space="preserve"><value>Tetapan</value></data>
+  <data name="About" xml:space="preserve"><value>Perihal Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>Kembali</value></data>
+  <data name="Exit" xml:space="preserve"><value>Keluar</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Jalankan sebagai pentadbir…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>Berjalan sebagai pentadbir</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>Tidak dapat menjalankan aplikasi sebagai pentadbir.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Permintaan untuk menjalankan aplikasi sebagai pentadbir dibatalkan.</value></data>
+  <data name="Version" xml:space="preserve"><value>Versi {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>Buka laman web projek</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>Laman web projek tidak dapat dibuka.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick menunjukkan folder dan fail yang paling banyak menggunakan ruang.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>Saiz teks</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + Tambah atau Tolak  ·  Ctrl + 0 untuk 100%</value></data>
+  <data name="FileRange" xml:space="preserve"><value>{0:N0}–{1:N0} daripada {2:N0} fail</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>{0:N0}–{1:N0} daripada {2:N0} item</value></data>
+  <data name="Others" xml:space="preserve"><value>{0:N0} lagi · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>Halaman pertama</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Halaman sebelumnya</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Halaman seterusnya</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Halaman terakhir</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>Halaman {0:N0}/{1:N0}</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>Kumpulan fail</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>Item {0:N0}–{1:N0} daripada {2:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>Fail {0:N0}–{1:N0} daripada {2:N0}</value></data>
+  <data name="Opening" xml:space="preserve"><value>Membuka folder…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>Alih ke Tong Kitar Semula</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>Alih ke Tong Kitar Semula…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>Alihkan “{0}”</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>Alihkan “{0}” dan semua kandungannya</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="Moving" xml:space="preserve"><value>Mengalihkan ke Tong Kitar Semula…</value></data>
+  <data name="Moved" xml:space="preserve"><value>Dialihkan ke Tong Kitar Semula</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>Item tidak dapat dialihkan. Muat semula paparan.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>Tekan F5 untuk memuatkan semula paparan dahulu.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Menyemak item…</value></data>
+  <data name="Selected" xml:space="preserve"><value>Dipilih</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>Carian</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>Cari bahasa</value></data>
+  <data name="Language" xml:space="preserve"><value>Bahasa</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>1 padanan</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 bait</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>Terlalu banyak perubahan untuk dijejaki dengan tepat. Imbas semula.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>Pilih folder atau pemacu.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>Pautan dan ruang letak awan dilangkau.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>Penjejakan perubahan terhenti. Buka semula folder.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>Kemas kini langsung tidak tersedia. Tekan F5 untuk memuatkan semula.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>Anda tiada kebenaran untuk membaca folder ini.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>Pilih item pada pemacu setempat.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>Pilih fail atau subfolder dalam lokasi yang diimbas.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>Tong Kitar Semula dan kandungannya dilindungi.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>Item telah diganti. Pilih semula item itu.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>Tong Kitar Semula hanya tersedia pada pemacu tetap setempat.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>Laluan melalui pautan atau ruang letak awan.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>Pautan dan ruang letak awan tidak boleh dialihkan.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>Jenis item telah berubah. Pilih semula item itu.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows tidak dapat mengesahkan laluan yang dipilih.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows tidak dapat mengesahkan identiti item.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>Item telah dialihkan atau dikeluarkan.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>Anda tiada kebenaran untuk mengalihkan item ini.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>Fail atau folder dikunci. Tutup dahulu.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>Ruang pada pemacu tidak mencukupi untuk Tong Kitar Semula.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>Tong Kitar Semula tidak tersedia pada pemacu ini.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>Item terlalu besar untuk Tong Kitar Semula.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>Laluan terlalu panjang untuk Tong Kitar Semula.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows tidak dapat mengalihkan item ini ke Tong Kitar Semula.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows melaporkan laluan yang berbeza daripada laluan yang dipilih.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows tidak mengesahkan pengalihan ke Tong Kitar Semula.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>Anda tiada kebenaran untuk memadamkan item ini.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>Item baca sahaja tidak boleh dipadamkan secara kekal.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows mengalihkan sebahagian data daripada RAM ke fail ini.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows menyimpan kandungan memori di sini untuk hibernasi.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Windows mungkin memerlukan fail ini untuk bermula.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows mengalihkan data aplikasi yang digantung ke sini.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Fail sistem dilindungi.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>Pautan dan ruang letak awan tidak boleh dipadamkan secara kekal.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows tidak dapat memadamkan item secara kekal.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>Hanya sebahagian folder dipadamkan. Semak kandungan yang tinggal.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>Akses ditolak.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>Operasi gagal. Muat semula paparan.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>Yang baharu dalam versi ini</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Beberapa entri merujuk kepada fail yang sama. Padamkan satu demi satu.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Simpan log ralat setempat</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>Tetingkap ini menyimpan lapan ralat terkini dalam memori tanpa nama fail atau folder. Log dikosongkan apabila anda mematikan pilihan ini atau menutup tetingkap. Anda boleh menyemak log dalam “Beri maklum balas” sebelum berkongsinya secara peribadi.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Log ralat (pilihan)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Sertakan entri ini dalam mesej peribadi ini</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Permulaan</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Imbasan</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Kemas kini</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Padam</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Tong Kitar Semula</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Imej</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Maklum balas</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Kumpulkan fail kecil</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Dalam setiap folder yang mengandungi sekurang-kurangnya dua fail di bawah saiz ini, fail tersebut dipaparkan dalam kumpulan yang boleh dikembangkan. Carian tetap menyenaraikan setiap fail secara berasingan.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>fail di bawah {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Mati</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>Jenis fail</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Saiz dan bilangan mengikut sambungan fail, termasuk subfolder</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Tunjukkan fail</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>Tiada sambungan</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>Folder ini tidak lagi tersedia.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>Imbasan sedang berjalan. Angka ini masih sementara.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Item dilangkau · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Fail tambahan tanpa baris tersendiri · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} daripada {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>Fail · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Mod baca sahaja</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Lumpuhkan pemadaman dalam tetingkap Platzblick ini dan semua tetingkap baharu. Tetingkap lain yang sudah dibuka dan Penjelajah Fail tidak terjejas.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>Mod baca sahaja aktif. Matikan mod ini dalam Tetapan untuk memadamkan fail.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Pilihan tidak dapat disimpan. Pilihan hanya berkuat kuasa dalam tetingkap ini.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Penanda buku</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Salin sebagai jadual</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Salin semua penanda buku dengan laluan dan saiz (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Penanda buku disalin sebagai jadual.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Laluan</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Jenis</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Saiz (bait)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Dikira dalam jumlah (bait)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Nota</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Buka penanda buku (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Tambah penanda buku</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Keluarkan daripada senarai</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>“{0}” ditambahkan pada penanda buku.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>“{0}” dikeluarkan daripada penanda buku.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>Penanda buku penuh. Buang satu daripada {0} item dahulu.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Jumlah saiz</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>Fail dalam folder yang ditanda dikira sekali sahaja.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} daripada {1} · Hasil separa</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>{0} daripada {1} slot digunakan</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>Belum ada penanda buku</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Pilih fail atau folder dan tekan Ctrl+M. Penanda buku kekal dalam tetingkap ini sehingga anda mengimbas lokasi lain.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>Tunjukkan dalam pepohon (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Buang penanda buku ini (Del). Fail atau folder kekal pada cakera.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Tidak ditemui dalam imbasan</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>Sebahagian kandungan dilangkau</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>Termasuk dalam folder yang ditanda</value></data>
+  <data name="Map" xml:space="preserve"><value>Peta ruang</value></data>
+  <data name="MapHint" xml:space="preserve"><value>Bandingkan saiz folder dan fail mengikut keluasan</value></data>
+  <data name="MapOther" xml:space="preserve"><value>Item lain ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>Kawasan ini menggabungkan baki item yang lebih besar daripada 0 bait.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>Tiada item melebihi 0 bait</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>Buka folder</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>Tunjukkan dalam pepohon (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>Senarai</value></data>
+  <data name="MapChart" xml:space="preserve"><value>Carta</value></data>
+  <data name="MapFile" xml:space="preserve"><value>Fail</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 fail</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 padanan</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>Dicipta</value></data>
+  <data name="TipModified" xml:space="preserve"><value>Diubah</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>Akses terakhir</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>Cap masa tidak tersedia</value></data>
+  <data name="TipReading" xml:space="preserve"><value>Memuatkan cap masa…</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>{0:N0} bait</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Imbasan tersimpan</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Folder sebagai CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Eksport imbasan semasa ke fail CSV baharu</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Laluan relatif</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Laluan penuh</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 aras</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 aras</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>Semua aras</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>Fail CSV disimpan.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Eksport gagal. Pilih nama fail baharu dan semak kebenaran menulis serta ruang kosong.</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Simpan imbasan semasa</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Buka</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>Banding dengan imbasan semasa</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Buang imbasan tersimpan</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Imbasan pada {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>Berbanding dengan imbasan pada {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Storan yang digunakan pada peranti ini: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Jumlah saiz: {0} · Storan yang digunakan: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Rekod baca sahaja bagi satu aras folder. Jumlah bagi setiap subfolder dan fail terus dalam folder ini. Saiz fail logik digunakan. Pautan dan fail luar talian dilangkau.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Sasaran imbasan: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>Imbasan tersimpan hilang atau rosak.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>Imbasan ini menggunakan format, ukuran saiz atau peraturan imbasan yang berbeza.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Untuk membuat perbandingan, imbas sasaran yang sama dengan imbasan tersimpan.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Tindakan ini memerlukan imbasan yang selesai dengan pemantauan langsung.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Belum ada imbasan tersimpan.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Operasi dibatalkan.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>Operasi gagal. Semak akses dan ruang storan yang tersedia.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Imbasan disimpan.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Imbasan tersimpan dibuang.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>Lebih daripada 100,000 subfolder atau 32 MB. Pilih cabang yang lebih kecil.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Buang imbasan tersimpan ini?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Indeks NTFS kekal</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Apabila indeks diaktifkan, Platzblick menyimpan nama fail dan folder, struktur folder dan saiz untuk sasaran ini pada peranti ini. Indeks menggunakan sehingga 1 GiB bagi setiap sasaran. Platzblick boleh menggunakannya semula pada imbasan seterusnya jika jurnal perubahan NTFS boleh dibaca dan data tersimpan dapat disahkan. Menghidupkan atau mematikan indeks akan memulakan semula imbasan.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Lokasi storan pada peranti ini</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Aktifkan indeks</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Matikan dan padam indeks</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Indeks aktif</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Indeks dimatikan</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>Perubahan gagal. Semak akses dan ruang kosong pada cakera, kemudian cuba lagi.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Membina indeks</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Indeks digunakan semula</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Indeks disimpan</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Indeks tidak tersedia. Platzblick mengimbas semula sasaran.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Indeks tidak dapat disimpan. Hasil imbasan tersedia.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>Dikembangkan</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>Diruntuhkan</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>Aras {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Folder ini mengandungi fail but Windows yang dilindungi.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Ukur saiz pada cakera dalam pepohon</value></data>
+  <data name="Allocated" xml:space="preserve"><value>Pada cakera</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>Saiz pada cakera · Baca sahaja · Tekan F5 untuk mengukur semula</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Pautan keras · Ruang dikira sekali di sini.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Pautan keras · Sudah dikira dalam {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Kecualikan folder</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Kecualikan daripada imbasan…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Simpan dan imbas</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Satu peraturan setiap baris bagi sasaran ini. \Photos\Cache hanya terpakai pada laluan itu. Cache atau Build* sepadan dengan folder pada mana-mana aras. Kosongkan semua peraturan untuk mengimbas semuanya semula.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Peraturan menjeda indeks dan menghalang pemadaman folder untuk melindungi kandungan yang dikecualikan.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Sehingga 64 peraturan dan 8,192 aksara. Gunakan laluan relatif atau nama folder dengan * dan ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Pengecualian tidak dapat dimuatkan. Imbasan dihentikan.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Peraturan pengecualian: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Dikecualikan oleh peraturan</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Indeks dijeda</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>Windows menyimpan tetapan sistem penting dalam fail ini.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>Folder ini mengandungi fail Daftaran Windows yang dilindungi.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Ringkasan folder</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Cari folder</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Carian hanya mencari folder. Jumlah merangkumi saiz dan bilangan fail.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Muatkan butiran fail</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Kembali ke ringkasan folder</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Butiran fail untuk folder ini dan subfoldernya. Petikan ini untuk bacaan sahaja.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Petikan baca sahaja</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Tiada subfolder.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Pengecualian telah berubah. Muat semula ringkasan folder dengan F5.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Muatkan fail dalam sasaran imbasan</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Fail terus dalam sasaran imbasan. Petikan ini untuk bacaan sahaja.</value></data>
+</root>

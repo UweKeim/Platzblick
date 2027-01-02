@@ -1,0 +1,25 @@
+name: "Minta ciri baharu · Bahasa Melayu"
+description: "Sesuatu ciri tiada atau boleh dipermudah."
+body:
+  - type: markdown
+    attributes:
+      value: "**Isu ini akan dipaparkan kepada umum.** Buang maklumat peribadi, nama fail dan laluan, termasuk dalam imej. [Lihat isu sedia ada](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Apakah yang anda cuba lakukan dalam Platzblick?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Apakah yang boleh membantu anda melakukannya?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Butiran teknikal (pilihan)"
+      description: "Semak butiran ini sebelum menghantar. Versi Platzblick dan Windows boleh membantu."
+    validations:
+      required: false

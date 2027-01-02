@@ -1,0 +1,32 @@
+name: "Laporkan kesalahan · Bahasa Indonesia"
+description: "Ada yang tidak berfungsi sebagaimana mestinya."
+body:
+  - type: markdown
+    attributes:
+      value: "**Laporan ini dapat dilihat publik.** Hapus detail pribadi, nama file, dan jalur, termasuk yang ada di gambar. [Lihat laporan yang ada](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Bagaimana cara mengulangi masalah ini?"
+      description: "Urutkan langkahnya sejak membuka Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Apa yang terjadi?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Apa yang Anda harapkan?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Detail teknis (opsional)"
+      description: "Periksa detail ini sebelum mengirim. Versi Platzblick dan Windows dapat membantu."
+    validations:
+      required: false

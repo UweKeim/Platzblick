@@ -1,0 +1,34 @@
+name: "Laporkan kinerja lambat · Bahasa Indonesia"
+description: "Tindakan memakan waktu terlalu lama atau Platzblick tidak merespons."
+body:
+  - type: markdown
+    attributes:
+      value: "**Laporan ini dapat dilihat publik.** Hapus detail pribadi, nama file, dan jalur, termasuk yang ada di gambar. [Lihat laporan yang ada](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Tindakan mana yang lambat?"
+      description: "Misalnya, memperluas folder atau melakukan pencarian."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Kira-kira berapa lama waktu yang dibutuhkan?"
+      description: "Jika Platzblick tidak merespons, sebutkan berapa lama Anda menunggu."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "Kapan ini terjadi lagi?"
+      description: "Misalnya, hanya saat pemindaian pertama atau setiap kali mencoba."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Detail teknis (opsional)"
+      description: "Periksa detail ini sebelum mengirim. Versi Platzblick dan Windows dapat membantu."
+    validations:
+      required: false

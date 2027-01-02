@@ -409,10 +409,18 @@ static partial class Program
         var romanian = System.Globalization.CultureInfo.GetCultureInfo("ro-RO");
         Check(w.CompareSince.Text == "Modificări din " + result.Started.LocalDateTime.ToString("G", romanian),
             "Datum und Uhrzeit des Vergleichs auf Rumänisch");
+        await Capture("Indonesian", Scheme.Light, 100, UiLanguage.Indonesian, result);
+        var indonesian = System.Globalization.CultureInfo.GetCultureInfo("id-ID");
+        Check(w.CompareSince.Text == "Perubahan sejak " + result.Started.LocalDateTime.ToString("G", indonesian),
+            "Datum und Uhrzeit des Vergleichs auf Indonesisch");
         await Capture("Greek", Scheme.Light, 100, UiLanguage.Greek, result);
         var greek = System.Globalization.CultureInfo.GetCultureInfo("el-GR");
         Check(w.CompareSince.Text == "Αλλαγές από " + result.Started.LocalDateTime.ToString("G", greek),
             "Datum und Uhrzeit des Vergleichs auf Griechisch");
+        await Capture("Malay", Scheme.Light, 100, UiLanguage.Malay, result);
+        var malay = System.Globalization.CultureInfo.GetCultureInfo("ms-MY");
+        Check(w.CompareSince.Text == "Perubahan sejak " + result.Started.LocalDateTime.ToString("G", malay),
+            "Datum und Uhrzeit des Vergleichs auf Malaiisch");
         await Capture("Czech", Scheme.Light, 100, UiLanguage.Czech, result);
         var czech = System.Globalization.CultureInfo.GetCultureInfo("cs-CZ");
         Check(w.CompareSince.Text == "Změny od " + result.Started.LocalDateTime.ToString("G", czech),

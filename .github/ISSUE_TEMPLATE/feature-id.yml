@@ -1,0 +1,25 @@
+name: "Ajukan fitur · Bahasa Indonesia"
+description: "Ada fitur yang belum tersedia atau perlu dibuat lebih mudah digunakan."
+body:
+  - type: markdown
+    attributes:
+      value: "**Laporan ini dapat dilihat publik.** Hapus detail pribadi, nama file, dan jalur, termasuk yang ada di gambar. [Lihat laporan yang ada](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Apa yang ingin Anda lakukan di Platzblick?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Apa yang dapat membantu Anda melakukannya?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Detail teknis (opsional)"
+      description: "Periksa detail ini sebelum mengirim. Versi Platzblick dan Windows dapat membantu."
+    validations:
+      required: false

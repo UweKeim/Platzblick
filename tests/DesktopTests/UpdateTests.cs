@@ -256,7 +256,7 @@ static partial class Program
                 AutomationProperties.GetName(window.HideNews) == TextExtension.T("HideNews") &&
                 AutomationProperties.GetName(window.ShowNews) == TextExtension.T("ShowNews"), "Option und Abstand " + lang);
             string[] changes = release.GetProperty("changes").EnumerateArray()
-                .Select(change => change.GetProperty(lang).GetString()!).ToArray();
+                .Select(change => change.GetProperty(lang == "id" ? "id-ID" : lang).GetString()!).ToArray();
             Check(window.NewsChanges.Text == string.Join("\n\n", changes.Take(3)) && window.NewsLink.IsVisible,
                 "Kurzansicht mit bis zu drei Änderungen und Link auf alle Hinweise");
         }
@@ -394,6 +394,18 @@ static partial class Program
         Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("el").GetString()!) &&
             MainWindow.NotesUrl == "https://platzblick.uwe.co/el/ekdoseis/#v" + MainWindow.CurrentVersion, "Griechische Versionshinweise");
         Snapshot(w, "WhatsNewGreek", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.Malay));
+        w.UpdateLayout();
+        CheckHeadings(w, "ms", "Yang baharu dalam versi ini");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("ms").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/ms/sejarah-versi/#v" + MainWindow.CurrentVersion, "Malaiische Versionshinweise");
+        Snapshot(w, "WhatsNewMalay", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.Indonesian));
+        w.UpdateLayout();
+        CheckHeadings(w, "id", "Yang baru di versi ini");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("id-ID").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/id/versi/#v" + MainWindow.CurrentVersion, "Indonesische Versionshinweise");
+        Snapshot(w, "WhatsNewIndonesian", 1.5);
         w.Apply(new(Scheme.Dark, 160, UiLanguage.Russian));
         w.UpdateLayout();
         CheckHeadings(w, "ru", "Что нового в этой версии");
@@ -408,7 +420,7 @@ static partial class Program
         Check(w.InstallUpdate.IsVisible && client.Installs == 0 && standard.Installs == 0, "Angebot ohne Installation");
         Snapshot(w, "AdminUpdate", 1.5);
         var selectedLanguage = new Preferences(Scheme.Dark, 160, UiLanguage.English);
-        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.English })
+        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.English })
         {
             w.Apply(selectedLanguage with { Language = language });
             w.Body.UpdateLayout();

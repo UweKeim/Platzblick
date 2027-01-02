@@ -1,0 +1,25 @@
+name: "Umpan balik lainnya · Bahasa Indonesia"
+description: "Pertanyaan atau komentar tentang Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**Laporan ini dapat dilihat publik.** Hapus detail pribadi, nama file, dan jalur, termasuk yang ada di gambar. [Lihat laporan yang ada](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Apa yang ingin Anda sampaikan?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Kapan Anda menyadarinya?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Detail teknis (opsional)"
+      description: "Periksa detail ini sebelum mengirim. Versi Platzblick dan Windows dapat membantu."
+    validations:
+      required: false

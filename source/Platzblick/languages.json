@@ -225,6 +225,36 @@
         "feedback": "/el/scholia/",
         "legal": "/el/nomikes-plirofories/"
       }
+    },
+    {
+      "code": "id",
+      "name": "Bahasa Indonesia",
+      "culture": "id-ID",
+      "profile": "Indonesian",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/id/",
+        "history": "/id/versi/",
+        "feedback": "/id/umpan-balik/",
+        "legal": "/id/informasi-hukum/"
+      }
+    },
+    {
+      "code": "ms",
+      "name": "Bahasa Melayu",
+      "culture": "ms-MY",
+      "profile": "Malay",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/ms/",
+        "history": "/ms/sejarah-versi/",
+        "feedback": "/ms/maklum-balas/",
+        "legal": "/ms/maklumat-undang-undang/"
+      }
     }
   ]
 }

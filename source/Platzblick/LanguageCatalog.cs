@@ -57,7 +57,9 @@ internal sealed class LanguageCatalog
     {
         for (int i = 0; i < Options.Length; i++)
         {
-            if (text.TryGetProperty(language.Code, out var value)) return value.GetString()!;
+            // A change already uses "id" for its identifier.
+            var key = language.Code == "id" && text.TryGetProperty("category", out _) ? "id-ID" : language.Code;
+            if (text.TryGetProperty(key, out var value)) return value.GetString()!;
             if (language.Fallback == null) break;
             language = Options.SingleOrDefault(o => o.Code == language.Fallback) ?? fallback;
         }

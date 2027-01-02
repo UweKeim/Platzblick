@@ -134,6 +134,8 @@ static partial class Program
             (UiLanguage.Swedish, Scheme.Light, "Swedish"), (UiLanguage.Swedish, Scheme.Dark, "Swedish-Dark"),
             (UiLanguage.Romanian, Scheme.Light, "Romanian"), (UiLanguage.Romanian, Scheme.Dark, "Romanian-Dark"),
             (UiLanguage.Greek, Scheme.Light, "Greek"), (UiLanguage.Greek, Scheme.Dark, "Greek-Dark"),
+            (UiLanguage.Malay, Scheme.Light, "Malay"), (UiLanguage.Malay, Scheme.Dark, "Malay-Dark"),
+            (UiLanguage.Indonesian, Scheme.Light, "Indonesian"), (UiLanguage.Indonesian, Scheme.Dark, "Indonesian-Dark"),
             (UiLanguage.Czech, Scheme.Light, "Czech"), (UiLanguage.Czech, Scheme.Dark, "Czech-Dark"),
             (UiLanguage.Russian, Scheme.Light, "Russian"), (UiLanguage.Russian, Scheme.Dark, "Russian-Dark") })
         {
@@ -219,9 +221,15 @@ static partial class Program
         filter.Text = "УкРаЇн";
         Check(w.LanguageOptions.Children.OfType<Button>().Single(b => b.IsVisible) == LanguageButton(w, UiLanguage.Ukrainian),
             "Kyrillische Teilsuche");
+        filter.Text = "INDONES";
+        Check(w.LanguageOptions.Children.OfType<Button>().Single(b => b.IsVisible) == LanguageButton(w, UiLanguage.Indonesian),
+            "Indonesische Teilsuche");
         filter.Text = "ΕΛΛΗΝΙΚ";
         Check(w.LanguageOptions.Children.OfType<Button>().Single(b => b.IsVisible) == LanguageButton(w, UiLanguage.Greek),
             "Griechische Teilsuche");
+        filter.Text = "MeLaYu";
+        Check(w.LanguageOptions.Children.OfType<Button>().Single(b => b.IsVisible) == LanguageButton(w, UiLanguage.Malay),
+            "Malaiische Teilsuche");
         filter.Text = "ČEŠT";
         Check(w.LanguageOptions.Children.OfType<Button>().Single(b => b.IsVisible) == LanguageButton(w, UiLanguage.Czech),
             "Tschechische Teilsuche");
@@ -264,12 +272,12 @@ static partial class Program
     static void CheckLanguageCatalog()
     {
         var languages = LanguageCatalog.Current;
-        Check(languages.Options.Select(o => o.Code).SequenceEqual(["de", "en", "fr", "es", "pt", "it", "nl", "pl", "uk", "tr", "ru", "sv", "cs", "ro", "el"]), "Alle Sprachdateien geladen");
-        foreach (var culture in new[] { "de-DE", "de-AT", "de-CH", "en-GB", "en-US", "fr-FR", "fr-CA", "es-ES", "es-AR", "es-MX", "pt-BR", "pt-PT", "pt", "it-IT", "it-CH", "it", "nl-NL", "nl-BE", "nl", "pl-PL", "pl", "uk-UA", "uk", "tr-TR", "tr", "ru-RU", "ru", "sv-SE", "sv-FI", "sv", "cs-CZ", "cs", "ro-RO", "ro-MD", "ro", "el-GR", "el-CY", "el", "ja-JP", "" })
+        Check(languages.Options.Select(o => o.Code).SequenceEqual(["de", "en", "fr", "es", "pt", "it", "nl", "pl", "uk", "tr", "ru", "sv", "cs", "ro", "el", "id", "ms"]), "Alle Sprachdateien geladen");
+        foreach (var culture in new[] { "de-DE", "de-AT", "de-CH", "en-GB", "en-US", "fr-FR", "fr-CA", "es-ES", "es-AR", "es-MX", "pt-BR", "pt-PT", "pt", "it-IT", "it-CH", "it", "nl-NL", "nl-BE", "nl", "pl-PL", "pl", "uk-UA", "uk", "tr-TR", "tr", "ru-RU", "ru", "sv-SE", "sv-FI", "sv", "cs-CZ", "cs", "ro-RO", "ro-MD", "ro", "el-GR", "el-CY", "el", "id-ID", "id", "ms-MY", "ms-BN", "ms", "ja-JP", "" })
         {
             var system = CultureInfo.GetCultureInfo(culture);
             Check(languages.Resolve(UiLanguage.Auto, system).Culture.Name ==
-                (system.TwoLetterISOLanguageName switch { "de" => "de-DE", "fr" => "fr-FR", "es" => "es-ES", "pt" => "pt-BR", "it" => "it-IT", "nl" => "nl-NL", "pl" => "pl-PL", "uk" => "uk-UA", "tr" => "tr-TR", "ru" => "ru-RU", "sv" => "sv-SE", "cs" => "cs-CZ", "ro" => "ro-RO", "el" => "el-GR", _ => "en-US" }), "Windows-Sprache " + culture);
+                (system.TwoLetterISOLanguageName switch { "de" => "de-DE", "fr" => "fr-FR", "es" => "es-ES", "pt" => "pt-BR", "it" => "it-IT", "nl" => "nl-NL", "pl" => "pl-PL", "uk" => "uk-UA", "tr" => "tr-TR", "ru" => "ru-RU", "sv" => "sv-SE", "cs" => "cs-CZ", "ro" => "ro-RO", "el" => "el-GR", "id" => "id-ID", "ms" => "ms-MY", _ => "en-US" }), "Windows-Sprache " + culture);
             Check(languages.Resolve(UiLanguage.German, system).Code == "de" &&
                 languages.Resolve(UiLanguage.English, system).Code == "en" &&
                 languages.Resolve(UiLanguage.Italian, system).Code == "it" &&
@@ -277,7 +285,9 @@ static partial class Program
                 languages.Resolve(UiLanguage.Polish, system).Code == "pl" &&
                 languages.Resolve(UiLanguage.Ukrainian, system).Code == "uk" &&
                 languages.Resolve(UiLanguage.Turkish, system).Code == "tr" &&
+                languages.Resolve(UiLanguage.Indonesian, system).Code == "id" &&
                 languages.Resolve(UiLanguage.Greek, system).Code == "el" &&
+                languages.Resolve(UiLanguage.Malay, system).Code == "ms" &&
                 languages.Resolve(UiLanguage.Czech, system).Code == "cs" &&
                 languages.Resolve(UiLanguage.Romanian, system).Code == "ro" &&
                 languages.Resolve(UiLanguage.Swedish, system).Code == "sv" &&
@@ -305,9 +315,16 @@ static partial class Program
         var turkish = languages.Resolve(UiLanguage.Turkish, CultureInfo.InvariantCulture);
         Check(turkish.Name == "Türkçe" && turkish.Direction == FlowDirection.LeftToRight &&
             languages.ReleaseText(old.RootElement, turkish) == "Fallback", "Türkisch und englische ältere Hinweise");
+        var indonesian = languages.Resolve(UiLanguage.Indonesian, CultureInfo.InvariantCulture);
+        using var oldChange = JsonDocument.Parse("""{"id":"scan","category":"scan","en":"Fallback"}""");
+        Check(indonesian.Name == "Bahasa Indonesia" && indonesian.Direction == FlowDirection.LeftToRight &&
+            languages.ReleaseText(oldChange.RootElement, indonesian) == "Fallback", "Indonesisch zeigt bei älteren Änderungen den englischen Text statt der ID");
         var greek = languages.Resolve(UiLanguage.Greek, CultureInfo.InvariantCulture);
         Check(greek.Name == "Ελληνικά" && greek.Direction == FlowDirection.LeftToRight &&
             languages.ReleaseText(old.RootElement, greek) == "Fallback", "Griechisch und englische ältere Hinweise");
+        var malay = languages.Resolve(UiLanguage.Malay, CultureInfo.InvariantCulture);
+        Check(malay.Name == "Bahasa Melayu" && malay.Direction == FlowDirection.LeftToRight &&
+            languages.ReleaseText(old.RootElement, malay) == "Fallback", "Malaiisch und englische ältere Hinweise");
         var czech = languages.Resolve(UiLanguage.Czech, CultureInfo.InvariantCulture);
         Check(czech.Name == "Čeština" && czech.Direction == FlowDirection.LeftToRight &&
             languages.ReleaseText(old.RootElement, czech) == "Fallback", "Tschechisch und englische ältere Hinweise");
@@ -525,7 +542,9 @@ static partial class Program
         await VerifyFallback(temp, expected, "tr-TR", "Turkish");
         await VerifyFallback(temp, expected, "ru-RU", "Russian");
         await VerifyFallback(temp, expected, "sv-FI", "Swedish");
+        await VerifyFallback(temp, expected, "id-ID", "Indonesian");
         await VerifyFallback(temp, expected, "el-GR", "Greek");
+        await VerifyFallback(temp, expected, "ms-MY", "Malay");
         await VerifyFallback(temp, expected, "cs-CZ", "Czech");
         await VerifyFallback(temp, expected, "ro-RO", "Romanian");
     }
@@ -588,6 +607,12 @@ static partial class Program
             UiLanguage.Romanian => new LanguageSample("ro-MD", "0 fișiere", "1 fișier", " de fișiere", "1 octet", "MB", "KB",
                 "0 rezultate", "1 rezultat", "Setări", "Esc", "Selectat", "Anulează",
                 "Mută în Coșul de reciclare", "Șterge definitiv", "/ro/", "/ro/versiuni/"),
+            UiLanguage.Indonesian => new LanguageSample("id-ID", "0 file", "1 file", " file", "1 byte", "MB", "KB",
+                "0 hasil", "1 hasil", "Pengaturan", "Esc", "Dipilih", "Batal",
+                "Ke Keranjang Sampah", "Hapus permanen", "/id/", "/id/versi/"),
+            UiLanguage.Malay => new LanguageSample("ms-MY", "0 fail", "1 fail", " fail", "1 bait", "MB", "KB",
+                "0 padanan", "1 padanan", "Tetapan", "Esc", "Dipilih", "Batal",
+                "Alih ke Tong Kitar Semula", "Padam secara kekal", "/ms/", "/ms/sejarah-versi/"),
             UiLanguage.Greek => new LanguageSample("el-GR", "0 αρχεία", "1 αρχείο", " αρχεία", "1 byte", "MB", "KB",
                 "0 αποτελέσματα", "1 αποτέλεσμα", "Ρυθμίσεις", "Esc", "Επιλεγμένο", "Ακύρωση",
                 "Στον Κάδο", "Οριστική διαγραφή", "/el/", "/el/ekdoseis/"),
@@ -612,7 +637,7 @@ static partial class Program
             var window = Open(root, settings);
             await Until(() => window.Current?.Watching == true && window.Count.Text == sample.Empty, "Leerer Ordner " + profile);
             CheckButtonLabels(window);
-            Check(Display.Size(1) == sample.Byte && Display.Size(1024 * 1024) == "1,0 " + sample.MB &&
+            Check(Display.Size(1) == sample.Byte && Display.Size(1024 * 1024) == 1.0.ToString("N1", Display.Culture) + " " + sample.MB &&
                 Display.Files(12345) == 12345.ToString("N0", Display.Culture) + sample.Files, "Einheiten und Zahlen");
             if (profile == UiLanguage.Czech)
             {
@@ -701,8 +726,8 @@ static partial class Program
                 Check((string)window.SystemLanguage.Content == "Systemowy", "Polnische Windows-Vorgabe");
             if (profile == UiLanguage.Ukrainian)
                 Check((string)window.SystemLanguage.Content == "Як у системі", "Ukrainische Windows-Vorgabe");
-            if (profile == UiLanguage.Turkish)
-                Check((string)window.SystemLanguage.Content == "Sistem", "Türkische Windows-Vorgabe");
+            if (profile is UiLanguage.Turkish or UiLanguage.Indonesian or UiLanguage.Malay)
+                Check((string)window.SystemLanguage.Content == "Sistem", "Windows-Vorgabe " + profile);
             if (profile == UiLanguage.Greek)
                 Check((string)window.SystemLanguage.Content == "Σύστημα", "Griechische Windows-Vorgabe");
             if (profile == UiLanguage.Czech)
@@ -715,7 +740,7 @@ static partial class Program
                 Check((string)window.SystemLanguage.Content == "Как в Windows", "Russische Windows-Vorgabe");
             Snapshot(window, "Settings" + profile);
             Press(window.Back);
-            Check(window.WorkerId == worker && window.Bytes.Text == "1,5 " + sample.KB &&
+            Check(window.WorkerId == worker && window.Bytes.Text == 1.5.ToString("N1", Display.Culture) + " " + sample.KB &&
                 (window.Rows.SelectedItem as Row)?.FullPath == path, "Aktive Ansicht beibehalten");
             // Auch am schmalsten Rand müssen Aktion und Abbrechen nebeneinander passen.
             window.Width = window.MinWidth;
@@ -736,7 +761,7 @@ static partial class Program
                 var confirm = window.ConfirmRecycle;
                 Check(cancel.IsFocused && cancel.MoveFocus(new(FocusNavigationDirection.Previous)) && confirm.IsFocused &&
                     confirm.MoveFocus(new(FocusNavigationDirection.Previous)) && cancel.IsFocused, "Rückwärts zwischen beiden Schaltflächen");
-                if (profile is UiLanguage.Italian or UiLanguage.Dutch or UiLanguage.Polish or UiLanguage.Ukrainian or UiLanguage.Turkish or UiLanguage.Russian or UiLanguage.Swedish or UiLanguage.Czech or UiLanguage.Romanian or UiLanguage.Greek)
+                if (profile is UiLanguage.Italian or UiLanguage.Dutch or UiLanguage.Polish or UiLanguage.Ukrainian or UiLanguage.Turkish or UiLanguage.Russian or UiLanguage.Swedish or UiLanguage.Czech or UiLanguage.Romanian or UiLanguage.Greek or UiLanguage.Indonesian or UiLanguage.Malay)
                     Snapshot(window.ActionCard, (permanent ? "Delete" : "Recycle") + profile, 1.5);
                 var info = window.RecycleInfo;
                 Check(info.ScrollableHeight > 0 && info.VerticalOffset == 0, "Langer Zielpfad beginnt oben");

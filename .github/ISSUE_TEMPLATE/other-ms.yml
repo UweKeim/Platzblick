@@ -1,0 +1,25 @@
+name: "Maklum balas lain · Bahasa Melayu"
+description: "Soalan atau komen tentang Platzblick."
+body:
+  - type: markdown
+    attributes:
+      value: "**Isu ini akan dipaparkan kepada umum.** Buang maklumat peribadi, nama fail dan laluan, termasuk dalam imej. [Lihat isu sedia ada](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Apakah yang ingin anda sampaikan?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Bilakah anda menyedari perkara ini?"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Butiran teknikal (pilihan)"
+      description: "Semak butiran ini sebelum menghantar. Versi Platzblick dan Windows boleh membantu."
+    validations:
+      required: false

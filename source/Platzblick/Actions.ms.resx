@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · Pentadbir</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Sentiasa jalankan sebagai pentadbir</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>Windows akan meminta kebenaran semasa permulaan. Jika anda menolak, Platzblick dibuka dengan kebenaran biasa.</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>Kemas kini gagal. Cuba lagi dengan kebenaran biasa.</value></data>
+  <data name="AdminWaiting" xml:space="preserve"><value>Membuka Platzblick sebagai pentadbir…</value></data>
+  <data name="AdminTimeout" xml:space="preserve"><value>Tetingkap baharu tidak memberikan respons. Tetingkap ini akan kekal terbuka.</value></data>
+  <data name="PermanentMenu" xml:space="preserve"><value>Padam secara kekal…</value></data>
+  <data name="Permanent" xml:space="preserve"><value>Padam secara kekal</value></data>
+  <data name="PermanentFile" xml:space="preserve"><value>Padamkan “{0}” secara kekal?</value></data>
+  <data name="PermanentFolder" xml:space="preserve"><value>Padamkan “{0}” dan semua kandungannya secara kekal?</value></data>
+  <data name="NoUndo" xml:space="preserve"><value>Tindakan ini melangkau Tong Kitar Semula dan tidak boleh dibuat asal.</value></data>
+  <data name="RecycleHint" xml:space="preserve"><value>Anda boleh memulihkan item ini daripada Tong Kitar Semula Windows.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>Dipadamkan secara kekal</value></data>
+  <data name="Deleting" xml:space="preserve"><value>Memadamkan secara kekal…</value></data>
+  <data name="IncompleteFolder" xml:space="preserve"><value>Sesetengah item dalam folder ini dilangkau. Semak kandungannya dalam Penjelajah Fail sebelum memadamkannya.</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>Kod sumber di GitHub</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Nota keluaran</value></data>
+  <data name="PermanentFailure" xml:space="preserve"><value>Pemadaman gagal. Semak kandungan yang tinggal.</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Selamat datang</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Apakah yang menggunakan ruang?</value></data>
+  <data name="WelcomeDrive" xml:space="preserve"><value>Pilih pemacu atau folder. Platzblick menyenaraikan item terbesar dahulu.</value></data>
+  <data name="WelcomeFolders" xml:space="preserve"><value>Gunakan anak panah untuk mengembangkan folder. Setiap bar menunjukkan bahagian ruang yang digunakan oleh item dalam folder induk.</value></data>
+  <data name="WelcomeSearch" xml:space="preserve"><value>Tekan Ctrl+F untuk mencari dalam semua subfolder. Klik kanan pada hasil untuk menunjukkannya dalam Penjelajah Fail.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Lihat hasil</value></data>
+  <data name="WhatsNew" xml:space="preserve"><value>Yang baharu dalam {0}</value></data>
+  <data name="ReleaseDetails" xml:space="preserve"><value>Lihat semua perubahan dalam versi ini</value></data>
+  <data name="HideNews" xml:space="preserve"><value>Jangan tunjukkan ciri baharu selepas kemas kini akan datang</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>Tunjukkan ciri baharu selepas kemas kini</value></data>
+  <data name="AutomaticUpdates" xml:space="preserve"><value>Semak kemas kini setiap hari</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Semak kemas kini</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>Menyemak kemas kini…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Platzblick sudah terkini.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Versi {0} tersedia.</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>Windows akan meminta kebenaran pentadbir sekali lagi semasa mula semula.</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Pasang dan mula semula</value></data>
+  <data name="DismissUpdate" xml:space="preserve"><value>Tutup</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Memuat turun kemas kini… {0}%</value></data>
+  <data name="Installing" xml:space="preserve"><value>Memasang kemas kini…</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>Membatalkan muat turun…</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>Muat turun dibatalkan.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Kemas kini tidak dapat disemak. Cuba lagi kemudian.</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Kemas kini gagal.</value></data>
+  <data name="RetryUpdate" xml:space="preserve"><value>Cuba lagi</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>Beri maklum balas…</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Beri maklum balas</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>Umum di GitHub</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>Anda memerlukan akaun GitHub untuk menghantar isu. Isu anda akan dipaparkan kepada umum. Jangan sertakan maklumat peribadi.</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>Lihat isu sedia ada</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>Butiran teknikal (pilihan)</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>Apabila anda membuka borang, GitHub menerima butiran yang dipilih melalui URL. Nama fail dan folder kekal pada peranti anda.</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>Fail diimbas · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>Masa imbasan · {0:N1} s</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>Pemacu · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Tetap</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>Boleh alih</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Rangkaian</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>Cakera RAM</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>Buka borang di GitHub</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>Pepijat</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>Permintaan ciri</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>Prestasi</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>Lain-lain</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>Peribadi</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>Akaun tidak diperlukan. Pelayan Platzblick memajukan mesej anda kepada pembangun melalui e-mel. Mesej kekal peribadi.</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>Mesej (10 hingga 4,000 aksara)</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>E-mel untuk balasan (pilihan)</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>Isu serupa di GitHub</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>Terbuka</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>Ditutup</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>Dibaiki dalam versi {0}</value></data>
+  <data name="AddImage" xml:space="preserve"><value>Tambah imej…</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>Buang imej</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>Seret untuk melukis segi empat tepat di atas maklumat peribadi. Semak bahagian yang ditutup sebelum menghantar.</value></data>
+  <data name="Preview" xml:space="preserve"><value>Pratonton imej</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>Memuatkan imej…</value></data>
+  <data name="ImageError" xml:space="preserve"><value>Imej tidak dapat dimuatkan. Pilih fail PNG atau JPEG sehingga 32 MB dan 64 megapiksel.</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>Hantar secara peribadi</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>Mesej baharu</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>Masukkan 10 hingga 4,000 aksara.</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>Semak alamat e-mel atau biarkan kosong.</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>Menghantar mesej…</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>Terima kasih. Mesej anda diterima. Rujukan anda ialah {0}.</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>Kiriman anda tidak diterima. Semak butiran dan imej anda.</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>Penerimaan belum dapat dipastikan. Cuba lagi kemudian tanpa mengubah mesej untuk mengelakkan pendua.</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>Mesej anda tidak dapat dihantar. Cuba lagi kemudian.</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>Terlalu banyak permintaan. Cuba lagi kemudian.</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>Terlalu banyak permintaan. Sila tunggu {0} saat.</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>Dibatalkan. Mesej anda mungkin sudah diterima. Jangan ubah mesej jika anda mencuba lagi.</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>Menyemak folder dan kandungannya…</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} bait)</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>Tutup mesej ini dan pilih semula item untuk mencuba lagi.</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>Tutup</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Tetingkap baharu</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>Imbasan bertindih</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>Imbasan lain sudah merangkumi sebahagian atau seluruh folder ini. Imbasan kedua menggunakan lebih banyak memori.</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>Tunjukkan tetingkap</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>Imbas berasingan</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick sedang sibuk</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>Tetingkap lain sedang memasang kemas kini. Cuba lagi selepas pemasangan selesai.</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>Tetingkap lain tidak memberikan respons. Cuba lagi sebentar lagi.</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>Tutup tetingkap Platzblick yang lain dan cuba lagi.</value></data>
+  <data name="Columns" xml:space="preserve"><value>Lajur</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>Sesuaikan lajur</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>Nama kekal di sebelah kiri dan menggunakan ruang yang tinggal.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Dilangkau</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>Seret ke kiri atau kanan untuk mengubah saiz.</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>Lajur</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>Lebar</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>Kedudukan</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>Lebarkan tetingkap untuk melihat lebih banyak lajur.</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>Guna</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>Lalai</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>Pulihkan susun atur lalai</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>Kecilkan lebar {0}</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>Lebarkan {0}</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>Alihkan {0} ke kiri</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>Alihkan {0} ke kanan</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>Diisih mengikut {0}</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>Aksara tersembunyi ditandai dengan &lt;U+…&gt;.</value></data>
+</root>

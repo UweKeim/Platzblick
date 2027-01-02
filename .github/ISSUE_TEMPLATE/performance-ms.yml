@@ -1,0 +1,34 @@
+name: "Laporkan prestasi perlahan · Bahasa Melayu"
+description: "Tindakan mengambil masa terlalu lama atau Platzblick tidak memberikan respons."
+body:
+  - type: markdown
+    attributes:
+      value: "**Isu ini akan dipaparkan kepada umum.** Buang maklumat peribadi, nama fail dan laluan, termasuk dalam imej. [Lihat isu sedia ada](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "Tindakan manakah yang perlahan?"
+      description: "Contohnya, mengembangkan folder atau membuat carian."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "Berapa lamakah anggaran masa yang diambil?"
+      description: "Jika Platzblick tidak memberikan respons, nyatakan tempoh anda menunggu."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "Bilakah perkara ini berulang?"
+      description: "Contohnya, hanya pada imbasan pertama atau setiap kali anda mencuba."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Butiran teknikal (pilihan)"
+      description: "Semak butiran ini sebelum menghantar. Versi Platzblick dan Windows boleh membantu."
+    validations:
+      required: false

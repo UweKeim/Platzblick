@@ -61,7 +61,9 @@ static partial class Program
             (UiLanguage.Ukrainian, "uk", "Залишити відгук…", "Залишити відгук", "Диск", "обліковий запис GitHub", "звернення стане загальнодоступним"),
             (UiLanguage.Turkish, "tr", "Geri bildirim gönder…", "Geri bildirim gönder", "Sürücü", "GitHub hesabı", "herkese açık"),
             (UiLanguage.Romanian, "ro", "Trimite feedback…", "Trimite feedback", "Unitate", "cont GitHub", "sesizarea este publică"),
+            (UiLanguage.Indonesian, "id", "Kirim umpan balik…", "Kirim umpan balik", "Drive", "akun GitHub", "dapat dilihat publik"),
             (UiLanguage.Greek, "el", "Αποστολή σχολίων…", "Αποστολή σχολίων", "Μονάδα δίσκου", "λογαριασμό στο GitHub", "γίνεται δημόσια"),
+            (UiLanguage.Malay, "ms", "Beri maklum balas…", "Beri maklum balas", "Pemacu", "akaun GitHub", "dipaparkan kepada umum"),
             (UiLanguage.Czech, "cs", "Odeslat zpětnou vazbu…", "Odeslat zpětnou vazbu", "Jednotka", "účet na GitHubu", "bude hlášení veřejné"),
             (UiLanguage.Swedish, "sv", "Ge feedback …", "Ge feedback", "Enhet", "GitHub-konto", "blir det offentligt"),
             (UiLanguage.Russian, "ru", "Оставить отзыв…", "Оставить отзыв", "Диск", "учётная запись GitHub", "задача будет общедоступна")
@@ -83,7 +85,7 @@ static partial class Program
             var boxes = w.FeedbackOptions.Children.Cast<CheckBox>().ToArray();
             var buttons = w.FeedbackCategories.Children.Cast<Button>().ToArray();
             Check(boxes.All(b => b.IsChecked == false) && buttons.Length == 4, "Keine Vorauswahl");
-            var seconds = language switch { "uk" or "ru" => " с", "tr" => " sn", "el" => " δευτ.", _ => " s" };
+            var seconds = language switch { "uk" or "ru" => " с", "tr" => " sn", "el" => " δευτ.", "id" => " dtk", _ => " s" };
             Check((string)boxes[0].Content == "Platzblick " + MainWindow.CurrentVersion &&
                 (string)boxes[1].Content == "Windows " + Environment.OSVersion.Version &&
                 ((string)boxes[^3].Content).EndsWith("1") && ((string)boxes[^2].Content).EndsWith(seconds), "Scanwerte");

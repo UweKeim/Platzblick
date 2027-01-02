@@ -436,6 +436,8 @@ static partial class Program
             (UiLanguage.Swedish, Scheme.Light, 100, "Swedish"),
             (UiLanguage.Romanian, Scheme.Light, 100, "Romanian"),
             (UiLanguage.Greek, Scheme.Light, 100, "Greek"),
+            (UiLanguage.Malay, Scheme.Light, 100, "Malay"),
+            (UiLanguage.Indonesian, Scheme.Light, 100, "Indonesian"),
             (UiLanguage.Czech, Scheme.Light, 100, "Czech"),
             (UiLanguage.Dutch, Scheme.Light, 100, "Nederlands"),
             (UiLanguage.German, Scheme.Dark, 160, "Schmal") })
@@ -451,6 +453,8 @@ static partial class Program
                 UiLanguage.Russian => ("Режим «Только чтение»", "Проводник"),
                 UiLanguage.Romanian => ("Mod doar în citire", "Explorer"),
                 UiLanguage.Greek => ("Λειτουργία μόνο για ανάγνωση", "Εξερεύνηση αρχείων"),
+                UiLanguage.Malay => ("Mod baca sahaja", "Penjelajah Fail"),
+                UiLanguage.Indonesian => ("Mode baca-saja", "File Explorer"),
                 UiLanguage.Czech => ("Režim jen pro čtení", "Průzkumník"),
                 UiLanguage.Swedish => ("Skrivskyddat läge", "Utforskaren"),
                 UiLanguage.Dutch => ("Alleen-lezen", "Verkenner"),

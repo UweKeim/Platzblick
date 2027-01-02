@@ -116,6 +116,12 @@ internal sealed class FeedbackClient
                 (language != "tr" || w is not ("platzblıck" or "ancak" or "bazen" or "benim" or "biraz" or "böyle" or "burada" or "çünkü" or "daha" or
                     "değil" or "diğer" or "eğer" or "gibi" or "hangi" or "kadar" or "nasıl" or "neden" or "önce" or "sadece" or
                     "sonra" or "şimdi" or "şöyle" or "tekrar" or "veya" or "yine")) &&
+                (language != "id" || w is not ("akan" or "anda" or "atau" or "bisa" or "dalam" or "dari" or "dengan" or "hanya" or "ingin" or "jika" or
+                    "juga" or "karena" or "ketika" or "lagi" or "masih" or "pada" or "saat" or "saja" or "saya" or
+                    "sekarang" or "setelah" or "sudah" or "tidak" or "untuk" or "yang")) &&
+                (language != "ms" || w is not ("anda" or "atau" or "bagi" or "boleh" or "dalam" or "dari" or "daripada" or
+                    "dengan" or "jika" or "juga" or "kerana" or "ketika" or "pada" or "saya" or "selepas" or "semasa" or
+                    "sudah" or "tetapi" or "tidak" or "untuk" or "yang")) &&
                 (language != "el" || w is not ("ακομα" or "αλλα" or "αυτο" or "αυτα" or "αυτη" or "αυτοσ" or "γιατι" or
                     "ειμαι" or "ειναι" or "εδω" or "εκει" or "επειτα" or "ετσι" or "θελω" or "καθε" or "κατα" or "μεσα" or "μεχρι" or
                     "μπορω" or "μονο" or "οταν" or "οπου" or "παντα" or "παλι" or "πριν" or "τοτε" or "τωρα" or "χωρισ")) &&

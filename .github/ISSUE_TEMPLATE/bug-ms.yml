@@ -1,0 +1,32 @@
+name: "Laporkan pepijat · Bahasa Melayu"
+description: "Sesuatu tidak berfungsi seperti yang dijangkakan."
+body:
+  - type: markdown
+    attributes:
+      value: "**Isu ini akan dipaparkan kepada umum.** Buang maklumat peribadi, nama fail dan laluan, termasuk dalam imej. [Lihat isu sedia ada](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Bagaimanakah kami boleh menghasilkan semula masalah ini?"
+      description: "Senaraikan langkah bermula dari saat anda membuka Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Apakah yang berlaku?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Apakah yang anda jangkakan?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Butiran teknikal (pilihan)"
+      description: "Semak butiran ini sebelum menghantar. Versi Platzblick dan Windows boleh membantu."
+    validations:
+      required: false
