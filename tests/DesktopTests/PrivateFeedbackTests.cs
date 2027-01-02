@@ -246,9 +246,15 @@ static partial class Program
         PublicIssue[] id = [new(1, "Saya sudah", "open", null), new(2, "Pemindaian", "open", null)];
         Check(FeedbackClient.Similar(id, "Saya sudah PEMINDAIAN", "id").Single().Number == 2 &&
             !FeedbackClient.Similar(id, "SAYA sudah", "id").Any(), "Indonesische Füllwörter");
+        PublicIssue[] th = [new(1, "ข้อมูล", "open", null), new(2, "ขอมูล", "open", null)];
+        Check(FeedbackClient.Similar(th, "เปิดข้อมูลไม่ได้", "th").Single().Number == 1 &&
+            !FeedbackClient.Similar(th, "ขอ", "th").Any(), "Thai mit Tonzeichen und ohne Wortabstand");
         PublicIssue[] ms = [new(1, "Saya tidak", "open", null), new(2, "Imbasan", "open", null)];
         Check(FeedbackClient.Similar(ms, "Saya tidak dapat memulakan IMBASAN", "ms").Single().Number == 2 &&
             !FeedbackClient.Similar(ms, "SAYA tidak", "ms").Any(), "Malaiische Suche und Füllwörter");
+        PublicIssue[] vi = [new(1, "Tôi không", "open", null), new(2, "Quét", "open", null)];
+        Check(FeedbackClient.Similar(vi, "Tôi không thể QUÉT".Normalize(System.Text.NormalizationForm.FormD), "vi").Single().Number == 2 &&
+            !FeedbackClient.Similar(vi, "TÔI không", "vi").Any(), "Vietnamesische Suche und Füllwörter");
         PublicIssue[] el = [new(1, "Γιατί τώρα", "open", null), new(2, "Φάκελος", "open", null)];
         Check(FeedbackClient.Similar(el, "Γιατί ΦΑΚΕΛΟΣ;", "el").Single().Number == 2 &&
             FeedbackClient.Similar(el, "φα\u0301κελοσ", "el").Single().Number == 2 &&
@@ -315,7 +321,7 @@ static partial class Program
             {
                 if (lang != UiLanguage.German) return;
                 int sent = handler.Posts.Count;
-                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay })
+                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai })
                 {
                     Press(w.Back);
                     w.Apply(new(Scheme.Light, 100, target));

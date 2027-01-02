@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · ผู้ดูแลระบบ</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>เรียกใช้ในฐานะผู้ดูแลระบบเสมอ</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>Windows จะขออนุญาตเมื่อเริ่มโปรแกรม หากคุณปฏิเสธ Platzblick จะเปิดด้วยสิทธิ์ปกติ</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>อัปเดตไม่สำเร็จ ลองอีกครั้งด้วยสิทธิ์ปกติ</value></data>
+  <data name="AdminWaiting" xml:space="preserve"><value>กำลังเปิด Platzblick ในฐานะผู้ดูแลระบบ…</value></data>
+  <data name="AdminTimeout" xml:space="preserve"><value>หน้าต่างใหม่ไม่ตอบสนอง หน้าต่างนี้จะยังเปิดอยู่</value></data>
+  <data name="PermanentMenu" xml:space="preserve"><value>ลบถาวร…</value></data>
+  <data name="Permanent" xml:space="preserve"><value>ลบถาวร</value></data>
+  <data name="PermanentFile" xml:space="preserve"><value>ลบ “{0}” ถาวรหรือไม่</value></data>
+  <data name="PermanentFolder" xml:space="preserve"><value>ลบ “{0}” และทุกอย่างภายในถาวรหรือไม่</value></data>
+  <data name="NoUndo" xml:space="preserve"><value>รายการจะไม่ผ่านถังรีไซเคิลและไม่สามารถเลิกทำได้</value></data>
+  <data name="RecycleHint" xml:space="preserve"><value>คุณกู้คืนรายการนี้จากถังรีไซเคิลของ Windows ได้</value></data>
+  <data name="Deleted" xml:space="preserve"><value>ลบถาวรแล้ว</value></data>
+  <data name="Deleting" xml:space="preserve"><value>กำลังลบถาวร…</value></data>
+  <data name="IncompleteFolder" xml:space="preserve"><value>ข้ามบางรายการในโฟลเดอร์นี้ โปรดตรวจสอบรายการใน File Explorer ก่อนลบ</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>ซอร์สโค้ดบน GitHub</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>บันทึกประจำรุ่น</value></data>
+  <data name="PermanentFailure" xml:space="preserve"><value>ลบไม่สำเร็จ โปรดตรวจสอบรายการที่เหลือ</value></data>
+  <data name="Welcome" xml:space="preserve"><value>ยินดีต้อนรับ</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>อะไรใช้พื้นที่อยู่</value></data>
+  <data name="WelcomeDrive" xml:space="preserve"><value>เลือกไดรฟ์หรือโฟลเดอร์ Platzblick จะแสดงรายการที่ใหญ่ที่สุดก่อน</value></data>
+  <data name="WelcomeFolders" xml:space="preserve"><value>ใช้ลูกศรเพื่อขยายโฟลเดอร์ แต่ละแถบแสดงสัดส่วนพื้นที่ที่รายการนั้นใช้ในโฟลเดอร์หลัก</value></data>
+  <data name="WelcomeSearch" xml:space="preserve"><value>กด Ctrl+F เพื่อค้นหาในโฟลเดอร์ย่อยทั้งหมด คลิกขวาที่ผลลัพธ์เพื่อแสดงใน File Explorer</value></data>
+  <data name="Continue" xml:space="preserve"><value>ดูผล</value></data>
+  <data name="WhatsNew" xml:space="preserve"><value>ใหม่ใน {0}</value></data>
+  <data name="ReleaseDetails" xml:space="preserve"><value>ดูการเปลี่ยนแปลงทั้งหมดในเวอร์ชันนี้</value></data>
+  <data name="HideNews" xml:space="preserve"><value>ไม่แสดงสิ่งใหม่หลังอัปเดตครั้งต่อไป</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>แสดงสิ่งใหม่หลังอัปเดต</value></data>
+  <data name="AutomaticUpdates" xml:space="preserve"><value>ตรวจหาอัปเดตทุกวัน</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>ตรวจหาอัปเดต</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>กำลังตรวจหาอัปเดต…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Platzblick เป็นเวอร์ชันล่าสุดแล้ว</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>มีเวอร์ชัน {0} ให้ใช้แล้ว</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>Windows จะขอสิทธิ์ผู้ดูแลระบบอีกครั้งเมื่อเริ่มโปรแกรมใหม่</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>ติดตั้งและเริ่มใหม่</value></data>
+  <data name="DismissUpdate" xml:space="preserve"><value>ปิด</value></data>
+  <data name="Downloading" xml:space="preserve"><value>กำลังดาวน์โหลดอัปเดต… {0}%</value></data>
+  <data name="Installing" xml:space="preserve"><value>กำลังติดตั้งอัปเดต…</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>กำลังยกเลิกการดาวน์โหลด…</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>ยกเลิกการดาวน์โหลดแล้ว</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>ตรวจหาอัปเดตไม่ได้ โปรดลองอีกครั้งภายหลัง</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>อัปเดตไม่สำเร็จ</value></data>
+  <data name="RetryUpdate" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>ส่งความคิดเห็น…</value></data>
+  <data name="Feedback" xml:space="preserve"><value>ส่งความคิดเห็น</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>สาธารณะบน GitHub</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>ต้องมีบัญชี GitHub เพื่อส่งรายงาน เมื่อส่งแล้วรายงานจะแสดงต่อสาธารณะ โปรดอย่าใส่ข้อมูลส่วนตัว</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>ดูรายงานที่มีอยู่</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>รายละเอียดทางเทคนิค (ไม่บังคับ)</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>เมื่อเปิดแบบฟอร์ม GitHub จะได้รับรายละเอียดที่เลือกผ่าน URL ชื่อไฟล์และโฟลเดอร์จะอยู่ในเครื่องของคุณ</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>ไฟล์ที่สแกน · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>เวลาสแกน · {0:N1} วินาที</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>ไดรฟ์ · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>ติดตั้งถาวร</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>ถอดได้</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>เครือข่าย</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>ดิสก์ RAM</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>เปิดแบบฟอร์มบน GitHub</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>ข้อผิดพลาด</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>ขอฟีเจอร์</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>ประสิทธิภาพ</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>อื่น ๆ</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>ส่วนตัว</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>ไม่ต้องมีบัญชี เซิร์ฟเวอร์ Platzblick จะส่งต่อข้อความถึงผู้พัฒนาทางอีเมล ข้อความจะเป็นส่วนตัว</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>ข้อความ (10 ถึง 4,000 อักขระ)</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>อีเมลสำหรับตอบกลับ (ไม่บังคับ)</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>รายงานที่คล้ายกันบน GitHub</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>เปิดอยู่</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>ปิดแล้ว</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>แก้ไขในเวอร์ชัน {0}</value></data>
+  <data name="AddImage" xml:space="preserve"><value>เพิ่มรูป…</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>เอารูปออก</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>ลากกรอบสี่เหลี่ยมทับข้อมูลส่วนตัว ตรวจสอบส่วนที่ปิดบังก่อนส่ง</value></data>
+  <data name="Preview" xml:space="preserve"><value>ตัวอย่างรูปภาพ</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>กำลังโหลดรูปภาพ…</value></data>
+  <data name="ImageError" xml:space="preserve"><value>โหลดรูปภาพไม่ได้ เลือก PNG หรือ JPEG ไม่เกิน 32 MB และ 64 ล้านพิกเซล</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>ส่งแบบส่วนตัว</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>ข้อความใหม่</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>ป้อนข้อความ 10 ถึง 4,000 อักขระ</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>ตรวจสอบที่อยู่อีเมลหรือเว้นว่างไว้</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>กำลังส่งข้อความ…</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>ขอบคุณ เราได้รับข้อความแล้ว หมายเลขอ้างอิงของคุณคือ {0}</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>ระบบไม่รับข้อความ โปรดตรวจสอบข้อมูลและรูปภาพ</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>ยังยืนยันการรับไม่ได้ โปรดลองอีกครั้งภายหลังโดยคงข้อความเดิมไว้เพื่อไม่ให้ซ้ำ</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>ส่งข้อความไม่ได้ โปรดลองอีกครั้งภายหลัง</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>คำขอมากเกินไป โปรดลองอีกครั้งภายหลัง</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>คำขอมากเกินไป โปรดรอ {0} วินาที</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>ยกเลิกแล้ว ข้อความอาจถึงผู้รับแล้ว หากลองอีกครั้งโปรดคงข้อความเดิมไว้</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>กำลังตรวจสอบโฟลเดอร์และรายการภายใน…</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} ไบต์)</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>ปิดข้อความนี้แล้วเลือกรายการอีกครั้งเพื่อลองใหม่</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>ปิด</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>หน้าต่างใหม่</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>การสแกนซ้อนกัน</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>การสแกนอื่นครอบคลุมโฟลเดอร์นี้บางส่วนหรือทั้งหมดแล้ว การสแกนซ้ำจะใช้หน่วยความจำเพิ่ม</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>แสดงหน้าต่าง</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>สแกนแยก</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick ไม่ว่าง</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>หน้าต่างอื่นกำลังติดตั้งอัปเดต โปรดลองอีกครั้งเมื่อติดตั้งเสร็จ</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>หน้าต่างอื่นไม่ตอบสนอง รอสักครู่แล้วลองอีกครั้ง</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>ปิดหน้าต่าง Platzblick อื่นแล้วลองอีกครั้ง</value></data>
+  <data name="Columns" xml:space="preserve"><value>คอลัมน์</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>ปรับคอลัมน์</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>ชื่ออยู่ทางซ้ายเสมอและใช้พื้นที่ที่เหลือ</value></data>
+  <data name="Skipped" xml:space="preserve"><value>ข้าม</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>ลากซ้ายหรือขวาเพื่อปรับขนาด</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>คอลัมน์</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>ความกว้าง</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>ตำแหน่ง</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>ขยายหน้าต่างให้กว้างขึ้นเพื่อดูคอลัมน์เพิ่ม</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>ใช้</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>ค่าเริ่มต้น</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>คืนค่าเค้าโครงเริ่มต้น</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>ลดความกว้างของ {0}</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>เพิ่มความกว้างของ {0}</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>เลื่อน {0} ไปซ้าย</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>เลื่อน {0} ไปขวา</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>เรียงตาม {0}</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>แสดงอักขระที่ซ่อนด้วย &lt;U+…&gt;</value></data>
+</root>

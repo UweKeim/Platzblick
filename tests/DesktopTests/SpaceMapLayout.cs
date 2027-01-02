@@ -29,6 +29,8 @@ static partial class Program
             (UiLanguage.Romanian, Scheme.Dark, 160, "Romanian"),
             (UiLanguage.Greek, Scheme.Dark, 160, "Greek"),
             (UiLanguage.Malay, Scheme.Dark, 160, "Malay"),
+            (UiLanguage.Thai, Scheme.Dark, 160, "Thai"),
+            (UiLanguage.Vietnamese, Scheme.Dark, 160, "Vietnamese"),
             (UiLanguage.Indonesian, Scheme.Dark, 160, "Indonesian"),
             (UiLanguage.Czech, Scheme.Dark, 160, "Czech"),
             (UiLanguage.Dutch, Scheme.Dark, 160, "Nederlands"),

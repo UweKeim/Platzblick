@@ -1,0 +1,386 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="DiskSpace" xml:space="preserve"><value>Dung lượng trên đĩa</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>Kích thước và cách quét</value></data>
+  <data name="FastScan" xml:space="preserve"><value>Quét nhanh NTFS</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>Quét tiêu chuẩn</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>Đang quét tiêu chuẩn · Không thể quét nhanh NTFS</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>{0:N0} tên có liên kết cứng</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Mỗi nhóm liên kết cứng chỉ tính một lần trong vùng chọn. Không tính siêu dữ liệu thư mục và vùng hệ thống. Khi xóa, dung lượng giải phóng có thể ít hơn.</value></data>
+  <data name="Drive" xml:space="preserve"><value>Ổ đĩa</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>Ổ đĩa và thư mục đã ghim</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>Ghim thư mục</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>Ghim vị trí này</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>Bỏ ghim vị trí này</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>Đã ghim vào menu ổ đĩa.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>Đã bỏ ghim khỏi menu ổ đĩa.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>Đã ghim đủ 8 vị trí. Hãy bỏ ghim một vị trí trước.</value></data>
+  <data name="PinError" xml:space="preserve"><value>Không thể truy cập vị trí đã ghim.</value></data>
+  <data name="Folder" xml:space="preserve"><value>Thư mục</value></data>
+  <data name="Choose" xml:space="preserve"><value>Chọn thư mục</value></data>
+  <data name="Stop" xml:space="preserve"><value>Dừng</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="Largest" xml:space="preserve"><value>Tệp lớn nhất</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>Hiện các tệp lớn nhất trong thư mục này và các thư mục con</value></data>
+  <data name="Compare" xml:space="preserve"><value>So sánh từ bây giờ</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Theo dõi thay đổi về kích thước trong thư mục đã quét từ bây giờ. Cần quét xong và bật cập nhật trực tiếp.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>So sánh kích thước</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>Thay đổi từ {0:G}</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>Kết thúc so sánh và về danh sách (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>Chênh lệch</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>Thư mục được so sánh theo tên. Đổi tên thư mục được tính là xóa tên cũ và thêm tên mới.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>Trước</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>Hiện tại</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>Thay đổi</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>Tệp trong thư mục này</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>Mới</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>Đã xóa</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>Đã bỏ qua một số mục. Dấu gạch ngang (—) chỉ giá trị chưa biết.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>Đang quét lại thư mục. Việc so sánh sẽ tiếp tục khi quét xong.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>Đã dừng cập nhật trực tiếp. Nhấn F5 để quét lại.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>Không thể truy cập thư mục đang so sánh.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>Có quá nhiều mục để so sánh. Hãy chọn thư mục nhỏ hơn.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Về chế độ xem trước đó (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>Tìm theo tên tệp</value></data>
+  <data name="FileHint" xml:space="preserve"><value>Tên tệp (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>Đuôi tệp</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>Đuôi tệp, ví dụ .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Tối thiểu</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>Kích thước tối thiểu tính bằng MB (1 MB = 1.024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>Nhập kích thước hợp lệ từ 0 MB trở lên.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>Chỉ nhập một đuôi tệp, ví dụ .zip.</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Không tìm thấy tệp</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>Cỡ ↓</value></data>
+  <data name="All" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="Folders" xml:space="preserve"><value>Thư mục</value></data>
+  <data name="KindHint" xml:space="preserve"><value>Lọc theo loại kết quả</value></data>
+  <data name="Search" xml:space="preserve"><value>Tìm tệp và thư mục</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Tìm (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>Xóa nội dung tìm kiếm</value></data>
+  <data name="Smaller" xml:space="preserve"><value>Giảm cỡ chữ (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>Tăng cỡ chữ (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>Cỡ chữ mặc định (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>Giao diện</value></data>
+  <data name="Auto" xml:space="preserve"><value>Hệ thống</value></data>
+  <data name="Dark" xml:space="preserve"><value>Tối</value></data>
+  <data name="Light" xml:space="preserve"><value>Sáng</value></data>
+  <data name="Name" xml:space="preserve"><value>Tên</value></data>
+  <data name="Size" xml:space="preserve"><value>Kích thước</value></data>
+  <data name="Share" xml:space="preserve"><value>Tỷ lệ</value></data>
+  <data name="Files" xml:space="preserve"><value>Tệp</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>Đuôi tệp</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>Cỡ</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>Tỷ lệ</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>Tệp</value></data>
+  <data name="Total" xml:space="preserve"><value>Tổng kích thước tệp</value></data>
+  <data name="Details" xml:space="preserve"><value>Tổng kích thước tệp (1 KB = 1.024 byte). Dung lượng trên đĩa có thể khác. Mỗi liên kết cứng được tính một lần theo đường dẫn.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>Tỷ lệ trong thư mục mẹ hoặc nhóm. Màu cam từ 20%, màu đỏ từ 50%.</value></data>
+  <data name="Go" xml:space="preserve"><value>Hiện trong File Explorer</value></data>
+  <data name="Copy" xml:space="preserve"><value>Sao chép đường dẫn</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>Mở để quét</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>Làm mới thư mục</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>Quét lại thư mục này và các thư mục con. Có thể dùng sau khi quét xong nếu cập nhật trực tiếp đang bật.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>Đang làm mới “{0}”…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>Đã làm mới “{0}”</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>Đã bỏ qua một số mục khi làm mới “{0}”.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>“{0}” không còn trong phạm vi quét.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>Không đọc được thư mục “{0}”</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>Không thể làm mới “{0}”</value></data>
+  <data name="Expand" xml:space="preserve"><value>Mở rộng hoặc thu gọn thư mục</value></data>
+  <data name="Searching" xml:space="preserve"><value>Đang tìm…</value></data>
+  <data name="Loading" xml:space="preserve"><value>Đang quét…</value></data>
+  <data name="Live" xml:space="preserve"><value>Đang theo dõi thay đổi</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Đã dừng · Kết quả chưa đầy đủ</value></data>
+  <data name="Offline" xml:space="preserve"><value>Đã tắt cập nhật tự động</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>Mục bị bỏ qua</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>Hiện thư mục bị ảnh hưởng và lý do</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>Về danh sách (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>Không có thêm thông tin.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>Kích thước hiển thị không bao gồm các mục này.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>Đang hiển thị mẫu gồm {0:N0} dòng. Tổng số bao gồm mọi mục bị bỏ qua.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>Hiện không có mục nào bị bỏ qua.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>Lý do</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>Chỉ có trực tuyến hoặc được đánh dấu ngoại tuyến</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>Liên kết hoặc điểm nối</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>Truy cập bị từ chối</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>Không còn khả dụng</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>Lỗi đọc</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>Hiện trên cây</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>Đang tìm mục trên cây…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>Đến thư mục trên cây (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>Quét lại tất cả</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>Quét lại toàn bộ vị trí (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>Đã bỏ qua {0:N0}</value></data>
+  <data name="Why" xml:space="preserve"><value>Bỏ qua mục không đọc được, liên kết và mục giữ chỗ trên đám mây.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Không có kết quả</value></data>
+  <data name="Empty" xml:space="preserve"><value>Thư mục này trống.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>Không có mục nào đọc được</value></data>
+  <data name="Failed" xml:space="preserve"><value>Không đọc được thư mục.</value></data>
+  <data name="Matches" xml:space="preserve"><value>{0:N0} kết quả</value></data>
+  <data name="Limited" xml:space="preserve"><value>{0:N0} trong {1:N0} kết quả</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Chọn thư mục hợp lệ.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Đã sao chép đường dẫn</value></data>
+  <data name="ShellError" xml:space="preserve"><value>Không mở được File Explorer.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>Bảng tạm đang bận.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Không lưu được cài đặt.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} tệp</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 tệp</value></data>
+  <data name="Root" xml:space="preserve"><value>Thư mục đã quét</value></data>
+  <data name="Busy" xml:space="preserve"><value>Đang cập nhật…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Chưa có mục nào</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>byte|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>Kết quả chưa đầy đủ</value></data>
+  <data name="List" xml:space="preserve"><value>Thư mục và tệp</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>Không có ổ đĩa</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>Không thể truy cập thư mục. Hãy chọn vị trí khác.</value></data>
+  <data name="Free" xml:space="preserve"><value>Trống {0} trên {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>Đã dừng quét do thiếu bộ nhớ. Hãy chọn thư mục nhỏ hơn.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Quá trình quét bị gián đoạn. Hãy quét lại.</value></data>
+  <data name="Up" xml:space="preserve"><value>Mở thư mục mẹ (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Settings" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="About" xml:space="preserve"><value>Giới thiệu về Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>Quay lại</value></data>
+  <data name="Exit" xml:space="preserve"><value>Thoát</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Chạy với quyền quản trị…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>Đang chạy với quyền quản trị</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>Không thể chạy với quyền quản trị.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Đã hủy chạy với quyền quản trị.</value></data>
+  <data name="Version" xml:space="preserve"><value>Phiên bản {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>Mở trang web dự án</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>Không mở được trang web dự án.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick cho biết thư mục và tệp nào chiếm nhiều dung lượng nhất.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>Cỡ chữ</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + dấu cộng hoặc trừ  ·  Ctrl + 0 để về 100%</value></data>
+  <data name="FileRange" xml:space="preserve"><value>{0:N0}–{1:N0} trong {2:N0} tệp</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>{0:N0}–{1:N0} trong {2:N0} mục</value></data>
+  <data name="Others" xml:space="preserve"><value>Thêm {0:N0} · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>Trang đầu</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Trang trước</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Trang sau</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Trang cuối</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>Trang {0:N0} trên {1:N0}</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>Nhóm tệp</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>Mục {0:N0}–{1:N0} trong {2:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>Tệp {0:N0}–{1:N0} trong {2:N0}</value></data>
+  <data name="Opening" xml:space="preserve"><value>Đang mở thư mục…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>Đưa vào Thùng rác</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>Đưa vào Thùng rác…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>Di chuyển “{0}”</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>Di chuyển “{0}” và toàn bộ nội dung</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Moving" xml:space="preserve"><value>Đang đưa vào Thùng rác…</value></data>
+  <data name="Moved" xml:space="preserve"><value>Đã đưa vào Thùng rác</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>Không thể di chuyển mục này. Hãy làm mới chế độ xem.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>Nhấn F5 để làm mới chế độ xem trước.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Đang kiểm tra mục…</value></data>
+  <data name="Selected" xml:space="preserve"><value>Đã chọn</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>Tìm</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>Tìm ngôn ngữ</value></data>
+  <data name="Language" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>1 kết quả</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 byte</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>Quá nhiều thay đổi để theo dõi chính xác. Hãy quét lại.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>Chọn thư mục hoặc ổ đĩa.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>Bỏ qua liên kết và mục giữ chỗ trên đám mây.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>Đã dừng theo dõi thay đổi. Hãy mở lại thư mục.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>Không thể cập nhật trực tiếp. Nhấn F5 để làm mới.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>Bạn không có quyền đọc thư mục này.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>Chọn một mục trên ổ đĩa cục bộ.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>Chọn tệp hoặc thư mục con trong phạm vi quét.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>Thùng rác và nội dung bên trong được bảo vệ.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>Mục này đã bị thay thế. Hãy chọn lại.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>Chỉ có thể dùng Thùng rác trên ổ đĩa cục bộ cố định.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>Đường dẫn đi qua liên kết hoặc mục giữ chỗ trên đám mây.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>Không thể di chuyển liên kết và mục giữ chỗ trên đám mây.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>Loại mục đã thay đổi. Hãy chọn lại.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows không thể xác minh đường dẫn đã chọn.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows không thể xác minh danh tính của mục này.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>Mục này đã bị di chuyển hoặc xóa.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>Bạn không có quyền di chuyển mục này.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>Tệp hoặc thư mục đang bị khóa. Hãy đóng trước.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>Ổ đĩa không đủ chỗ cho Thùng rác.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>Không thể dùng Thùng rác trên ổ đĩa này.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>Mục này quá lớn để đưa vào Thùng rác.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>Đường dẫn quá dài để đưa vào Thùng rác.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows không thể đưa mục này vào Thùng rác.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows báo đường dẫn khác với đường dẫn đã chọn.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows chưa xác nhận đã đưa mục này vào Thùng rác.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>Bạn không có quyền xóa mục này.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>Không thể xóa vĩnh viễn mục chỉ đọc.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows chuyển một phần dữ liệu từ RAM vào tệp này.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows lưu nội dung bộ nhớ ở đây khi ngủ đông.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Windows có thể cần tệp này để khởi động.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows chuyển dữ liệu của các ứng dụng tạm ngưng vào đây.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>Tệp hệ thống được bảo vệ.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>Không thể xóa vĩnh viễn liên kết và mục giữ chỗ trên đám mây.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows không thể xóa vĩnh viễn mục này.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>Chỉ xóa được một phần thư mục. Hãy kiểm tra nội dung còn lại.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>Truy cập bị từ chối.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>Thao tác thất bại. Hãy làm mới chế độ xem.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>Điểm mới trong phiên bản này</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>Nhiều mục cùng trỏ đến một tệp. Hãy xóa từng mục.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Lưu nhật ký lỗi cục bộ</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>Cửa sổ này lưu 8 lỗi gần nhất trong bộ nhớ, không kèm tên tệp hay thư mục. Tắt tùy chọn này hoặc đóng cửa sổ để xóa nhật ký. Bạn có thể xem lại trong mục “Gửi phản hồi” trước khi gửi riêng.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>Nhật ký lỗi (tùy chọn)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>Đính kèm các mục này vào tin nhắn riêng</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Khởi động</value></data>
+  <data name="LogScan" xml:space="preserve"><value>Quét</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>Xóa</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>Thùng rác</value></data>
+  <data name="LogImage" xml:space="preserve"><value>Ảnh</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>Phản hồi</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Nhóm tệp nhỏ</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Nếu thư mục có ít nhất hai tệp nhỏ hơn mức này, các tệp đó sẽ nằm trong một nhóm có thể mở rộng. Kết quả tìm kiếm vẫn liệt kê từng tệp.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>tệp dưới {0}</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>Tắt</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>Loại tệp</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>Kích thước và số lượng theo đuôi tệp, kể cả trong thư mục con</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>Hiện tệp</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>Không có đuôi tệp</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>Thư mục này không còn khả dụng.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>Đang quét. Số liệu còn tạm thời.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>Mục bị bỏ qua · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>Tệp khác không có dòng riêng · {0:N0} ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0} trong {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>Tệp · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>Chế độ chỉ đọc</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>Tắt chức năng xóa trong cửa sổ này và mọi cửa sổ Platzblick mới. Các cửa sổ khác đang mở và File Explorer không bị ảnh hưởng.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>Đang ở chế độ chỉ đọc. Hãy tắt chế độ này trong Cài đặt để xóa tệp.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>Không lưu được lựa chọn. Lựa chọn chỉ áp dụng cho cửa sổ này.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Dấu trang</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>Sao chép dạng bảng</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>Sao chép tất cả dấu trang kèm đường dẫn và kích thước (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>Đã sao chép dấu trang dưới dạng bảng.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>Đường dẫn</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>Loại</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>Kích thước (byte)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>Tính vào tổng (byte)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>Ghi chú</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>Mở dấu trang (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>Thêm dấu trang</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>Bỏ khỏi danh sách</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>Đã thêm “{0}” vào dấu trang.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>Đã bỏ “{0}” khỏi dấu trang.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>Đã đủ dấu trang. Hãy bỏ một trong {0} mục trước.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>Tổng kích thước</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>Tệp trong thư mục đã đánh dấu chỉ được tính một lần.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} trong {1} · Kết quả chưa đầy đủ</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>Đã dùng {0} trong {1} chỗ</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>Chưa có dấu trang</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>Chọn tệp hoặc thư mục rồi nhấn Ctrl+M. Dấu trang được giữ trong cửa sổ này đến khi bạn quét vị trí khác.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>Hiện trên cây (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>Bỏ dấu trang này (Del). Tệp hoặc thư mục vẫn còn trên đĩa.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>Không tìm thấy khi quét</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>Đã bỏ qua một số nội dung</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>Nằm trong thư mục đã đánh dấu</value></data>
+  <data name="Map" xml:space="preserve"><value>Bản đồ đĩa</value></data>
+  <data name="MapHint" xml:space="preserve"><value>So sánh kích thước thư mục và tệp theo diện tích</value></data>
+  <data name="MapOther" xml:space="preserve"><value>Mục khác ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>Vùng này gộp các mục còn lại lớn hơn 0 byte.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>Không có mục nào lớn hơn 0 byte</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>Mở thư mục</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>Hiện trên cây (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>Danh sách</value></data>
+  <data name="MapChart" xml:space="preserve"><value>Biểu đồ</value></data>
+  <data name="MapFile" xml:space="preserve"><value>Tệp</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 tệp</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 kết quả</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>Ngày tạo</value></data>
+  <data name="TipModified" xml:space="preserve"><value>Sửa đổi</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>Truy cập cuối</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>Không có thông tin thời gian</value></data>
+  <data name="TipReading" xml:space="preserve"><value>Đang tải thông tin thời gian…</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>{0:N0} byte</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>Bản quét đã lưu</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>Xuất thư mục ra CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>Xuất kết quả quét hiện tại ra tệp CSV mới</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>Đường dẫn tương đối</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>Đường dẫn đầy đủ</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 cấp</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 cấp</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>Mọi cấp</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>Đã lưu tệp CSV.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>Không xuất được. Hãy chọn tên tệp mới và kiểm tra quyền ghi cùng dung lượng trống.</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>Lưu bản quét này</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>Mở</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>So sánh với bản quét hiện tại</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>Xóa bản quét đã lưu</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>Bản quét lúc {0:G}</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>So với bản quét lúc {0:G}</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>Dung lượng đã dùng trên thiết bị này: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>Tổng kích thước: {0} · Dung lượng đã dùng: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>Bản ghi chỉ đọc của một cấp thư mục. Có tổng riêng cho từng thư mục con và cho các tệp nằm trực tiếp trong thư mục. Dùng kích thước logic của tệp. Bỏ qua liên kết và tệp ngoại tuyến.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>Vị trí quét: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>Bản quét đã lưu bị thiếu hoặc hỏng.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>Bản quét này dùng định dạng, cách đo hoặc quy tắc quét khác.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>Để so sánh, hãy quét cùng vị trí với bản quét đã lưu.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>Thao tác này yêu cầu quét xong và bật theo dõi trực tiếp.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Chưa có bản quét đã lưu.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>Đã hủy thao tác.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>Thao tác thất bại. Kiểm tra quyền truy cập và dung lượng trống.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>Đã lưu bản quét.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Đã xóa bản quét đã lưu.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>Hơn 100.000 thư mục con hoặc quá 32 MB. Hãy chọn nhánh nhỏ hơn.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>Xóa bản quét đã lưu này?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>Lưu chỉ mục NTFS</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>Nếu bật chỉ mục, Platzblick lưu tên tệp và thư mục, cấu trúc thư mục và kích thước của vị trí này trên thiết bị. Chỉ mục chiếm tối đa 1 GiB cho mỗi vị trí. Platzblick có thể dùng lại chỉ mục trong lần quét sau nếu đọc được nhật ký thay đổi NTFS và xác minh được dữ liệu đã lưu. Khi bạn bật hoặc tắt chỉ mục, quá trình quét sẽ bắt đầu lại.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>Nơi lưu trên thiết bị này</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>Bật chỉ mục</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>Tắt và xóa chỉ mục</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>Đã bật chỉ mục</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>Đã tắt chỉ mục</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>Không thay đổi được. Hãy kiểm tra quyền truy cập và dung lượng đĩa trống rồi thử lại.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>Đang tạo chỉ mục</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>Đã dùng lại chỉ mục</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>Đã lưu chỉ mục</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>Không có chỉ mục. Platzblick sẽ quét lại vị trí này.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>Không lưu được chỉ mục. Vẫn có thể xem kết quả quét.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>Đã mở rộng</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>Đã thu gọn</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>Cấp {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>Thư mục này chứa tệp khởi động Windows được bảo vệ.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>Đo dung lượng trên đĩa trong cây thư mục</value></data>
+  <data name="Allocated" xml:space="preserve"><value>Trên đĩa</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>Dung lượng trên đĩa · Chỉ đọc · Nhấn F5 để đo lại</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>Liên kết cứng · Dung lượng chỉ được tính một lần ở đây.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>Liên kết cứng · Đã tính trong {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>Loại trừ thư mục</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>Loại khỏi lần quét…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>Lưu và quét</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>Mỗi dòng một quy tắc cho vị trí này. \Photos\Cache chỉ áp dụng cho đường dẫn đó. Cache hoặc Build* khớp với thư mục ở mọi cấp. Xóa hết quy tắc để quét lại tất cả.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>Quy tắc tạm dừng chỉ mục và chặn xóa thư mục để bảo vệ nội dung bị loại trừ.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>Tối đa 64 quy tắc và 8.192 ký tự. Dùng đường dẫn tương đối hoặc tên thư mục với * và ?.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>Không tải được quy tắc loại trừ. Đã dừng quét.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>Quy tắc loại trừ: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>Bị loại theo quy tắc</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>Đã tạm dừng chỉ mục</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>Windows lưu cài đặt hệ thống quan trọng trong tệp này.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>Thư mục này chứa tệp sổ đăng ký Windows được bảo vệ.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>Tổng quan thư mục</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>Tìm thư mục</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Chỉ tìm thư mục. Tổng số bao gồm kích thước và số lượng tệp.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>Tải chi tiết tệp</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>Về tổng quan thư mục</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>Chi tiết tệp trong thư mục này và các thư mục con. Bản chụp này chỉ cho phép đọc.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>Bản chụp chỉ đọc</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>Không có thư mục con.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>Quy tắc loại trừ đã thay đổi. Nhấn F5 để làm mới tổng quan thư mục.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>Tải tệp ở vị trí quét</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>Tệp nằm trực tiếp tại vị trí quét. Bản chụp này chỉ cho phép đọc.</value></data>
+</root>

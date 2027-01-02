@@ -63,7 +63,9 @@ static partial class Program
             (UiLanguage.Romanian, "ro", "Trimite feedback…", "Trimite feedback", "Unitate", "cont GitHub", "sesizarea este publică"),
             (UiLanguage.Indonesian, "id", "Kirim umpan balik…", "Kirim umpan balik", "Drive", "akun GitHub", "dapat dilihat publik"),
             (UiLanguage.Greek, "el", "Αποστολή σχολίων…", "Αποστολή σχολίων", "Μονάδα δίσκου", "λογαριασμό στο GitHub", "γίνεται δημόσια"),
+            (UiLanguage.Thai, "th", "ส่งความคิดเห็น…", "ส่งความคิดเห็น", "ไดรฟ์", "บัญชี GitHub", "แสดงต่อสาธารณะ"),
             (UiLanguage.Malay, "ms", "Beri maklum balas…", "Beri maklum balas", "Pemacu", "akaun GitHub", "dipaparkan kepada umum"),
+            (UiLanguage.Vietnamese, "vi", "Gửi phản hồi…", "Gửi phản hồi", "Ổ đĩa", "tài khoản GitHub", "công khai"),
             (UiLanguage.Czech, "cs", "Odeslat zpětnou vazbu…", "Odeslat zpětnou vazbu", "Jednotka", "účet na GitHubu", "bude hlášení veřejné"),
             (UiLanguage.Swedish, "sv", "Ge feedback …", "Ge feedback", "Enhet", "GitHub-konto", "blir det offentligt"),
             (UiLanguage.Russian, "ru", "Оставить отзыв…", "Оставить отзыв", "Диск", "учётная запись GitHub", "задача будет общедоступна")
@@ -85,10 +87,10 @@ static partial class Program
             var boxes = w.FeedbackOptions.Children.Cast<CheckBox>().ToArray();
             var buttons = w.FeedbackCategories.Children.Cast<Button>().ToArray();
             Check(boxes.All(b => b.IsChecked == false) && buttons.Length == 4, "Keine Vorauswahl");
-            var seconds = language switch { "uk" or "ru" => " с", "tr" => " sn", "el" => " δευτ.", "id" => " dtk", _ => " s" };
+            var seconds = language switch { "uk" or "ru" => " с", "tr" => " sn", "el" => " δευτ.", "id" => " dtk", "th" => " วินาที", _ => " s" };
             Check((string)boxes[0].Content == "Platzblick " + MainWindow.CurrentVersion &&
                 (string)boxes[1].Content == "Windows " + Environment.OSVersion.Version &&
-                ((string)boxes[^3].Content).EndsWith("1") && ((string)boxes[^2].Content).EndsWith(seconds), "Scanwerte");
+                ((string)boxes[^3].Content).EndsWith("1") && ((string)boxes[^2].Content).EndsWith(seconds), "Scanwerte " + language);
             foreach (var control in boxes.Cast<Control>().Concat(buttons).Append(w.ExistingIssues))
             {
                 var right = control.TranslatePoint(new Point(control.ActualWidth, 0), w.PageContent).X;

@@ -1,0 +1,25 @@
+name: "Đề xuất tính năng · Tiếng Việt"
+description: "Thiếu tính năng hoặc một thao tác có thể đơn giản hơn."
+body:
+  - type: markdown
+    attributes:
+      value: "**Vấn đề này sẽ được công khai.** Hãy bỏ thông tin cá nhân, tên tệp và đường dẫn, kể cả trong ảnh. [Xem các vấn đề đã đăng](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Bạn muốn làm gì trong Platzblick?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "Điều gì sẽ giúp bạn thực hiện việc đó?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Chi tiết kỹ thuật (tùy chọn)"
+      description: "Kiểm tra thông tin trước khi gửi. Phiên bản Platzblick và Windows có thể giúp xác định nguyên nhân."
+    validations:
+      required: false

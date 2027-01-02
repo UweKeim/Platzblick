@@ -1,0 +1,34 @@
+name: "รายงานการทำงานช้า · ไทย"
+description: "บางขั้นตอนใช้เวลานานเกินไปหรือ Platzblick ไม่ตอบสนอง"
+body:
+  - type: markdown
+    attributes:
+      value: "**รายงานนี้เป็นสาธารณะ** ลบข้อมูลส่วนตัว ชื่อไฟล์ และพาธ รวมถึงในรูปภาพด้วย [ดูรายงานที่มีอยู่](https://github.com/UweKeim/Platzblick/issues)"
+  - type: textarea
+    id: action
+    attributes:
+      label: "ขั้นตอนไหนทำงานช้า"
+      description: "เช่น การขยายโฟลเดอร์หรือการค้นหา"
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "ใช้เวลาประมาณเท่าใด"
+      description: "หาก Platzblick ไม่ตอบสนอง โปรดระบุว่าคุณรอนานเท่าใด"
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "เกิดซ้ำเมื่อใด"
+      description: "เช่น เฉพาะเมื่อสแกนครั้งแรกหรือทุกครั้งที่ลอง"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "รายละเอียดทางเทคนิค (ไม่บังคับ)"
+      description: "ตรวจสอบข้อมูลก่อนส่ง การระบุเวอร์ชันของ Platzblick และ Windows อาจช่วยได้"
+    validations:
+      required: false

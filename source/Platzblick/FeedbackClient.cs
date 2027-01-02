@@ -85,7 +85,7 @@ internal sealed class FeedbackClient
         {
             value = language == "tr" ? value.ToLower(CultureInfo.GetCultureInfo("tr-TR")) : value.ToLowerInvariant();
             if (language == "uk") value = Regex.Replace(value, @"(?<=[а-яіїєґ])['’ʼ](?=[а-яіїєґ])", "");
-            if (language is "cs" or "ro" or "el")
+            if (language is "cs" or "ro" or "el" or "vi")
             {
                 try
                 {
@@ -98,6 +98,11 @@ internal sealed class FeedbackClient
             if (language == "ro") value = value.Replace('ş', 'ș').Replace('ţ', 'ț');
             if (language == "sv") value = value.Replace("a\u030A", "å").Replace("a\u0308", "ä").Replace("o\u0308", "ö");
             if (language == "ru") value = value.Replace('ё', 'е').Replace("е\u0308", "е");
+            // Thai has no regular word separators. Keep tone marks with the preceding letter.
+            if (language == "th")
+                return Regex.Matches(value, @"(?=((?:[ก-ะาำเ-ๅ]\p{M}*){4}))|([a-z0-9]{4,})")
+                    .Select(m => m.Groups[1].Success ? m.Groups[1].Value : m.Value)
+                    .Where(w => w is not ("platzblick" or "with" or "that" or "when" or "this" or "from"));
             return Regex.Split(value, @"[^\p{L}\d]+").Where(w => w.Length >= 4 &&
                 w is not ("platzblick" or "nicht" or "einen" or "eine" or "einer" or "wird" or "with" or "that" or "when" or "this" or "from") &&
                 (language != "es" || w is not ("para" or "como" or "cuando" or "desde" or "esta" or "este" or
@@ -119,6 +124,7 @@ internal sealed class FeedbackClient
                 (language != "id" || w is not ("akan" or "anda" or "atau" or "bisa" or "dalam" or "dari" or "dengan" or "hanya" or "ingin" or "jika" or
                     "juga" or "karena" or "ketika" or "lagi" or "masih" or "pada" or "saat" or "saja" or "saya" or
                     "sekarang" or "setelah" or "sudah" or "tidak" or "untuk" or "yang")) &&
+                (language != "vi" || w is not ("chưa" or "cũng" or "đang" or "được" or "hoặc" or "không" or "luôn" or "muốn" or "những" or "nhưng" or "thấy" or "trong" or "trước" or "vẫn" or "với")) &&
                 (language != "ms" || w is not ("anda" or "atau" or "bagi" or "boleh" or "dalam" or "dari" or "daripada" or
                     "dengan" or "jika" or "juga" or "kerana" or "ketika" or "pada" or "saya" or "selepas" or "semasa" or
                     "sudah" or "tetapi" or "tidak" or "untuk" or "yang")) &&

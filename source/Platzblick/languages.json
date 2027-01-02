@@ -255,6 +255,36 @@
         "feedback": "/ms/maklum-balas/",
         "legal": "/ms/maklumat-undang-undang/"
       }
+    },
+    {
+      "code": "vi",
+      "name": "Tiếng Việt",
+      "culture": "vi-VN",
+      "profile": "Vietnamese",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/vi/",
+        "history": "/vi/lich-su-phien-ban/",
+        "feedback": "/vi/phan-hoi/",
+        "legal": "/vi/thong-tin-phap-ly/"
+      }
+    },
+    {
+      "code": "th",
+      "name": "ไทย",
+      "culture": "th-TH",
+      "profile": "Thai",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/th/",
+        "history": "/th/history/",
+        "feedback": "/th/feedback/",
+        "legal": "/th/legal/"
+      }
     }
   ]
 }

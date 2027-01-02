@@ -1,0 +1,25 @@
+name: "ความคิดเห็นอื่น ๆ · ไทย"
+description: "คำถามหรือความคิดเห็นเกี่ยวกับ Platzblick"
+body:
+  - type: markdown
+    attributes:
+      value: "**รายงานนี้เป็นสาธารณะ** ลบข้อมูลส่วนตัว ชื่อไฟล์ และพาธ รวมถึงในรูปภาพด้วย [ดูรายงานที่มีอยู่](https://github.com/UweKeim/Platzblick/issues)"
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "คุณอยากบอกอะไรเรา"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "คุณสังเกตเห็นเรื่องนี้เมื่อใด"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "รายละเอียดทางเทคนิค (ไม่บังคับ)"
+      description: "ตรวจสอบข้อมูลก่อนส่ง การระบุเวอร์ชันของ Platzblick และ Windows อาจช่วยได้"
+    validations:
+      required: false

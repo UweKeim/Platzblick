@@ -1,0 +1,25 @@
+name: "ขอฟีเจอร์ · ไทย"
+description: "ยังไม่มีฟีเจอร์ที่ต้องการหรืออยากให้ใช้งานง่ายขึ้น"
+body:
+  - type: markdown
+    attributes:
+      value: "**รายงานนี้เป็นสาธารณะ** ลบข้อมูลส่วนตัว ชื่อไฟล์ และพาธ รวมถึงในรูปภาพด้วย [ดูรายงานที่มีอยู่](https://github.com/UweKeim/Platzblick/issues)"
+  - type: textarea
+    id: task
+    attributes:
+      label: "คุณต้องการทำอะไรใน Platzblick"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "อะไรจะช่วยให้คุณทำสิ่งนั้นได้"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "รายละเอียดทางเทคนิค (ไม่บังคับ)"
+      description: "ตรวจสอบข้อมูลก่อนส่ง การระบุเวอร์ชันของ Platzblick และ Windows อาจช่วยได้"
+    validations:
+      required: false

@@ -1,0 +1,32 @@
+name: "Báo lỗi · Tiếng Việt"
+description: "Một chức năng không hoạt động như mong đợi."
+body:
+  - type: markdown
+    attributes:
+      value: "**Vấn đề này sẽ được công khai.** Hãy bỏ thông tin cá nhân, tên tệp và đường dẫn, kể cả trong ảnh. [Xem các vấn đề đã đăng](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Làm thế nào để tái hiện lỗi?"
+      description: "Liệt kê các bước từ lúc mở Platzblick."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Điều gì đã xảy ra?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Bạn mong đợi điều gì?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Chi tiết kỹ thuật (tùy chọn)"
+      description: "Kiểm tra thông tin trước khi gửi. Phiên bản Platzblick và Windows có thể giúp xác định nguyên nhân."
+    validations:
+      required: false

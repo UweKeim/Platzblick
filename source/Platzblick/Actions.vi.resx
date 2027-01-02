@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · Quản trị viên</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Luôn chạy với quyền quản trị</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>Windows sẽ hỏi quyền khi khởi động. Nếu bạn từ chối, Platzblick sẽ mở với quyền thông thường.</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>Cập nhật thất bại. Hãy thử lại với quyền thông thường.</value></data>
+  <data name="AdminWaiting" xml:space="preserve"><value>Đang mở Platzblick với quyền quản trị…</value></data>
+  <data name="AdminTimeout" xml:space="preserve"><value>Cửa sổ mới không phản hồi. Cửa sổ này sẽ vẫn mở.</value></data>
+  <data name="PermanentMenu" xml:space="preserve"><value>Xóa vĩnh viễn…</value></data>
+  <data name="Permanent" xml:space="preserve"><value>Xóa vĩnh viễn</value></data>
+  <data name="PermanentFile" xml:space="preserve"><value>Xóa vĩnh viễn “{0}”?</value></data>
+  <data name="PermanentFolder" xml:space="preserve"><value>Xóa vĩnh viễn “{0}” và toàn bộ nội dung?</value></data>
+  <data name="NoUndo" xml:space="preserve"><value>Mục này sẽ bị xóa mà không qua Thùng rác. Bạn không thể hoàn tác.</value></data>
+  <data name="RecycleHint" xml:space="preserve"><value>Bạn có thể khôi phục mục này từ Thùng rác của Windows.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>Đã xóa vĩnh viễn</value></data>
+  <data name="Deleting" xml:space="preserve"><value>Đang xóa vĩnh viễn…</value></data>
+  <data name="IncompleteFolder" xml:space="preserve"><value>Đã bỏ qua một số mục trong thư mục này. Kiểm tra nội dung trong File Explorer trước khi xóa.</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>Mã nguồn trên GitHub</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Ghi chú phát hành</value></data>
+  <data name="PermanentFailure" xml:space="preserve"><value>Xóa thất bại. Hãy kiểm tra nội dung còn lại.</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Chào mừng bạn</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Mục nào chiếm nhiều dung lượng?</value></data>
+  <data name="WelcomeDrive" xml:space="preserve"><value>Chọn ổ đĩa hoặc thư mục. Platzblick liệt kê các mục lớn nhất trước.</value></data>
+  <data name="WelcomeFolders" xml:space="preserve"><value>Dùng mũi tên để mở rộng thư mục. Mỗi thanh cho biết mục đó chiếm bao nhiêu phần trong thư mục mẹ.</value></data>
+  <data name="WelcomeSearch" xml:space="preserve"><value>Nhấn Ctrl+F để tìm trong mọi thư mục con. Nhấp chuột phải vào kết quả để hiện trong File Explorer.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Xem kết quả</value></data>
+  <data name="WhatsNew" xml:space="preserve"><value>Điểm mới trong {0}</value></data>
+  <data name="ReleaseDetails" xml:space="preserve"><value>Xem mọi thay đổi trong phiên bản này</value></data>
+  <data name="HideNews" xml:space="preserve"><value>Không hiện điểm mới sau các lần cập nhật sau</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>Hiện điểm mới sau khi cập nhật</value></data>
+  <data name="AutomaticUpdates" xml:space="preserve"><value>Kiểm tra cập nhật hằng ngày</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Kiểm tra cập nhật</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>Đang kiểm tra cập nhật…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Platzblick đang ở phiên bản mới nhất.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Đã có phiên bản {0}.</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>Windows sẽ hỏi lại quyền quản trị khi khởi động lại.</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Cài và khởi động lại</value></data>
+  <data name="DismissUpdate" xml:space="preserve"><value>Bỏ qua</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Đang tải bản cập nhật… {0}%</value></data>
+  <data name="Installing" xml:space="preserve"><value>Đang cài bản cập nhật…</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>Đang hủy tải xuống…</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>Đã hủy tải xuống.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Không kiểm tra được bản cập nhật. Hãy thử lại sau.</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Cập nhật thất bại.</value></data>
+  <data name="RetryUpdate" xml:space="preserve"><value>Thử lại</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>Gửi phản hồi…</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Gửi phản hồi</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>Công khai trên GitHub</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>Bạn cần tài khoản GitHub để đăng vấn đề. Vấn đề sẽ được công khai sau khi đăng. Vui lòng bỏ thông tin cá nhân.</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>Xem vấn đề đã đăng</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>Chi tiết kỹ thuật (tùy chọn)</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>Khi bạn mở biểu mẫu, GitHub nhận thông tin đã chọn qua URL. Tên tệp và thư mục vẫn ở trên thiết bị của bạn.</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>Tệp đã quét · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>Thời gian quét · {0:N1} s</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>Ổ đĩa · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Cố định</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>Tháo rời</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Mạng</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>Ổ RAM</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>Mở biểu mẫu trên GitHub</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>Lỗi</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>Đề xuất tính năng</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>Hiệu suất</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>Khác</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>Riêng tư</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>Không cần tài khoản. Máy chủ Platzblick chuyển tin nhắn qua email cho nhà phát triển. Tin nhắn được giữ riêng tư.</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>Tin nhắn (10 đến 4.000 ký tự)</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>Email nhận phản hồi (tùy chọn)</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>Vấn đề tương tự trên GitHub</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>Đang mở</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>Đã đóng</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>Đã sửa trong phiên bản {0}</value></data>
+  <data name="AddImage" xml:space="preserve"><value>Thêm ảnh…</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>Bỏ ảnh</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>Kéo để vẽ hình chữ nhật che thông tin riêng tư. Kiểm tra vùng đã che trước khi gửi.</value></data>
+  <data name="Preview" xml:space="preserve"><value>Xem trước ảnh</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>Đang tải ảnh…</value></data>
+  <data name="ImageError" xml:space="preserve"><value>Không tải được ảnh. Chọn ảnh PNG hoặc JPEG tối đa 32 MB và 64 megapixel.</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>Gửi riêng</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>Tin nhắn mới</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>Nhập từ 10 đến 4.000 ký tự.</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>Kiểm tra địa chỉ email hoặc để trống.</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>Đang gửi tin nhắn…</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>Cảm ơn bạn. Đã nhận tin nhắn. Mã tham chiếu của bạn là {0}.</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>Tin nhắn bị từ chối. Kiểm tra thông tin và ảnh.</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>Chưa xác nhận được đã nhận tin nhắn. Hãy thử lại sau và giữ nguyên nội dung để tránh gửi trùng.</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>Không thể gửi tin nhắn. Hãy thử lại sau.</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>Quá nhiều yêu cầu. Hãy thử lại sau.</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>Quá nhiều yêu cầu. Vui lòng chờ {0} giây.</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>Đã hủy. Có thể tin nhắn đã đến nơi. Hãy giữ nguyên nội dung nếu thử lại.</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>Đang kiểm tra thư mục và nội dung…</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0} ({1:N0} byte)</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>Đóng thông báo này và chọn lại mục để thử lại.</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>Đóng</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Cửa sổ mới</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>Phạm vi quét trùng nhau</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>Một lần quét khác đã bao gồm một phần hoặc toàn bộ thư mục này. Quét thêm sẽ dùng nhiều bộ nhớ hơn.</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>Hiện cửa sổ</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>Quét riêng</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick đang bận</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>Một cửa sổ khác đang cài bản cập nhật. Hãy thử lại khi cài xong.</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>Một cửa sổ khác không phản hồi. Hãy thử lại sau giây lát.</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>Đóng các cửa sổ Platzblick khác rồi thử lại.</value></data>
+  <data name="Columns" xml:space="preserve"><value>Cột</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>Tùy chỉnh cột</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>Cột tên luôn ở bên trái và dùng phần còn lại.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Đã bỏ qua</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>Kéo sang trái hoặc phải để đổi độ rộng.</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>Cột</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>Độ rộng</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>Vị trí</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>Mở rộng cửa sổ để xem thêm cột.</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>Mặc định</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>Khôi phục bố cục mặc định</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>Thu hẹp cột {0}</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>Mở rộng cột {0}</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>Chuyển cột {0} sang trái</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>Chuyển cột {0} sang phải</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>Sắp xếp theo {0}</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>Ký tự ẩn được đánh dấu bằng &lt;U+…&gt;.</value></data>
+</root>
