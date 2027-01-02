@@ -85,21 +85,22 @@ internal sealed class FeedbackClient
         {
             value = language == "tr" ? value.ToLower(CultureInfo.GetCultureInfo("tr-TR")) : value.ToLowerInvariant();
             if (language == "uk") value = Regex.Replace(value, @"(?<=[а-яіїєґ])['’ʼ](?=[а-яіїєґ])", "");
-            if (language is "ko" or "cs" or "ro" or "el" or "vi" or "ja")
+            var unsegmented = language is "ja" or "zh-hans" or "zh-hant";
+            if (unsegmented || language is "ko" or "cs" or "ro" or "el" or "vi")
             {
                 try
                 {
                     value = language == "el"
                         ? value.Normalize(NormalizationForm.FormD).Replace("\u0301", "").Replace('ς', 'σ').Normalize(NormalizationForm.FormC)
-                        : value.Normalize(language == "ja" ? NormalizationForm.FormKC : NormalizationForm.FormC);
+                        : value.Normalize(unsegmented ? NormalizationForm.FormKC : NormalizationForm.FormC);
                 }
                 catch (ArgumentException) { return []; } // Unvollständige UTF-16-Eingabe beim Tippen.
             }
             if (language == "ro") value = value.Replace('ş', 'ș').Replace('ţ', 'ț');
             if (language == "sv") value = value.Replace("a\u030A", "å").Replace("a\u0308", "ä").Replace("o\u0308", "ö");
             if (language == "ru") value = value.Replace('ё', 'е').Replace("е\u0308", "е");
-            // Japanese compounds can appear within a sentence without spaces.
-            if (language == "ja")
+            // Chinese and Japanese compounds can appear within a sentence without spaces.
+            if (unsegmented)
                 return Regex.Matches(value, @"(?=([一-鿿々]{2}|[ァ-ヺー]{3}))|[a-z0-9]{4,}")
                     .Select(m => m.Groups[1].Success ? m.Groups[1].Value : m.Value)
                     .Where(w => w is not ("platzblick" or "with" or "that" or "when" or "this" or "from"));

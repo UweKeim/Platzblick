@@ -315,6 +315,36 @@
         "feedback": "/ko/feedback/",
         "legal": "/ko/legal/"
       }
+    },
+    {
+      "code": "zh-hans",
+      "name": "简体中文",
+      "culture": "zh-CN",
+      "profile": "SimpChinese",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/zh-hans/",
+        "history": "/zh-hans/history/",
+        "feedback": "/zh-hans/feedback/",
+        "legal": "/zh-hans/legal/"
+      }
+    },
+    {
+      "code": "zh-hant",
+      "name": "繁體中文",
+      "culture": "zh-TW",
+      "profile": "TradChinese",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/zh-hant/",
+        "history": "/zh-hant/history/",
+        "feedback": "/zh-hant/feedback/",
+        "legal": "/zh-hant/legal/"
+      }
     }
   ]
 }

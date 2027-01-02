@@ -241,7 +241,7 @@ public class Display : IValueConverter
 
 internal enum Scheme { Auto, Light, Dark }
 
-internal enum UiLanguage { Auto, German, English, French, Spanish, PortugueseBR, Italian, Dutch, Polish, Ukrainian, Turkish, Russian, Swedish, Czech, Romanian, Greek, Indonesian, Malay, Vietnamese, Thai, Japanese, Korean }
+internal enum UiLanguage { Auto, German, English, French, Spanish, PortugueseBR, Italian, Dutch, Polish, Ukrainian, Turkish, Russian, Swedish, Czech, Romanian, Greek, Indonesian, Malay, Vietnamese, Thai, Japanese, Korean, SimpChinese, TradChinese }
 
 internal record Preferences(Scheme Theme = Scheme.Auto, int Zoom = 100, UiLanguage Language = UiLanguage.Auto, string? Columns = null,
     long GroupBelow = 0, bool ReadOnly = false)

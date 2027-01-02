@@ -92,6 +92,8 @@ static partial class Program
                 (Scheme.Light, UiLanguage.Thai, 100, "Menu-Thai", false),
                 (Scheme.Light, UiLanguage.Japanese, 100, "Menu-Japanese", false),
                 (Scheme.Light, UiLanguage.Korean, 100, "Menu-Korean", false),
+                (Scheme.Light, UiLanguage.SimpChinese, 100, "Menu-SimpChinese", false),
+                (Scheme.Light, UiLanguage.TradChinese, 100, "Menu-TradChinese", false),
                 (Scheme.Light, UiLanguage.Japanese, 100, "Menu-Japanese", false),
                 (Scheme.Light, UiLanguage.Vietnamese, 100, "Menu-Vietnamese", false),
                 (Scheme.Light, UiLanguage.Indonesian, 100, "Menu-Indonesian", false),

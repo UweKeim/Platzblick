@@ -1,0 +1,34 @@
+name: "回報效能問題 · 繁體中文"
+description: "操作緩慢或沒有回應"
+body:
+  - type: markdown
+    attributes:
+      value: "**此議題將公開。** 請移除文字及圖片中的個人資料、檔名和路徑。[查看現有議題](https://github.com/UweKeim/Platzblick/issues)"
+  - type: textarea
+    id: action
+    attributes:
+      label: "哪項操作很慢？"
+      description: "例如展開資料夾或搜尋。"
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "需要多久時間？"
+      description: "若程式沒有回應，請說明您等了多久。"
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "在什麼情況下會再次發生？"
+      description: "例如只有第一次掃描時發生，或是每次都會發生。"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "技術資訊（選填）"
+      description: "提交前請先檢查內容。提供 Platzblick 和 Windows 版本有助於瞭解問題。"
+    validations:
+      required: false

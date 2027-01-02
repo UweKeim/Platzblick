@@ -246,10 +246,17 @@ static partial class Program
         PublicIssue[] id = [new(1, "Saya sudah", "open", null), new(2, "Pemindaian", "open", null)];
         Check(FeedbackClient.Similar(id, "Saya sudah PEMINDAIAN", "id").Single().Number == 2 &&
             !FeedbackClient.Similar(id, "SAYA sudah", "id").Any(), "Indonesische Füllwörter");
+        PublicIssue[] zhHant = [new(1, "搜尋結果", "open", null), new(2, "掃描", "open", null)];
+        Check(FeedbackClient.Similar(zhHant, "無法搜尋檔案", "zh-hant").Single().Number == 1 &&
+            FeedbackClient.Similar(zhHant, "掃描時停止", "zh-hant").Single().Number == 2 &&
+            !FeedbackClient.Similar(zhHant, "搜", "zh-hant").Any(), "Traditionelles Chinesisch ohne Wortabstand");
         PublicIssue[] ja = [new(1, "検索結果", "open", null), new(2, "スキャン", "open", null)];
         Check(FeedbackClient.Similar(ja, "検索できません", "ja").Single().Number == 1 &&
             FeedbackClient.Similar(ja, "再ｽｷｬﾝ中に停止", "ja").Single().Number == 2 &&
             !FeedbackClient.Similar(ja, "検", "ja").Any(), "Japanisch ohne Wortabstand und mit halber Zeichenbreite");
+        PublicIssue[] hans = [new(1, "磁盘", "open", null), new(2, "磁铁", "open", null)];
+        Check(FeedbackClient.Similar(hans, "更新后无法扫描磁盘空间", "zh-hans").Single().Number == 1 &&
+            !FeedbackClient.Similar(hans, "磁", "zh-hans").Any(), "Vereinfachtes Chinesisch ohne Wortgrenzen");
         PublicIssue[] ko = [new(1, "폴더", "open", null), new(2, "폴드", "open", null)];
         Check(FeedbackClient.Similar(ko, "사진폴더를 열 수 없습니다".Normalize(System.Text.NormalizationForm.FormD), "ko").Single().Number == 1 &&
             !FeedbackClient.Similar(ko, "폴", "ko").Any(), "Koreanische Silben und angehängte Partikel");
@@ -328,7 +335,7 @@ static partial class Program
             {
                 if (lang != UiLanguage.German) return;
                 int sent = handler.Posts.Count;
-                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.Japanese, UiLanguage.Korean })
+                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.Japanese, UiLanguage.Korean, UiLanguage.SimpChinese, UiLanguage.TradChinese })
                 {
                     Press(w.Back);
                     w.Apply(new(Scheme.Light, 100, target));

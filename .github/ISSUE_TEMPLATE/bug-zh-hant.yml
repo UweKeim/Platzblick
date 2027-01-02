@@ -1,0 +1,32 @@
+name: "回報錯誤 · 繁體中文"
+description: "功能未如預期運作"
+body:
+  - type: markdown
+    attributes:
+      value: "**此議題將公開。** 請移除文字及圖片中的個人資料、檔名和路徑。[查看現有議題](https://github.com/UweKeim/Platzblick/issues)"
+  - type: textarea
+    id: steps
+    attributes:
+      label: "如何重現問題？"
+      description: "請從開啟 Platzblick 開始，依序說明操作步驟。"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "實際發生了什麼事？"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "您預期會有什麼結果？"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "技術資訊（選填）"
+      description: "提交前請先檢查內容。提供 Platzblick 和 Windows 版本有助於瞭解問題。"
+    validations:
+      required: false

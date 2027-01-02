@@ -47,6 +47,16 @@ internal sealed class LanguageCatalog
     {
         if (choice != UiLanguage.Auto && Options.FirstOrDefault(o => o.Profile == choice) is { } selected)
             return selected;
+        if (system.TwoLetterISOLanguageName == "zh")
+        {
+            var parts = system.Name.ToLowerInvariant().Split('-');
+            var code = parts.ElementAtOrDefault(1) switch
+            {
+                "hant" or "cht" or "tw" or "hk" or "mo" => "zh-hant",
+                _ => "zh-hans"
+            };
+            return Options.FirstOrDefault(o => o.Code == code) ?? fallback;
+        }
         for (var culture = system; culture.Name.Length > 0; culture = culture.Parent)
             foreach (var option in Options)
                 if (option.Code.Equals(culture.Name, StringComparison.OrdinalIgnoreCase)) return option;

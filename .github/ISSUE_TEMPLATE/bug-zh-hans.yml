@@ -1,0 +1,32 @@
+name: "报告错误 · 简体中文"
+description: "某项功能没有按预期运行。"
+body:
+  - type: markdown
+    attributes:
+      value: "**此议题将公开显示。** 请删除个人信息、文件名和路径，包括图片中的这些信息。[浏览已有议题](https://github.com/UweKeim/Platzblick/issues)。"
+  - type: textarea
+    id: steps
+    attributes:
+      label: "如何重现问题？"
+      description: "请从打开 Platzblick 开始，列出操作步骤。"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "实际发生了什么？"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "你期望的结果是什么？"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "技术信息（可选）"
+      description: "请在提交前检查这些信息。提供 Platzblick 和 Windows 版本有助于排查问题。"
+    validations:
+      required: false

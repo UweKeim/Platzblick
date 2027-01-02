@@ -425,10 +425,18 @@ static partial class Program
         var thai = System.Globalization.CultureInfo.GetCultureInfo("th-TH");
         Check(w.CompareSince.Text == "การเปลี่ยนแปลงตั้งแต่ " + result.Started.LocalDateTime.ToString("G", thai),
             "Datum und Uhrzeit des Vergleichs auf Thai");
+        await Capture("SimpChinese", Scheme.Light, 100, UiLanguage.SimpChinese, result);
+        var simplified = System.Globalization.CultureInfo.GetCultureInfo("zh-CN");
+        Check(w.CompareSince.Text == "自 " + result.Started.LocalDateTime.ToString("G", simplified) + " 以来的变化",
+            "Datum und Uhrzeit des Vergleichs auf vereinfachtem Chinesisch");
         await Capture("Korean", Scheme.Light, 100, UiLanguage.Korean, result);
         var korean = System.Globalization.CultureInfo.GetCultureInfo("ko-KR");
         Check(w.CompareSince.Text == result.Started.LocalDateTime.ToString("G", korean) + " 이후 변경 사항",
             "Datum und Uhrzeit des Vergleichs auf Koreanisch");
+        await Capture("TradChinese", Scheme.Light, 100, UiLanguage.TradChinese, result);
+        var traditional = System.Globalization.CultureInfo.GetCultureInfo("zh-TW");
+        Check(w.CompareSince.Text == "自 " + result.Started.LocalDateTime.ToString("G", traditional) + " 以來的變化",
+            "Datum und Uhrzeit des Vergleichs auf traditionellem Chinesisch");
         await Capture("Japanese", Scheme.Light, 100, UiLanguage.Japanese, result);
         var japanese = System.Globalization.CultureInfo.GetCultureInfo("ja-JP");
         Check(w.CompareSince.Text == result.Started.LocalDateTime.ToString("G", japanese) + " 以降の変化",

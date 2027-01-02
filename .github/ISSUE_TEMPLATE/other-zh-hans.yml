@@ -1,0 +1,25 @@
+name: "其他反馈 · 简体中文"
+description: "关于 Platzblick 的问题或意见。"
+body:
+  - type: markdown
+    attributes:
+      value: "**此议题将公开显示。** 请删除个人信息、文件名和路径，包括图片中的这些信息。[浏览已有议题](https://github.com/UweKeim/Platzblick/issues)。"
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "你想告诉我们什么？"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "你是在什么情况下注意到的？"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "技术信息（可选）"
+      description: "请在提交前检查这些信息。提供 Platzblick 和 Windows 版本有助于排查问题。"
+    validations:
+      required: false

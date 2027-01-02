@@ -706,7 +706,7 @@ static partial class Program
         Sample(new(root.Name));
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         Capture("Dateien");
-        foreach (var language in new[] { UiLanguage.German, UiLanguage.English, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.Japanese, UiLanguage.Korean })
+        foreach (var language in new[] { UiLanguage.German, UiLanguage.English, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.Japanese, UiLanguage.Korean, UiLanguage.SimpChinese, UiLanguage.TradChinese })
         {
             await Resize(w.MinWidth, w.MinHeight, new(Scheme.Dark, 160, language));
             Check(w.FileMinimum.TranslatePoint(new Point(w.FileMinimum.ActualWidth, 0), w.Body).X + 26 < w.Body.ActualWidth &&

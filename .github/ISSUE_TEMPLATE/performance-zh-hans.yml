@@ -1,0 +1,34 @@
+name: "报告性能问题 · 简体中文"
+description: "某项操作耗时过长，或 Platzblick 停止响应。"
+body:
+  - type: markdown
+    attributes:
+      value: "**此议题将公开显示。** 请删除个人信息、文件名和路径，包括图片中的这些信息。[浏览已有议题](https://github.com/UweKeim/Platzblick/issues)。"
+  - type: textarea
+    id: action
+    attributes:
+      label: "哪项操作很慢？"
+      description: "例如展开文件夹或搜索。"
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "大约需要多长时间？"
+      description: "如果 Platzblick 停止响应，请说明你等了多久。"
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "在什么情况下会再次发生？"
+      description: "例如仅在首次扫描时发生，或每次都会发生。"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "技术信息（可选）"
+      description: "请在提交前检查这些信息。提供 Platzblick 和 Windows 版本有助于排查问题。"
+    validations:
+      required: false

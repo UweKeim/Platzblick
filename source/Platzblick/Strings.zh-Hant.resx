@@ -1,0 +1,386 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="DiskSpace" xml:space="preserve"><value>磁碟大小</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>大小與掃描方式</value></data>
+  <data name="FastScan" xml:space="preserve"><value>開始快速 NTFS 掃描</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>開始標準掃描</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>正在執行標準掃描 · 無法使用快速 NTFS 掃描</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>{0:N0} 個具有硬式連結的名稱</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>每次選取時，硬式連結只計算一次。不含資料夾中繼資料及系統區域。刪除後實際釋放的空間可能較少。</value></data>
+  <data name="Drive" xml:space="preserve"><value>磁碟機</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>磁碟機與已釘選的資料夾</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>釘選資料夾</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>釘選目前位置</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>取消釘選目前位置</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>已釘選到磁碟機選單。</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>已從磁碟機選單移除。</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>八個位置都已用完，請先取消釘選一個位置。</value></data>
+  <data name="PinError" xml:space="preserve"><value>無法使用已釘選的位置。</value></data>
+  <data name="Folder" xml:space="preserve"><value>資料夾</value></data>
+  <data name="Choose" xml:space="preserve"><value>選擇資料夾</value></data>
+  <data name="Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Refresh" xml:space="preserve"><value>重新整理</value></data>
+  <data name="Largest" xml:space="preserve"><value>最大檔案</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>顯示此資料夾及子資料夾中最大的檔案</value></data>
+  <data name="Compare" xml:space="preserve"><value>開始比較</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>從現在起追蹤掃描資料夾的大小變化。需完成掃描並啟用即時更新。</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>大小比較</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>自 {0:G} 以來的變化</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>結束比較並返回清單 (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>淨變化</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>依名稱比較資料夾。重新命名會視為移除舊名稱及新增名稱。</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>原先</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>目前</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>變化</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>此資料夾中的檔案</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>新增</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>已移除</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>已略過部分項目。破折號 (—) 表示數值不明。</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>正在重新掃描資料夾。掃描完成後將繼續比較。</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>即時更新已停止。按 F5 重新掃描。</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>無法存取要比較的資料夾。</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>比較項目過多。請選擇較小的資料夾。</value></data>
+  <data name="BackToList" xml:space="preserve"><value>返回上一個檢視 (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>依檔名搜尋</value></data>
+  <data name="FileHint" xml:space="preserve"><value>檔名 (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>副檔名</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>副檔名，例如 .zip</value></data>
+  <data name="Minimum" xml:space="preserve"><value>下限</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>大小下限，單位為 MB (1 MB = 1,024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>請輸入大於或等於 0 MB 的有效大小。</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>請輸入單一副檔名，例如 .zip。</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>找不到檔案</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>大小 ↓</value></data>
+  <data name="All" xml:space="preserve"><value>全部</value></data>
+  <data name="Folders" xml:space="preserve"><value>資料夾</value></data>
+  <data name="KindHint" xml:space="preserve"><value>依結果類型篩選</value></data>
+  <data name="Search" xml:space="preserve"><value>搜尋檔案與資料夾</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>搜尋 (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>清除搜尋</value></data>
+  <data name="Smaller" xml:space="preserve"><value>縮小文字 (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>放大文字 (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>預設文字大小 (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>外觀</value></data>
+  <data name="Auto" xml:space="preserve"><value>系統</value></data>
+  <data name="Dark" xml:space="preserve"><value>深色</value></data>
+  <data name="Light" xml:space="preserve"><value>淺色</value></data>
+  <data name="Name" xml:space="preserve"><value>名稱</value></data>
+  <data name="Size" xml:space="preserve"><value>大小</value></data>
+  <data name="Share" xml:space="preserve"><value>占比</value></data>
+  <data name="Files" xml:space="preserve"><value>檔案數</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>副檔名</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>大小</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>占比</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>檔案數</value></data>
+  <data name="Total" xml:space="preserve"><value>檔案總大小</value></data>
+  <data name="Details" xml:space="preserve"><value>檔案大小總和 (1 KB = 1,024 位元組)。實際占用的磁碟空間可能不同。硬式連結依路徑分別計算。</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>占上層資料夾或群組的比例。達 20% 顯示橘色，達 50% 顯示紅色。</value></data>
+  <data name="Go" xml:space="preserve"><value>在檔案總管中顯示</value></data>
+  <data name="Copy" xml:space="preserve"><value>複製路徑</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>設為掃描位置</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>重新整理資料夾</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>重新掃描此資料夾及子資料夾。掃描完成且即時更新啟用時可用。</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>正在重新整理「{0}」…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>已重新整理「{0}」</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>重新整理「{0}」時已略過部分項目。</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>「{0}」已不在掃描範圍內。</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>無法讀取資料夾「{0}」</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>無法重新整理「{0}」</value></data>
+  <data name="Expand" xml:space="preserve"><value>展開或摺疊資料夾</value></data>
+  <data name="Searching" xml:space="preserve"><value>正在搜尋…</value></data>
+  <data name="Loading" xml:space="preserve"><value>正在掃描…</value></data>
+  <data name="Live" xml:space="preserve"><value>正在追蹤變更</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>已停止 · 部分結果</value></data>
+  <data name="Offline" xml:space="preserve"><value>自動更新已關閉</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>略過的項目</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>顯示受影響的資料夾及原因</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>返回清單 (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>沒有其他詳細資料。</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>顯示的大小不含這些項目。</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>僅顯示其中 {0:N0} 列。總數包含所有略過的項目。</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>目前未略過任何項目。</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>數量</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>原因</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>僅限線上或標記為離線</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>連結或接合點</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>拒絕存取</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>已無法使用</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>讀取錯誤</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>在樹狀檢視中顯示</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>正在樹狀檢視中尋找項目…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>前往樹狀檢視中的資料夾 (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>全部重新掃描</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>重新掃描整個位置 (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>已略過 {0:N0} 項</value></data>
+  <data name="Why" xml:space="preserve"><value>會略過無法讀取的項目、連結及雲端預留位置。</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>沒有相符項目</value></data>
+  <data name="Empty" xml:space="preserve"><value>此資料夾是空的。</value></data>
+  <data name="NoItems" xml:space="preserve"><value>沒有可讀取的項目</value></data>
+  <data name="Failed" xml:space="preserve"><value>無法讀取資料夾。</value></data>
+  <data name="Matches" xml:space="preserve"><value>{0:N0} 筆結果</value></data>
+  <data name="Limited" xml:space="preserve"><value>顯示 {0:N0} 筆，共 {1:N0} 筆結果</value></data>
+  <data name="Invalid" xml:space="preserve"><value>請選擇有效的資料夾。</value></data>
+  <data name="Copied" xml:space="preserve"><value>已複製路徑</value></data>
+  <data name="ShellError" xml:space="preserve"><value>無法開啟檔案總管。</value></data>
+  <data name="CopyError" xml:space="preserve"><value>剪貼簿忙碌中。</value></data>
+  <data name="SaveError" xml:space="preserve"><value>無法儲存設定。</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} 個檔案</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 個檔案</value></data>
+  <data name="Root" xml:space="preserve"><value>已掃描的資料夾</value></data>
+  <data name="Busy" xml:space="preserve"><value>正在更新…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>尚無項目</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>位元組|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>部分結果</value></data>
+  <data name="List" xml:space="preserve"><value>資料夾與檔案</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>沒有可用的磁碟機</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>無法使用此資料夾。請選擇其他位置。</value></data>
+  <data name="Free" xml:space="preserve"><value>可用 {0}，共 {1}</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>記憶體不足，掃描已停止。請選擇較小的資料夾。</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>掃描中斷。請重新開始掃描。</value></data>
+  <data name="Up" xml:space="preserve"><value>開啟上層資料夾 (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>選單</value></data>
+  <data name="Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="About" xml:space="preserve"><value>關於 Platzblick</value></data>
+  <data name="Back" xml:space="preserve"><value>返回</value></data>
+  <data name="Exit" xml:space="preserve"><value>結束</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>以系統管理員身分執行…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>正以系統管理員身分執行</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>無法以系統管理員身分執行。</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>已取消以系統管理員身分執行。</value></data>
+  <data name="Version" xml:space="preserve"><value>版本 {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>開啟專案網站</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>無法開啟專案網站。</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick 顯示哪些資料夾和檔案占用最多空間。</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>文字大小</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + 加號或減號 · Ctrl + 0 還原為 100%</value></data>
+  <data name="FileRange" xml:space="preserve"><value>第 {0:N0}–{1:N0} 個，共 {2:N0} 個檔案</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>第 {0:N0}–{1:N0} 項，共 {2:N0} 項</value></data>
+  <data name="Others" xml:space="preserve"><value>另有 {0:N0} 項 · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>第一頁</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>上一頁</value></data>
+  <data name="NextPage" xml:space="preserve"><value>下一頁</value></data>
+  <data name="LastPage" xml:space="preserve"><value>最後一頁</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>第 {0:N0} 頁，共 {1:N0} 頁</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>檔案群組</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>第 {0:N0}–{1:N0} 項，共 {2:N0} 項</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>第 {0:N0}–{1:N0} 個，共 {2:N0} 個檔案</value></data>
+  <data name="Opening" xml:space="preserve"><value>正在開啟資料夾…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>移至資源回收筒</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>移至資源回收筒…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>移動「{0}」</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>移動「{0}」及其所有內容</value></data>
+  <data name="Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Moving" xml:space="preserve"><value>正在移至資源回收筒…</value></data>
+  <data name="Moved" xml:space="preserve"><value>已移至資源回收筒</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>無法移動此項目。請重新整理檢視。</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>請先按 F5 重新整理檢視。</value></data>
+  <data name="Checking" xml:space="preserve"><value>正在檢查項目…</value></data>
+  <data name="Selected" xml:space="preserve"><value>已選取</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>搜尋</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>搜尋語言</value></data>
+  <data name="Language" xml:space="preserve"><value>語言</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>1 筆結果</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 位元組</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>變更太多，無法可靠追蹤。請重新掃描。</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>請選擇資料夾或磁碟機。</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>會略過連結及雲端預留位置。</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>已停止追蹤變更。請重新開啟資料夾。</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>無法即時更新。按 F5 重新整理。</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>您沒有讀取此資料夾的權限。</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>請選擇本機磁碟機上的項目。</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>請選擇掃描範圍內的檔案或子資料夾。</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>資源回收筒及其內容受到保護。</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>此項目已被取代。請重新選取。</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>只有本機固定磁碟機可使用資源回收筒。</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>路徑經過連結或雲端預留位置。</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>無法移動連結及雲端預留位置。</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>項目類型已變更。請重新選取。</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows 無法驗證選取的路徑。</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows 無法確認項目身分。</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>此項目已移動或移除。</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>您沒有移動此項目的權限。</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>檔案或資料夾已鎖定。請先關閉。</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>磁碟機空間不足，無法使用資源回收筒。</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>此磁碟機無法使用資源回收筒。</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>項目太大，無法移至資源回收筒。</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>路徑太長，無法移至資源回收筒。</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows 無法將此項目移至資源回收筒。</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows 回報的路徑與選取的路徑不同。</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows 未確認項目已移至資源回收筒。</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>您沒有刪除此項目的權限。</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>無法永久刪除唯讀項目。</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows 會將部分記憶體資料移至此檔案。</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows 會在休眠時將記憶體內容儲存於此。</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Windows 啟動時可能需要此檔案。</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows 會將暫停執行的應用程式資料移至此處。</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>受保護的系統檔案。</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>無法永久刪除連結及雲端預留位置。</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows 無法永久刪除此項目。</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>僅刪除了部分資料夾內容。請檢查剩餘內容。</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>拒絕存取。</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>操作失敗。請重新整理檢視。</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>此版本的新功能</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>多個項目指向同一個檔案。請逐一刪除。</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>保留本機錯誤記錄</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>此視窗會在記憶體中保留最近八筆錯誤，不含檔案或資料夾名稱。關閉此功能或視窗即會清除記錄。您可以在「提供意見」中先檢閱記錄，再決定是否私下分享。</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>錯誤記錄（選填）</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>在這則私人訊息中附上這些記錄</value></data>
+  <data name="LogStart" xml:space="preserve"><value>啟動</value></data>
+  <data name="LogScan" xml:space="preserve"><value>掃描</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>更新</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>刪除</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>資源回收筒</value></data>
+  <data name="LogImage" xml:space="preserve"><value>圖片</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>意見回饋</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>將小檔案分組</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>如果資料夾中至少有兩個檔案小於此大小，就會將它們放入可展開的群組。搜尋仍會分別列出每個檔案。</value></data>
+  <data name="GroupName" xml:space="preserve"><value>小於 {0} 的檔案</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>關閉</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>檔案類型</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>依副檔名統計大小和數量，包含子資料夾</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>顯示檔案</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>無副檔名</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>此資料夾已無法使用。</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>正在掃描，數值僅供參考。</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>略過的項目 · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>未單獨列出的其他檔案 · {0:N0} 個 ({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{0:N0}–{1:N0}，共 {2:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>檔案 · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>唯讀模式</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>禁止在此視窗及所有新開的 Platzblick 視窗中刪除項目。其他已開啟的視窗及檔案總管不受影響。</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>唯讀模式已開啟。如需刪除檔案，請在設定中關閉此模式。</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>無法儲存您的選擇。僅在此視窗中生效。</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>書籤</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>複製為表格</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>複製所有書籤，包含路徑和大小 (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>已將書籤複製為表格。</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>路徑</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>類型</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>大小（位元組）</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>計入總計（位元組）</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>備註</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>開啟書籤 (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>加入書籤</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>從清單移除</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>已將「{0}」加入書籤。</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>已從書籤移除「{0}」。</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>書籤已滿。請先從 {0} 個項目中移除一個。</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>總大小</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>書籤資料夾中的檔案只計算一次。</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0}，共 {1} · 部分結果</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>已使用 {0} 個位置，共 {1} 個</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>尚無書籤</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>選取檔案或資料夾後按 Ctrl+M。書籤會保留在此視窗中，直到您掃描其他位置。</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>在樹狀檢視中顯示 (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>移除此書籤 (Del)。檔案或資料夾仍會保留在磁碟上。</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>掃描時找不到</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>已略過部分內容</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>已計入書籤中的資料夾</value></data>
+  <data name="Map" xml:space="preserve"><value>空間分布圖</value></data>
+  <data name="MapHint" xml:space="preserve"><value>依面積比較資料夾和檔案的大小</value></data>
+  <data name="MapOther" xml:space="preserve"><value>其他項目 ({0:N0})</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>此區域合併了其餘大於 0 位元組的項目。</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>沒有大於 0 位元組的項目</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>開啟資料夾</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>在樹狀檢視中顯示 (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>清單</value></data>
+  <data name="MapChart" xml:space="preserve"><value>圖表</value></data>
+  <data name="MapFile" xml:space="preserve"><value>檔案</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 個檔案</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 筆結果</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>建立時間</value></data>
+  <data name="TipModified" xml:space="preserve"><value>修改時間</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>上次存取</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>無法取得時間戳記</value></data>
+  <data name="TipReading" xml:space="preserve"><value>正在載入時間戳記…</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>{0:N0} 位元組</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>已儲存的掃描</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>資料夾匯出為 CSV…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>將目前的掃描結果匯出為新的 CSV 檔案</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>相對路徑</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>完整路徑</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 層</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 層</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>所有層級</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>已儲存 CSV 檔案。</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>匯出失敗。請選擇新檔名，並檢查寫入權限和可用空間。</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>儲存目前掃描</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>開啟</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>與目前掃描比較</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>移除已儲存的掃描</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>{0:G} 的掃描</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>與 {0:G} 的掃描比較</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>此裝置已使用的空間：{0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>總大小：{0} · 已使用空間：{1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>單層資料夾的唯讀記錄。依檔案邏輯大小，分別統計各子資料夾與直接位於此資料夾的檔案。略過連結和離線檔案。</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>掃描目標：{0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>已儲存的掃描遺失或損毀。</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>此掃描使用不同的格式、大小計算方式或掃描規則。</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>如需比較，請掃描與已儲存的掃描相同的目標。</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>此操作需要完成掃描並啟用即時監控。</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>尚未儲存任何掃描。</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>已取消操作。</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>操作失敗。請檢查存取權限和可用空間。</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>已儲存掃描。</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>已移除儲存的掃描。</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>子資料夾超過 100,000 個或大小超過 32 MB。請選擇較小的分支。</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>移除此筆已儲存的掃描嗎？</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>永久 NTFS 索引</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>啟用索引後，Platzblick 會在此裝置上儲存目標的檔案和資料夾名稱、資料夾結構及大小。每個目標的索引最多占用 1 GiB。下次掃描時，若能讀取 NTFS 變更日誌並驗證已儲存的資料，即可重複使用索引。開啟或關閉索引都會重新開始掃描。</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>此裝置上的儲存位置</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>啟用索引</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>關閉並刪除索引</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>已啟用索引</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>索引已關閉</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>變更失敗。請檢查存取權限和可用磁碟空間，然後再試一次。</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>正在建立索引</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>已重複使用索引</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>已儲存索引</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>索引無法使用。Platzblick 將重新掃描目標。</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>無法儲存索引。仍可查看掃描結果。</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>已展開</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>已摺疊</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>第 {0} 層</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>此資料夾包含受保護的 Windows 開機檔案。</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>在樹狀檢視中測量磁碟大小</value></data>
+  <data name="Allocated" xml:space="preserve"><value>磁碟大小</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>磁碟大小 · 唯讀 · 按 F5 重新測量</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>硬式連結 · 在此計算一次空間。</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>硬式連結 · 已計入 {0}</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>排除資料夾</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>從掃描排除…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>儲存並掃描</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>此目標的每條規則各占一行。\Photos\Cache 僅適用於該路徑。Cache 或 Build* 可比對任何層級的資料夾。清除所有規則即可重新掃描全部內容。</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>套用規則時會暫停索引並禁止刪除資料夾，以保護排除的內容。</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>上限為 64 條規則及 8,192 個字元。可使用相對路徑或含 * 和 ? 的資料夾名稱。</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>無法載入排除規則。掃描已停止。</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>排除規則：{0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>依規則排除</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>索引已暫停</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>Windows 會將重要的系統設定儲存在此檔案中。</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>此資料夾包含受保護的 Windows 登錄檔。</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>資料夾概覽</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>搜尋資料夾</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>只搜尋資料夾。總計包含檔案大小及數量。</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>載入檔案詳細資料</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>返回資料夾概覽</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>此資料夾及子資料夾的檔案詳細資料。此快照為唯讀。</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>唯讀快照</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>沒有子資料夾。</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>排除規則已變更。請按 F5 重新整理資料夾概覽。</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>載入目標中的檔案</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>直接位於掃描目標中的檔案。此快照為唯讀。</value></data>
+</root>

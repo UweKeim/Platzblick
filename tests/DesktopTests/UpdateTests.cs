@@ -406,12 +406,24 @@ static partial class Program
         Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("th").GetString()!) &&
             MainWindow.NotesUrl == "https://platzblick.uwe.co/th/history/#v" + MainWindow.CurrentVersion, "Thailändische Versionshinweise");
         Snapshot(w, "WhatsNewThai", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.SimpChinese));
+        w.UpdateLayout();
+        CheckHeadings(w, "zh-hans", "此版本的新功能");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("zh-hans").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/zh-hans/history/#v" + MainWindow.CurrentVersion, "Vereinfachte chinesische Versionshinweise");
+        Snapshot(w, "WhatsNewSimpChinese", 1.5);
         w.Apply(new(Scheme.Dark, 160, UiLanguage.Korean));
         w.UpdateLayout();
         CheckHeadings(w, "ko", "이 버전의 새로운 기능");
         Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("ko").GetString()!) &&
             MainWindow.NotesUrl == "https://platzblick.uwe.co/ko/history/#v" + MainWindow.CurrentVersion, "Koreanische Versionshinweise");
         Snapshot(w, "WhatsNewKorean", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.TradChinese));
+        w.UpdateLayout();
+        CheckHeadings(w, "zh-hant", "此版本的新功能");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("zh-hant").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/zh-hant/history/#v" + MainWindow.CurrentVersion, "Versionshinweise auf traditionellem Chinesisch");
+        Snapshot(w, "WhatsNewTradChinese", 1.5);
         w.Apply(new(Scheme.Dark, 160, UiLanguage.Japanese));
         w.UpdateLayout();
         CheckHeadings(w, "ja", "このバージョンの新機能");
@@ -444,7 +456,7 @@ static partial class Program
         Check(w.InstallUpdate.IsVisible && client.Installs == 0 && standard.Installs == 0, "Angebot ohne Installation");
         Snapshot(w, "AdminUpdate", 1.5);
         var selectedLanguage = new Preferences(Scheme.Dark, 160, UiLanguage.English);
-        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.Japanese, UiLanguage.Korean, UiLanguage.English })
+        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.Japanese, UiLanguage.Korean, UiLanguage.SimpChinese, UiLanguage.TradChinese, UiLanguage.English })
         {
             w.Apply(selectedLanguage with { Language = language });
             w.Body.UpdateLayout();

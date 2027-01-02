@@ -1,0 +1,25 @@
+name: "功能建議 · 繁體中文"
+description: "建議新增功能或改善使用體驗"
+body:
+  - type: markdown
+    attributes:
+      value: "**此議題將公開。** 請移除文字及圖片中的個人資料、檔名和路徑。[查看現有議題](https://github.com/UweKeim/Platzblick/issues)"
+  - type: textarea
+    id: task
+    attributes:
+      label: "您想用 Platzblick 完成什麼工作？"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "哪些功能或變更對您有幫助？"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "技術資訊（選填）"
+      description: "提交前請先檢查內容。提供 Platzblick 和 Windows 版本有助於瞭解問題。"
+    validations:
+      required: false

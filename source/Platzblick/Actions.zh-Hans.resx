@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · 管理员</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>始终以管理员身份运行</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>启动时 Windows 会请求授权。如果拒绝，Platzblick 将以普通权限打开。</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>更新失败。请以普通权限重试。</value></data>
+  <data name="AdminWaiting" xml:space="preserve"><value>正在以管理员身份打开 Platzblick…</value></data>
+  <data name="AdminTimeout" xml:space="preserve"><value>新窗口未响应。此窗口将保持打开。</value></data>
+  <data name="PermanentMenu" xml:space="preserve"><value>永久删除…</value></data>
+  <data name="Permanent" xml:space="preserve"><value>永久删除</value></data>
+  <data name="PermanentFile" xml:space="preserve"><value>永久删除“{0}”？</value></data>
+  <data name="PermanentFolder" xml:space="preserve"><value>永久删除“{0}”及其全部内容？</value></data>
+  <data name="NoUndo" xml:space="preserve"><value>此操作将跳过回收站，无法撤销。</value></data>
+  <data name="RecycleHint" xml:space="preserve"><value>可从 Windows 回收站还原此项目。</value></data>
+  <data name="Deleted" xml:space="preserve"><value>已永久删除</value></data>
+  <data name="Deleting" xml:space="preserve"><value>正在永久删除…</value></data>
+  <data name="IncompleteFolder" xml:space="preserve"><value>此文件夹中有部分项目被跳过。删除前请在文件资源管理器中检查其内容。</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>GitHub 上的源代码</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>版本说明</value></data>
+  <data name="PermanentFailure" xml:space="preserve"><value>删除失败。请检查剩余内容。</value></data>
+  <data name="Welcome" xml:space="preserve"><value>欢迎</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>什么占用了磁盘空间？</value></data>
+  <data name="WelcomeDrive" xml:space="preserve"><value>请选择驱动器或文件夹。Platzblick 会优先列出最大的项目。</value></data>
+  <data name="WelcomeFolders" xml:space="preserve"><value>点击箭头展开文件夹。每个条形表示该项目在上级文件夹中的占比。</value></data>
+  <data name="WelcomeSearch" xml:space="preserve"><value>按 Ctrl+F 搜索所有子文件夹。右键单击结果可在文件资源管理器中显示该项目。</value></data>
+  <data name="Continue" xml:space="preserve"><value>查看结果</value></data>
+  <data name="WhatsNew" xml:space="preserve"><value>{0} 的新功能</value></data>
+  <data name="ReleaseDetails" xml:space="preserve"><value>查看此版本的所有更改</value></data>
+  <data name="HideNews" xml:space="preserve"><value>今后更新后不再显示新功能</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>更新后显示新功能</value></data>
+  <data name="AutomaticUpdates" xml:space="preserve"><value>每天检查更新</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>检查更新</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>正在检查更新…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Platzblick 已是最新版本。</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>版本 {0} 已可用。</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>重启时 Windows 将再次请求管理员权限。</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>安装并重启</value></data>
+  <data name="DismissUpdate" xml:space="preserve"><value>关闭</value></data>
+  <data name="Downloading" xml:space="preserve"><value>正在下载更新… {0}%</value></data>
+  <data name="Installing" xml:space="preserve"><value>正在安装更新…</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>正在取消下载…</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>已取消下载。</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>无法检查更新。请稍后重试。</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>更新失败。</value></data>
+  <data name="RetryUpdate" xml:space="preserve"><value>重试</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>提供反馈…</value></data>
+  <data name="Feedback" xml:space="preserve"><value>提供反馈</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>在 GitHub 上公开</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>提交议题需要 GitHub 账号。提交后，议题将公开显示。请勿包含个人信息。</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>查看已有议题</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>技术信息（可选）</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>打开表单时，GitHub 会通过网址收到所选信息。文件和文件夹名称会保留在本机。</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>已扫描文件 · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>扫描时间 · {0:N1} 秒</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>驱动器 · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>固定磁盘</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>可移动磁盘</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>网络</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>内存盘</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>在 GitHub 上打开表单</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>错误</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>功能建议</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>性能</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>其他</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>私信</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>无需账号。Platzblick 服务器会通过电子邮件将消息转发给开发者。消息不会公开。</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>消息（10 至 4,000 个字符）</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>回复邮箱（可选）</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>GitHub 上的类似议题</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>未关闭</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>已关闭</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>已在版本 {0} 中修复</value></data>
+  <data name="AddImage" xml:space="preserve"><value>添加图片…</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>移除图片</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>拖出矩形遮盖隐私信息。发送前请检查遮盖效果。</value></data>
+  <data name="Preview" xml:space="preserve"><value>图片预览</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>正在加载图片…</value></data>
+  <data name="ImageError" xml:space="preserve"><value>无法加载图片。请选择不超过 32 MB 且不超过 6,400 万像素的 PNG 或 JPEG 图片。</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>发送私信</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>新消息</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>请输入 10 至 4,000 个字符。</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>请检查邮箱地址或留空。</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>正在发送消息…</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>谢谢，已收到你的消息。编号为 {0}。</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>未接受你的提交。请检查填写的信息和图片。</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>无法确认是否收到。为避免重复，请保持消息不变，稍后重试。</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>无法发送消息。请稍后重试。</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>请求过多。请稍后重试。</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>请求过多。请等待 {0} 秒。</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>已取消。消息可能已送达。如需重试，请保持消息不变。</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>正在检查文件夹及其内容…</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0}（{1:N0} 字节）</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>请关闭此消息并重新选择项目后重试。</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>关闭</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>新窗口</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>扫描范围重叠</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>另一项扫描已覆盖此文件夹的部分或全部内容。再次扫描会占用更多内存。</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>显示窗口</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>单独扫描</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick 正忙</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>另一窗口正在安装更新。请在安装完成后重试。</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>另一窗口未响应。请稍后重试。</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>请关闭其他 Platzblick 窗口后重试。</value></data>
+  <data name="Columns" xml:space="preserve"><value>列</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>自定义列</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>名称列固定在左侧，占用剩余空间。</value></data>
+  <data name="Skipped" xml:space="preserve"><value>已跳过</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>左右拖动调整宽度。</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>列</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>宽度</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>位置</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>加宽窗口可查看更多列。</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>应用</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>默认值</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>还原默认布局</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>缩窄{0}列</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>加宽{0}列</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>将{0}列左移</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>将{0}列右移</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>按{0}排序</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>隐藏字符以 &lt;U+…&gt; 标记。</value></data>
+</root>

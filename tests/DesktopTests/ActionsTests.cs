@@ -186,6 +186,8 @@ static partial class Program
             if (language == UiLanguage.Malay) Snapshot(original, "AdminRestartMalay");
             if (language == UiLanguage.Thai) Snapshot(original, "AdminRestartThai");
             if (language == UiLanguage.Korean) Snapshot(original, "AdminRestartKorean");
+            if (language == UiLanguage.SimpChinese) Snapshot(original, "AdminRestartSimpChinese");
+            if (language == UiLanguage.TradChinese) Snapshot(original, "AdminRestartTradChinese");
             if (language == UiLanguage.Japanese) Snapshot(original, "AdminRestartJapanese");
             if (language == UiLanguage.Vietnamese) Snapshot(original, "AdminRestartVietnamese");
             if (language == UiLanguage.Indonesian) Snapshot(original, "AdminRestartIndonesian");
