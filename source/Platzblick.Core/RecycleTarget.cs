@@ -27,6 +27,8 @@ public sealed partial class RecycleTarget
         (@"EFI\Microsoft\Boot\bootmgfw.efi", WindowsFile.Boot),
         (@"Windows\System32\winload.exe", WindowsFile.Boot),
         (@"Windows\System32\winload.efi", WindowsFile.Boot),
+        (@"Windows\System32\winresume.exe", WindowsFile.Boot),
+        (@"Windows\System32\winresume.efi", WindowsFile.Boot),
         (@"Windows\System32\ntoskrnl.exe", WindowsFile.Boot),
         (@"Windows\System32\config\DEFAULT", WindowsFile.Registry),
         (@"Windows\System32\config\SAM", WindowsFile.Registry),

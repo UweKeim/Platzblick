@@ -170,6 +170,46 @@ static partial class Program
 
     static void Choose(MenuItem item) => item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
 
+    static async Task PageMetrics(string temp)
+    {
+        const int count = 8201;
+        var root = Directory.CreateDirectory(Path.Join(temp, nameof(PageMetrics))).FullName;
+        await Task.Run(() =>
+        {
+            for (int i = 0; i < count; i++) File.WriteAllBytes(Path.Join(root, $"Test-{i:D5}.txt"), []);
+        });
+        var window = Open(root, Path.Join(temp, "page-metrics.txt"));
+        try
+        {
+            var rows = window.Rows;
+            bool Ready(int offset, int total) => rows.Items.Count == 101 &&
+                rows.Items[0] is Row { Page: { } page } && page.Offset == offset && page.Total == total;
+            async Task<double> Navigate(string name, int offset)
+            {
+                var button = Child<Button>(rows.ItemContainerGenerator.ContainerFromIndex(0), name);
+                var start = Stopwatch.GetTimestamp();
+                Press(button ?? throw new Exception(name));
+                await Until(() => Ready(offset, count), name);
+                Check(rows.ItemContainerGenerator.ContainerFromIndex(1) is ListBoxItem { IsVisible: true },
+                    "Erste Datei sichtbar");
+                return Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            }
+            await Until(() => window.Current?.Watching == true && Ready(0, count), "Großer Ordner");
+            var first = ((Row)rows.Items[1]).Name;
+            for (int i = 0; i < 5; i++)
+            {
+                var next = await Navigate("NextPage", 100);
+                Check(((Row)rows.Items[1]).Name != first, "Andere Seite");
+                var back = await Navigate("PreviousPage", 0);
+                Check(((Row)rows.Items[1]).Name == first, "Erste Datei nach Rückkehr");
+                Console.WriteLine($"Blättern {i+1}: vor {next:F1} ms, zurück {back:F1} ms");
+            }
+            File.Delete(Path.Join(root, "Test-00000.txt"));
+            await Until(() => Ready(0, count - 1), "Live-Änderung nach Rückkehr");
+        }
+        finally { window.Close(); }
+    }
+
     static async Task Pages(string temp)
     {
         var root = Directory.CreateDirectory(Path.Join(temp, "Bilder")).FullName;

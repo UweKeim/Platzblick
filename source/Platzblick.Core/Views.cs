@@ -59,7 +59,7 @@ public static class Views
     }
 
     private sealed record SortedPage(Order Order, bool Descending, long Below, string GroupName,
-        int Offset, Entry? Group, Entry[] Children);
+        int Offset, Entry? Group, Entry[] Children, int PreviousOffset, Entry[]? PreviousChildren);
 
     private static View BuildTree(Folder root, HashSet<string> expanded, Order order,
         bool descending, CancellationToken token, IReadOnlyDictionary<string, int>? pages,
@@ -98,15 +98,20 @@ public static class Views
             int offset = 0;
             if (total > PageInfo.Limit && pages != null && pages.TryGetValue(key, out int requested))
                 offset = Math.Clamp(requested, 0, total - 1) / PageInfo.Limit * PageInfo.Limit;
+            if (saved != null && (saved.Order != order || saved.Descending != descending)) saved = null;
             Entry[] children;
-            if (saved != null && saved.Order == order && saved.Descending == descending && saved.Offset == offset)
+            if (saved?.Offset == offset)
                 children = saved.Children;
             else
             {
-                children = SelectPage(parent, group, inside != null, groupBelow, comparer, token, offset, total);
+                children = saved?.PreviousOffset == offset && saved.PreviousChildren is { } previous
+                    ? previous
+                    : SelectPage(parent, group, inside != null, groupBelow, comparer, token, offset, total);
                 if (recent != null)
                 {
-                    var current = new SortedPage(order, descending, groupBelow, groupName, offset, group, children);
+                    // Nur das vorige Array übernehmen, damit keine Kette älterer Seiten entsteht.
+                    var current = new SortedPage(order, descending, groupBelow, groupName, offset, group, children,
+                        saved?.Offset ?? -1, saved?.Children);
                     if (inside == null) recent.Outer = current;
                     else recent.Inner = current;
                 }

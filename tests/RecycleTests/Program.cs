@@ -102,6 +102,8 @@ static async Task SystemFiles(string root)
         (@"EFI\Microsoft\Boot\bootmgfw.efi", WindowsFile.Boot),
         (@"Windows\System32\winload.exe", WindowsFile.Boot),
         (@"Windows\System32\winload.efi", WindowsFile.Boot),
+        (@"Windows\System32\winresume.exe", WindowsFile.Boot),
+        (@"Windows\System32\winresume.efi", WindowsFile.Boot),
         (@"Windows\System32\ntoskrnl.exe", WindowsFile.Boot),
         (@"Windows\System32\config\SYSTEM", WindowsFile.Registry),
         (@"Windows\System32\config\SOFTWARE", WindowsFile.Registry),
@@ -153,6 +155,7 @@ static async Task SystemFiles(string root)
     }
     foreach (var path in new[] { "", @"Q:\", @"9:\pagefile.sys", @"Q:pagefile.sys", @"Q:\pagefile.sys.bak",
         @"Q:\Windows\System32\config\SYSTEM.bak", @"Q:\Windows\System32\config\RegBack\DEFAULT",
+        @"Q:\Windows\System32\winresume.efi.bak", @"Q:\Backup\Windows\System32\winresume.exe",
         @"Q:\Windows.old\System32\config\SAM", @"Q:\Windows\config\SECURITY", @"Q:\SOFTWARE",
         @"Q:\Boot\BCD.bak", @"Q:\EFI\Boot\BCD", @"Q:\bootmgfw.efi", @"Q:\bootmgr.bak", @"Q:\backup\boot.ini", @"\\server\share\NTLDR", @"Q:\other.sys", @"\\server\share\pagefile.sys", @"Q:\Fotos\hiberfil.sys", @"Q:\swapfile.sys\Inhalt" })
         Check(RecycleTarget.Classify(path, false) == WindowsFile.None, "Kein geschützter Pfad " + path);

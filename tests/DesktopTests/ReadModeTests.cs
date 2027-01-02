@@ -211,7 +211,8 @@ static partial class Program
         var files = protectedFiles.Select(entry => entry.File).Append(video).ToArray();
         var boot = new Folder("Boot", [], [new DiskFile("BCD", mb)], mb, 1, 0);
         var config = new Folder("config", [], [new DiskFile("SOFTWARE", 12 * mb)], 12 * mb, 1, 0);
-        DiskFile[] startup = [new("winload.exe", mb), new("winload.efi", mb), new("ntoskrnl.exe", mb)];
+        DiskFile[] startup = [new("winload.exe", mb), new("winload.efi", mb),
+            new("winresume.exe", mb), new("winresume.efi", mb), new("ntoskrnl.exe", mb)];
         var system = new Folder("System32", [config], startup, config.Bytes + startup.Sum(f => f.Bytes), 1 + startup.Length, 0);
         var windows = new Folder("Windows", [system], [], system.Bytes, system.FileCount, 0);
         var demo = new Folder(drive, [backup, boot, windows], files, files.Sum(file => file.Bytes) + backup.Bytes + mb + windows.Bytes, files.Length + 2 + windows.FileCount, 0);

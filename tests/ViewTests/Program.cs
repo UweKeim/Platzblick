@@ -707,6 +707,18 @@ static void VerifyPageReuse()
     var again = Middle();
     Check(GC.GetAllocatedBytesForCurrentThread() - before < 60_000 && again.Rows.SequenceEqual(first.Rows),
         "Mittlere Seite ohne erneute Sortierliste");
+    foreach (int offset in new[] { 5100, 5200 })
+    {
+        page[RootPath] = offset;
+        Check(Middle().Rows[1].Bytes == 10_001 - offset, "Andere Seite");
+        page[RootPath] = 5000;
+        before = GC.GetAllocatedBytesForCurrentThread();
+        var back = Middle();
+        Check(GC.GetAllocatedBytesForCurrentThread() - before < 60_000 && back.Rows.SequenceEqual(first.Rows),
+            "Rückkehr zur zuletzt benutzten Seite nach Wechsel zwischen drei Seiten");
+    }
+    var canceled = new CancellationToken(true);
+    ExpectCanceled(() => Views.Build(root, [], "", Order.Size, true, canceled, page), canceled);
     Parallel.For(0, 30, new() { MaxDegreeOfParallelism = 4 }, i =>
     {
         bool desc = i % 2 == 0;
@@ -723,6 +735,10 @@ static void VerifyPageReuse()
     var inner = Grouped(11_000, "Alle", [group.Key]);
     Check(inner.Rows[2].Bytes == 10_000 && inner.Rows.SequenceEqual(Grouped(11_000, "Alle", [group.Key]).Rows),
         "Unveränderte Gruppenseite");
+    var next = Views.Build(root, [group.Key], "", Order.Size, true, default,
+        new Dictionary<string, int> { [group.Key] = 100 }, groupBelow: 11_000, groupName: "Alle");
+    Check(next.Rows[2].Bytes == 9900 && Grouped(11_000, "Alle", [group.Key]).Rows.SequenceEqual(inner.Rows),
+        "Zurück zur ersten Gruppenseite");
     var other = Grouped(5001, "Klein", [group.Key]);
     Check(other.Rows[1] is { IsGroup: true, Name: "Klein", FileCount: 5000 } &&
         other.Rows[3].Bytes == 5000, "Geänderte Gruppierung");
@@ -739,6 +755,7 @@ static void VerifyPageReuse()
     {
         var old = MakeFolder(RootPath, [], Enumerable.Repeat(new DiskFile("Wert", 1), 9000).ToArray());
         Read(old);
+        Views.Build(old, [], "", Order.Name, false, default, new Dictionary<string, int> { [RootPath] = 100 });
         return new WeakReference(old);
     }
 }
@@ -748,13 +765,15 @@ static void VerifyWide()
     var million = new DiskFile[1_000_017];
     for (int i = 0; i < million.Length; i++) million[i] = new("Probe", i);
     var wide = MakeFolder(RootPath, [], million);
-    foreach (var offset in new[] { 0, 500_000, 1_000_000 })
+    bool sortedMiddle = false;
+    foreach (var offset in new[] { 0, 500_000, 1_000_000, 500_000, 1_000_000, 500_000 })
     {
         var request = new Dictionary<string, int> { [RootPath] = offset };
         var before = GC.GetAllocatedBytesForCurrentThread();
         var result = Views.Build(wide, [], "", Order.Size, true, default, request);
         var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
-        Check(allocated < (offset == 500_000 ? 18_000_000 : 100_000), $"Seitenspeicher {offset}: {allocated}");
+        Check(allocated < (offset == 500_000 && !sortedMiddle ? 18_000_000 : 100_000), $"Seitenspeicher {offset}: {allocated}");
+        sortedMiddle |= offset == 500_000;
         Check(result.Rows.Length == (offset == 1_000_000 ? 18 : 101) &&
             result.Rows.Skip(1).Select((row, i) => row.Bytes == million.Length - offset - i - 1).All(ok => ok) &&
             result.Rows[0].Page!.OtherBytes + result.Rows.Sum(r => r.Bytes) == wide.Bytes, "Seitensumme und Restseite");

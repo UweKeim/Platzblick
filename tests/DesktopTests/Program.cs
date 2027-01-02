@@ -89,6 +89,7 @@ static partial class Program
                     await AdministratorStartup(temp);
                     await NewsPreferences(temp);
                 }
+                else if (args is ["--page-metrics"]) await PageMetrics(temp);
                 else if (args is ["--tree-pages"]) { await Pages(temp); await TreePages(temp); }
                 else if (args is ["--paths"]) await MixedPaths(temp);
                 else if (args is ["--menu"]) await MenuGroups(temp);
