@@ -1,0 +1,25 @@
+name: "その他のフィードバック · 日本語"
+description: "Platzblick に関する質問やご意見"
+body:
+  - type: markdown
+    attributes:
+      value: "**この投稿は公開されます。** 画像も含め、個人情報、ファイル名、パスを削除してください。[既存の報告を見る](https://github.com/UweKeim/Platzblick/issues)"
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "ご質問やご意見をお聞かせください。"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "いつお気づきになりましたか？"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "技術情報（任意）"
+      description: "送信前に内容を確認してください。Platzblick と Windows のバージョンが参考になります。"
+    validations:
+      required: false

@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · 관리자</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>항상 관리자 권한으로 실행</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>시작할 때 Windows에서 권한을 요청합니다. 거부하면 일반 권한으로 Platzblick이 열립니다.</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>업데이트에 실패했습니다. 일반 권한으로 다시 시도하세요.</value></data>
+  <data name="AdminWaiting" xml:space="preserve"><value>관리자 권한으로 Platzblick 여는 중…</value></data>
+  <data name="AdminTimeout" xml:space="preserve"><value>새 창이 응답하지 않아 이 창을 열어 둡니다.</value></data>
+  <data name="PermanentMenu" xml:space="preserve"><value>영구 삭제…</value></data>
+  <data name="Permanent" xml:space="preserve"><value>영구 삭제</value></data>
+  <data name="PermanentFile" xml:space="preserve"><value>‘{0}’ 항목을 영구 삭제할까요?</value></data>
+  <data name="PermanentFolder" xml:space="preserve"><value>‘{0}’ 및 모든 내용을 영구 삭제할까요?</value></data>
+  <data name="NoUndo" xml:space="preserve"><value>휴지통을 거치지 않고 삭제하며 되돌릴 수 없습니다.</value></data>
+  <data name="RecycleHint" xml:space="preserve"><value>Windows 휴지통에서 이 항목을 복원할 수 있습니다.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>영구 삭제 완료</value></data>
+  <data name="Deleting" xml:space="preserve"><value>영구 삭제 중…</value></data>
+  <data name="IncompleteFolder" xml:space="preserve"><value>이 폴더의 일부 항목을 건너뛰었습니다. 삭제하기 전에 파일 탐색기에서 내용을 확인하세요.</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>GitHub 소스 코드</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>버전 기록</value></data>
+  <data name="PermanentFailure" xml:space="preserve"><value>삭제에 실패했습니다. 남은 내용을 확인하세요.</value></data>
+  <data name="Welcome" xml:space="preserve"><value>시작하기</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>무엇이 공간을 차지하나요?</value></data>
+  <data name="WelcomeDrive" xml:space="preserve"><value>드라이브나 폴더를 선택하세요. Platzblick이 큰 항목부터 표시합니다.</value></data>
+  <data name="WelcomeFolders" xml:space="preserve"><value>화살표로 폴더를 펼치세요. 막대는 항목이 상위 폴더에서 차지하는 비율을 나타냅니다.</value></data>
+  <data name="WelcomeSearch" xml:space="preserve"><value>Ctrl+F로 모든 하위 폴더를 검색하세요. 결과를 마우스 오른쪽 단추로 클릭하면 파일 탐색기에서 볼 수 있습니다.</value></data>
+  <data name="Continue" xml:space="preserve"><value>결과 보기</value></data>
+  <data name="WhatsNew" xml:space="preserve"><value>{0}의 새로운 기능</value></data>
+  <data name="ReleaseDetails" xml:space="preserve"><value>이 버전의 모든 변경 사항 보기</value></data>
+  <data name="HideNews" xml:space="preserve"><value>다음 업데이트부터 새로운 기능 숨기기</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>업데이트 후 새로운 기능 표시</value></data>
+  <data name="AutomaticUpdates" xml:space="preserve"><value>매일 업데이트 확인</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>업데이트 확인</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>업데이트 확인 중…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Platzblick이 최신 버전입니다.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>버전 {0}을 사용할 수 있습니다.</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>다시 시작할 때 Windows에서 관리자 권한을 다시 요청합니다.</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>설치 후 다시 시작</value></data>
+  <data name="DismissUpdate" xml:space="preserve"><value>닫기</value></data>
+  <data name="Downloading" xml:space="preserve"><value>업데이트 다운로드 중… {0}%</value></data>
+  <data name="Installing" xml:space="preserve"><value>업데이트 설치 중…</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>다운로드 취소 중…</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>다운로드를 취소했습니다.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>업데이트를 확인할 수 없습니다. 나중에 다시 시도하세요.</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>업데이트에 실패했습니다.</value></data>
+  <data name="RetryUpdate" xml:space="preserve"><value>다시 시도</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>의견 보내기…</value></data>
+  <data name="Feedback" xml:space="preserve"><value>의견 보내기</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>GitHub에 공개</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>이슈를 등록하려면 GitHub 계정이 필요합니다. 등록한 이슈는 공개됩니다. 개인 정보는 입력하지 마세요.</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>기존 이슈 보기</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>기술 정보(선택 사항)</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>양식을 열면 선택한 정보가 URL을 통해 GitHub에 전달됩니다. 파일명과 폴더명은 장치에만 남습니다.</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>검사한 파일 · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>검사 시간 · {0:N1}초</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>드라이브 · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>고정식</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>이동식</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>네트워크</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>RAM 디스크</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>GitHub에서 양식 열기</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>버그</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>기능 요청</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>성능</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>기타</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>비공개</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>계정이 필요 없습니다. Platzblick 서버가 개발자에게 이메일로 메시지를 전달합니다. 메시지는 공개되지 않습니다.</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>메시지(10~4,000자)</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>답장 받을 이메일(선택 사항)</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>GitHub의 유사 이슈</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>미해결</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>종료됨</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>버전 {0}에서 수정됨</value></data>
+  <data name="AddImage" xml:space="preserve"><value>이미지 추가…</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>이미지 제거</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>사각형을 드래그하여 개인 정보를 가리세요. 보내기 전에 가려진 부분을 확인하세요.</value></data>
+  <data name="Preview" xml:space="preserve"><value>이미지 미리 보기</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>이미지 불러오는 중…</value></data>
+  <data name="ImageError" xml:space="preserve"><value>이미지를 불러올 수 없습니다. 32 MB 및 6,400만 화소 이하인 PNG 또는 JPEG를 선택하세요.</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>비공개로 보내기</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>새 메시지</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>10~4,000자를 입력하세요.</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>이메일 주소를 확인하거나 비워 두세요.</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>메시지 보내는 중…</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>감사합니다. 메시지를 받았습니다. 접수 번호는 {0}입니다.</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>접수되지 않았습니다. 입력 내용과 이미지를 확인하세요.</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>수신 여부가 불분명합니다. 중복을 피하려면 메시지를 수정하지 말고 나중에 다시 시도하세요.</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>메시지를 보낼 수 없습니다. 나중에 다시 시도하세요.</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>요청이 너무 많습니다. 나중에 다시 시도하세요.</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>요청이 너무 많습니다. {0}초 후에 다시 시도하세요.</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>취소했습니다. 메시지가 이미 도착했을 수 있습니다. 다시 시도할 때는 내용을 그대로 두세요.</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>폴더와 내용 확인 중…</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0}({1:N0}바이트)</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>다시 시도하려면 이 메시지를 닫고 항목을 다시 선택하세요.</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>닫기</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>새 창</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>검사 범위가 겹칩니다</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>다른 검사에 이 폴더의 일부 또는 전체가 포함되어 있습니다. 별도로 검사하면 메모리를 더 사용합니다.</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>창 보기</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>별도 검사</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick 사용 중</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>다른 창에서 업데이트를 설치하고 있습니다. 설치 후 다시 시도하세요.</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>다른 창이 응답하지 않습니다. 잠시 후 다시 시도하세요.</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>다른 Platzblick 창을 닫고 다시 시도하세요.</value></data>
+  <data name="Columns" xml:space="preserve"><value>열</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>열 설정</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>이름은 왼쪽에 고정되고 남은 공간을 사용합니다.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>건너뜀</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>좌우로 드래그하여 크기를 조절하세요.</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>열</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>너비</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>위치</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>더 많은 열을 보려면 창을 넓히세요.</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>적용</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>기본값</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>기본 레이아웃 복원</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>{0} 너비 줄이기</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>{0} 너비 늘리기</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>{0} 왼쪽으로 이동</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>{0} 오른쪽으로 이동</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>정렬 기준: {0}</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>숨겨진 문자는 &lt;U+…&gt;로 표시합니다.</value></data>
+</root>

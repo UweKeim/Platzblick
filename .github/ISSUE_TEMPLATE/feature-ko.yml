@@ -1,0 +1,25 @@
+name: "기능 요청 · 한국어"
+description: "필요한 기능이 없거나 사용하기 어렵습니다."
+body:
+  - type: markdown
+    attributes:
+      value: "**이 이슈는 공개됩니다.** 이미지에 포함된 정보까지 개인 정보, 파일 이름 및 경로를 제거하세요. [기존 이슈 보기](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: task
+    attributes:
+      label: "Platzblick에서 무엇을 하려고 하시나요?"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "어떤 기능이 도움이 될까요?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "기술 정보(선택 사항)"
+      description: "제출 전에 내용을 확인하세요. Platzblick과 Windows 버전 정보가 도움이 됩니다."
+    validations:
+      required: false

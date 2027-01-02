@@ -246,6 +246,13 @@ static partial class Program
         PublicIssue[] id = [new(1, "Saya sudah", "open", null), new(2, "Pemindaian", "open", null)];
         Check(FeedbackClient.Similar(id, "Saya sudah PEMINDAIAN", "id").Single().Number == 2 &&
             !FeedbackClient.Similar(id, "SAYA sudah", "id").Any(), "Indonesische Füllwörter");
+        PublicIssue[] ja = [new(1, "検索結果", "open", null), new(2, "スキャン", "open", null)];
+        Check(FeedbackClient.Similar(ja, "検索できません", "ja").Single().Number == 1 &&
+            FeedbackClient.Similar(ja, "再ｽｷｬﾝ中に停止", "ja").Single().Number == 2 &&
+            !FeedbackClient.Similar(ja, "検", "ja").Any(), "Japanisch ohne Wortabstand und mit halber Zeichenbreite");
+        PublicIssue[] ko = [new(1, "폴더", "open", null), new(2, "폴드", "open", null)];
+        Check(FeedbackClient.Similar(ko, "사진폴더를 열 수 없습니다".Normalize(System.Text.NormalizationForm.FormD), "ko").Single().Number == 1 &&
+            !FeedbackClient.Similar(ko, "폴", "ko").Any(), "Koreanische Silben und angehängte Partikel");
         PublicIssue[] th = [new(1, "ข้อมูล", "open", null), new(2, "ขอมูล", "open", null)];
         Check(FeedbackClient.Similar(th, "เปิดข้อมูลไม่ได้", "th").Single().Number == 1 &&
             !FeedbackClient.Similar(th, "ขอ", "th").Any(), "Thai mit Tonzeichen und ohne Wortabstand");
@@ -321,7 +328,7 @@ static partial class Program
             {
                 if (lang != UiLanguage.German) return;
                 int sent = handler.Posts.Count;
-                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai })
+                foreach (var target in new[] { UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.Japanese, UiLanguage.Korean })
                 {
                     Press(w.Back);
                     w.Apply(new(Scheme.Light, 100, target));

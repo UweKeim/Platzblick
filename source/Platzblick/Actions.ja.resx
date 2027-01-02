@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AdminTitle" xml:space="preserve"><value>Platzblick {0} · 管理者</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>常に管理者として実行</value></data>
+  <data name="AlwaysAdminHint" xml:space="preserve"><value>起動時に Windows が許可を求めます。拒否した場合は通常の権限で起動します。</value></data>
+  <data name="UserUpdateFailed" xml:space="preserve"><value>更新に失敗しました。通常の権限で再試行してください。</value></data>
+  <data name="AdminWaiting" xml:space="preserve"><value>Platzblick を管理者として起動中…</value></data>
+  <data name="AdminTimeout" xml:space="preserve"><value>新しいウィンドウが応答しないため、このウィンドウを開いたままにします。</value></data>
+  <data name="PermanentMenu" xml:space="preserve"><value>完全に削除…</value></data>
+  <data name="Permanent" xml:space="preserve"><value>完全に削除</value></data>
+  <data name="PermanentFile" xml:space="preserve"><value>「{0}」を完全に削除しますか？</value></data>
+  <data name="PermanentFolder" xml:space="preserve"><value>「{0}」とその内容をすべて完全に削除しますか？</value></data>
+  <data name="NoUndo" xml:space="preserve"><value>ごみ箱を経由しないため、元に戻せません。</value></data>
+  <data name="RecycleHint" xml:space="preserve"><value>Windows のごみ箱から復元できます。</value></data>
+  <data name="Deleted" xml:space="preserve"><value>完全に削除しました</value></data>
+  <data name="Deleting" xml:space="preserve"><value>完全に削除しています…</value></data>
+  <data name="IncompleteFolder" xml:space="preserve"><value>このフォルダー内で一部の項目をスキップしました。削除前にエクスプローラーで内容を確認してください。</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>GitHub のソースコード</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>リリースノート</value></data>
+  <data name="PermanentFailure" xml:space="preserve"><value>削除に失敗しました。残りの内容を確認してください。</value></data>
+  <data name="Welcome" xml:space="preserve"><value>ようこそ</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>何が容量を使っていますか？</value></data>
+  <data name="WelcomeDrive" xml:space="preserve"><value>ドライブまたはフォルダーを選択してください。サイズが大きい順に表示します。</value></data>
+  <data name="WelcomeFolders" xml:space="preserve"><value>矢印でフォルダーを展開できます。棒の長さは親フォルダーに占める割合を表します。</value></data>
+  <data name="WelcomeSearch" xml:space="preserve"><value>Ctrl+F ですべてのサブフォルダーを検索できます。結果を右クリックするとエクスプローラーで表示できます。</value></data>
+  <data name="Continue" xml:space="preserve"><value>結果を表示</value></data>
+  <data name="WhatsNew" xml:space="preserve"><value>{0} の新機能</value></data>
+  <data name="ReleaseDetails" xml:space="preserve"><value>このバージョンの変更をすべて表示</value></data>
+  <data name="HideNews" xml:space="preserve"><value>今後の更新後に新機能を表示しない</value></data>
+  <data name="ShowNews" xml:space="preserve"><value>更新後に新機能を表示</value></data>
+  <data name="AutomaticUpdates" xml:space="preserve"><value>毎日更新を確認</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>更新を確認</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>更新を確認中…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Platzblick は最新です。</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>バージョン {0} を利用できます。</value></data>
+  <data name="UpdateAdmin" xml:space="preserve"><value>再起動時に Windows が再度管理者の許可を求めます。</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>更新して再起動</value></data>
+  <data name="DismissUpdate" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Downloading" xml:space="preserve"><value>更新をダウンロード中… {0}%</value></data>
+  <data name="Installing" xml:space="preserve"><value>更新をインストール中…</value></data>
+  <data name="Cancelling" xml:space="preserve"><value>ダウンロードをキャンセル中…</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>ダウンロードをキャンセルしました。</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>更新を確認できませんでした。後でもう一度お試しください。</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>更新に失敗しました。</value></data>
+  <data name="RetryUpdate" xml:space="preserve"><value>再試行</value></data>
+  <data name="FeedbackMenu" xml:space="preserve"><value>フィードバックを送信…</value></data>
+  <data name="Feedback" xml:space="preserve"><value>フィードバックを送信</value></data>
+  <data name="PublicFeedback" xml:space="preserve"><value>GitHub で公開</value></data>
+  <data name="FeedbackNotice" xml:space="preserve"><value>投稿には GitHub アカウントが必要です。投稿内容は公開されます。個人情報を含めないでください。</value></data>
+  <data name="ExistingIssues" xml:space="preserve"><value>既存の報告を表示</value></data>
+  <data name="FeedbackData" xml:space="preserve"><value>技術情報（任意）</value></data>
+  <data name="FeedbackPrivacy" xml:space="preserve"><value>フォームを開くと、選択した情報が URL を通じて GitHub に送信されます。ファイル名やフォルダー名は送信されません。</value></data>
+  <data name="FeedbackFiles" xml:space="preserve"><value>スキャンしたファイル · {0:N0}</value></data>
+  <data name="FeedbackDuration" xml:space="preserve"><value>スキャン時間 · {0:N1} 秒</value></data>
+  <data name="FeedbackDrive" xml:space="preserve"><value>ドライブ · {0}</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>固定</value></data>
+  <data name="DriveRemovable" xml:space="preserve"><value>リムーバブル</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>ネットワーク</value></data>
+  <data name="DriveCDRom" xml:space="preserve"><value>CD/DVD</value></data>
+  <data name="DriveRam" xml:space="preserve"><value>RAM ディスク</value></data>
+  <data name="OpenIssue" xml:space="preserve"><value>GitHub でフォームを開く</value></data>
+  <data name="FeedbackBug" xml:space="preserve"><value>不具合</value></data>
+  <data name="FeedbackFeature" xml:space="preserve"><value>機能の要望</value></data>
+  <data name="FeedbackPerformance" xml:space="preserve"><value>性能</value></data>
+  <data name="FeedbackOther" xml:space="preserve"><value>その他</value></data>
+  <data name="PrivateMode" xml:space="preserve"><value>非公開</value></data>
+  <data name="PrivateNotice" xml:space="preserve"><value>アカウントは不要です。Platzblick のサーバーから開発者にメールで転送されます。内容は公開されません。</value></data>
+  <data name="FeedbackMessage" xml:space="preserve"><value>メッセージ（10～4,000 文字）</value></data>
+  <data name="FeedbackEmail" xml:space="preserve"><value>返信用メールアドレス（任意）</value></data>
+  <data name="SimilarIssues" xml:space="preserve"><value>GitHub の類似報告</value></data>
+  <data name="IssueOpen" xml:space="preserve"><value>未解決</value></data>
+  <data name="IssueClosed" xml:space="preserve"><value>終了</value></data>
+  <data name="FixedIn" xml:space="preserve"><value>バージョン {0} で修正済み</value></data>
+  <data name="AddImage" xml:space="preserve"><value>画像を追加…</value></data>
+  <data name="RemoveImage" xml:space="preserve"><value>画像を外す</value></data>
+  <data name="RedactHint" xml:space="preserve"><value>非公開にしたい部分をドラッグして四角く塗りつぶし、送信前に確認してください。</value></data>
+  <data name="Preview" xml:space="preserve"><value>画像のプレビュー</value></data>
+  <data name="ImageLoading" xml:space="preserve"><value>画像を読み込み中…</value></data>
+  <data name="ImageError" xml:space="preserve"><value>画像を読み込めません。32 MB 以下で 6,400 万画素以下の PNG または JPEG を選択してください。</value></data>
+  <data name="SendFeedback" xml:space="preserve"><value>非公開で送信</value></data>
+  <data name="NewFeedback" xml:space="preserve"><value>新規作成</value></data>
+  <data name="FeedbackLength" xml:space="preserve"><value>10～4,000 文字で入力してください。</value></data>
+  <data name="FeedbackBadEmail" xml:space="preserve"><value>メールアドレスを確認するか、空欄にしてください。</value></data>
+  <data name="FeedbackSending" xml:space="preserve"><value>メッセージを送信中…</value></data>
+  <data name="FeedbackSent" xml:space="preserve"><value>ありがとうございます。メッセージを受け付けました。受付番号は {0} です。</value></data>
+  <data name="FeedbackInvalid" xml:space="preserve"><value>受け付けられませんでした。入力内容と画像を確認してください。</value></data>
+  <data name="FeedbackUncertain" xml:space="preserve"><value>受信を確認できません。重複を避けるため、内容を変更せずに後で再試行してください。</value></data>
+  <data name="FeedbackFailed" xml:space="preserve"><value>送信できませんでした。後でもう一度お試しください。</value></data>
+  <data name="FeedbackLimit" xml:space="preserve"><value>リクエストが多すぎます。しばらくしてから再試行してください。</value></data>
+  <data name="FeedbackWait" xml:space="preserve"><value>リクエストが多すぎます。{0} 秒お待ちください。</value></data>
+  <data name="FeedbackCancelled" xml:space="preserve"><value>キャンセルしました。すでに届いている可能性があります。再試行時は内容を変更しないでください。</value></data>
+  <data name="CheckingFolder" xml:space="preserve"><value>フォルダーとその内容を確認中…</value></data>
+  <data name="CheckedSize" xml:space="preserve"><value>{0}（{1:N0} バイト）</value></data>
+  <data name="RetryRemoval" xml:space="preserve"><value>再試行するには、このメッセージを閉じて項目を選択し直してください。</value></data>
+  <data name="CloseRemoval" xml:space="preserve"><value>閉じる</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>新しいウィンドウ</value></data>
+  <data name="NewWindowKey" xml:space="preserve"><value>Ctrl+N</value></data>
+  <data name="OverlapTitle" xml:space="preserve"><value>スキャン範囲の重複</value></data>
+  <data name="OverlapHint" xml:space="preserve"><value>このフォルダーの一部または全体が別のスキャンの対象です。追加でスキャンするとメモリ使用量が増えます。</value></data>
+  <data name="UseWindow" xml:space="preserve"><value>ウィンドウを表示</value></data>
+  <data name="SeparateScan" xml:space="preserve"><value>別にスキャン</value></data>
+  <data name="LaunchTitle" xml:space="preserve"><value>Platzblick は処理中です</value></data>
+  <data name="UpdatingHint" xml:space="preserve"><value>別のウィンドウで更新をインストール中です。完了後に再試行してください。</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>別のウィンドウが応答しません。少し待ってから再試行してください。</value></data>
+  <data name="CloseOtherWindows" xml:space="preserve"><value>ほかの Platzblick ウィンドウを閉じて再試行してください。</value></data>
+  <data name="Columns" xml:space="preserve"><value>列</value></data>
+  <data name="ConfigureColumns" xml:space="preserve"><value>列の設定</value></data>
+  <data name="ColumnIntro" xml:space="preserve"><value>名前は左端に固定され、残りの幅を使います。</value></data>
+  <data name="Skipped" xml:space="preserve"><value>スキップ</value></data>
+  <data name="DragColumn" xml:space="preserve"><value>左右にドラッグして幅を変更します。</value></data>
+  <data name="ColumnTitle" xml:space="preserve"><value>列</value></data>
+  <data name="ColumnWidth" xml:space="preserve"><value>幅</value></data>
+  <data name="ColumnOrder" xml:space="preserve"><value>位置</value></data>
+  <data name="NarrowColumns" xml:space="preserve"><value>列をさらに表示するにはウィンドウを広げてください。</value></data>
+  <data name="ApplyColumns" xml:space="preserve"><value>適用</value></data>
+  <data name="DefaultColumns" xml:space="preserve"><value>既定値</value></data>
+  <data name="ResetColumns" xml:space="preserve"><value>既定の配置に戻す</value></data>
+  <data name="ColumnShrink" xml:space="preserve"><value>{0} を狭くする</value></data>
+  <data name="ColumnGrow" xml:space="preserve"><value>{0} を広くする</value></data>
+  <data name="ColumnLeft" xml:space="preserve"><value>{0} を左へ移動</value></data>
+  <data name="ColumnRight" xml:space="preserve"><value>{0} を右へ移動</value></data>
+  <data name="SortedBy" xml:space="preserve"><value>{0} 順</value></data>
+  <data name="HiddenPath" xml:space="preserve"><value>不可視文字は &lt;U+…&gt; で示します。</value></data>
+</root>

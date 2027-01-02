@@ -1,0 +1,32 @@
+name: "버그 신고 · 한국어"
+description: "예상대로 작동하지 않습니다."
+body:
+  - type: markdown
+    attributes:
+      value: "**이 이슈는 공개됩니다.** 이미지에 포함된 정보까지 개인 정보, 파일 이름 및 경로를 제거하세요. [기존 이슈 보기](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "문제를 어떻게 재현할 수 있나요?"
+      description: "Platzblick을 여는 단계부터 순서대로 적어 주세요."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "어떤 일이 발생했나요?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "어떤 결과를 예상했나요?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "기술 정보(선택 사항)"
+      description: "제출 전에 내용을 확인하세요. Platzblick과 Windows 버전 정보가 도움이 됩니다."
+    validations:
+      required: false

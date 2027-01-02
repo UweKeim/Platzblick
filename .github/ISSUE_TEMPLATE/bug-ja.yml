@@ -1,0 +1,32 @@
+name: "不具合の報告 · 日本語"
+description: "期待どおりに動作しない場合"
+body:
+  - type: markdown
+    attributes:
+      value: "**この投稿は公開されます。** 画像も含め、個人情報、ファイル名、パスを削除してください。[既存の報告を見る](https://github.com/UweKeim/Platzblick/issues)"
+  - type: textarea
+    id: steps
+    attributes:
+      label: "どのような手順で問題を再現できますか？"
+      description: "Platzblick を開くところから順に記入してください。"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "何が起きましたか？"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "どのような動作を期待していましたか？"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "技術情報（任意）"
+      description: "送信前に内容を確認してください。Platzblick と Windows のバージョンが参考になります。"
+    validations:
+      required: false

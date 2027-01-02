@@ -285,6 +285,36 @@
         "feedback": "/th/feedback/",
         "legal": "/th/legal/"
       }
+    },
+    {
+      "code": "ja",
+      "name": "日本語",
+      "culture": "ja-JP",
+      "profile": "Japanese",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/ja/",
+        "history": "/ja/history/",
+        "feedback": "/ja/feedback/",
+        "legal": "/ja/legal/"
+      }
+    },
+    {
+      "code": "ko",
+      "name": "한국어",
+      "culture": "ko-KR",
+      "profile": "Korean",
+      "direction": "ltr",
+      "fallback": "en",
+      "enabled": true,
+      "routes": {
+        "home": "/ko/",
+        "history": "/ko/history/",
+        "feedback": "/ko/feedback/",
+        "legal": "/ko/legal/"
+      }
     }
   ]
 }

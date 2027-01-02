@@ -85,19 +85,30 @@ internal sealed class FeedbackClient
         {
             value = language == "tr" ? value.ToLower(CultureInfo.GetCultureInfo("tr-TR")) : value.ToLowerInvariant();
             if (language == "uk") value = Regex.Replace(value, @"(?<=[а-яіїєґ])['’ʼ](?=[а-яіїєґ])", "");
-            if (language is "cs" or "ro" or "el" or "vi")
+            if (language is "ko" or "cs" or "ro" or "el" or "vi" or "ja")
             {
                 try
                 {
                     value = language == "el"
                         ? value.Normalize(NormalizationForm.FormD).Replace("\u0301", "").Replace('ς', 'σ').Normalize(NormalizationForm.FormC)
-                        : value.Normalize(NormalizationForm.FormC);
+                        : value.Normalize(language == "ja" ? NormalizationForm.FormKC : NormalizationForm.FormC);
                 }
                 catch (ArgumentException) { return []; } // Unvollständige UTF-16-Eingabe beim Tippen.
             }
             if (language == "ro") value = value.Replace('ş', 'ș').Replace('ţ', 'ț');
             if (language == "sv") value = value.Replace("a\u030A", "å").Replace("a\u0308", "ä").Replace("o\u0308", "ö");
             if (language == "ru") value = value.Replace('ё', 'е').Replace("е\u0308", "е");
+            // Japanese compounds can appear within a sentence without spaces.
+            if (language == "ja")
+                return Regex.Matches(value, @"(?=([一-鿿々]{2}|[ァ-ヺー]{3}))|[a-z0-9]{4,}")
+                    .Select(m => m.Groups[1].Success ? m.Groups[1].Value : m.Value)
+                    .Where(w => w is not ("platzblick" or "with" or "that" or "when" or "this" or "from"));
+            // Match Hangul nouns even with attached particles (폴더, 폴더를).
+            if (language == "ko")
+                return Regex.Matches(value, @"(?=([가-힣]{2}))|[a-z0-9]{4,}")
+                    .Select(m => m.Groups[1].Success ? m.Groups[1].Value : m.Value)
+                    .Where(w => w is not ("platzblick" or "with" or "that" or "when" or "this" or "from" or
+                        "니다" or "습니" or "합니" or "입니" or "하는" or "에서" or "하고" or "하면"));
             // Thai has no regular word separators. Keep tone marks with the preceding letter.
             if (language == "th")
                 return Regex.Matches(value, @"(?=((?:[ก-ะาำเ-ๅ]\p{M}*){4}))|([a-z0-9]{4,})")

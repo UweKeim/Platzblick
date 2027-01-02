@@ -63,6 +63,8 @@ static partial class Program
             (UiLanguage.Romanian, "ro", "Trimite feedback…", "Trimite feedback", "Unitate", "cont GitHub", "sesizarea este publică"),
             (UiLanguage.Indonesian, "id", "Kirim umpan balik…", "Kirim umpan balik", "Drive", "akun GitHub", "dapat dilihat publik"),
             (UiLanguage.Greek, "el", "Αποστολή σχολίων…", "Αποστολή σχολίων", "Μονάδα δίσκου", "λογαριασμό στο GitHub", "γίνεται δημόσια"),
+            (UiLanguage.Japanese, "ja", "フィードバックを送信…", "フィードバックを送信", "ドライブ", "GitHub アカウント", "投稿内容は公開されます"),
+            (UiLanguage.Korean, "ko", "의견 보내기…", "의견 보내기", "드라이브", "GitHub 계정", "공개됩니다"),
             (UiLanguage.Thai, "th", "ส่งความคิดเห็น…", "ส่งความคิดเห็น", "ไดรฟ์", "บัญชี GitHub", "แสดงต่อสาธารณะ"),
             (UiLanguage.Malay, "ms", "Beri maklum balas…", "Beri maklum balas", "Pemacu", "akaun GitHub", "dipaparkan kepada umum"),
             (UiLanguage.Vietnamese, "vi", "Gửi phản hồi…", "Gửi phản hồi", "Ổ đĩa", "tài khoản GitHub", "công khai"),
@@ -87,7 +89,7 @@ static partial class Program
             var boxes = w.FeedbackOptions.Children.Cast<CheckBox>().ToArray();
             var buttons = w.FeedbackCategories.Children.Cast<Button>().ToArray();
             Check(boxes.All(b => b.IsChecked == false) && buttons.Length == 4, "Keine Vorauswahl");
-            var seconds = language switch { "uk" or "ru" => " с", "tr" => " sn", "el" => " δευτ.", "id" => " dtk", "th" => " วินาที", _ => " s" };
+            var seconds = language switch { "uk" or "ru" => " с", "tr" => " sn", "el" => " δευτ.", "id" => " dtk", "ko" => "초", "th" => " วินาที", "ja" => " 秒", _ => " s" };
             Check((string)boxes[0].Content == "Platzblick " + MainWindow.CurrentVersion &&
                 (string)boxes[1].Content == "Windows " + Environment.OSVersion.Version &&
                 ((string)boxes[^3].Content).EndsWith("1") && ((string)boxes[^2].Content).EndsWith(seconds), "Scanwerte " + language);

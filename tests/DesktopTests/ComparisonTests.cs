@@ -425,6 +425,14 @@ static partial class Program
         var thai = System.Globalization.CultureInfo.GetCultureInfo("th-TH");
         Check(w.CompareSince.Text == "การเปลี่ยนแปลงตั้งแต่ " + result.Started.LocalDateTime.ToString("G", thai),
             "Datum und Uhrzeit des Vergleichs auf Thai");
+        await Capture("Korean", Scheme.Light, 100, UiLanguage.Korean, result);
+        var korean = System.Globalization.CultureInfo.GetCultureInfo("ko-KR");
+        Check(w.CompareSince.Text == result.Started.LocalDateTime.ToString("G", korean) + " 이후 변경 사항",
+            "Datum und Uhrzeit des Vergleichs auf Koreanisch");
+        await Capture("Japanese", Scheme.Light, 100, UiLanguage.Japanese, result);
+        var japanese = System.Globalization.CultureInfo.GetCultureInfo("ja-JP");
+        Check(w.CompareSince.Text == result.Started.LocalDateTime.ToString("G", japanese) + " 以降の変化",
+            "Datum und Uhrzeit des Vergleichs auf Japanisch");
         await Capture("Vietnamese", Scheme.Light, 100, UiLanguage.Vietnamese, result);
         var vietnamese = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
         Check(w.CompareSince.Text == "Thay đổi từ " + result.Started.LocalDateTime.ToString("G", vietnamese),

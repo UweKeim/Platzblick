@@ -406,6 +406,18 @@ static partial class Program
         Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("th").GetString()!) &&
             MainWindow.NotesUrl == "https://platzblick.uwe.co/th/history/#v" + MainWindow.CurrentVersion, "Thailändische Versionshinweise");
         Snapshot(w, "WhatsNewThai", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.Korean));
+        w.UpdateLayout();
+        CheckHeadings(w, "ko", "이 버전의 새로운 기능");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("ko").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/ko/history/#v" + MainWindow.CurrentVersion, "Koreanische Versionshinweise");
+        Snapshot(w, "WhatsNewKorean", 1.5);
+        w.Apply(new(Scheme.Dark, 160, UiLanguage.Japanese));
+        w.UpdateLayout();
+        CheckHeadings(w, "ja", "このバージョンの新機能");
+        Check(w.NewsChanges.Text.Contains(firstChange.GetProperty("ja").GetString()!) &&
+            MainWindow.NotesUrl == "https://platzblick.uwe.co/ja/history/#v" + MainWindow.CurrentVersion, "Japanische Versionshinweise");
+        Snapshot(w, "WhatsNewJapanese", 1.5);
         w.Apply(new(Scheme.Dark, 160, UiLanguage.Vietnamese));
         w.UpdateLayout();
         CheckHeadings(w, "vi", "Điểm mới trong phiên bản này");
@@ -432,7 +444,7 @@ static partial class Program
         Check(w.InstallUpdate.IsVisible && client.Installs == 0 && standard.Installs == 0, "Angebot ohne Installation");
         Snapshot(w, "AdminUpdate", 1.5);
         var selectedLanguage = new Preferences(Scheme.Dark, 160, UiLanguage.English);
-        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.English })
+        foreach (var language in new[] { UiLanguage.German, UiLanguage.Italian, UiLanguage.Dutch, UiLanguage.Polish, UiLanguage.Ukrainian, UiLanguage.Turkish, UiLanguage.Russian, UiLanguage.Swedish, UiLanguage.Czech, UiLanguage.Romanian, UiLanguage.Greek, UiLanguage.Indonesian, UiLanguage.Malay, UiLanguage.Vietnamese, UiLanguage.Thai, UiLanguage.Japanese, UiLanguage.Korean, UiLanguage.English })
         {
             w.Apply(selectedLanguage with { Language = language });
             w.Body.UpdateLayout();

@@ -1,0 +1,34 @@
+name: "성능 저하 신고 · 한국어"
+description: "작업이 너무 오래 걸리거나 Platzblick이 응답하지 않습니다."
+body:
+  - type: markdown
+    attributes:
+      value: "**이 이슈는 공개됩니다.** 이미지에 포함된 정보까지 개인 정보, 파일 이름 및 경로를 제거하세요. [기존 이슈 보기](https://github.com/UweKeim/Platzblick/issues)."
+  - type: textarea
+    id: action
+    attributes:
+      label: "어떤 작업이 느린가요?"
+      description: "예를 들어 폴더를 펼치거나 검색할 때입니다."
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "대략 얼마나 걸리나요?"
+      description: "Platzblick이 응답하지 않는 경우 얼마나 기다렸는지 알려 주세요."
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "언제 다시 발생하나요?"
+      description: "예를 들어 첫 검사 때만 또는 시도할 때마다 발생합니다."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "기술 정보(선택 사항)"
+      description: "제출 전에 내용을 확인하세요. Platzblick과 Windows 버전 정보가 도움이 됩니다."
+    validations:
+      required: false

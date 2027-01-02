@@ -1,0 +1,25 @@
+name: "機能の要望 · 日本語"
+description: "必要な機能や使い勝手の改善案"
+body:
+  - type: markdown
+    attributes:
+      value: "**この投稿は公開されます。** 画像も含め、個人情報、ファイル名、パスを削除してください。[既存の報告を見る](https://github.com/UweKeim/Platzblick/issues)"
+  - type: textarea
+    id: task
+    attributes:
+      label: "Platzblick で何をしたいですか？"
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: "どのような機能や変更が役立ちますか？"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "技術情報（任意）"
+      description: "送信前に内容を確認してください。Platzblick と Windows のバージョンが参考になります。"
+    validations:
+      required: false

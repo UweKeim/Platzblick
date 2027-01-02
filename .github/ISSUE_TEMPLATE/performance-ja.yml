@@ -1,0 +1,34 @@
+name: "動作の遅さを報告 · 日本語"
+description: "時間がかかる操作や応答しなくなる現象"
+body:
+  - type: markdown
+    attributes:
+      value: "**この投稿は公開されます。** 画像も含め、個人情報、ファイル名、パスを削除してください。[既存の報告を見る](https://github.com/UweKeim/Platzblick/issues)"
+  - type: textarea
+    id: action
+    attributes:
+      label: "どの操作が遅いですか？"
+      description: "例として、フォルダーの展開や検索などがあります。"
+    validations:
+      required: true
+  - type: textarea
+    id: time
+    attributes:
+      label: "どのくらい時間がかかりますか？"
+      description: "応答がない場合は、どのくらい待ったかを記入してください。"
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "どのようなときに再発しますか？"
+      description: "最初のスキャンだけか、毎回発生するかなどを記入してください。"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "技術情報（任意）"
+      description: "送信前に内容を確認してください。Platzblick と Windows のバージョンが参考になります。"
+    validations:
+      required: false

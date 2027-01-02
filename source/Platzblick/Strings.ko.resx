@@ -1,0 +1,386 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="DiskSpace" xml:space="preserve"><value>디스크 할당 크기</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>크기 및 검사 방식</value></data>
+  <data name="FastScan" xml:space="preserve"><value>NTFS 빠른 검사 시작</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>일반 검사 시작</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>일반 검사 중 · NTFS 빠른 검사 불가</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>하드 링크가 있는 이름 {0:N0}개</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>선택 범위에서 하드 링크는 한 번만 계산합니다. 폴더 메타데이터와 시스템 영역은 제외합니다. 삭제 시 확보되는 공간은 더 적을 수 있습니다.</value></data>
+  <data name="Drive" xml:space="preserve"><value>드라이브</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>드라이브 및 고정 폴더</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>폴더 고정</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>현재 위치 고정</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>현재 위치 고정 해제</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>드라이브 메뉴에 고정했습니다.</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>드라이브 메뉴에서 제거했습니다.</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>8개 위치가 모두 고정되어 있습니다. 먼저 하나를 해제하세요.</value></data>
+  <data name="PinError" xml:space="preserve"><value>고정 위치를 사용할 수 없습니다.</value></data>
+  <data name="Folder" xml:space="preserve"><value>폴더</value></data>
+  <data name="Choose" xml:space="preserve"><value>폴더 선택</value></data>
+  <data name="Stop" xml:space="preserve"><value>중지</value></data>
+  <data name="Refresh" xml:space="preserve"><value>새로 고침</value></data>
+  <data name="Largest" xml:space="preserve"><value>큰 파일</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>이 폴더와 하위 폴더에서 가장 큰 파일 표시</value></data>
+  <data name="Compare" xml:space="preserve"><value>지금부터 비교</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>지금부터 검사한 폴더의 크기 변화를 추적합니다. 검사가 완료되고 실시간 업데이트가 켜져 있어야 합니다.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>크기 비교</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>{0:G} 이후 변경 사항</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>비교를 끝내고 목록으로 돌아가기(Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>순변화</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>폴더는 이름으로 비교합니다. 이름을 바꾸면 이전 이름은 삭제되고 새 이름은 추가된 것으로 표시됩니다.</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>이전</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>현재</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>변화</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>이 폴더의 파일</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>신규</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>삭제됨</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>일부 항목을 건너뛰었습니다. 알 수 없는 값은 대시(—)로 표시됩니다.</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>폴더를 다시 검사하고 있습니다. 검사가 끝나면 비교가 재개됩니다.</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>실시간 업데이트가 중지되었습니다. F5 키로 다시 검사하세요.</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>비교 중인 폴더를 사용할 수 없습니다.</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>비교할 항목이 너무 많습니다. 더 작은 폴더를 선택하세요.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>이전 보기로 돌아가기(Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>파일 이름으로 검색</value></data>
+  <data name="FileHint" xml:space="preserve"><value>파일 이름(Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>확장자</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>파일 확장자(예: .zip)</value></data>
+  <data name="Minimum" xml:space="preserve"><value>최소</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>최소 크기(MB, 1 MB = 1,024 KB)</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>0 MB 이상의 유효한 크기를 입력하세요.</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>파일 확장자를 하나만 입력하세요(예: .zip).</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>파일을 찾을 수 없습니다</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>크기 ↓</value></data>
+  <data name="All" xml:space="preserve"><value>전체</value></data>
+  <data name="Folders" xml:space="preserve"><value>폴더</value></data>
+  <data name="KindHint" xml:space="preserve"><value>결과 유형으로 필터링</value></data>
+  <data name="Search" xml:space="preserve"><value>파일 및 폴더 검색</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>검색(Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>검색 지우기</value></data>
+  <data name="Smaller" xml:space="preserve"><value>글자 작게(Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>글자 크게(Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>기본 글자 크기(Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>테마</value></data>
+  <data name="Auto" xml:space="preserve"><value>시스템</value></data>
+  <data name="Dark" xml:space="preserve"><value>어둡게</value></data>
+  <data name="Light" xml:space="preserve"><value>밝게</value></data>
+  <data name="Name" xml:space="preserve"><value>이름</value></data>
+  <data name="Size" xml:space="preserve"><value>크기</value></data>
+  <data name="Share" xml:space="preserve"><value>비율</value></data>
+  <data name="Files" xml:space="preserve"><value>파일</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>확장자</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>크기</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>비율</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>파일</value></data>
+  <data name="Total" xml:space="preserve"><value>총 파일 크기</value></data>
+  <data name="Details" xml:space="preserve"><value>파일 크기의 합계입니다(1 KB = 1,024바이트). 디스크 할당 크기와 다를 수 있습니다. 하드 링크는 경로별로 한 번씩 계산합니다.</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>상위 폴더나 그룹에서 차지하는 비율입니다. 20% 이상은 주황색, 50% 이상은 빨간색입니다.</value></data>
+  <data name="Go" xml:space="preserve"><value>파일 탐색기에서 보기</value></data>
+  <data name="Copy" xml:space="preserve"><value>경로 복사</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>검사 위치로 열기</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>폴더 새로 고침</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>이 폴더와 하위 폴더를 다시 검사합니다. 검사가 완료되고 실시간 업데이트가 켜져 있을 때 사용할 수 있습니다.</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>‘{0}’ 새로 고치는 중…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>‘{0}’ 새로 고침 완료</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>‘{0}’ 새로 고침 중 일부 항목을 건너뛰었습니다.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>‘{0}’ 항목은 더 이상 검사 대상이 아닙니다.</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>‘{0}’ 폴더를 읽을 수 없습니다</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>‘{0}’ 항목을 새로 고칠 수 없습니다</value></data>
+  <data name="Expand" xml:space="preserve"><value>폴더 펼치기 또는 접기</value></data>
+  <data name="Searching" xml:space="preserve"><value>검색 중…</value></data>
+  <data name="Loading" xml:space="preserve"><value>검사 중…</value></data>
+  <data name="Live" xml:space="preserve"><value>변경 추적 중</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>중지됨 · 일부 결과</value></data>
+  <data name="Offline" xml:space="preserve"><value>자동 업데이트 꺼짐</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>건너뛴 항목</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>해당 폴더와 이유 표시</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>목록으로 돌아가기(Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>추가 정보가 없습니다.</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>표시된 크기에는 이 항목들이 포함되지 않습니다.</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>예시로 {0:N0}개 행을 표시합니다. 합계에는 건너뛴 모든 항목이 포함됩니다.</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>현재 건너뛴 항목이 없습니다.</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>개수</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>이유</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>온라인 전용 또는 오프라인으로 표시됨</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>링크 또는 연결 지점</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>액세스 거부됨</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>더 이상 사용할 수 없음</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>읽기 오류</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>트리에서 보기</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>트리에서 항목 찾는 중…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>트리에서 폴더로 이동(Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>전체 다시 검사</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>전체 위치 다시 검사(F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>{0:N0}개 건너뜀</value></data>
+  <data name="Why" xml:space="preserve"><value>읽을 수 없는 항목, 링크 및 클라우드 자리 표시자는 건너뜁니다.</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>검색 결과 없음</value></data>
+  <data name="Empty" xml:space="preserve"><value>이 폴더는 비어 있습니다.</value></data>
+  <data name="NoItems" xml:space="preserve"><value>읽을 수 있는 항목 없음</value></data>
+  <data name="Failed" xml:space="preserve"><value>폴더를 읽을 수 없습니다.</value></data>
+  <data name="Matches" xml:space="preserve"><value>검색 결과 {0:N0}개</value></data>
+  <data name="Limited" xml:space="preserve"><value>검색 결과 {1:N0}개 중 {0:N0}개</value></data>
+  <data name="Invalid" xml:space="preserve"><value>유효한 폴더를 선택하세요.</value></data>
+  <data name="Copied" xml:space="preserve"><value>경로 복사 완료</value></data>
+  <data name="ShellError" xml:space="preserve"><value>파일 탐색기를 열 수 없습니다.</value></data>
+  <data name="CopyError" xml:space="preserve"><value>클립보드가 사용 중입니다.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>설정을 저장할 수 없습니다.</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0}개 파일</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1개 파일</value></data>
+  <data name="Root" xml:space="preserve"><value>검사한 폴더</value></data>
+  <data name="Busy" xml:space="preserve"><value>업데이트 중…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>아직 항목이 없습니다</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>바이트|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>일부 결과</value></data>
+  <data name="List" xml:space="preserve"><value>폴더 및 파일</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>사용 가능한 드라이브 없음</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>폴더를 사용할 수 없습니다. 다른 위치를 선택하세요.</value></data>
+  <data name="Free" xml:space="preserve"><value>{1} 중 {0} 사용 가능</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>메모리가 부족하여 검사를 중지했습니다. 더 작은 폴더를 선택하세요.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>검사가 중단되었습니다. 다시 시작하세요.</value></data>
+  <data name="Up" xml:space="preserve"><value>상위 폴더 열기(Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>메뉴</value></data>
+  <data name="Settings" xml:space="preserve"><value>설정</value></data>
+  <data name="About" xml:space="preserve"><value>Platzblick 정보</value></data>
+  <data name="Back" xml:space="preserve"><value>뒤로</value></data>
+  <data name="Exit" xml:space="preserve"><value>종료</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>관리자 권한으로 실행…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>관리자 권한으로 실행 중</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>관리자 권한으로 실행할 수 없습니다.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>관리자 권한 실행을 취소했습니다.</value></data>
+  <data name="Version" xml:space="preserve"><value>버전 {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>프로젝트 웹사이트 열기</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>프로젝트 웹사이트를 열 수 없습니다.</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick은 어떤 폴더와 파일이 가장 많은 공간을 차지하는지 보여 줍니다.</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>글자 크기</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + 더하기 또는 빼기 · Ctrl + 0으로 100%</value></data>
+  <data name="FileRange" xml:space="preserve"><value>파일 {2:N0}개 중 {0:N0}–{1:N0}</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>항목 {2:N0}개 중 {0:N0}–{1:N0}</value></data>
+  <data name="Others" xml:space="preserve"><value>외 {0:N0}개 · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>첫 페이지</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>이전 페이지</value></data>
+  <data name="NextPage" xml:space="preserve"><value>다음 페이지</value></data>
+  <data name="LastPage" xml:space="preserve"><value>마지막 페이지</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>{0:N0}/{1:N0}페이지</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>파일 그룹</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>항목 {2:N0}개 중 {0:N0}–{1:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>파일 {2:N0}개 중 {0:N0}–{1:N0}</value></data>
+  <data name="Opening" xml:space="preserve"><value>폴더 여는 중…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>휴지통으로 이동</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>휴지통으로 이동…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>‘{0}’ 이동</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>‘{0}’ 및 모든 내용 이동</value></data>
+  <data name="Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="Moving" xml:space="preserve"><value>휴지통으로 이동 중…</value></data>
+  <data name="Moved" xml:space="preserve"><value>휴지통으로 이동 완료</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>항목을 이동할 수 없습니다. 화면을 새로 고치세요.</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>먼저 F5 키로 화면을 새로 고치세요.</value></data>
+  <data name="Checking" xml:space="preserve"><value>항목 확인 중…</value></data>
+  <data name="Selected" xml:space="preserve"><value>선택됨</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>검색</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>언어 검색</value></data>
+  <data name="Language" xml:space="preserve"><value>언어</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>검색 결과 1개</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 바이트</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>변경 사항이 너무 많아 정확하게 추적할 수 없습니다. 다시 검사하세요.</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>폴더 또는 드라이브를 선택하세요.</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>링크와 클라우드 자리 표시자는 건너뜁니다.</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>변경 추적이 중지되었습니다. 폴더를 다시 여세요.</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>실시간 업데이트를 사용할 수 없습니다. F5 키로 새로 고치세요.</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>이 폴더를 읽을 권한이 없습니다.</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>로컬 드라이브의 항목을 선택하세요.</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>검사한 위치 내의 파일 또는 하위 폴더를 선택하세요.</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>휴지통과 그 안의 항목은 보호됩니다.</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>항목이 교체되었습니다. 다시 선택하세요.</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>휴지통은 로컬 고정 드라이브에서만 사용할 수 있습니다.</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>경로에 링크 또는 클라우드 자리 표시자가 있습니다.</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>링크와 클라우드 자리 표시자는 이동할 수 없습니다.</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>항목 유형이 변경되었습니다. 다시 선택하세요.</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows에서 선택한 경로를 확인할 수 없습니다.</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows에서 동일한 항목인지 확인할 수 없습니다.</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>이미 이동하거나 제거한 항목입니다.</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>이 항목을 이동할 권한이 없습니다.</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>파일 또는 폴더가 잠겨 있습니다. 먼저 닫으세요.</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>드라이브에 휴지통을 위한 공간이 부족합니다.</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>이 드라이브에서는 휴지통을 사용할 수 없습니다.</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>항목이 너무 커서 휴지통에 넣을 수 없습니다.</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>경로가 너무 길어서 휴지통에 넣을 수 없습니다.</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows에서 이 항목을 휴지통으로 이동할 수 없습니다.</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows에서 보고한 경로가 선택한 경로와 다릅니다.</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows에서 휴지통으로의 이동을 확인하지 않았습니다.</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>이 항목을 삭제할 권한이 없습니다.</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>읽기 전용 항목은 영구 삭제할 수 없습니다.</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows가 RAM의 일부 데이터를 이 파일로 옮깁니다.</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows가 최대 절전 모드를 위해 여기에 메모리 내용을 저장합니다.</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Windows 시작 시 이 파일이 필요할 수 있습니다.</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows가 일시 중단된 앱의 데이터를 여기로 옮깁니다.</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>보호된 시스템 파일입니다.</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>링크와 클라우드 자리 표시자는 영구 삭제할 수 없습니다.</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows에서 항목을 영구 삭제할 수 없습니다.</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>폴더가 일부만 삭제되었습니다. 남은 내용을 확인하세요.</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>액세스가 거부되었습니다.</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>작업에 실패했습니다. 화면을 새로 고치세요.</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>이 버전의 새로운 기능</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>여러 항목이 같은 파일을 가리킵니다. 개별적으로 삭제하세요.</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>로컬 오류 기록 유지</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>이 창에서 파일명과 폴더명 없이 최근 오류 8건을 메모리에 보관합니다. 이 설정을 끄거나 창을 닫으면 기록이 지워집니다. ‘의견 보내기’에서 기록을 확인한 후 비공개로 공유할 수 있습니다.</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>오류 기록(선택 사항)</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>이 비공개 메시지에 위 항목 포함</value></data>
+  <data name="LogStart" xml:space="preserve"><value>시작</value></data>
+  <data name="LogScan" xml:space="preserve"><value>검사</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>업데이트</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>삭제</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>휴지통</value></data>
+  <data name="LogImage" xml:space="preserve"><value>이미지</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>의견</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>작은 파일 묶기</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>각 폴더에 이 크기 미만의 파일이 두 개 이상이면 펼칠 수 있는 그룹으로 묶습니다. 검색 결과에는 각 파일을 따로 표시합니다.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>{0} 미만 파일</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>꺼짐</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>파일 유형</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>하위 폴더를 포함한 확장자별 크기와 파일 수</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>파일 표시</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>확장자 없음</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>이 폴더는 더 이상 사용할 수 없습니다.</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>검사 중입니다. 수치는 잠정값입니다.</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>건너뛴 항목 · {0:N0}개</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>별도 행이 없는 추가 파일 · {0:N0}개({1})</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{2:N0}개 중 {0:N0}–{1:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>파일 · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>읽기 전용 모드</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>이 창과 새 Platzblick 창에서 삭제를 비활성화합니다. 이미 열려 있는 다른 창과 파일 탐색기에는 영향을 주지 않습니다.</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>읽기 전용 모드입니다. 파일을 삭제하려면 설정에서 해제하세요.</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>설정을 저장할 수 없습니다. 이 창에만 적용됩니다.</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>북마크</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>표로 복사</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>모든 북마크를 경로 및 크기와 함께 복사(Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>북마크를 표로 복사했습니다.</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>경로</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>유형</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>크기(바이트)</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>합계에 포함된 크기(바이트)</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>참고</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>북마크 열기(Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>북마크 추가</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>목록에서 제거</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>‘{0}’ 항목을 북마크에 추가했습니다.</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>‘{0}’ 항목을 북마크에서 제거했습니다.</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>북마크가 가득 찼습니다. 먼저 {0}개 중 하나를 제거하세요.</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>총 크기</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>북마크한 폴더 안의 파일은 한 번만 계산합니다.</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{1} 중 {0} · 일부 결과</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>{1}개 중 {0}개 사용 중</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>아직 북마크가 없습니다</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>파일이나 폴더를 선택하고 Ctrl+M을 누르세요. 다른 위치를 검사할 때까지 이 창에 북마크가 유지됩니다.</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>트리에서 보기(Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>이 북마크 제거(Del). 파일이나 폴더는 디스크에 남습니다.</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>검사 결과에 없음</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>일부 내용 건너뜀</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>북마크한 폴더에 포함됨</value></data>
+  <data name="Map" xml:space="preserve"><value>공간 지도</value></data>
+  <data name="MapHint" xml:space="preserve"><value>폴더와 파일 크기를 면적으로 비교</value></data>
+  <data name="MapOther" xml:space="preserve"><value>기타 항목({0:N0}개)</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>0바이트보다 큰 나머지 항목을 합친 영역입니다.</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>0바이트보다 큰 항목 없음</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>폴더 열기</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>트리에서 보기(Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>목록</value></data>
+  <data name="MapChart" xml:space="preserve"><value>차트</value></data>
+  <data name="MapFile" xml:space="preserve"><value>파일</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0개 파일</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>검색 결과 0개</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>만든 날짜</value></data>
+  <data name="TipModified" xml:space="preserve"><value>수정한 날짜</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>마지막 액세스</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>시간 정보 없음</value></data>
+  <data name="TipReading" xml:space="preserve"><value>시간 정보 불러오는 중…</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>{0:N0} 바이트</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>저장된 검사</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>폴더를 CSV로…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>현재 검사를 새 CSV 파일로 내보내기</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>상대 경로</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>전체 경로</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1단계</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3단계</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>모든 단계</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>CSV 파일을 저장했습니다.</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>내보내기에 실패했습니다. 새 파일 이름을 선택하고 쓰기 권한과 여유 공간을 확인하세요.</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>현재 검사 저장</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>열기</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>현재 검사와 비교</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>저장된 검사 제거</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>{0:G} 검사</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>{0:G} 검사와 비교</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>이 장치에서 사용한 공간: {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>총 크기: {0} · 사용 공간: {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>한 단계의 폴더 구조를 읽기 전용으로 기록합니다. 각 하위 폴더와 현재 폴더 바로 아래 파일의 합계를 논리적 파일 크기로 표시합니다. 링크와 오프라인 파일은 건너뜁니다.</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>검사 대상: {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>저장된 검사가 없거나 손상되었습니다.</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>이 검사는 형식, 크기 기준 또는 검사 규칙이 다릅니다.</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>비교하려면 저장된 검사와 같은 대상을 검사하세요.</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>이 작업은 검사가 완료되고 실시간 모니터링이 켜져 있어야 합니다.</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>아직 저장된 검사가 없습니다.</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>작업을 취소했습니다.</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>작업에 실패했습니다. 액세스 권한과 여유 공간을 확인하세요.</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>검사를 저장했습니다.</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>저장된 검사를 제거했습니다.</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>하위 폴더가 100,000개를 넘거나 크기가 32 MB를 초과합니다. 더 작은 폴더를 선택하세요.</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>저장된 이 검사를 제거할까요?</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>NTFS 색인 유지</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>색인을 켜면 Platzblick이 이 대상의 파일명, 폴더명, 폴더 구조 및 크기를 이 장치에 저장합니다. 색인은 대상마다 최대 1 GiB를 사용합니다. NTFS 변경 저널을 읽고 저장된 데이터를 확인할 수 있으면 다음 검사에서 색인을 재사용합니다. 색인을 켜거나 끄면 검사가 다시 시작됩니다.</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>이 장치의 저장 위치</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>색인 켜기</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>색인 끄고 삭제</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>색인 켜짐</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>색인 꺼짐</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>변경에 실패했습니다. 액세스 권한과 디스크 여유 공간을 확인한 후 다시 시도하세요.</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>색인 생성 중</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>색인 재사용됨</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>색인 저장됨</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>색인을 사용할 수 없습니다. 대상을 다시 검사합니다.</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>색인을 저장할 수 없습니다. 검사 결과는 사용할 수 있습니다.</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>펼침</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>접힘</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>{0}단계</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>이 폴더에 보호된 Windows 부팅 파일이 있습니다.</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>트리에서 디스크 할당 크기 측정</value></data>
+  <data name="Allocated" xml:space="preserve"><value>할당 크기</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>디스크 할당 크기 · 읽기 전용 · F5 키로 다시 측정</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>하드 링크 · 여기에서 공간을 한 번 계산합니다.</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>하드 링크 · {0}에서 이미 계산됨</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>폴더 제외</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>검사에서 제외…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>저장 후 검사</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>이 대상의 규칙을 한 줄에 하나씩 입력하세요. \Photos\Cache는 해당 경로에만 적용됩니다. Cache 또는 Build*는 모든 단계의 폴더와 일치합니다. 전부 다시 검사하려면 모든 규칙을 지우세요.</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>규칙을 사용하면 색인이 일시 중지되고 제외된 내용을 보호하기 위해 폴더 삭제가 차단됩니다.</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>최대 64개 규칙, 8,192자입니다. 상대 경로 또는 폴더 이름에 * 및 ?를 사용할 수 있습니다.</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>제외 규칙을 불러올 수 없어 검사를 중지했습니다.</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>제외 규칙: {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>규칙에 따라 제외됨</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>색인 일시 중지됨</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>Windows가 이 파일에 중요한 시스템 설정을 저장합니다.</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>이 폴더에 보호된 Windows 레지스트리 파일이 있습니다.</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>폴더 개요</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>폴더 검색</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>검색은 폴더만 찾습니다. 합계에는 파일 크기와 개수가 포함됩니다.</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>파일 정보 로드</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>폴더 개요로 돌아가기</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>이 폴더와 하위 폴더의 파일 정보입니다. 이 스냅숏은 읽기 전용입니다.</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>읽기 전용 스냅숏</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>하위 폴더가 없습니다.</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>제외 규칙이 변경되었습니다. F5 키로 폴더 개요를 새로 고치세요.</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>검사 대상의 파일 로드</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>검사 대상 바로 아래 파일입니다. 이 스냅숏은 읽기 전용입니다.</value></data>
+</root>

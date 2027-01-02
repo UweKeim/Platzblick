@@ -1,0 +1,386 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="DiskSpace" xml:space="preserve"><value>ディスク上のサイズ</value></data>
+  <data name="MeasureMenu" xml:space="preserve"><value>サイズとスキャン方法</value></data>
+  <data name="FastScan" xml:space="preserve"><value>高速 NTFS スキャンを開始</value></data>
+  <data name="NormalScan" xml:space="preserve"><value>標準スキャンを開始</value></data>
+  <data name="FastFallback" xml:space="preserve"><value>標準スキャン中 · 高速 NTFS スキャンは利用できません</value></data>
+  <data name="SharedLinks" xml:space="preserve"><value>ハードリンクのある名前 {0:N0} 件</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>ハードリンクは選択範囲ごとに 1 回だけ集計します。フォルダーのメタデータとシステム領域は対象外です。削除しても表示サイズほど空き容量が増えない場合があります。</value></data>
+  <data name="Drive" xml:space="preserve"><value>ドライブ</value></data>
+  <data name="DriveHint" xml:space="preserve"><value>ドライブとピン留めしたフォルダー</value></data>
+  <data name="PinFolder" xml:space="preserve"><value>フォルダーをピン留め</value></data>
+  <data name="PinCurrent" xml:space="preserve"><value>現在の場所をピン留め</value></data>
+  <data name="UnpinCurrent" xml:space="preserve"><value>現在の場所のピン留めを外す</value></data>
+  <data name="FolderPinned" xml:space="preserve"><value>ドライブメニューにピン留めしました。</value></data>
+  <data name="FolderUnpinned" xml:space="preserve"><value>ドライブメニューから外しました。</value></data>
+  <data name="PinLimit" xml:space="preserve"><value>8 件すべて使用中です。先にピン留めを 1 件外してください。</value></data>
+  <data name="PinError" xml:space="preserve"><value>ピン留めした場所を利用できません。</value></data>
+  <data name="Folder" xml:space="preserve"><value>フォルダー</value></data>
+  <data name="Choose" xml:space="preserve"><value>フォルダーを選択</value></data>
+  <data name="Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Refresh" xml:space="preserve"><value>更新</value></data>
+  <data name="Largest" xml:space="preserve"><value>大きいファイル</value></data>
+  <data name="LargestHint" xml:space="preserve"><value>このフォルダーとサブフォルダー内の大きいファイルを表示</value></data>
+  <data name="Compare" xml:space="preserve"><value>比較開始</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>スキャンしたフォルダーのサイズの変化をここから追跡します。スキャンが完了し、自動更新が有効な場合に使えます。</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>サイズの比較</value></data>
+  <data name="CompareSince" xml:space="preserve"><value>{0:G} 以降の変化</value></data>
+  <data name="CompareBack" xml:space="preserve"><value>比較を終了して一覧に戻る (Esc)</value></data>
+  <data name="CompareNet" xml:space="preserve"><value>差し引き</value></data>
+  <data name="CompareNames" xml:space="preserve"><value>フォルダー名で比較します。名前の変更は、旧名の削除と新名の追加として扱います。</value></data>
+  <data name="CompareBefore" xml:space="preserve"><value>比較前</value></data>
+  <data name="CompareNow" xml:space="preserve"><value>現在</value></data>
+  <data name="CompareChange" xml:space="preserve"><value>増減</value></data>
+  <data name="CompareFiles" xml:space="preserve"><value>直下のファイル</value></data>
+  <data name="CompareNew" xml:space="preserve"><value>新規</value></data>
+  <data name="CompareRemoved" xml:space="preserve"><value>削除済み</value></data>
+  <data name="CompareIncomplete" xml:space="preserve"><value>一部の項目をスキップしました。値が不明な場合はダッシュ（—）で示します。</value></data>
+  <data name="CompareScanning" xml:space="preserve"><value>フォルダーを再スキャン中です。完了後に比較を再開します。</value></data>
+  <data name="CompareOffline" xml:space="preserve"><value>自動更新が停止しました。F5 キーで再スキャンしてください。</value></data>
+  <data name="CompareMissing" xml:space="preserve"><value>比較中のフォルダーを利用できません。</value></data>
+  <data name="CompareTooLarge" xml:space="preserve"><value>項目が多すぎて比較できません。小さいフォルダーを選択してください。</value></data>
+  <data name="BackToList" xml:space="preserve"><value>前の画面に戻る (Esc)</value></data>
+  <data name="FileSearch" xml:space="preserve"><value>ファイル名で検索</value></data>
+  <data name="FileHint" xml:space="preserve"><value>ファイル名 (Ctrl+F)</value></data>
+  <data name="Extension" xml:space="preserve"><value>拡張子</value></data>
+  <data name="ExtensionHint" xml:space="preserve"><value>ファイルの拡張子（例 .zip）</value></data>
+  <data name="Minimum" xml:space="preserve"><value>最小</value></data>
+  <data name="MinimumHint" xml:space="preserve"><value>最小サイズ（MB 単位、1 MB = 1,024 KB）</value></data>
+  <data name="InvalidSize" xml:space="preserve"><value>0 MB 以上の有効なサイズを入力してください。</value></data>
+  <data name="InvalidExtension" xml:space="preserve"><value>拡張子を 1 つだけ入力してください（例 .zip）。</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>ファイルが見つかりません</value></data>
+  <data name="SizeDescending" xml:space="preserve"><value>サイズ ↓</value></data>
+  <data name="All" xml:space="preserve"><value>すべて</value></data>
+  <data name="Folders" xml:space="preserve"><value>フォルダー</value></data>
+  <data name="KindHint" xml:space="preserve"><value>結果の種類で絞り込む</value></data>
+  <data name="Search" xml:space="preserve"><value>ファイルとフォルダーを検索</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>検索 (Ctrl+F)</value></data>
+  <data name="Clear" xml:space="preserve"><value>検索をクリア</value></data>
+  <data name="Smaller" xml:space="preserve"><value>文字を小さくする (Ctrl+−)</value></data>
+  <data name="Larger" xml:space="preserve"><value>文字を大きくする (Ctrl++)</value></data>
+  <data name="DefaultZoom" xml:space="preserve"><value>既定の文字サイズ (Ctrl+0)</value></data>
+  <data name="Scheme" xml:space="preserve"><value>外観</value></data>
+  <data name="Auto" xml:space="preserve"><value>システム</value></data>
+  <data name="Dark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Light" xml:space="preserve"><value>ライト</value></data>
+  <data name="Name" xml:space="preserve"><value>名前</value></data>
+  <data name="Size" xml:space="preserve"><value>サイズ</value></data>
+  <data name="Share" xml:space="preserve"><value>割合</value></data>
+  <data name="Files" xml:space="preserve"><value>ファイル数</value></data>
+  <data name="ExtensionCompact" xml:space="preserve"><value>拡張子</value></data>
+  <data name="SizeCompact" xml:space="preserve"><value>サイズ</value></data>
+  <data name="ShareCompact" xml:space="preserve"><value>割合</value></data>
+  <data name="FilesCompact" xml:space="preserve"><value>件数</value></data>
+  <data name="Total" xml:space="preserve"><value>ファイルサイズの合計</value></data>
+  <data name="Details" xml:space="preserve"><value>ファイルサイズの合計（1 KB = 1,024 バイト）。ディスク上のサイズとは異なる場合があります。ハードリンクはパスごとに集計します。</value></data>
+  <data name="ShareHint" xml:space="preserve"><value>親フォルダーまたはグループに占める割合。20% 以上はオレンジ、50% 以上は赤で表示します。</value></data>
+  <data name="Go" xml:space="preserve"><value>エクスプローラーで表示</value></data>
+  <data name="Copy" xml:space="preserve"><value>パスをコピー</value></data>
+  <data name="ScanHere" xml:space="preserve"><value>スキャン対象として開く</value></data>
+  <data name="RefreshFolder" xml:space="preserve"><value>フォルダーを更新</value></data>
+  <data name="RefreshFolderKey" xml:space="preserve"><value>Shift+F5</value></data>
+  <data name="RefreshFolderHint" xml:space="preserve"><value>このフォルダーとサブフォルダーを再スキャンします。スキャン完了後、自動更新が有効な場合に使えます。</value></data>
+  <data name="RefreshingFolder" xml:space="preserve"><value>「{0}」を更新中…</value></data>
+  <data name="FolderComplete" xml:space="preserve"><value>「{0}」を更新しました</value></data>
+  <data name="FolderPartial" xml:space="preserve"><value>「{0}」の更新中に一部の項目をスキップしました。</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>「{0}」はスキャン対象から外れました。</value></data>
+  <data name="FolderUnavailable" xml:space="preserve"><value>「{0}」を読み取れません</value></data>
+  <data name="FolderFailed" xml:space="preserve"><value>「{0}」を更新できませんでした</value></data>
+  <data name="Expand" xml:space="preserve"><value>フォルダーを展開または折りたたむ</value></data>
+  <data name="Searching" xml:space="preserve"><value>検索中…</value></data>
+  <data name="Loading" xml:space="preserve"><value>スキャン中…</value></data>
+  <data name="Live" xml:space="preserve"><value>変更を追跡中</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>停止 · 一部の結果</value></data>
+  <data name="Offline" xml:space="preserve"><value>自動更新オフ</value></data>
+  <data name="SkipTitle" xml:space="preserve"><value>スキップした項目</value></data>
+  <data name="SkipOpen" xml:space="preserve"><value>対象フォルダーと理由を表示</value></data>
+  <data name="SkipBack" xml:space="preserve"><value>一覧に戻る (Esc)</value></data>
+  <data name="SkipUnknown" xml:space="preserve"><value>これ以上の詳細はありません。</value></data>
+  <data name="SkipHint" xml:space="preserve"><value>これらの項目は表示サイズに含まれません。</value></data>
+  <data name="SkipLimited" xml:space="preserve"><value>一例として {0:N0} 行を表示しています。合計にはスキップしたすべての項目が含まれます。</value></data>
+  <data name="SkipEmpty" xml:space="preserve"><value>現在スキップした項目はありません。</value></data>
+  <data name="SkipCount" xml:space="preserve"><value>件数</value></data>
+  <data name="SkipReason" xml:space="preserve"><value>理由</value></data>
+  <data name="SkipOffline" xml:space="preserve"><value>オンライン専用またはオフライン属性</value></data>
+  <data name="SkipLink" xml:space="preserve"><value>リンクまたはジャンクション</value></data>
+  <data name="SkipDenied" xml:space="preserve"><value>アクセス拒否</value></data>
+  <data name="SkipMissing" xml:space="preserve"><value>利用不可</value></data>
+  <data name="SkipOther" xml:space="preserve"><value>読み取りエラー</value></data>
+  <data name="SkipJump" xml:space="preserve"><value>ツリーで表示</value></data>
+  <data name="JumpKey" xml:space="preserve"><value>Ctrl+Enter</value></data>
+  <data name="Locating" xml:space="preserve"><value>ツリー内で項目を検索中…</value></data>
+  <data name="SkipJumpHint" xml:space="preserve"><value>ツリー内のフォルダーに移動 (Enter)</value></data>
+  <data name="SkipRestart" xml:space="preserve"><value>全体を再スキャン</value></data>
+  <data name="SkipRestartHint" xml:space="preserve"><value>対象全体を再スキャン (F5)</value></data>
+  <data name="Ignored" xml:space="preserve"><value>{0:N0} 件スキップ</value></data>
+  <data name="Why" xml:space="preserve"><value>読み取れない項目、リンク、クラウドのプレースホルダーはスキップします。</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>一致する項目がありません</value></data>
+  <data name="Empty" xml:space="preserve"><value>このフォルダーは空です。</value></data>
+  <data name="NoItems" xml:space="preserve"><value>読み取れる項目がありません</value></data>
+  <data name="Failed" xml:space="preserve"><value>フォルダーを読み取れませんでした。</value></data>
+  <data name="Matches" xml:space="preserve"><value>{0:N0} 件一致</value></data>
+  <data name="Limited" xml:space="preserve"><value>{1:N0} 件中 {0:N0} 件一致</value></data>
+  <data name="Invalid" xml:space="preserve"><value>有効なフォルダーを選択してください。</value></data>
+  <data name="Copied" xml:space="preserve"><value>パスをコピーしました</value></data>
+  <data name="ShellError" xml:space="preserve"><value>エクスプローラーを開けませんでした。</value></data>
+  <data name="CopyError" xml:space="preserve"><value>クリップボードは使用中です。</value></data>
+  <data name="SaveError" xml:space="preserve"><value>設定を保存できませんでした。</value></data>
+  <data name="FileCount" xml:space="preserve"><value>{0:N0} ファイル</value></data>
+  <data name="OneFile" xml:space="preserve"><value>1 ファイル</value></data>
+  <data name="Root" xml:space="preserve"><value>スキャンしたフォルダー</value></data>
+  <data name="Busy" xml:space="preserve"><value>更新中…</value></data>
+  <data name="Waiting" xml:space="preserve"><value>まだ項目がありません</value></data>
+  <data name="SizeUnits" xml:space="preserve"><value>バイト|KB|MB|GB|TB|PB|EB</value></data>
+  <data name="Partial" xml:space="preserve"><value>一部の結果</value></data>
+  <data name="List" xml:space="preserve"><value>フォルダーとファイル</value></data>
+  <data name="NoDrives" xml:space="preserve"><value>利用できるドライブがありません</value></data>
+  <data name="PathMissing" xml:space="preserve"><value>フォルダーを利用できません。別の場所を選択してください。</value></data>
+  <data name="Free" xml:space="preserve"><value>{1} 中 {0} 使用可能</value></data>
+  <data name="ScanMemory" xml:space="preserve"><value>メモリ不足でスキャンを停止しました。小さいフォルダーを選択してください。</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>スキャンが中断されました。もう一度開始してください。</value></data>
+  <data name="Up" xml:space="preserve"><value>親フォルダーを開く (Alt+↑)</value></data>
+  <data name="AppMenu" xml:space="preserve"><value>メニュー</value></data>
+  <data name="Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="About" xml:space="preserve"><value>Platzblick について</value></data>
+  <data name="Back" xml:space="preserve"><value>戻る</value></data>
+  <data name="Exit" xml:space="preserve"><value>終了</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>管理者として実行…</value></data>
+  <data name="Elevated" xml:space="preserve"><value>管理者として実行中</value></data>
+  <data name="ElevationError" xml:space="preserve"><value>管理者として実行できませんでした。</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>管理者としての実行をキャンセルしました。</value></data>
+  <data name="Version" xml:space="preserve"><value>バージョン {0} · Windows x64</value></data>
+  <data name="Project" xml:space="preserve"><value>プロジェクトのサイトを開く</value></data>
+  <data name="ProjectError" xml:space="preserve"><value>プロジェクトのサイトを開けませんでした。</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Platzblick は、容量の大きいフォルダーやファイルを表示します。</value></data>
+  <data name="ZoomTitle" xml:space="preserve"><value>文字サイズ</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Ctrl + プラスまたはマイナス · Ctrl + 0 で 100%</value></data>
+  <data name="FileRange" xml:space="preserve"><value>全 {2:N0} ファイル中 {0:N0}～{1:N0}</value></data>
+  <data name="EntryRange" xml:space="preserve"><value>全 {2:N0} 項目中 {0:N0}～{1:N0}</value></data>
+  <data name="Others" xml:space="preserve"><value>ほか {0:N0} 件 · {1}</value></data>
+  <data name="FirstPage" xml:space="preserve"><value>最初のページ</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>前のページ</value></data>
+  <data name="NextPage" xml:space="preserve"><value>次のページ</value></data>
+  <data name="LastPage" xml:space="preserve"><value>最後のページ</value></data>
+  <data name="PageNumber" xml:space="preserve"><value>{0:N0} / {1:N0} ページ</value></data>
+  <data name="PageGroup" xml:space="preserve"><value>ファイルグループ</value></data>
+  <data name="PageEntries" xml:space="preserve"><value>全 {2:N0} 項目中 {0:N0}～{1:N0}</value></data>
+  <data name="PageFiles" xml:space="preserve"><value>全 {2:N0} ファイル中 {0:N0}～{1:N0}</value></data>
+  <data name="Opening" xml:space="preserve"><value>フォルダーを開いています…</value></data>
+  <data name="Recycle" xml:space="preserve"><value>ごみ箱に移動</value></data>
+  <data name="RecycleMenu" xml:space="preserve"><value>ごみ箱に移動…</value></data>
+  <data name="RecycleFile" xml:space="preserve"><value>「{0}」をごみ箱に移動</value></data>
+  <data name="RecycleFolder" xml:space="preserve"><value>「{0}」とその内容をすべてごみ箱に移動</value></data>
+  <data name="Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Moving" xml:space="preserve"><value>ごみ箱に移動中…</value></data>
+  <data name="Moved" xml:space="preserve"><value>ごみ箱に移動しました</value></data>
+  <data name="RecycleFail" xml:space="preserve"><value>移動できませんでした。表示を更新してください。</value></data>
+  <data name="RefreshFirst" xml:space="preserve"><value>先に F5 キーで表示を更新してください。</value></data>
+  <data name="Checking" xml:space="preserve"><value>項目を確認中…</value></data>
+  <data name="Selected" xml:space="preserve"><value>選択中</value></data>
+  <data name="SearchShort" xml:space="preserve"><value>検索</value></data>
+  <data name="FindLanguage" xml:space="preserve"><value>言語を検索</value></data>
+  <data name="Language" xml:space="preserve"><value>言語</value></data>
+  <data name="SettingsKey" xml:space="preserve"><value>Ctrl+,</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Del</value></data>
+  <data name="PermanentKey" xml:space="preserve"><value>Shift+Del</value></data>
+  <data name="OneMatch" xml:space="preserve"><value>1 件一致</value></data>
+  <data name="OneByte" xml:space="preserve"><value>1 バイト</value></data>
+  <data name="ScanOverflow" xml:space="preserve"><value>変更が多すぎて正確に追跡できません。再スキャンしてください。</value></data>
+  <data name="ScanChoose" xml:space="preserve"><value>フォルダーまたはドライブを選択してください。</value></data>
+  <data name="ScanLink" xml:space="preserve"><value>リンクとクラウドのプレースホルダーはスキップします。</value></data>
+  <data name="ScanStopped" xml:space="preserve"><value>変更の追跡が停止しました。フォルダーを開き直してください。</value></data>
+  <data name="ScanUnavailable" xml:space="preserve"><value>自動更新を利用できません。F5 キーで更新してください。</value></data>
+  <data name="ScanDenied" xml:space="preserve"><value>このフォルダーを読み取る権限がありません。</value></data>
+  <data name="ErrorLocal" xml:space="preserve"><value>ローカルドライブの項目を選択してください。</value></data>
+  <data name="ErrorOutside" xml:space="preserve"><value>スキャン対象内のファイルまたはサブフォルダーを選択してください。</value></data>
+  <data name="ErrorProtected" xml:space="preserve"><value>ごみ箱とその内容は保護されています。</value></data>
+  <data name="ErrorReplaced" xml:space="preserve"><value>項目が置き換わりました。選択し直してください。</value></data>
+  <data name="ErrorFixed" xml:space="preserve"><value>ごみ箱はローカルの固定ドライブでのみ利用できます。</value></data>
+  <data name="ErrorRedirect" xml:space="preserve"><value>パスにリンクまたはクラウドのプレースホルダーが含まれます。</value></data>
+  <data name="ErrorMoveLink" xml:space="preserve"><value>リンクとクラウドのプレースホルダーは移動できません。</value></data>
+  <data name="ErrorType" xml:space="preserve"><value>項目の種類が変わりました。選択し直してください。</value></data>
+  <data name="ErrorPath" xml:space="preserve"><value>Windows で選択したパスを確認できませんでした。</value></data>
+  <data name="ErrorIdentity" xml:space="preserve"><value>Windows で同じ項目かどうか確認できませんでした。</value></data>
+  <data name="ErrorRemoved" xml:space="preserve"><value>項目はすでに移動または削除されています。</value></data>
+  <data name="ErrorMoveAccess" xml:space="preserve"><value>この項目を移動する権限がありません。</value></data>
+  <data name="ErrorLocked" xml:space="preserve"><value>ファイルまたはフォルダーがロックされています。先に閉じてください。</value></data>
+  <data name="ErrorSpace" xml:space="preserve"><value>ドライブの空き容量が不足しているため、ごみ箱に移動できません。</value></data>
+  <data name="ErrorBin" xml:space="preserve"><value>このドライブではごみ箱を利用できません。</value></data>
+  <data name="ErrorTooLarge" xml:space="preserve"><value>項目が大きすぎてごみ箱に移動できません。</value></data>
+  <data name="ErrorTooLong" xml:space="preserve"><value>パスが長すぎてごみ箱に移動できません。</value></data>
+  <data name="ErrorMove" xml:space="preserve"><value>Windows でこの項目をごみ箱に移動できません。</value></data>
+  <data name="ErrorOtherPath" xml:space="preserve"><value>Windows が返したパスが選択したパスと異なります。</value></data>
+  <data name="ErrorConfirmation" xml:space="preserve"><value>Windows からごみ箱への移動を確認できる応答がありませんでした。</value></data>
+  <data name="ErrorDeleteAccess" xml:space="preserve"><value>この項目を削除する権限がありません。</value></data>
+  <data name="ErrorReadonly" xml:space="preserve"><value>読み取り専用の項目は完全に削除できません。</value></data>
+  <data name="SystemPageFile" xml:space="preserve"><value>Windows はメモリ上のデータの一部をこのファイルに移します。</value></data>
+  <data name="SystemHibernate" xml:space="preserve"><value>Windows は休止状態に入るときにメモリの内容をここに保存します。</value></data>
+  <data name="SystemBoot" xml:space="preserve"><value>Windows の起動に必要な場合があります。</value></data>
+  <data name="SystemSwapFile" xml:space="preserve"><value>Windows は中断中のアプリのデータをここに移します。</value></data>
+  <data name="ErrorSystemProtected" xml:space="preserve"><value>保護されたシステムファイルです。</value></data>
+  <data name="ErrorDeleteLink" xml:space="preserve"><value>リンクとクラウドのプレースホルダーは完全に削除できません。</value></data>
+  <data name="ErrorDelete" xml:space="preserve"><value>Windows で項目を完全に削除できませんでした。</value></data>
+  <data name="ErrorPartial" xml:space="preserve"><value>フォルダーの一部だけを削除しました。残りの内容を確認してください。</value></data>
+  <data name="ErrorAccess" xml:space="preserve"><value>アクセスが拒否されました。</value></data>
+  <data name="ErrorFallback" xml:space="preserve"><value>操作に失敗しました。表示を更新してください。</value></data>
+  <data name="NewInThisVersion" xml:space="preserve"><value>このバージョンの新機能</value></data>
+  <data name="ErrorMultipleLinks" xml:space="preserve"><value>複数の項目が同じファイルを指しています。個別に削除してください。</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>エラーログをローカルに記録</value></data>
+  <data name="DiagnosticsHint" xml:space="preserve"><value>このウィンドウの直近 8 件のエラーを、ファイル名とフォルダー名を除いてメモリに保持します。設定をオフにするかウィンドウを閉じると消去されます。「フィードバックを送信」で内容を確認してから非公開で共有できます。</value></data>
+  <data name="ErrorLog" xml:space="preserve"><value>エラーログ（任意）</value></data>
+  <data name="AttachLog" xml:space="preserve"><value>この非公開メッセージに以下の記録を含める</value></data>
+  <data name="LogStart" xml:space="preserve"><value>起動</value></data>
+  <data name="LogScan" xml:space="preserve"><value>スキャン</value></data>
+  <data name="LogUpdate" xml:space="preserve"><value>更新</value></data>
+  <data name="LogDelete" xml:space="preserve"><value>削除</value></data>
+  <data name="LogRecycle" xml:space="preserve"><value>ごみ箱</value></data>
+  <data name="LogImage" xml:space="preserve"><value>画像</value></data>
+  <data name="LogFeedback" xml:space="preserve"><value>フィードバック</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>小さいファイルをまとめる</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>各フォルダーで、このサイズ未満のファイルが 2 個以上あると、展開可能なグループにまとめます。検索結果には個別に表示します。</value></data>
+  <data name="GroupName" xml:space="preserve"><value>{0} 未満のファイル</value></data>
+  <data name="GroupOff" xml:space="preserve"><value>オフ</value></data>
+  <data name="Group100K" xml:space="preserve"><value>100 KB</value></data>
+  <data name="Group1M" xml:space="preserve"><value>1 MB</value></data>
+  <data name="Group10M" xml:space="preserve"><value>10 MB</value></data>
+  <data name="Group100M" xml:space="preserve"><value>100 MB</value></data>
+  <data name="Types" xml:space="preserve"><value>ファイルの種類</value></data>
+  <data name="TypesHint" xml:space="preserve"><value>サブフォルダーを含む拡張子別のサイズと件数</value></data>
+  <data name="TypeOpen" xml:space="preserve"><value>ファイルを表示</value></data>
+  <data name="TypeNone" xml:space="preserve"><value>拡張子なし</value></data>
+  <data name="TypeMissing" xml:space="preserve"><value>このフォルダーはもう利用できません。</value></data>
+  <data name="TypeScanning" xml:space="preserve"><value>スキャン中です。数値は暫定値です。</value></data>
+  <data name="TypeSkipped" xml:space="preserve"><value>スキップした項目 · {0:N0}</value></data>
+  <data name="TypeOther" xml:space="preserve"><value>個別の行に表示されないファイル · {0:N0}（{1}）</value></data>
+  <data name="TypeRange" xml:space="preserve"><value>{2:N0} 件中 {0:N0}～{1:N0}</value></data>
+  <data name="TypeFiles" xml:space="preserve"><value>ファイル · {0}</value></data>
+  <data name="ReadMode" xml:space="preserve"><value>読み取り専用モード</value></data>
+  <data name="ReadModeHint" xml:space="preserve"><value>このウィンドウと今後開く Platzblick ウィンドウで削除を無効にします。ほかの開いているウィンドウやエクスプローラーには影響しません。</value></data>
+  <data name="ReadModeBlocked" xml:space="preserve"><value>読み取り専用モードです。削除するには設定でオフにしてください。</value></data>
+  <data name="ReadModeSaveError" xml:space="preserve"><value>設定を保存できませんでした。このウィンドウにのみ適用します。</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>ブックマーク</value></data>
+  <data name="BookmarkCopy" xml:space="preserve"><value>表をコピー</value></data>
+  <data name="BookmarkCopyHint" xml:space="preserve"><value>全ブックマークのパスとサイズをコピー (Ctrl+C)</value></data>
+  <data name="BookmarkCopied" xml:space="preserve"><value>ブックマークを表としてコピーしました。</value></data>
+  <data name="BookmarkPath" xml:space="preserve"><value>パス</value></data>
+  <data name="BookmarkKind" xml:space="preserve"><value>種類</value></data>
+  <data name="BookmarkBytes" xml:space="preserve"><value>サイズ（バイト）</value></data>
+  <data name="BookmarkCounted" xml:space="preserve"><value>合計に算入（バイト）</value></data>
+  <data name="BookmarkNote" xml:space="preserve"><value>備考</value></data>
+  <data name="BookmarkOpen" xml:space="preserve"><value>ブックマークを開く (Ctrl+Shift+M)</value></data>
+  <data name="BookmarkAdd" xml:space="preserve"><value>ブックマークに追加</value></data>
+  <data name="BookmarkForget" xml:space="preserve"><value>一覧から外す</value></data>
+  <data name="BookmarkKey" xml:space="preserve"><value>Ctrl+M</value></data>
+  <data name="BookmarkAdded" xml:space="preserve"><value>「{0}」をブックマークに追加しました。</value></data>
+  <data name="BookmarkRemoved" xml:space="preserve"><value>「{0}」をブックマークから外しました。</value></data>
+  <data name="BookmarkFull" xml:space="preserve"><value>ブックマークが上限に達しました。先に {0} 件のうち 1 件を外してください。</value></data>
+  <data name="BookmarkSize" xml:space="preserve"><value>合計サイズ</value></data>
+  <data name="BookmarkSizeHint" xml:space="preserve"><value>ブックマークしたフォルダー内のファイルは 1 回だけ集計します。</value></data>
+  <data name="BookmarkPartial" xml:space="preserve"><value>{0} / {1} · 一部の結果</value></data>
+  <data name="BookmarkSummary" xml:space="preserve"><value>{1} 件中 {0} 件使用中</value></data>
+  <data name="BookmarkEmpty" xml:space="preserve"><value>ブックマークはまだありません</value></data>
+  <data name="BookmarkHelp" xml:space="preserve"><value>ファイルまたはフォルダーを選択して Ctrl+M を押してください。別の場所をスキャンするまでこのウィンドウに保持します。</value></data>
+  <data name="BookmarkJump" xml:space="preserve"><value>ツリーで表示 (Enter)</value></data>
+  <data name="BookmarkKeep" xml:space="preserve"><value>このブックマークを外す (Del)。ファイルやフォルダーはディスクに残ります。</value></data>
+  <data name="BookmarkMissing" xml:space="preserve"><value>スキャン結果にありません</value></data>
+  <data name="BookmarkIncomplete" xml:space="preserve"><value>一部の内容をスキップしました</value></data>
+  <data name="BookmarkIncluded" xml:space="preserve"><value>ブックマークしたフォルダーに含まれます</value></data>
+  <data name="Map" xml:space="preserve"><value>容量マップ</value></data>
+  <data name="MapHint" xml:space="preserve"><value>フォルダーやファイルのサイズを面積で比較</value></data>
+  <data name="MapOther" xml:space="preserve"><value>その他（{0:N0} 件）</value></data>
+  <data name="MapOtherHint" xml:space="preserve"><value>残りの 0 バイトを超える項目をまとめた領域です。</value></data>
+  <data name="MapEmpty" xml:space="preserve"><value>0 バイトを超える項目がありません</value></data>
+  <data name="MapOpen" xml:space="preserve"><value>フォルダーを開く</value></data>
+  <data name="MapJumpHint" xml:space="preserve"><value>ツリーで表示 (Ctrl+Enter)</value></data>
+  <data name="MapList" xml:space="preserve"><value>一覧</value></data>
+  <data name="MapChart" xml:space="preserve"><value>グラフ</value></data>
+  <data name="MapFile" xml:space="preserve"><value>ファイル</value></data>
+  <data name="MinimumUnit" xml:space="preserve"><value>MB</value></data>
+  <data name="EscapeKey" xml:space="preserve"><value>Esc</value></data>
+  <data name="FeedbackMemory" xml:space="preserve"><value>RAM · {0:0.#} GiB</value></data>
+  <data name="ZeroFile" xml:space="preserve"><value>0 ファイル</value></data>
+  <data name="ZeroMatch" xml:space="preserve"><value>0 件一致</value></data>
+  <data name="TipCreated" xml:space="preserve"><value>作成日時</value></data>
+  <data name="TipModified" xml:space="preserve"><value>更新日時</value></data>
+  <data name="TipAccessed" xml:space="preserve"><value>アクセス日時</value></data>
+  <data name="TipUnavailable" xml:space="preserve"><value>日時を取得できません</value></data>
+  <data name="TipReading" xml:space="preserve"><value>日時を読み込み中…</value></data>
+  <data name="TipBytes" xml:space="preserve"><value>{0:N0} バイト</value></data>
+  <data name="SavedScans" xml:space="preserve"><value>保存済みスキャン</value></data>
+  <data name="ExportCsv" xml:space="preserve"><value>CSV に出力…</value></data>
+  <data name="ExportHint" xml:space="preserve"><value>現在のスキャン結果を新しい CSV ファイルに出力</value></data>
+  <data name="CsvRelative" xml:space="preserve"><value>相対パス</value></data>
+  <data name="CsvFull" xml:space="preserve"><value>絶対パス</value></data>
+  <data name="CsvOne" xml:space="preserve"><value>1 階層</value></data>
+  <data name="CsvThree" xml:space="preserve"><value>3 階層</value></data>
+  <data name="CsvAll" xml:space="preserve"><value>全階層</value></data>
+  <data name="CsvSaved" xml:space="preserve"><value>CSV ファイルを保存しました。</value></data>
+  <data name="CsvFailed" xml:space="preserve"><value>出力に失敗しました。別のファイル名を指定し、書き込み権限と空き容量を確認してください。</value></data>
+  <data name="HistorySave" xml:space="preserve"><value>現在のスキャンを保存</value></data>
+  <data name="HistoryOpen" xml:space="preserve"><value>開く</value></data>
+  <data name="HistoryCompare" xml:space="preserve"><value>現在のスキャンと比較</value></data>
+  <data name="HistoryRemove" xml:space="preserve"><value>保存済みスキャンを削除</value></data>
+  <data name="HistoryAt" xml:space="preserve"><value>{0:G} のスキャン</value></data>
+  <data name="HistorySince" xml:space="preserve"><value>{0:G} のスキャンと比較</value></data>
+  <data name="HistoryStorage" xml:space="preserve"><value>このデバイスでの使用容量 {0}</value></data>
+  <data name="HistorySize" xml:space="preserve"><value>合計サイズ {0} · 使用容量 {1}</value></data>
+  <data name="HistoryRules" xml:space="preserve"><value>1 階層分の読み取り専用記録です。各サブフォルダーと直下のファイルの合計を論理サイズで示します。リンクとオフラインファイルはスキップします。</value></data>
+  <data name="HistoryScanTarget" xml:space="preserve"><value>スキャン対象 {0}</value></data>
+  <data name="HistoryInvalid" xml:space="preserve"><value>保存済みスキャンが見つからないか、破損しています。</value></data>
+  <data name="HistoryIncompatible" xml:space="preserve"><value>スキャンの形式、サイズの測定方法、またはスキャン規則が異なります。</value></data>
+  <data name="HistoryTarget" xml:space="preserve"><value>比較するには保存時と同じ対象をスキャンしてください。</value></data>
+  <data name="HistoryUnavailable" xml:space="preserve"><value>この操作にはスキャンの完了と変更の監視が必要です。</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>保存済みスキャンはまだありません。</value></data>
+  <data name="HistoryCanceled" xml:space="preserve"><value>操作をキャンセルしました。</value></data>
+  <data name="HistoryFailed" xml:space="preserve"><value>操作に失敗しました。アクセス権と空き容量を確認してください。</value></data>
+  <data name="HistorySaved" xml:space="preserve"><value>スキャンを保存しました。</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>保存済みスキャンを削除しました。</value></data>
+  <data name="HistoryTooLarge" xml:space="preserve"><value>サブフォルダーが 100,000 個またはデータが 32 MB を超えています。小さいフォルダーを選択してください。</value></data>
+  <data name="HistoryConfirmRemove" xml:space="preserve"><value>この保存済みスキャンを削除しますか？</value></data>
+  <data name="IndexTitle" xml:space="preserve"><value>NTFS インデックスの保存</value></data>
+  <data name="IndexHint" xml:space="preserve"><value>有効にすると、対象のファイル名、フォルダー名、階層構造、サイズをこのデバイスに保存します。対象ごとに最大 1 GiB を使用します。次回のスキャンで NTFS 変更ジャーナルを読み取って保存データを検証できれば、インデックスを再利用します。設定を変更するとスキャンが再開します。</value></data>
+  <data name="IndexStorage" xml:space="preserve"><value>このデバイスの保存先</value></data>
+  <data name="IndexEnable" xml:space="preserve"><value>有効にする</value></data>
+  <data name="IndexDisable" xml:space="preserve"><value>無効にして削除</value></data>
+  <data name="IndexOn" xml:space="preserve"><value>インデックス有効</value></data>
+  <data name="IndexOff" xml:space="preserve"><value>インデックス無効</value></data>
+  <data name="IndexChangeFailed" xml:space="preserve"><value>変更に失敗しました。アクセス権と空き容量を確認して再試行してください。</value></data>
+  <data name="IndexBuilding" xml:space="preserve"><value>インデックスを作成中</value></data>
+  <data name="IndexReused" xml:space="preserve"><value>インデックスを再利用しました</value></data>
+  <data name="IndexSaved" xml:space="preserve"><value>インデックスを保存しました</value></data>
+  <data name="IndexUnavailable" xml:space="preserve"><value>インデックスを利用できないため、再スキャンします。</value></data>
+  <data name="IndexFailed" xml:space="preserve"><value>インデックスを保存できませんでした。スキャン結果は利用できます。</value></data>
+  <data name="TreeExpanded" xml:space="preserve"><value>展開済み</value></data>
+  <data name="TreeCollapsed" xml:space="preserve"><value>折りたたみ</value></data>
+  <data name="TreeLevel" xml:space="preserve"><value>レベル {0}</value></data>
+  <data name="ErrorBootFolder" xml:space="preserve"><value>このフォルダーには保護された Windows 起動ファイルがあります。</value></data>
+  <data name="AllocationScan" xml:space="preserve"><value>ツリーでディスク上のサイズを測定</value></data>
+  <data name="Allocated" xml:space="preserve"><value>ディスク上</value></data>
+  <data name="AllocationSnapshot" xml:space="preserve"><value>ディスク上のサイズ · 読み取り専用 · F5 で再測定</value></data>
+  <data name="LinkOwner" xml:space="preserve"><value>ハードリンク · ここで 1 回だけ集計します。</value></data>
+  <data name="AllocatedTo" xml:space="preserve"><value>ハードリンク · {0} で集計済み</value></data>
+  <data name="ExclusionTitle" xml:space="preserve"><value>フォルダーを除外</value></data>
+  <data name="ExclusionAdd" xml:space="preserve"><value>スキャンから除外…</value></data>
+  <data name="ExclusionApply" xml:space="preserve"><value>保存してスキャン</value></data>
+  <data name="ExclusionHint" xml:space="preserve"><value>この対象の規則を 1 行に 1 つ入力します。\Photos\Cache は指定のパスだけ、Cache や Build* はすべての階層に適用します。規則をすべて消すと全体をスキャンできます。</value></data>
+  <data name="ExclusionSafety" xml:space="preserve"><value>規則がある間はインデックスを一時停止し、除外した内容を保護するためフォルダーの削除を無効にします。</value></data>
+  <data name="ExclusionInvalid" xml:space="preserve"><value>最大 64 件、8,192 文字です。相対パスまたはフォルダー名を指定してください。* と ? が使えます。</value></data>
+  <data name="ExclusionReadError" xml:space="preserve"><value>除外規則を読み込めず、スキャンを停止しました。</value></data>
+  <data name="ExclusionActive" xml:space="preserve"><value>除外規則 {0}</value></data>
+  <data name="SkipExcluded" xml:space="preserve"><value>規則により除外</value></data>
+  <data name="IndexPaused" xml:space="preserve"><value>インデックス一時停止中</value></data>
+  <data name="SystemRegistry" xml:space="preserve"><value>Windows が重要なシステム設定を保存するファイルです。</value></data>
+  <data name="ErrorRegistryFolder" xml:space="preserve"><value>このフォルダーには保護された Windows レジストリファイルがあります。</value></data>
+  <data name="OverviewMode" xml:space="preserve"><value>フォルダーの概要</value></data>
+  <data name="OverviewSearch" xml:space="preserve"><value>フォルダーを検索</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>検索対象はフォルダーのみです。合計にはファイルのサイズと件数が含まれます。</value></data>
+  <data name="OverviewOpen" xml:space="preserve"><value>詳細を読み込む</value></data>
+  <data name="OverviewBack" xml:space="preserve"><value>フォルダーの概要に戻る</value></data>
+  <data name="OverviewDetails" xml:space="preserve"><value>このフォルダーとサブフォルダー内のファイルの詳細です。この記録は読み取り専用です。</value></data>
+  <data name="OverviewReadOnly" xml:space="preserve"><value>読み取り専用の記録</value></data>
+  <data name="OverviewNoFolders" xml:space="preserve"><value>サブフォルダーはありません。</value></data>
+  <data name="OverviewRulesChanged" xml:space="preserve"><value>除外規則が変わりました。F5 キーでフォルダーの概要を更新してください。</value></data>
+  <data name="OverviewRootOpen" xml:space="preserve"><value>対象直下のファイルを読み込む</value></data>
+  <data name="OverviewRootDetails" xml:space="preserve"><value>スキャン対象直下のファイルです。この記録は読み取り専用です。</value></data>
+</root>
